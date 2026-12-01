@@ -410,10 +410,7 @@
           <span id="levelDisplay" class="text-xs font-extrabold text-emerald-300 bg-slate-800 px-2 py-0.5 rounded-lg">Level1-E529-6.1</span>
           <span id="trialBadge" class="text-xs font-extrabold text-sky-300 bg-slate-800 px-2 py-0.5 rounded-lg">Trial 1/3</span>
 
-          <div class="inline-flex rounded-lg overflow-hidden border border-slate-600 text-[11px] font-extrabold">
-            <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
-            <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
-          </div>
+          <span class="text-[11px] font-extrabold bg-teal-600 text-white px-2 py-0.5 rounded-lg">EN Only</span>
 
           <div class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 rounded-lg px-1.5 py-0.5 text-[11px] font-extrabold">
             <button type="button" onclick="adjustGameZoom(-0.1)" title="Zoom Out" class="px-1.5 rounded bg-slate-700 hover:bg-slate-600 text-white cursor-pointer">A-</button>
@@ -593,10 +590,7 @@
   </div>
 
   <script>
-
-
-
-function getAudioItemsForCurrentLevel() {
+    function getAudioItemsForCurrentLevel() {
       const items = [];
       if (currentLevel === 1) {
         const set = LEVEL1_SETS[currentSetIndex % LEVEL1_SETS.length];
@@ -670,7 +664,7 @@ function getAudioItemsForCurrentLevel() {
       bankTitle.className = "text-xs font-extrabold text-rose-900 mb-2 flex items-center justify-between flex-wrap gap-1";
       bankTitle.innerHTML = `
         <span>WORD CARDS (Drag to blank or tap a word card, then tap a blank)</span>
-        <span class="text-[11px] font-bold text-slate-600">Includes extra distractor cards</span>
+        <span class="text-[11px] font-bold text-slate-600">Tap a filled blank to return the word</span>
       `;
       const bankRow = document.createElement("div");
       bankRow.className = "flex flex-wrap items-center gap-2";
@@ -898,8 +892,6 @@ function getAudioItemsForCurrentLevel() {
             }
           });
         }
-      }
-
       } else if (currentLevel === 2) {
         const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
         maxScore = set.length;
@@ -1135,3 +1127,6 @@ function getAudioItemsForCurrentLevel() {
   </script>
 </body>
 </html>
+
+
+
