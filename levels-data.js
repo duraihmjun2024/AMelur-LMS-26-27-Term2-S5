@@ -1,6 +1,10 @@
-/** levels-data.js — Complete Data & Runtime State for 26-27_T2_S5_E529.html (English Term-2: 6.1 to 6.8) */
+/** levels-data.js — Complete Data & Runtime State for 26-27_T2_S5_E529.html (English Term-2: 6.1 to 6.8)
+ * Target Sheet ID: 1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g
+ * English-only E529 (no Tamil options/versions)
+ */
 
-const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxVKlVTWmNl7fyM7ngZ3VQXZ0PIS275PC6hhKr112EE2oJnhwC3T8DjYUTXWdbAhu5NBQ/exec";
+const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbw6iS9lgvP4Cr3viV7AaFVNMYHr4EOBFCLyYeJ2BA2f4GP5B7oGiBQ5WinA8IklLfYo/exec";
+const TARGET_SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
 const AUDIO_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 
 const TOTAL_LEVELS = 8;
@@ -77,7 +81,7 @@ function formatUsedTimeHHMMSS(sec) {
 }
 
 /* =====================================================================
-   LEVEL METADATA & BILINGUAL UI DICTIONARY (6.1 to 6.8)
+   LEVEL METADATA & ENGLISH UI DICTIONARY (6.1 to 6.8)
    ===================================================================== */
 const LEVEL_META = [
   { code: "6.1", headerClass: "textbook-header-l1", titleKey: "title1", howKey: "how1", badgeText: "Std-5 English • Term-2 (6.1)" },
@@ -92,49 +96,30 @@ const LEVEL_META = [
 
 const UI_TEXT = {
   EN: {
-    title1: "Read the travel diary and fill in the blanks with suitable words.",
-    how1: (t) => `How to Play (Trial ${t}/3): Drag or tap a word card into each blank and score 100% to auto-advance.`,
-    title2: "Choose the correct homophone for each sentence.",
-    how2: (t) => `How to Play (Trial ${t}/3): Select the right homophone from the dropdown for every sentence.`,
-    title3: "Complete the sentences using the correct past continuous tense.",
-    how3: (t) => `How to Play (Trial ${t}/3): Pick was/were + verb-ing for each blank and score 100%.`,
+    title1: "Read the passage and fill in the blanks.",
+    how1: (t) => `How to Play (Trial ${t}/3): Priya's visit to a car festival — drag or tap a word card into each blank and score 100% to auto-advance.`,
+    title2: "Complete the blanks with the correct word.",
+    how2: (t) => `How to Play (Trial ${t}/3): Choose the correct word from the dropdown for every sentence.`,
+    title3: "Read the passage and answer the following.",
+    how3: (t) => `How to Play (Trial ${t}/3): Read about Usha's race and choose the right answer for each question.`,
     title4: "Choose the correct compound word.",
     how4: (t) => `How to Play (Trial ${t}/3): Select the meaningful compound word for each clue.`,
     title5: "Match the words with their meanings.",
     how5: (t) => `How to Play (Trial ${t}/3): Tap a word on the left, then tap its meaning on the right.`,
     title6: "Fill in the blanks with suitable prepositions.",
-    how6: (t) => `How to Play (Trial ${t}/3): Choose the correct preposition (in, on, under, beside, over) for each sentence.`,
+    how6: (t) => `How to Play (Trial ${t}/3): Choose the correct preposition for each sentence.`,
     title7: "Identify the correct rhyming word.",
-    how7: (t) => `How to Play (Trial ${t}/3): Pick the word that rhymes with the given poem word.`,
+    how7: (t) => `How to Play (Trial ${t}/3): Pick the word that rhymes with the given word.`,
     title8: "Read and choose the correct answer.",
     how8: (t) => `How to Play (Trial ${t}/3): Tap the best option for each question to finish Level 6.8.`,
     trialPassed: (lvl, trl) => `Great job! Level ${lvl} Trial ${trl} passed with 100%! Advancing...`,
     need100: (sc, mx) => `You scored ${sc}/${mx}. 100% is required to advance. Fix the red items and check again!`
-  },
-  TA: {
-    title1: "பயணக் குறிப்பைப் படித்துப் பொருத்தமான சொற்களால் கோடிட்ட இடங்களை நிரப்புக.",
-    how1: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சொல் அட்டையை இழுத்து அல்லது தொட்டு கோடிட்ட இடத்தில் வைக்கவும்.`,
-    title2: "சரியான ஒலிப்புச் சொல்லைத் (Homophone) தேர்ந்தெடுக்கவும்.",
-    how2: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வாக்கியத்திற்கும் சரியான சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title3: "சரியான இறந்தகாலத் தொடர் வினையைத் (Past Continuous) தேர்ந்தெடுக்கவும்.",
-    how3: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): சரியான வினைச்சொல்லைத் தேர்ந்தெடுத்து 100% மதிப்பெண் பெறுக.`,
-    title4: "சரியான கூட்டுச் சொல்லைத் (Compound Word) தேர்ந்தெடுக்கவும்.",
-    how4: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): குறிப்புக்கு ஏற்ற கூட்டுச் சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title5: "சொற்களை அவற்றின் பொருளுடன் பொருத்துக.",
-    how5: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): இடதுபுறச் சொல்லைத் தொட்டு வலதுபுறப் பொருளுடன் இணைக்கவும்.`,
-    title6: "சரியான முன்னிடைச் சொற்களைத் (Prepositions) தேர்ந்தெடுக்கவும்.",
-    how6: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வாக்கியத்திற்கும் சரியான முன்னிடைச் சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title7: "சரியான எதுகைச் சொல்லைத் (Rhyming Word) தேர்ந்தெடுக்கவும்.",
-    how7: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): கொடுக்கப்பட்ட சொல்லுக்கு ஏற்ற எதுகைச் சொல்லைத் தேர்ந்தெடுக்கவும்.`,
-    title8: "படித்துச் சரியான விடையைத் தேர்ந்தெடுக்கவும்.",
-    how8: (t) => `விளையாடும் முறை (முயற்சி ${t}/3): ஒவ்வொரு வினாவிற்கும் சரியான விடையைத் தொடவும்.`,
-    trialPassed: (lvl, trl) => `மிக நன்று! நிலை ${lvl} முயற்சி ${trl} 100% வெற்றி! அடுத்த நிலைக்குச் செல்கிறது...`,
-    need100: (sc, mx) => `உங்கள் மதிப்பெண் ${sc}/${mx}. அடுத்த நிலைக்குச் செல்ல 100% தேவை. சிவப்பு நிற விடைகளைச் சரிசெய்யவும்!`
   }
 };
 
 function getUiText() {
-  return UI_TEXT[currentMedium] || UI_TEXT.EN;
+  currentMedium = "EN";
+  return UI_TEXT.EN;
 }
 
 /* =====================================================================
@@ -142,106 +127,243 @@ function getUiText() {
    ===================================================================== */
 const LEVEL1_SETS = [
   {
-    title: "Priya's Village Fair Travel Diary — Day 1",
-    fullReadText: "We saw a huge crowd near the temple gate. An archer held a wooden bow. The cook poured golden oil into the pan. A farmer carried a green gourd. Grandpa walked with his bamboo stick.",
-    wordBank: [
-      { id: "w1", text: "crowd", isDistractor: false },
-      { id: "w2", text: "bow", isDistractor: false },
-      { id: "w3", text: "oil", isDistractor: false },
-      { id: "w4", text: "gourd", isDistractor: false },
-      { id: "w5", text: "stick", isDistractor: false },
-      { id: "d1", text: "cloud", isDistractor: true },
-      { id: "d2", text: "stone", isDistractor: true }
-    ],
-    sentences: [
-      { id: "s1", pre: "We saw a huge", ans: "crowd", clue: "crowd", post: "near the temple gate." },
-      { id: "s2", pre: "An archer held a wooden", ans: "bow", clue: "bow", post: "at the show." },
-      { id: "s3", pre: "The cook poured golden", ans: "oil", clue: "oil", post: "into the hot pan." },
-      { id: "s4", pre: "A farmer carried a fresh green", ans: "gourd", clue: "gourd", post: "in his basket." },
-      { id: "s5", pre: "Grandpa walked slowly with his", ans: "stick", clue: "stick", post: "along the path." }
-    ]
-  },
-  {
-    title: "Priya's Harvest Festival Diary — Day 2",
-    fullReadText: "Grandpa leaned on his strong stick. A big crowd cheered for the dancers. Mother kept cooking oil in a jar. Little Ravi aimed his toy bow. Aunt bought a bottle gourd from the stall.",
-    wordBank: [
-      { id: "w1", text: "stick", isDistractor: false },
-      { id: "w2", text: "crowd", isDistractor: false },
-      { id: "w3", text: "oil", isDistractor: false },
-      { id: "w4", text: "bow", isDistractor: false },
-      { id: "w5", text: "gourd", isDistractor: false },
-      { id: "d1", text: "brick", isDistractor: true },
-      { id: "d2", text: "boat", isDistractor: true }
-    ],
-    sentences: [
-      { id: "s1", pre: "Grandpa leaned on his strong", ans: "stick", clue: "stick", post: "while watching the parade." },
-      { id: "s2", pre: "A happy", ans: "crowd", clue: "crowd", post: "cheered for the folk dancers." },
-      { id: "s3", pre: "Mother kept pure", ans: "oil", clue: "oil", post: "in a small brass jar." },
-      { id: "s4", pre: "Little Ravi aimed his toy", ans: "bow", clue: "bow", post: "at the paper target." },
-      { id: "s5", pre: "Aunt bought a large", ans: "gourd", clue: "gourd", post: "from the vegetable stall." }
-    ]
-  },
-  {
-    title: "Priya's Return Journey Diary — Day 3",
-    fullReadText: "We packed a sweet gourd for dinner. Father lit a lamp with sesame oil. A cheerful crowd waved goodbye. The guard carried a long stick. A rainbow shaped like a bow shone in the sky.",
+    title: "This is the travel diary of Priya's visit to a car festival.",
+    fullReadText: "This is the travel diary of Priya's visit to a car festival. I saw a large crowd of people on the street. An archer held a bow and an arrow in his hands. A man was selling oil in a shop. He poured it into the gourd. The gourd is pear shaped and strong. I saw an old man. He held a walking stick in his hands.",
     wordBank: [
       { id: "w1", text: "gourd", isDistractor: false },
-      { id: "w2", text: "oil", isDistractor: false },
-      { id: "w3", text: "crowd", isDistractor: false },
-      { id: "w4", text: "stick", isDistractor: false },
-      { id: "w5", text: "bow", isDistractor: false },
-      { id: "d1", text: "crown", isDistractor: true },
-      { id: "d2", text: "soil", isDistractor: true }
+      { id: "w2", text: "crowd", isDistractor: false },
+      { id: "w3", text: "oil", isDistractor: false },
+      { id: "w4", text: "a bow and an arrow", isDistractor: false },
+      { id: "w5", text: "walking stick", isDistractor: false }
     ],
     sentences: [
-      { id: "s1", pre: "We packed a fresh", ans: "gourd", clue: "gourd", post: "for our evening dinner." },
-      { id: "s2", pre: "Father lit the lamp with sesame", ans: "oil", clue: "oil", post: "before sunset." },
-      { id: "s3", pre: "A cheerful", ans: "crowd", clue: "crowd", post: "waved goodbye at the bus stop." },
-      { id: "s4", pre: "The watchman carried a long", ans: "stick", clue: "stick", post: "on his night round." },
-      { id: "s5", pre: "A bright rainbow shaped like a", ans: "bow", clue: "bow", post: "appeared after the rain." }
+      { id: "s1", pre: "I saw a large", ans: "crowd", clue: "crowd", post: "of people on the street." },
+      { id: "s2", pre: "An archer held", ans: "a bow and an arrow", clue: "bow", post: "in his hands." },
+      { id: "s3", pre: "A man was selling", ans: "oil", clue: "oil", post: "in a shop. He poured it" },
+      { id: "s4", pre: "into the", ans: "gourd", clue: "gourd", post: ". The gourd is pear shaped and strong." },
+      { id: "s5", pre: "I saw an old man. He held a", ans: "walking stick", clue: "stick", post: "in his hands." }
+    ]
+  },
+  {
+    title: "Priya's Car Festival Diary — Trial 2",
+    fullReadText: "Priya wrote more about the car festival. She noticed a large crowd near the temple car. The skilled archer held a bow and an arrow carefully. A shopkeeper sold fresh oil. He poured oil into the gourd. An old man walked with a walking stick.",
+    wordBank: [
+      { id: "w1", text: "crowd", isDistractor: false },
+      { id: "w2", text: "a bow and an arrow", isDistractor: false },
+      { id: "w3", text: "oil", isDistractor: false },
+      { id: "w4", text: "gourd", isDistractor: false },
+      { id: "w5", text: "walking stick", isDistractor: false }
+    ],
+    sentences: [
+      { id: "s1", pre: "There was a large", ans: "crowd", clue: "crowd", post: "near the temple car." },
+      { id: "s2", pre: "The skilled archer held", ans: "a bow and an arrow", clue: "bow", post: "ready for the show." },
+      { id: "s3", pre: "The vendor was selling", ans: "oil", clue: "oil", post: "at the festival stall." },
+      { id: "s4", pre: "He poured oil into the", ans: "gourd", clue: "gourd", post: "which was pear shaped and strong." },
+      { id: "s5", pre: "The old man used a", ans: "walking stick", clue: "stick", post: "to walk along the street." }
+    ]
+  },
+  {
+    title: "Priya's Car Festival Diary — Trial 3",
+    fullReadText: "At the car festival, Priya saw a large crowd. An archer held a bow and an arrow. A man sold oil and poured it into the gourd. An old man held a walking stick.",
+    wordBank: [
+      { id: "w1", text: "walking stick", isDistractor: false },
+      { id: "w2", text: "gourd", isDistractor: false },
+      { id: "w3", text: "oil", isDistractor: false },
+      { id: "w4", text: "a bow and an arrow", isDistractor: false },
+      { id: "w5", text: "crowd", isDistractor: false }
+    ],
+    sentences: [
+      { id: "s1", pre: "Priya saw a large", ans: "crowd", clue: "crowd", post: "gathered for the car festival." },
+      { id: "s2", pre: "An archer held", ans: "a bow and an arrow", clue: "bow", post: "in his hands." },
+      { id: "s3", pre: "A man sold", ans: "oil", clue: "oil", post: "and poured it carefully." },
+      { id: "s4", pre: "He poured it into the", ans: "gourd", clue: "gourd", post: "that looked pear shaped and strong." },
+      { id: "s5", pre: "An old man held a", ans: "walking stick", clue: "stick", post: "in his hands." }
     ]
   }
 ];
 
 const LEVEL2_SETS = [
   [
-    { id: "h1", pre: "The", opts: ["sun", "son"], post: "rises brightly in the east.", ans: "sun" },
-    { id: "h2", pre: "Please", opts: ["write", "right"], post: "your name neatly in the notebook.", ans: "write" },
-    { id: "h3", pre: "We can", opts: ["sea", "see"], post: "many colourful birds in the park.", ans: "see" },
-    { id: "h4", pre: "The wind", opts: ["blue", "blew"], post: "the dry leaves across the yard.", ans: "blew" }
+    { id: "w2_1", pre: "1. Kamal is a skilled", opts: ["baker", "archer"], post: ". He shoots the arrow on the target correctly.", ans: "archer" },
+    { id: "w2_2", pre: "2. There is a big", opts: ["crowd", "child"], post: "of people in the market. They have come to buy vegetables and fruits.", ans: "crowd" },
+    { id: "w2_3", pre: "3. Varun is a sportsman. He spends a lot of his time to", opts: ["shop", "practise"], post: "sports.", ans: "practise" },
+    { id: "w2_4", pre: "4. The parents", opts: ["cheered", "cried"], post: "their son during the game.", ans: "cheered" },
+    { id: "w2_5", pre: "5. The little bird lives in a", opts: ["pit", "hole"], post: "in the tree.", ans: "hole" }
   ],
   [
-    { id: "h1", pre: "She bought", opts: ["two", "too"], post: "apples from the fruit shop.", ans: "two" },
-    { id: "h2", pre: "Did you", opts: ["here", "hear"], post: "the sweet song of the cuckoo?", ans: "hear" },
-    { id: "h3", pre: "A", opts: ["hare", "hair"], post: "runs very fast in the forest.", ans: "hare" },
-    { id: "h4", pre: "The ship sailed across the deep", opts: ["sea", "see"], post: ".", ans: "sea" }
+    { id: "w2_1", pre: "1. The", opts: ["archer", "baker"], post: "aimed the arrow at the target.", ans: "archer" },
+    { id: "w2_2", pre: "2. A big", opts: ["child", "crowd"], post: "gathered to watch the race.", ans: "crowd" },
+    { id: "w2_3", pre: "3. Usha runs every day to", opts: ["practise", "shop"], post: "for the race.", ans: "practise" },
+    { id: "w2_4", pre: "4. Everyone", opts: ["cried", "cheered"], post: "when she came first.", ans: "cheered" },
+    { id: "w2_5", pre: "5. A squirrel hid nuts inside a", opts: ["hole", "pit"], post: "in the tree trunk.", ans: "hole" }
   ],
   [
-    { id: "h1", pre: "Turn", opts: ["right", "write"], post: "near the school library.", ans: "right" },
-    { id: "h2", pre: "My", opts: ["son", "sun"], post: "won first prize in the race.", ans: "son" },
-    { id: "h3", pre: "He wore a", opts: ["blue", "blew"], post: "shirt on Monday.", ans: "blue" },
-    { id: "h4", pre: "Come", opts: ["here", "hear"], post: "and sit beside me.", ans: "here" }
+    { id: "w2_1", pre: "1. Kamal is a skilled", opts: ["archer", "baker"], post: "who hits the target.", ans: "archer" },
+    { id: "w2_2", pre: "2. There is a big", opts: ["crowd", "child"], post: "of people in the market.", ans: "crowd" },
+    { id: "w2_3", pre: "3. He spends time to", opts: ["practise", "shop"], post: "sports every day.", ans: "practise" },
+    { id: "w2_4", pre: "4. The parents", opts: ["cheered", "cried"], post: "loudly during the game.", ans: "cheered" },
+    { id: "w2_5", pre: "5. The bird lives in a", opts: ["hole", "pit"], post: "in the tree.", ans: "hole" }
   ]
 ];
 
 const LEVEL3_SETS = [
   [
-    { id: "pc1", pre: "Arun", opts: ["was reading", "were reading"], post: "a storybook yesterday evening.", ans: "was reading" },
-    { id: "pc2", pre: "The children", opts: ["was playing", "were playing"], post: "football in the ground.", ans: "were playing" },
-    { id: "pc3", pre: "Mother", opts: ["was cooking", "were cooking"], post: "dinner when I reached home.", ans: "was cooking" },
-    { id: "pc4", pre: "Birds", opts: ["was flying", "were flying"], post: "back to their nests at dusk.", ans: "were flying" }
+    {
+      id: "u3_1",
+      passage: "Usha wants to be an athlete. She practises running every day. She runs nearly 10 kilometres in a day. She participates in a race. She comes first and wins the gold medal in the race.",
+      q: "1. What does Usha want to become?",
+      opts: ["doctor", "teacher", "sportswoman", "singer"],
+      ans: "sportswoman"
+    },
+    {
+      id: "u3_2",
+      passage: "Usha wants to be an athlete. She practises running every day. She runs nearly 10 kilometres in a day. She participates in a race. She comes first and wins the gold medal in the race.",
+      q: "2. Which statement is NOT correct about Usha?",
+      opts: [
+        "Usha participates in the race.",
+        "Usha runs 3 kilometres in a day.",
+        "Usha comes first.",
+        "Usha wins the race."
+      ],
+      ans: "Usha runs 3 kilometres in a day."
+    },
+    {
+      id: "u3_3",
+      passage: "Correct the sentence: 'Usha wins the silver medal in the race.'",
+      q: "3. Rewrite the sentence correctly:",
+      opts: [
+        "Usha wins the gold medal in the race.",
+        "Usha wins the silver medal in the race.",
+        "Usha loses the bronze medal in the race."
+      ],
+      ans: "Usha wins the gold medal in the race."
+    },
+    {
+      id: "u3_4",
+      passage: "She practises running every day. She participates in a race. She comes first and wins the gold medal in the race.",
+      q: "4. How does Usha win the gold medal?",
+      opts: [
+        "By practising running every day and coming first in the race",
+        "By singing a song on stage",
+        "By painting a picture"
+      ],
+      ans: "By practising running every day and coming first in the race"
+    },
+    {
+      id: "u3_5",
+      passage: "Usha wants to be an athlete.",
+      q: "5. Who is an athlete?",
+      opts: [
+        "a person who treats the sick people",
+        "a person who is very good at sports",
+        "a person who protects the country",
+        "a person who teaches the student"
+      ],
+      ans: "a person who is very good at sports"
+    }
   ],
   [
-    { id: "pc1", pre: "I", opts: ["was watering", "were watering"], post: "the plants in the morning.", ans: "was watering" },
-    { id: "pc2", pre: "They", opts: ["was singing", "were singing"], post: "a welcome song on stage.", ans: "were singing" },
-    { id: "pc3", pre: "Meena", opts: ["was drawing", "were drawing"], post: "a peacock in her art book.", ans: "was drawing" },
-    { id: "pc4", pre: "We", opts: ["was cleaning", "were cleaning"], post: "our classroom together.", ans: "were cleaning" }
+    {
+      id: "u3_1",
+      passage: "Usha wants to be an athlete. She practises running every day. She runs nearly 10 kilometres in a day.",
+      q: "1. What does Usha want to become?",
+      opts: ["doctor", "sportswoman", "teacher", "singer"],
+      ans: "sportswoman"
+    },
+    {
+      id: "u3_2",
+      passage: "She runs nearly 10 kilometres in a day. She participates in a race. She comes first.",
+      q: "2. Which statement is NOT correct?",
+      opts: [
+        "Usha runs 3 kilometres in a day.",
+        "Usha participates in the race.",
+        "Usha comes first.",
+        "Usha wins the race."
+      ],
+      ans: "Usha runs 3 kilometres in a day."
+    },
+    {
+      id: "u3_3",
+      passage: "Correct 'Usha wins the silver medal in the race.'",
+      q: "3. Correct sentence:",
+      opts: [
+        "Usha wins the gold medal in the race.",
+        "Usha wins the silver medal in the race."
+      ],
+      ans: "Usha wins the gold medal in the race."
+    },
+    {
+      id: "u3_4",
+      passage: "She practises running every day and comes first in the race.",
+      q: "4. How does Usha win the gold medal?",
+      opts: [
+        "By practising running every day and coming first in the race",
+        "By sleeping all day"
+      ],
+      ans: "By practising running every day and coming first in the race"
+    },
+    {
+      id: "u3_5",
+      passage: "An athlete is very good at sports.",
+      q: "5. Who is an athlete?",
+      opts: [
+        "a person who is very good at sports",
+        "a person who treats the sick people",
+        "a person who teaches the student"
+      ],
+      ans: "a person who is very good at sports"
+    }
   ],
   [
-    { id: "pc1", pre: "The farmer", opts: ["was ploughing", "were ploughing"], post: "the field early in the morning.", ans: "was ploughing" },
-    { id: "pc2", pre: "You", opts: ["was helping", "were helping"], post: "your friend with homework.", ans: "were helping" },
-    { id: "pc3", pre: "It", opts: ["was raining", "were raining"], post: "heavily last night.", ans: "was raining" },
-    { id: "pc4", pre: "The girls", opts: ["was dancing", "were dancing"], post: "gracefully at the festival.", ans: "were dancing" }
+    {
+      id: "u3_1",
+      passage: "Usha wants to be an athlete.",
+      q: "1. Usha wants to become a:",
+      opts: ["singer", "teacher", "sportswoman", "doctor"],
+      ans: "sportswoman"
+    },
+    {
+      id: "u3_2",
+      passage: "Usha runs nearly 10 kilometres in a day.",
+      q: "2. Which statement is NOT true?",
+      opts: [
+        "Usha comes first.",
+        "Usha runs 3 kilometres in a day.",
+        "Usha wins the race."
+      ],
+      ans: "Usha runs 3 kilometres in a day."
+    },
+    {
+      id: "u3_3",
+      passage: "Usha wins the gold medal in the race.",
+      q: "3. Correct statement:",
+      opts: [
+        "Usha wins the gold medal in the race.",
+        "Usha wins the silver medal in the race."
+      ],
+      ans: "Usha wins the gold medal in the race."
+    },
+    {
+      id: "u3_4",
+      passage: "She practises running every day and wins the gold medal.",
+      q: "4. How does Usha win the gold medal?",
+      opts: [
+        "By practising running every day and coming first in the race",
+        "By riding a bicycle"
+      ],
+      ans: "By practising running every day and coming first in the race"
+    },
+    {
+      id: "u3_5",
+      passage: "Who is an athlete?",
+      q: "5. An athlete is:",
+      opts: [
+        "a person who protects the country",
+        "a person who is very good at sports",
+        "a person who treats the sick people"
+      ],
+      ans: "a person who is very good at sports"
+    }
   ]
 ];
 
@@ -332,18 +454,18 @@ const LEVEL7_SETS = [
 const LEVEL8_SETS = [
   [
     { id: "q1", q: "1) Which word is a compound word?", opts: ["sunflower", "quickly", "happy", "under"], ansIdx: 0 },
-    { id: "q2", q: "2) Choose the correct homophone: I ________ a letter to my uncle.", opts: ["right", "write", "ride", "rate"], ansIdx: 1 },
+    { id: "q2", q: "2) Choose the correct word: Kamal is a skilled ________.", opts: ["baker", "archer", "rider", "driver"], ansIdx: 1 },
     { id: "q3", q: "3) They ________ playing chess yesterday.", opts: ["was", "is", "were", "am"], ansIdx: 2 },
     { id: "q4", q: "4) Which word rhymes with 'Bright'?", opts: ["Bring", "Boat", "Bread", "Night"], ansIdx: 3 }
   ],
   [
-    { id: "q1", q: "1) Choose the past continuous form: She ________ a poem.", opts: ["was writing", "were writing", "write", "written"], ansIdx: 0 },
+    { id: "q1", q: "1) Usha wants to become a ________.", opts: ["sportswoman", "singer", "doctor", "teacher"], ansIdx: 0 },
     { id: "q2", q: "2) Which word means 'Very old'?", opts: ["Modern", "Ancient", "Swift", "Curious"], ansIdx: 1 },
     { id: "q3", q: "3) The cat is hiding ________ the bed.", opts: ["over", "into", "under", "above"], ansIdx: 2 },
     { id: "q4", q: "4) rain + bow = ________", opts: ["raindrop", "raincoat", "rainfall", "rainbow"], ansIdx: 3 }
   ],
   [
-    { id: "q1", q: "1) The ________ shines brightly in the sky.", opts: ["sun", "son", "soon", "sin"], ansIdx: 0 },
+    { id: "q1", q: "1) Usha wins the ________ medal in the race.", opts: ["gold", "silver", "bronze", "copper"], ansIdx: 0 },
     { id: "q2", q: "2) We ________ watching a drama on stage.", opts: ["was", "were", "is", "has"], ansIdx: 1 },
     { id: "q3", q: "3) Which word rhymes with 'Train'?", opts: ["Tree", "Try", "Rain", "Trim"], ansIdx: 2 },
     { id: "q4", q: "4) book + shelf = ________", opts: ["bookmark", "bookshop", "booklet", "bookshelf"], ansIdx: 3 }
@@ -383,18 +505,7 @@ function toggleGameFullscreen() {
 }
 
 function setMedium(lang) {
-  currentMedium = lang;
-  const enBtn = document.getElementById("langEnBtn");
-  const taBtn = document.getElementById("langTaBtn");
-  if (enBtn && taBtn) {
-    if (lang === "EN") {
-      enBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
-      taBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
-    } else {
-      taBtn.className = "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer";
-      enBtn.className = "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
-    }
-  }
+  currentMedium = "EN";
   if (typeof renderCurrentLevel === "function") renderCurrentLevel();
 }
 
@@ -418,7 +529,7 @@ function speakText(text, key) {
   if (!("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = /[\u0B80-\u0BFF]/.test(text) ? "ta-IN" : "en-IN";
+  u.lang = "en-IN";
   u.rate = 0.92;
   window.speechSynthesis.speak(u);
   const st = document.getElementById(`voice-status-${key}`);
@@ -439,7 +550,7 @@ function startSpeechToText(key, expectedText) {
     try { activeStt.stop(); } catch (e) {}
   }
   const rec = new SpeechRec();
-  rec.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
+  rec.lang = "en-IN";
   if (btn) btn.classList.add("listening");
   if (st) st.textContent = "Listening...";
   rec.onresult = (e) => {
@@ -492,6 +603,7 @@ async function toggleDriveRecord(key, labelText) {
           body: JSON.stringify({
             action: "saveVoiceRecording",
             folderId: AUDIO_DRIVE_FOLDER_ID,
+            sheetId: TARGET_SHEET_ID,
             shortCode: studentShortCode,
             dbStuId: dbStuId,
             studentName: studentName,
@@ -613,9 +725,10 @@ function syncTrialResultToGAS(score, maxScore, deltaUsed) {
   const payload = {
     action: "saveGameRecord",
     folderId: AUDIO_DRIVE_FOLDER_ID,
+    sheetId: TARGET_SHEET_ID,
     gameCode: GAME_SHORT_CODE,
     activityCode: `6.${currentLevel}`,
-    medium: currentMedium,
+    medium: "EN",
     levelTag: `Level${currentLevel}-${GAME_SHORT_CODE}-6.${currentLevel}`,
     level: currentLevel,
     trial: currentTrial,
@@ -647,9 +760,8 @@ function syncTrialResultToGAS(score, maxScore, deltaUsed) {
 function renderLevel2_E529() {
   const set = LEVEL2_SETS[currentSetIndex % LEVEL2_SETS.length];
   const box = document.getElementById("rowsContainer");
-  box.innerHTML = set.map((item, idx) => `
+  box.innerHTML = set.map((item) => `
     <div id="l2-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
-      <span class="text-teal-700">${idx + 1}.</span>
       <span>${item.pre}</span>
       <select onchange="level2Answers['${item.id}']=this.value" class="eng-select">
         <option value="">-- select --</option>
@@ -663,15 +775,18 @@ function renderLevel2_E529() {
 function renderLevel3_E529() {
   const set = LEVEL3_SETS[currentSetIndex % LEVEL3_SETS.length];
   const box = document.getElementById("rowsContainer");
-  box.innerHTML = set.map((item, idx) => `
-    <div id="l3-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 flex flex-wrap items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-900">
-      <span class="text-purple-700">${idx + 1}.</span>
-      <span>${item.pre}</span>
-      <select onchange="level3Answers['${item.id}']=this.value" class="eng-select">
-        <option value="">-- select --</option>
-        ${item.opts.map(o => `<option value="${o}" ${level3Answers[item.id] === o ? "selected" : ""}>${o}</option>`).join("")}
-      </select>
-      <span>${item.post}</span>
+  const passageBox = `<div class="bg-purple-50 border-2 border-purple-200 rounded-xl p-3 text-xs sm:text-sm font-bold text-slate-900 leading-relaxed">
+    <strong>Passage:</strong> Usha wants to be an athlete. She practises running every day. She runs nearly 10 kilometres in a day. She participates in a race. She comes first and wins the gold medal in the race.
+  </div>`;
+  box.innerHTML = passageBox + set.map((item) => `
+    <div id="l3-row-${item.id}" class="row-card-status bg-white border-2 border-slate-200 rounded-xl p-3 space-y-2 text-xs sm:text-sm font-extrabold text-slate-900">
+      <div>${item.q}</div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select onchange="level3Answers['${item.id}']=this.value" class="eng-select">
+          <option value="">-- choose answer --</option>
+          ${item.opts.map(o => `<option value="${o}" ${level3Answers[item.id] === o ? "selected" : ""}>${o}</option>`).join("")}
+        </select>
+      </div>
     </div>
   `).join("");
 }
@@ -772,3 +887,6 @@ function renderLevel8_E529() {
 window.addEventListener("DOMContentLoaded", () => {
   fetchTrialHistoryFromGAS();
 });
+
+
+
