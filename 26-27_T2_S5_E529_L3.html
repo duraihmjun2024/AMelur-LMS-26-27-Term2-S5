@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E529 Level 3 (6.3) — Usha the Athlete</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --box:#162033; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --err:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); padding:14px; }
+    .app { max-width:960px; margin:0 auto; }
+    .bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:12px; }
+    h1 { font-size:1.05rem; color:var(--accent); }
+    .meta { font-size:0.82rem; color:var(--muted); }
+    .passage { background:var(--box); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:12px; font-size:0.92rem; color:#e2e8f0; }
+    .q-card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:10px; }
+    .q-prompt { font-size:0.95rem; margin-bottom:8px; }
+    .opts { display:flex; flex-wrap:wrap; gap:8px; }
+    .opt-btn { background:var(--box); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:7px 12px; cursor:pointer; font-size:0.88rem; }
+    .opt-btn.selected { background:#0284c7; border-color:#38bdf8; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 16px; }
+    button.primary { background:#0284c7; color:#fff; border:1px solid #0ea5e9; border-radius:8px; padding:9px 16px; font-weight:700; cursor:pointer; }
+    .link-btn { background:var(--box); color:var(--text); border:1px solid var(--border); border-radius:8px; padding:9px 14px; cursor:pointer; text-decoration:none; font-size:0.88rem; }
+    .status { font-size:0.88rem; margin-bottom:10px; padding:10px 14px; border-radius:8px; background:var(--box); border:1px solid var(--border); }
+    .status.err { border-color:var(--err); color:#fecaca; }
+    .status.ok { border-color:var(--ok); color:#bbf7d0; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="bar">
+      <div>
+        <h1>E529 • Level 3 (6.3) — Usha the Athlete</h1>
+        <div class="meta" id="sessionInfo">Loading session...</div>
+      </div>
+      <div class="meta" id="timerDisplay">Time: 00:00:00 • Questions: 0</div>
+    </div>
+    <div class="passage">
+      <strong>Passage:</strong> Usha wakes up early every morning to practice running on the school track. Her coach guides her with warm-up stretches and timing drills. Usha dreams of becoming a fast athlete and winning medals for her school.
+    </div>
+    <div id="statusMsg" class="status">Answer the reading comprehension questions about Usha.</div>
+    <div id="questionsContainer"></div>
+    <div class="actions">
+      <a class="link-btn" href="index.html">Back to Portal</a>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="meta" id="scorePreview">Score: 0</span>
+        <button id="submitBtn" class="primary" type="button">Submit Trial</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyv-ZcNjwv27jYO_h7AUlrIMfmHhXgfR8D_wl5R1y6wD7f78McGDkx-RhIQlOTpM_Rt/exec";
+    const GAME_CODE = "E529";
+    const LEVEL_NUM = 3;
+    const ACTIVITY_CODE = "6.3";
+    const MONTHS = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+
+    const BANK = [
+      { q: "When does Usha wake up to practice?", ans: "Early every morning", choices: ["Early every morning", "Late at night", "Only on Sundays", "After lunch"] },
+      { q: "Where does Usha practice running?", ans: "On the school track", choices: ["On the school track", "In the kitchen", "At the market", "On a boat"] },
+      { q: "Who guides Usha during practice?", ans: "Her coach", choices: ["Her coach", "A shopkeeper", "A postman", "A bus driver"] },
+      { q: "What does Usha do before running drills?", ans: "Warm-up stretches", choices: ["Warm-up stretches", "Sleeping again", "Painting walls", "Washing clothes"] },
+      { q: "What does Usha aim to become?", ans: "A fast athlete", choices: ["A fast athlete", "A carpenter", "A pilot", "A baker"] },
+      { q: "What does Usha hope to win for her school?", ans: "Medals", choices: ["Medals", " umbrellas", "Toys", "Bicycles"] },
+      { q: "How does Usha build her speed?", ans: "Daily morning practice", choices: ["Daily morning practice", "Skipping practice", "Watching television", "Staying indoors"] },
+      { q: "What kind of drills does her coach give?", ans: "Timing drills", choices: ["Timing drills", "Cooking drills", "Sewing drills", "Typing drills"] },
+      { q: "How often does Usha practice?", ans: "Every morning", choices: ["Every morning", "Once a year", "Never", "Only in rain"] },
+      { q: "Usha's attitude toward her goal is:", ans: "Hardworking and focused", choices: ["Hardworking and focused", "Careless", "Afraid", "Lazy"] }
+    ];
+
+    function getTodayDDMMMYY() {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2,"0")}${MONTHS[d.getMonth()]}${String(d.getFullYear()).slice(-2)}`;
+    }
+    function normalizeDay(raw) {
+      const u = String(raw || "Day1").trim().toUpperCase();
+      if (u === "DAY2" || u === "2" || u === "T2") return "Day2";
+      if (u === "DAY3" || u === "3" || u === "T3") return "Day3";
+      return "Day1";
+    }
+    function getParams() {
+      const p = new URLSearchParams(window.location.search);
+      let stored = {};
+      try { stored = JSON.parse(localStorage.getItem("amelur_lms_session") || "{}"); } catch(e) {}
+      return {
+        shortCode: (p.get("code") || stored.shortCode || "5B15").trim().toUpperCase().slice(0,4),
+        studentName: (p.get("name") || stored.studentName || "Student").trim(),
+        dayLabel: normalizeDay(p.get("day") || "Day1")
+      };
+    }
+    function computeQuestionCountByScreen() {
+      const h = window.innerHeight || 800;
+      const w = window.innerWidth || 1024;
+      const areaScore = (h >= 900 && w >= 1024) ? 10 : (h >= 720 && w >= 768) ? 8 : (h >= 600) ? 6 : 5;
+      return Math.max(5, Math.min(10, Math.min(BANK.length, areaScore)));
+    }
+    function lockKey(code, dayLabel) {
+      return `amelur_lock_${getTodayDDMMMYY()}_${GAME_CODE}_L${LEVEL_NUM}_${dayLabel}_${code}`;
+    }
+
+    const session = getParams();
+    const startMs = Date.now();
+    let selectedAnswers = {};
+    let activeQuestions = [];
+    let submittedLock = false;
+
+    function formatElapsed(sec) {
+      const hh = String(Math.floor(sec / 3600)).padStart(2,"0");
+      const mm = String(Math.floor((sec % 3600) / 60)).padStart(2,"0");
+      const ss = String(sec % 60).padStart(2,"0");
+      return `${hh}:${mm}:${ss}`;
+    }
+    function setStatus(msg, kind="") {
+      const el = document.getElementById("statusMsg");
+      el.className = "status" + (kind ? ` ${kind}` : "");
+      el.textContent = msg;
+    }
+    function updateScorePreview() {
+      let score = 0;
+      activeQuestions.forEach((item, idx) => { if (selectedAnswers[idx] === item.ans) score++; });
+      document.getElementById("scorePreview").textContent = `Score: ${score}/${activeQuestions.length}`;
+      return score;
+    }
+    function renderQuestions() {
+      activeQuestions = BANK.slice(0, computeQuestionCountByScreen());
+      document.getElementById("sessionInfo").textContent = `Student: ${session.studentName} (${session.shortCode}) • ${session.dayLabel} • English Only`;
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      activeQuestions.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        const prompt = document.createElement("div");
+        prompt.className = "q-prompt";
+        prompt.textContent = `${idx + 1}. ${item.q}`;
+        card.appendChild(prompt);
+        const opts = document.createElement("div");
+        opts.className = "opts";
+        item.choices.forEach(ch => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn" + (selectedAnswers[idx] === ch ? " selected" : "");
+          btn.textContent = ch;
+          btn.disabled = submittedLock;
+          btn.addEventListener("click", () => {
+            if (submittedLock) return;
+            selectedAnswers[idx] = ch;
+            renderQuestions();
+            updateScorePreview();
+          });
+          opts.appendChild(btn);
+        });
+        card.appendChild(opts);
+        container.appendChild(card);
+      });
+    }
+    async function checkDailyGuard() {
+      if (localStorage.getItem(lockKey(session.shortCode, session.dayLabel)) === "1") {
+        submittedLock = true;
+        document.getElementById("submitBtn").disabled = true;
+        setStatus(`${session.dayLabel} for Level ${LEVEL_NUM} is already completed today (${getTodayDDMMMYY()}). Only 1 attempt per day is allowed.`, "err");
+        renderQuestions();
+        return;
+      }
+      try {
+        const url = `${WEBAPP_URL}?action=getDashboard&shortCode=${encodeURIComponent(session.shortCode)}&gameCode=${encodeURIComponent(GAME_CODE)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const today = getTodayDDMMMYY();
+        const dup = Array.isArray(data.records) && data.records.some(r =>
+          String(r.shortCode || "").toUpperCase() === session.shortCode &&
+          Number(r.level) === LEVEL_NUM &&
+          String(r.dayLabel || "").toLowerCase() === session.dayLabel.toLowerCase() &&
+          String(r.date || "").toUpperCase() === today
+        );
+        if (dup) {
+          submittedLock = true;
+          localStorage.setItem(lockKey(session.shortCode, session.dayLabel), "1");
+          document.getElementById("submitBtn").disabled = true;
+          setStatus(`${session.dayLabel} for Level ${LEVEL_NUM} is already submitted on ${today}. Only 1 attempt per day is allowed.`, "err");
+          renderQuestions();
+        }
+      } catch(e) {}
+    }
+    async function submitTrial() {
+      if (submittedLock) return;
+      const score = updateScorePreview();
+      const maxScore = activeQuestions.length;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+      const usedTime = formatElapsed(elapsedSec);
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}:${String(now.getSeconds()).padStart(2,"0")}`;
+      document.getElementById("submitBtn").disabled = true;
+      setStatus(`Submitting ${session.dayLabel} score (${score}/${maxScore})...`);
+      try {
+        const payload = {
+          action: "saveGameRecord",
+          shortCode: session.shortCode,
+          studentName: session.studentName,
+          gameCode: GAME_CODE,
+          activityCode: ACTIVITY_CODE,
+          medium: "EN",
+          level: LEVEL_NUM,
+          levelTag: `Level${LEVEL_NUM}-${GAME_CODE}-${ACTIVITY_CODE}`,
+          dayLabel: session.dayLabel,
+          trial: session.dayLabel === "Day3" ? 3 : (session.dayLabel === "Day2" ? 2 : 1),
+          score: score,
+          maxScore: maxScore,
+          elapsedSeconds: elapsedSec,
+          usedTime: usedTime,
+          submittedDate: getTodayDDMMMYY(),
+          submittedTime: timeStr
+        };
+        const res = await fetch(WEBAPP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result && result.duplicateToday) {
+          submittedLock = true;
+          localStorage.setItem(lockKey(session.shortCode, session.dayLabel), "1");
+          setStatus(result.message || "Only 1 attempt per day is allowed.", "err");
+          return;
+        }
+        submittedLock = true;
+        localStorage.setItem(lockKey(session.shortCode, session.dayLabel), "1");
+        setStatus(`Saved ${session.dayLabel}: ${score}/${maxScore} in ${usedTime}. Locked for today (${getTodayDDMMMYY()}).`, "ok");
+      } catch (err) {
+        document.getElementById("submitBtn").disabled = false;
+        setStatus(`Could not save (${err.message}). Please try again.`, "err");
+      }
+    }
+    setInterval(() => {
+      if (submittedLock) return;
+      const sec = Math.round((Date.now() - startMs) / 1000);
+      document.getElementById("timerDisplay").textContent = `Time: ${formatElapsed(sec)} • Questions: ${activeQuestions.length}`;
+    }, 1000);
+    document.getElementById("submitBtn").addEventListener("click", submitTrial);
+    window.addEventListener("resize", () => { if (!submittedLock) renderQuestions(); });
+    renderQuestions();
+    updateScorePreview();
+    checkDailyGuard();
+  </script>
+</body>
+</html>
