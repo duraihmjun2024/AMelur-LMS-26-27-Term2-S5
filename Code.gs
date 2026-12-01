@@ -1,11 +1,10 @@
-/** AMelur_LMS_26-27_T2_S5 — Google Apps Script Backend
- * - Bound to Spreadsheet ID: 1XSxgciffhJUJbn0nOogSk-a3dNiKhqHTD1Ac_UvPqTk
+/** AMelur_LMS_26-27_T2 — Google Apps Script Backend
+ * - Bound to Spreadsheet ID: 1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g
  * - Saves UserData, GameData, and RecordingsLinks into dedicated sheets
- * - Stores Date as DDMMMYY (e.g., 30NOV26), Time as HH:MM:SS, and UsedTime as hh:mm:ss
+ * - Stores Date as DDMMMYY (e.g., 01DEC26), Time as HH:MM:SS, and UsedTime as hh:mm:ss
  */
 
-const TARGET_SPREADSHEET_ID = "1XSxgciffhJUJbn0nOogSk-a3dNiKhqHTD1Ac_UvPqTk";
-const TARGET_SPREADSHEET_NAME = "AMelur_LMS_26-27_T2_S5";
+const TARGET_SPREADSHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
 const DEFAULT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
 
 const SHEET_USER_DATA = "UserData";
@@ -155,7 +154,7 @@ function buildTrialHistoryFromRecords_(records) {
 }
 
 function getAllDashboardPayload_(filterShortCode, filterGameCode) {
-  const { gameSheet } = getOrCreateSpreadsheet_();
+  const { ss, gameSheet } = getOrCreateSpreadsheet_();
   const lastRow = gameSheet.getLastRow();
   const records = [];
   const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
@@ -215,7 +214,7 @@ function getAllDashboardPayload_(filterShortCode, filterGameCode) {
   return {
     ok: true,
     spreadsheetId: TARGET_SPREADSHEET_ID,
-    spreadsheetName: TARGET_SPREADSHEET_NAME,
+    spreadsheetName: ss.getName(),
     records: records,
     trialHistoryByStudent: buildTrialHistoryFromRecords_(records)
   };
