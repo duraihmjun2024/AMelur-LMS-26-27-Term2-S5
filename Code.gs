@@ -1,6 +1,7 @@
 /** AMelur_LMS_26-27_T2 — Google Apps Script Backend
  * - Bound to Spreadsheet ID: 1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g
  * - Saves UserData, GameData, and RecordingsLinks into dedicated sheets
+ * - Supports Day1, Day2, Day3 per level with 1 submission per day enforcement
  * - Stores Date as DDMMMYY (e.g., 01DEC26), Time as HH:MM:SS, and UsedTime as hh:mm:ss
  */
 
@@ -61,6 +62,13 @@ function formatUsedTimeHHMMSS(elapsedSec, fallbackStr, tz) {
   return `${hh}:${mm}:${ss}`;
 }
 
+function normalizeDayLabel_(rawDay) {
+  const s = String(rawDay || "").trim().toUpperCase();
+  if (s === "DAY2" || s === "2" || s === "T2" || s === "TRIAL 2") return "Day2";
+  if (s === "DAY3" || s === "3" || s === "T3" || s === "TRIAL 3") return "Day3";
+  return "Day1";
+}
+
 function getOrCreateSpreadsheet_() {
   const ss = SpreadsheetApp.openById(TARGET_SPREADSHEET_ID);
 
@@ -80,7 +88,7 @@ function getOrCreateSpreadsheet_() {
     gameSheet = ss.insertSheet(SHEET_GAME_DATA);
     gameSheet.appendRow([
       "Timestamp", "Date", "Time", "UsedTime", "ShortCode", "DbStuId",
-      "StudentName", "GameCode", "LevelTag", "Level", "Trial",
+      "StudentName", "GameCode", "LevelTag", "Level", "DayTrial",
       "Score", "MaxScore", "ScreenshotUrl", "AudioCount", "ActivityCode", "Medium"
     ]);
   }
@@ -90,7 +98,7 @@ function getOrCreateSpreadsheet_() {
     recLinksSheet = ss.insertSheet(SHEET_RECORDINGS_LINKS);
     recLinksSheet.appendRow([
       "Timestamp", "Date", "Time", "ShortCode", "DbStuId",
-      "StudentName", "GameCode", "Level", "Trial", "ItemKey",
+      "StudentName", "GameCode", "Level", "DayTrial", "ItemKey",
       "PromptText", "FileName", "RecordingDriveUrl"
     ]);
   }
@@ -118,6 +126,30 @@ function saveBase64FileToDrive_(base64Data, fileName, mimeType, folderId) {
   return file.getUrl();
 }
 
+function hasSubmittedToday_(gameSheet, shortCode, gameCode, lvlNum, dayLabel, todayDDMMMYY, tz) {
+  const lastRow = gameSheet.getLastRow();
+  if (lastRow <= 1) return false;
+  const rows = gameSheet.getRange(2, 1, lastRow - 1, Math.max(11, gameSheet.getLastColumn())).getValues();
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    const rDate = formatShortDateDDMMMYY(r[1], tz);
+    const rCode = String(r[4] || "").trim().toUpperCase();
+    const rGame = String(r[7] || "").trim().toUpperCase();
+    const rLvl = Number(r[9]) || 1;
+    const rDay = normalizeDayLabel_(r[10]);
+    if (
+      rDate === todayDDMMMYY &&
+      rCode === shortCode &&
+      rGame === String(gameCode || "").trim().toUpperCase() &&
+      rLvl === lvlNum &&
+      rDay === dayLabel
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function buildTrialHistoryFromRecords_(records) {
   const history = {};
   const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
@@ -125,17 +157,18 @@ function buildTrialHistoryFromRecords_(records) {
     const sc = String(rec.shortCode || "").trim().toUpperCase().slice(0, 4);
     if (!sc) return;
     const gKey = String(rec.gameCode || "E529").trim().toUpperCase();
-    const lvl = parseInt(rec.level, 10) || parseInt(String(rec.levelTag || "").replace(/[^0-9]/g, ""), 10) || 1;
-    const trl = parseInt(rec.trial, 10) || 1;
-    const ltKey = `L${lvl}-T${trl}`;
+    const lvl = parseInt(rec.level, 10) || 1;
+    const dayLabel = normalizeDayLabel_(rec.dayLabel || rec.trial);
+    const dayNum = dayLabel === "Day3" ? 3 : (dayLabel === "Day2" ? 2 : 1);
+    const ltKey = `L${lvl}-${dayLabel}`;
+    const legacyKey = `L${lvl}-T${dayNum}`;
 
     if (!history[sc]) history[sc] = {};
     if (!history[sc][gKey]) history[sc][gKey] = {};
-    if (!history[sc][gKey][ltKey]) history[sc][gKey][ltKey] = [];
-    if (!history[sc][ltKey]) history[sc][ltKey] = [];
 
     const entry = {
-      subIndex: history[sc][gKey][ltKey].length + 1,
+      subIndex: (history[sc][gKey][ltKey] ? history[sc][gKey][ltKey].length : 0) + 1,
+      dayLabel: dayLabel,
       gameCode: gKey,
       activityCode: rec.activityCode || `6.${lvl}`,
       date: formatShortDateDDMMMYY(rec.submittedDate || rec.date, tz),
@@ -143,12 +176,12 @@ function buildTrialHistoryFromRecords_(records) {
       usedTime: formatUsedTimeHHMMSS(rec.elapsedSeconds, rec.usedTime, tz)
     };
 
-    if (history[sc][gKey][ltKey].length < 3) {
-      history[sc][gKey][ltKey].push(entry);
-    }
-    if (history[sc][ltKey].length < 3) {
-      history[sc][ltKey].push(entry);
-    }
+    [ltKey, legacyKey].forEach((k) => {
+      if (!history[sc][gKey][k]) history[sc][gKey][k] = [];
+      if (history[sc][gKey][k].length < 3) history[sc][gKey][k].push(entry);
+      if (!history[sc][k]) history[sc][k] = [];
+      if (history[sc][k].length < 3) history[sc][k].push(entry);
+    });
   });
   return history;
 }
@@ -174,7 +207,8 @@ function getAllDashboardPayload_(filterShortCode, filterGameCode) {
       }
 
       const lvlNum = Number(row[9]) || 1;
-      const trlNum = Number(row[10]) || 1;
+      const dayLabel = normalizeDayLabel_(row[10]);
+      const dayNum = dayLabel === "Day3" ? 3 : (dayLabel === "Day2" ? 2 : 1);
       const scoreNum = Number(row[11]) || 0;
       const maxNum = Number(row[12]) || 1;
       const pct = maxNum > 0 ? Math.round((scoreNum / maxNum) * 100) : 0;
@@ -199,8 +233,9 @@ function getAllDashboardPayload_(filterShortCode, filterGameCode) {
         gameCode: gCode,
         levelTag: String(row[8] || `Level${lvlNum}-${gCode}-${activityCode}`),
         level: lvlNum,
-        trial: trlNum,
-        trialId: String(trlNum),
+        dayLabel: dayLabel,
+        trial: dayNum,
+        trialId: dayLabel,
         activityCode: activityCode,
         medium: medium,
         score: `${scoreNum}/${maxNum}-${pct}%`,
@@ -290,8 +325,8 @@ function doPost(e) {
     const itemKey = String(params.itemKey || params.promptKey || "item").trim();
     const promptText = String(params.promptText || itemKey).trim();
     const lvlNum = Number(params.level) || 1;
-    const trlNum = Number(params.trial) || 1;
-    const fileName = params.fileName || `${shortCode}_${gameCode}_L${lvlNum}_T${trlNum}_${itemKey}_${Date.now()}.webm`;
+    const dayLabel = normalizeDayLabel_(params.dayLabel || params.trial);
+    const fileName = params.fileName || `${shortCode}_${gameCode}_L${lvlNum}_${dayLabel}_${itemKey}_${Date.now()}.webm`;
     const fileUrl = saveBase64FileToDrive_(params.audioBase64, fileName, params.mimeType || "audio/webm", folderId);
 
     recLinksSheet.appendRow([
@@ -303,7 +338,7 @@ function doPost(e) {
       String(params.studentName || ""),
       gameCode,
       lvlNum,
-      trlNum,
+      dayLabel,
       itemKey,
       promptText,
       fileName,
@@ -315,18 +350,28 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  // Default: saveGameRecord -> GameData
+  // Default: saveGameRecord -> GameData (Enforce 1 attempt per day per Day1/Day2/Day3)
   const folderId = params.folderId || DEFAULT_DRIVE_FOLDER_ID;
   const shortCode = String(params.shortCode || params.studentId || "5B15").trim().toUpperCase().slice(0, 4);
   const lvlNum = Number(params.level) || 1;
-  const trlNum = Number(params.trial) || 1;
+  const dayLabel = normalizeDayLabel_(params.dayLabel || params.trial);
   const gameCode = String(params.gameCode || "E529").trim();
   const activityCode = String(params.activityCode || `6.${lvlNum}`).trim();
   const medium = String(params.medium || "EN").trim().toUpperCase();
 
+  if (hasSubmittedToday_(gameSheet, shortCode, gameCode, lvlNum, dayLabel, dateDDMMMYY, tz)) {
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        ok: false,
+        duplicateToday: true,
+        message: `Already submitted ${dayLabel} on ${dateDDMMMYY}. Only 1 attempt per day is allowed.`
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
   let screenshotUrl = "";
   if (params.screenshotBase64) {
-    const shotName = params.screenshotFileName || `${shortCode}_${gameCode}_L${lvlNum}_T${trlNum}_${Date.now()}.png`;
+    const shotName = params.screenshotFileName || `${shortCode}_${gameCode}_L${lvlNum}_${dayLabel}_${Date.now()}.png`;
     screenshotUrl = saveBase64FileToDrive_(params.screenshotBase64, shotName, "image/png", folderId);
   }
 
@@ -345,7 +390,7 @@ function doPost(e) {
     gameCode,
     String(params.levelTag || `Level${lvlNum}-${gameCode}-${activityCode}`),
     lvlNum,
-    trlNum,
+    dayLabel,
     Number(params.score) || 0,
     Number(params.maxScore) || 0,
     screenshotUrl,
@@ -361,6 +406,7 @@ function doPost(e) {
       spreadsheetId: TARGET_SPREADSHEET_ID,
       shortCode: shortCode,
       gameCode: gameCode,
+      dayLabel: dayLabel,
       activityCode: activityCode,
       date: dateDDMMMYY,
       time: timeHHMMSS,
