@@ -2,587 +2,528 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>26-27_T2_S5_M514_L1 • Term-2 Maths &amp; Story (Level 1)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26-27_T2_S5_M514_L1 - Level 1 (4.1) Measurements | AMelur-LMS-26-27T2</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap');
-
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #0b1120;
-      color: #f8fafc;
-      margin: 0;
-      padding: 0;
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
       min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
     }
-
-    .card-box {
-      background: #111827;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    .virtual-ruler-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
     }
-
-    .option-btn {
-      background: #1e293b;
+    .ruler-scroll-viewport {
+      overflow-x: auto;
+      background: #fffbeb;
       border: 1.5px solid #334155;
-      color: #f8fafc;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-align: left;
-      transition: all 0.14s ease;
-      cursor: pointer;
+      border-radius: 6px;
+      scrollbar-width: thin;
+      position: relative;
     }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: #38bdf8;
-      background: #0f2942;
-      transform: translateY(-1px);
+    .ruler-strip {
+      position: relative;
+      height: 66px;
+      min-width: 1260px;
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
     }
-
-    .option-btn.selected {
-      border-color: #38bdf8;
-      background: rgba(56, 189, 248, 0.22);
-      color: #e0f2fe;
+    .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 10px; background: #64748b; }
+    .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 18px; background: #1e293b; }
+    .ruler-major-tick { position: absolute; top: 0; width: 2.5px; height: 27px; background: #0f172a; }
+    .ruler-major-label {
+      position: absolute; top: 29px; transform: translateX(-50%);
+      font-size: 12px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
     }
-
-    .option-btn.correct {
-      border-color: #10b981;
-      background: rgba(16, 185, 129, 0.24);
-      color: #a7f3d0;
+    .ruler-frac-label {
+      position: absolute; top: 46px; transform: translateX(-50%);
+      font-size: 10.5px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
     }
-
-    .option-btn.wrong {
-      border-color: #ef4444;
-      background: rgba(239, 68, 68, 0.22);
-      color: #fecaca;
+    .ruler-pointer-line {
+      position: absolute; top: 0; bottom: 0; width: 2.5px; background: #dc2626;
+      z-index: 15; pointer-events: none; box-shadow: 0 0 6px rgba(220, 38, 38, 0.55);
+      transition: left 0.05s linear;
     }
+    .ruler-pointer-head {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 7px solid transparent;
+      border-right: 7px solid transparent; border-top: 10px solid #dc2626;
+    }
+    .ruler-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+    .ruler-slider { flex: 1; accent-color: #dc2626; cursor: pointer; }
+    .textbook-header-l1 {
+      background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.12);
+    }
+    .badge-l1 {
+      background: #ffffff; border: 2px solid #0284c7;
+      border-radius: 10px 10px 10px 2px; color: #0369a1;
+      font-family: 'Inter', sans-serif; font-weight: 800;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
+    }
+    .ribbon-bar {
+      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
+      border: 2px solid #156b54; border-radius: 6px;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.14);
+      transition: min-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      position: relative; overflow: visible; width: fit-content; max-width: 100%;
+    }
+    .ribbon-bar::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 35%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none; border-radius: 4px 4px 0 0;
+    }
+    .ribbon-label {
+      color: #ffffff; font-weight: 800;
+      text-shadow: -1.5px -1.5px 0 #114b3c, 1.5px -1.5px 0 #114b3c, -1.5px 1.5px 0 #114b3c, 1.5px 1.5px 0 #114b3c, 0px 2px 3px rgba(0,0,0,0.45);
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .answer-slot {
+      background-color: #ffffff; border: 2.5px solid #f472b6; border-radius: 10px;
+      box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.12); transition: all 0.2s ease;
+    }
+    .answer-slot.drag-over, .answer-slot.ready-target {
+      border-color: #ec4899; background-color: #fdf2f8; transform: scale(1.04);
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+    }
+    .answer-slot.locked-filled { border-color: #db2777; background-color: #fffafd; }
+    .answer-slot.correct {
+      border-color: #16a34a; background-color: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+    .answer-slot.incorrect {
+      border-color: #dc2626; background-color: #fef2f2;
+      animation: shake 0.38s ease-in-out;
+    }
+    .dropped-card-chip {
+      background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 7px;
+      padding: 2px 7px; cursor: grab; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.15);
+    }
+    .unit-select {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 800;
+      text-align: center; border: 2px solid #cbd5e1; border-radius: 7px;
+      background-color: #fff1f2; color: #db2777; outline: none; cursor: pointer;
+    }
+    .option-bank {
+      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+      border: 2px solid #fb923c; border-radius: 14px;
+      box-shadow: inset 0 2px 8px rgba(251, 146, 60, 0.18);
+    }
+    .fraction-tile {
+      background: #ffffff; border: 2px solid #60a5fa; border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(37, 99, 235, 0.12); cursor: grab;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+    .fraction-tile:hover:not(.used) {
+      transform: translateY(-2px); border-color: #2563eb;
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+    }
+    .fraction-tile.selected {
+      border-color: #2563eb; background-color: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3); transform: scale(1.05);
+    }
+    .fraction-tile.used {
+      opacity: 0.32; cursor: default; pointer-events: none; border-style: dashed;
+    }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      justify-content: center; line-height: 1.05; font-family: 'Inter', sans-serif; font-weight: 700;
+    }
+    .frac-num { padding: 0 4px 2px 4px; border-bottom: 2px solid #1e293b; }
+    .frac-den { padding: 2px 4px 0 4px; }
+    .tts-btn {
+      display: inline-flex; align-items: center; gap: 4px; background: #ffffff;
+      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 8px;
+      padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
+    }
+    .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
   </style>
 </head>
-<body class="flex flex-col">
-
-  <!-- Top Bar -->
-  <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
-    <div class="flex items-center gap-2.5">
-      <a href="index.html" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
-        &larr; Home
-      </a>
-      <div>
-        <div class="text-xs sm:text-sm font-black text-white">
-          M514 &bull; Level 1 <span id="headerTrialBadge" class="ml-1 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px]">Day1</span>
+<body class="flex flex-col items-center justify-center p-1.5 sm:p-3 md:p-4">
+  <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
+    <div class="bg-slate-800 text-white px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <a href="index.html" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-500 transition">← Home</a>
+        <span class="bg-sky-500 text-white font-bold px-2.5 py-0.5 rounded-md tracking-wide" id="gameCodeBadge">T2_NovW3_M514a</span>
+        <span class="text-slate-300 font-semibold truncate" id="studentInfoBadge">26-27_T2_S5_M514_L1 • Measurements</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+        <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
+          <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
+          <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
         </div>
-        <div class="text-[11px] text-slate-400 font-semibold">
-          Student: <span id="headerStuInfo" class="text-sky-300 font-mono">5B15</span> &bull;
-          Time: <span id="headerTimer" class="text-amber-300 font-mono">00:00:00</span>
+        <button type="button" id="readAllTtsBtn" onclick="speakCurrentScreen()" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">🔊 Read All</button>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold" id="timerDisplay">00:00:00</span>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-amber-300 font-bold" id="levelDisplay">26-27_T2_S5_M514_L1</span>
+        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500" id="trialBadge">Trial 1/3</span>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold" id="scoreCounter">Score: 0/4</span>
+      </div>
+    </div>
+
+    <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight" id="badgeActivityCode">4.1</div>
+        <h1 id="mainQuestionTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
+        <button type="button" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question</button>
+      </div>
+      <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
+    </header>
+
+    <div class="bg-sky-50/80 border-b border-sky-100 px-3 py-1.5 flex flex-wrap items-center justify-center gap-2 text-center text-xs text-slate-700 font-medium">
+      <span id="levelSubHeader">26-27_T2_S5_M514_L1 (Trial 1/3): Drag or tap an answer card on the right to place it in an empty box, then select the unit (m.).</span>
+      <button type="button" onclick="speakInstruction()" class="tts-btn">🔊 Instruction</button>
+    </div>
+
+    <div class="bg-amber-50/80 border-b border-amber-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-extrabold text-amber-950">🎙️ Student Q&amp;A Reply:</span>
+        <button type="button" id="recStartBtn" onclick="startQaRecording()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">● Record</button>
+        <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">■ Stop</button>
+        <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
+        <audio id="qaAudioPreview" controls class="h-7 max-w-[200px] hidden"></audio>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span id="qaUploadStatus" class="font-semibold text-slate-600">Compact Opus (~2 KB/s) → Drive Folder</span>
+        <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">☁ Save Voice</button>
+      </div>
+    </div>
+
+    <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
+      <div id="virtualRulerContainer" class="mb-3"></div>
+      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-4 bg-slate-50/40 shadow-inner">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div id="rowsContainer" class="lg:col-span-8 flex flex-col justify-between gap-3 sm:gap-4"></div>
+          <div id="optionBankWrapper" class="lg:col-span-4 flex flex-col">
+            <div class="option-bank p-3 flex-1 flex flex-col justify-center">
+              <div class="text-center text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2">Answer Cards (Options)</div>
+              <div id="optionsContainer" class="grid grid-cols-2 gap-3 place-items-center"></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <div class="flex items-center gap-2">
-      <div id="trialSelectorGroup" class="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700">
-        <button type="button" onclick="selectTrial(1)" data-trial-btn="1" class="trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer bg-emerald-600 text-white">Day1</button>
-        <button type="button" onclick="selectTrial(2)" data-trial-btn="2" class="trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-700">Day2</button>
-        <button type="button" onclick="selectTrial(3)" data-trial-btn="3" class="trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-700">Day3</button>
-      </div>
-      <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen"
-        class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-800 text-sky-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
-        [ ]
-      </button>
-    </div>
-  </header>
+      <div id="feedbackBanner" class="mt-2.5 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
 
-  <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-5 space-y-4">
-
-    <!-- Progress Strip -->
-    <div class="card-box p-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="text-xs font-bold text-slate-300">
-        Question <span id="qIndexLabel" class="text-sky-400 font-black">1</span> of <span id="qTotalLabel" class="font-black">6</span>
-      </div>
-      <div class="flex-1 max-w-xs bg-slate-800 h-2.5 rounded-full overflow-hidden mx-2">
-        <div id="progressBarFill" class="bg-emerald-500 h-full transition-all duration-200" style="width: 16.6%;"></div>
-      </div>
-      <div class="text-xs font-mono font-bold text-emerald-300">
-        Score: <span id="liveScoreLabel">0</span>/<span id="liveMaxLabel">6</span>
-      </div>
-    </div>
-
-    <!-- Active Question Card -->
-    <div id="questionCard" class="card-box p-4 sm:p-6 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <span id="qSectionTag" class="px-2.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-extrabold">
-          Section 6.1 &bull; Place Value &amp; Number Sense
-        </span>
-        <span id="qTrialNote" class="text-xs font-mono text-slate-400">Day1 (Trial 1)</span>
-      </div>
-
-      <h2 id="questionPrompt" class="text-base sm:text-lg font-extrabold text-white leading-snug"></h2>
-
-      <div id="questionContextBox" class="hidden bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
-
-      <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-
-      <div id="feedbackBanner" class="hidden rounded-xl p-3 text-xs sm:text-sm font-bold"></div>
-
-      <div class="flex items-center justify-between pt-2 border-t border-slate-800">
-        <button type="button" onclick="prevQuestion()" id="prevBtn"
-          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-300 disabled:opacity-40 cursor-pointer">
-          &larr; Previous
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <button id="checkBtn" onclick="checkAnswers()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
+          <span>Check Answers</span>
         </button>
-        <button type="button" onclick="nextOrFinish()" id="nextBtn"
-          class="px-4 py-2 rounded-xl text-xs font-black bg-sky-600 hover:bg-sky-500 text-white cursor-pointer">
-          Next &rarr;
+        <button id="clearBtn" onclick="clearCurrentSlots()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
+          <span>Clear</span>
         </button>
+        <button id="trial2Btn" onclick="startTrial(2, true)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-sky-300">Trial 2</button>
+        <button id="trial3Btn" onclick="startTrial(3, true)" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-purple-300">Trial 3</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="completionModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
+      <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
+      <p class="text-sm text-slate-600 font-medium">You completed all 3 trials of Level 1 (4.1).</p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">26-27_T2_S5_M514_L1:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">LMS Status:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button onclick="playAgainFullGame()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
+        <a href="26-27_T2_S5_M514_L2.html" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
     </div>
-
-    <!-- Summary & Submit Card -->
-    <div id="summaryCard" class="card-box p-4 sm:p-6 hidden space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-        <div>
-          <span class="text-xs font-black uppercase text-emerald-400">Level 1 Completed</span>
-          <h2 class="text-lg sm:text-xl font-black text-white">
-            <span id="summaryDayLabel">Day1</span> Result &bull; <span id="summaryScoreText" class="text-emerald-400">0/6 (0%)</span>
-          </h2>
-        </div>
-        <div class="text-right font-mono text-xs text-slate-300">
-          Used Time: <strong id="summaryUsedTime" class="text-amber-300">00:00:00</strong>
-        </div>
-      </div>
-
-      <div id="submitStatusBox" class="rounded-xl p-3 text-xs sm:text-sm font-bold bg-slate-900 border border-slate-700 text-sky-300">
-        Ready to record your submission to Google Sheet.
-      </div>
-
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-        <button type="button" onclick="submitLevelResult(true)" id="submitResultBtn"
-          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
-          Save Result to Sheet
-        </button>
-
-        <div class="flex items-center gap-2">
-          <a href="26-27_T2_S5_M514_L2.html" id="nextLevelLink"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-sky-600 hover:bg-sky-500 text-white shadow">
-            Next Level (L2) &rarr;
-          </a>
-          <a href="index.html"
-            class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
-            Back to Home
-          </a>
-        </div>
-      </div>
-    </div>
-
-  </main>
+  </div>
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz7T7bX5DWDRxYPFvJEjNCDSrGRhwzvdJEMhG_We4NX6EGUDpY-yLsbo2NsFLCKIndP/exec";
-    const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
-    const GAME_CODE = "M514";
-    const LEVEL_NUM = 1;
-    const ACTIVITY_CODE = "1.1";
-    const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-
-    // 3 Trials per Level: Day1, Day2, Day3 (6 questions per trial)
-    const TRIAL_BANKS = {
-      1: {
-        dayLabel: "Day1",
-        questions: [
-          {
-            section: "6.1 • Place Value",
-            prompt: "In the number 4,582, what is the place value of the digit 5?",
-            context: "",
-            options: ["5 ones", "5 tens", "5 hundreds", "5 thousands"],
-            answerIndex: 2
-          },
-          {
-            section: "6.1 • Expanded Form",
-            prompt: "Which expression equals 3,040 + 60 + 8?",
-            context: "",
-            options: ["3,468", "3,108", "3,408", "3,048"],
-            answerIndex: 1
-          },
-          {
-            section: "6.2 • Addition & Subtraction",
-            prompt: "Anjalam Melur school library had 425 books. Students added 180 new books and returned 45 damaged ones. How many books are available now?",
-            context: "Start with 425 books, add 180, then subtract 45.",
-            options: ["560 books", "650 books", "550 books", "605 books"],
-            answerIndex: 0
-          },
-          {
-            section: "6.3 • Multiplication",
-            prompt: "Each tablet rotation group has 7 students. If there are 8 groups, how many students rotate in total?",
-            context: "7 students × 8 groups",
-            options: ["49 students", "56 students", "63 students", "48 students"],
-            answerIndex: 1
-          },
-          {
-            section: "6.4 • Division & Sharing",
-            prompt: "72 pencils are shared equally among 9 students. How many pencils does each student get?",
-            context: "72 ÷ 9",
-            options: ["7 pencils", "9 pencils", "8 pencils", "6 pencils"],
-            answerIndex: 2
-          },
-          {
-            section: "Uthaman Story Sequence",
-            prompt: "In Uthaman's morning routine, which step comes right after packing the school bag?",
-            context: "Steps: (1) Wake up & brush → (2) Have breakfast → (3) Pack school bag → (4) Walk to school",
-            options: ["Wake up & brush", "Have breakfast", "Walk to school", "Finish homework"],
-            answerIndex: 2
-          }
-        ]
+    const FIXED_LEVEL = 1;
+    const MAX_Q = 4;
+    const LEVEL_TAG = "26-27_T2_S5_M514_L1";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7T7bX5DWDRxYPFvJEjNCDSrGRhwzvdJEMhG_We4NX6EGUDpY-yLsbo2NsFLCKIndP/exec";
+    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
+    let currentMedium = "EN";
+    const MEDIUM_TEXT = {
+      EN: {
+        readAll: "🔊 Read All",
+        qBtn: "🔊 Question",
+        iBtn: "🔊 Instruction",
+        title: "Write the length of the ribbon in metres.",
+        hint: "100 c.m. = 1 m.",
+        inst: (t) => `${LEVEL_TAG} (Trial ${t}/3): Drag or tap an answer card on the right to place it in an empty box, then select the unit (m.).`
       },
-      2: {
-        dayLabel: "Day2",
-        questions: [
-          {
-            section: "6.1 • Place Value",
-            prompt: "What is the value of the digit 7 in 7,319?",
-            context: "",
-            options: ["70", "700", "7,000", "7"],
-            answerIndex: 2
-          },
-          {
-            section: "6.1 • Ordering Numbers",
-            prompt: "Arrange 1,245, 1,542, and 1,425 from smallest to largest.",
-            context: "",
-            options: [
-              "1,245 < 1,425 < 1,542",
-              "1,542 < 1,425 < 1,245",
-              "1,245 < 1,542 < 1,425",
-              "1,425 < 1,245 < 1,542"
-            ],
-            answerIndex: 0
-          },
-          {
-            section: "6.2 • Word Problem",
-            prompt: "A shopkeeper sold 290 notebooks on Monday and 315 notebooks on Tuesday. How many notebooks were sold on both days?",
-            context: "",
-            options: ["595 notebooks", "605 notebooks", "615 notebooks", "585 notebooks"],
-            answerIndex: 1
-          },
-          {
-            section: "6.3 • Multiplication",
-            prompt: "Find the product of 12 and 6.",
-            context: "",
-            options: ["62", "68", "72", "84"],
-            answerIndex: 2
-          },
-          {
-            section: "6.4 • Division",
-            prompt: "What is 84 divided by 4?",
-            context: "",
-            options: ["19", "21", "22", "24"],
-            answerIndex: 1
-          },
-          {
-            section: "Uthaman Story Sequence",
-            prompt: "Which event happens FIRST in Uthaman's story?",
-            context: "Uthaman waters the tulsi plant, eats idli, wears his uniform, and greets his teacher.",
-            options: ["Greets his teacher", "Wears his uniform", "Waters the tulsi plant", "Packs his lunchbox"],
-            answerIndex: 2
-          }
-        ]
-      },
-      3: {
-        dayLabel: "Day3",
-        questions: [
-          {
-            section: "6.1 • Place Value",
-            prompt: "Which number has 6 in the hundreds place and 9 in the ones place?",
-            context: "",
-            options: ["2,639", "6,293", "2,963", "6,923"],
-            answerIndex: 0
-          },
-          {
-            section: "6.1 • Rounding",
-            prompt: "Round 486 to the nearest ten.",
-            context: "",
-            options: ["480", "490", "500", "400"],
-            answerIndex: 1
-          },
-          {
-            section: "6.2 • Subtraction",
-            prompt: "Out of 800 seeds in a packet, 345 seeds are planted. How many seeds remain?",
-            context: "",
-            options: ["465", "455", "545", "445"],
-            answerIndex: 1
-          },
-          {
-            section: "6.3 • Multiplication",
-            prompt: "9 boxes hold 15 oranges each. Total oranges =",
-            context: "",
-            options: ["125", "130", "135", "145"],
-            answerIndex: 2
-          },
-          {
-            section: "6.4 • Division",
-            prompt: "96 mangoes are packed into boxes of 8. How many boxes are filled?",
-            context: "",
-            options: ["11", "12", "13", "14"],
-            answerIndex: 1
-          },
-          {
-            section: "Uthaman Story Sequence",
-            prompt: "Which step comes LAST when Uthaman returns home from school?",
-            context: "Steps: (1) Wash hands & face → (2) Change uniform → (3) Have evening snack → (4) Read & revise lessons",
-            options: ["Change uniform", "Have evening snack", "Read & revise lessons", "Wash hands & face"],
-            answerIndex: 2
-          }
-        ]
+      TA: {
+        readAll: "🔊 அனைத்தையும் வாசி",
+        qBtn: "🔊 கேள்வி",
+        iBtn: "🔊 வழிமுறை",
+        title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
+        hint: "100 செ.மீ. = 1 மீ.",
+        inst: (t) => `நிலை 1 (முயற்சி ${t}/3): வலப்புறம் உள்ள விடை அட்டையை இழுத்து அல்லது தொட்டு காலிப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
       }
     };
-
     const urlParams = new URLSearchParams(window.location.search);
-    const stuCode = (urlParams.get("code") || "5B15").trim().toUpperCase().slice(0, 4);
-    const stuName = (urlParams.get("name") || stuCode).trim();
-    let currentTrial = [1, 2, 3].includes(Number(urlParams.get("trial"))) ? Number(urlParams.get("trial")) : 1;
+    const lmsContext = {
+      gameCode: (urlParams.get("gameCode") || "T2_NovW3_M514a").trim(),
+      studentId: (urlParams.get("studentId") || "GUEST").trim().toUpperCase(),
+      name: (urlParams.get("name") || "Student").trim(),
+      school: (urlParams.get("school") || "PUPS Anjalam Melur").trim(),
+      whatsapp: (urlParams.get("whatsapp") || "").trim()
+    };
+    const LEVEL1_POOL = [
+      { id: "c25", cm: 25, whole: "", num: "1", den: "4" }, { id: "c50", cm: 50, whole: "", num: "1", den: "2" },
+      { id: "c75", cm: 75, whole: "", num: "3", den: "4" }, { id: "c100", cm: 100, whole: "1", num: "", den: "" },
+      { id: "c125", cm: 125, whole: "1", num: "1", den: "4" }, { id: "c150", cm: 150, whole: "1", num: "1", den: "2" },
+      { id: "c175", cm: 175, whole: "1", num: "3", den: "4" }, { id: "c200", cm: 200, whole: "2", num: "", den: "" },
+      { id: "c225", cm: 225, whole: "2", num: "1", den: "4" }, { id: "c250", cm: 250, whole: "2", num: "1", den: "2" },
+      { id: "c275", cm: 275, whole: "2", num: "3", den: "4" }, { id: "c300", cm: 300, whole: "3", num: "", den: "" }
+    ];
+    const ENGLISH_UNIT_OPTIONS = [
+      { value: "mm", label: "m.m." }, { value: "cm", label: "c.m." },
+      { value: "m", label: "m." }, { value: "km", label: "k.m." }
+    ];
+    let currentTrial = 1, currentRows = [], optionTiles = [], placedAnswers = [null, null, null, null],
+      l1UnitAnswers = ["", "", "", ""], selectedOptionId = null, draggedOptionId = null,
+      draggedFromSlotIndex = null, levelCompleted = false, levelStartTime = Date.now(),
+      timerInterval = null, autoAdvanceTimeout = null, synth = null;
+    let trials = {
+      1: { correct: 0, seconds: 0, done: false },
+      2: { correct: 0, seconds: 0, done: false },
+      3: { correct: 0, seconds: 0, done: false }
+    };
+    let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecSeconds = 0,
+      qaRecInterval = null, lastUploadedAudioUrl = "";
+    let activeRulerMode = "cm_m", rulerPointerSteps = 0;
+    const RULER_MODES = {
+      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 1, pxPerStep: 4, minorEvery: 1, midEvery: 5, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
+      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const cm = s * 5, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
+      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 10, stepSize: 50, pxPerStep: 8.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const m = s * 50, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
+    };
 
-    let qIndex = 0;
-    let selections = {};
-    let elapsedSec = 0;
-    let timerInterval = null;
-    let submittedOnce = false;
-
-    function getTodayDDMMMYY() {
-      const dt = new Date();
-      return (
-        String(dt.getDate()).padStart(2, "0") +
-        MONTHS[dt.getMonth()] +
-        String(dt.getFullYear()).slice(-2)
-      );
+    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
+    function updateRulerPointer(stepVal, shouldAutoScroll = true) {
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
+      rulerPointerSteps = Math.max(0, Math.min(maxSteps, parseInt(stepVal, 10) || 0));
+      const leftPx = 24 + rulerPointerSteps * cfg.pxPerStep;
+      const pEl = document.getElementById("rulerPointerLine"), rEl = document.getElementById("rulerPointerReadout"),
+        sEl = document.getElementById("rulerRangeSlider"), vEl = document.getElementById("rulerScrollViewport");
+      if (pEl) pEl.style.left = `${leftPx}px`;
+      if (rEl) rEl.textContent = cfg.formatReadout(rulerPointerSteps);
+      if (sEl && parseInt(sEl.value, 10) !== rulerPointerSteps) sEl.value = String(rulerPointerSteps);
+      if (shouldAutoScroll && vEl) vEl.scrollTo({ left: Math.max(0, leftPx - vEl.clientWidth * 0.5), behavior: "smooth" });
     }
-
-    function getNowTimeHHMMSS() {
-      const dt = new Date();
-      return (
-        String(dt.getHours()).padStart(2, "0") +
-        ":" +
-        String(dt.getMinutes()).padStart(2, "0") +
-        ":" +
-        String(dt.getSeconds()).padStart(2, "0")
-      );
+    function handleRulerStripClick(ev) {
+      const el = document.getElementById("rulerStripCanvas"); if (!el) return;
+      const cfg = RULER_MODES[activeRulerMode];
+      updateRulerPointer(Math.round((ev.clientX - el.getBoundingClientRect().left - 24) / cfg.pxPerStep), false);
     }
-
-    function formatHMS(sec) {
-      const s = Math.max(0, Math.floor(sec || 0));
-      const hh = String(Math.floor(s / 3600)).padStart(2, "0");
-      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
-      const ss = String(s % 60).padStart(2, "0");
-      return `${hh}:${mm}:${ss}`;
-    }
-
-    function toggleFullScreen() {
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else {
-        document.exitFullscreen().catch(() => {});
+    function renderLengthScales() {
+      const container = document.getElementById("virtualRulerContainer"); if (!container) return;
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
+      const totalWidthPx = 48 + maxSteps * cfg.pxPerStep;
+      let ticksHTML = "";
+      for (let s = 0; s <= maxSteps; s++) {
+        const x = 24 + s * cfg.pxPerStep;
+        if (s % cfg.majorEvery === 0) ticksHTML += `<div class="ruler-major-tick" style="left:${x}px;"></div><div class="ruler-major-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.mainUnit})` : (s * cfg.stepSize) / cfg.subPerMain}</div><div class="ruler-frac-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.subUnit})` : s * cfg.stepSize}</div>`;
+        else if (s % cfg.midEvery === 0) ticksHTML += `<div class="ruler-mid-tick" style="left:${x}px;"></div><div class="ruler-frac-label" style="left:${x}px;">${activeRulerMode === "mm_cm" ? (s * cfg.stepSize) / 10 : s * cfg.stepSize}</div>`;
+        else ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
       }
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-2.5 py-1 rounded-lg border text-xs font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs sm:text-sm font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px;min-width:${totalWidthPx}px;">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div></div></div><div class="ruler-slider-row"><span class="text-[11px] font-extrabold text-slate-600">0</span><input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value,true)" class="ruler-slider" /><span class="text-[11px] font-extrabold text-slate-600">${cfg.maxMain} ${cfg.mainUnit}</span></div></div>`;
     }
 
-    function getQuestions() {
-      return (TRIAL_BANKS[currentTrial] && TRIAL_BANKS[currentTrial].questions) || TRIAL_BANKS[1].questions;
+    function setMedium(m) {
+      currentMedium = m === "TA" ? "TA" : "EN";
+      document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+      document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+      applyMediumHeaders(); renderBoard();
     }
-
-    function selectTrial(tNum) {
-      currentTrial = [1, 2, 3].includes(Number(tNum)) ? Number(tNum) : 1;
-      qIndex = 0;
-      selections = {};
-      submittedOnce = false;
-      document.getElementById("summaryCard").classList.add("hidden");
-      document.getElementById("questionCard").classList.remove("hidden");
-
-      document.querySelectorAll(".trial-pill").forEach(btn => {
-        const active = Number(btn.dataset.trialBtn) === currentTrial;
-        btn.className = active
-          ? "trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer bg-emerald-600 text-white"
-          : "trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-700";
-      });
-
-      document.getElementById("headerTrialBadge").textContent = `Day${currentTrial}`;
-      renderQuestion();
+    function applyMediumHeaders() {
+      const p = MEDIUM_TEXT[currentMedium];
+      document.getElementById("readAllTtsBtn").textContent = p.readAll;
+      document.getElementById("mainQuestionTitle").textContent = p.title;
+      document.getElementById("conversionHintBadge").textContent = p.hint;
+      document.getElementById("levelSubHeader").textContent = p.inst(currentTrial);
+      document.querySelectorAll(".tts-btn").forEach((b, i) => { if (i < 2) b.textContent = i === 0 ? p.qBtn : p.iBtn; });
     }
-
-    function computeScore() {
-      const qs = getQuestions();
-      let score = 0;
-      qs.forEach((q, idx) => {
-        if (selections[idx] === q.answerIndex) score++;
-      });
-      return { score, maxScore: qs.length };
+    function speakText(txt) {
+      if (!("speechSynthesis" in window)) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
     }
+    function speakQuestionTitle() { speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].hint}`); }
+    function speakInstruction() { speakText(MEDIUM_TEXT[currentMedium].inst(currentTrial)); }
+    function speakCurrentScreen() { speakText(`${MEDIUM_TEXT[currentMedium].title}. ${MEDIUM_TEXT[currentMedium].inst(currentTrial)}`); }
 
-    function updateHeaderAndProgress() {
-      const qs = getQuestions();
-      const { score, maxScore } = computeScore();
-      document.getElementById("headerStuInfo").textContent = `${stuCode} (${stuName})`;
-      document.getElementById("headerTimer").textContent = formatHMS(elapsedSec);
-      document.getElementById("qIndexLabel").textContent = String(qIndex + 1);
-      document.getElementById("qTotalLabel").textContent = String(qs.length);
-      document.getElementById("progressBarFill").style.width = `${((qIndex + 1) / qs.length) * 100}%`;
-      document.getElementById("liveScoreLabel").textContent = String(score);
-      document.getElementById("liveMaxLabel").textContent = String(maxScore);
-      document.getElementById("prevBtn").disabled = qIndex === 0;
-      document.getElementById("nextBtn").textContent = qIndex === qs.length - 1 ? "Finish & View Result" : "Next →";
+    function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function renderFractionHTML(item, unitLabel = "", compact = false) {
+      const sz = compact ? "text-sm sm:text-base" : "text-lg sm:text-xl", fz = compact ? "text-xs" : "text-sm sm:text-base";
+      let h = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sz}">`;
+      if (item.whole !== "" && item.whole !== 0 && item.whole !== "0") h += `<span>${item.whole}</span>`;
+      if (item.num && item.den) h += `<span class="frac ${fz}"><span class="frac-num">${item.num}</span><span class="frac-den">${item.den}</span></span>`;
+      if (unitLabel) h += `<span class="text-slate-800 font-bold ml-0.5">${unitLabel}</span>`;
+      return h + `</div>`;
     }
-
-    function renderQuestion() {
-      const qs = getQuestions();
-      const q = qs[qIndex];
-      const chosen = selections[qIndex];
-
-      document.getElementById("qSectionTag").textContent = q.section;
-      document.getElementById("qTrialNote").textContent = `Day${currentTrial} (Trial ${currentTrial} of Level ${LEVEL_NUM})`;
-      document.getElementById("questionPrompt").textContent = q.prompt;
-
-      const ctxBox = document.getElementById("questionContextBox");
-      if (q.context) {
-        ctxBox.textContent = q.context;
-        ctxBox.classList.remove("hidden");
-      } else {
-        ctxBox.classList.add("hidden");
-      }
-
-      const optWrap = document.getElementById("optionsContainer");
-      optWrap.innerHTML = q.options.map((optText, idx) => {
-        let cls = "option-btn";
-        if (chosen !== undefined) {
-          if (idx === q.answerIndex) cls += " correct";
-          else if (idx === chosen) cls += " wrong";
-        }
-        return `
-          <button type="button" class="${cls}" onclick="chooseOption(${idx})">
-            <span class="font-mono text-sky-400 mr-2">${String.fromCharCode(65 + idx)}.</span>${optText}
-          </button>
-        `;
-      }).join("");
-
-      const fb = document.getElementById("feedbackBanner");
-      if (chosen !== undefined) {
-        fb.classList.remove("hidden");
-        if (chosen === q.answerIndex) {
-          fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
-          fb.textContent = "Correct answer!";
-        } else {
-          fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300";
-          fb.textContent = `Not quite. Correct answer: ${q.options[q.answerIndex]}`;
-        }
-      } else {
-        fb.classList.add("hidden");
-      }
-
-      updateHeaderAndProgress();
+    function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
+      const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
+      return `<select ${disabledAttr} onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs sm:text-sm"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
     }
-
-    function chooseOption(idx) {
-      selections[qIndex] = idx;
-      renderQuestion();
-    }
-
-    function prevQuestion() {
-      if (qIndex > 0) {
-        qIndex--;
-        renderQuestion();
-      }
-    }
-
-    function nextOrFinish() {
-      const qs = getQuestions();
-      if (qIndex < qs.length - 1) {
-        qIndex++;
-        renderQuestion();
-      } else {
-        showSummary();
-      }
-    }
-
-    function showSummary() {
-      const { score, maxScore } = computeScore();
-      const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
-      const usedTime = formatHMS(elapsedSec);
-
-      document.getElementById("questionCard").classList.add("hidden");
-      document.getElementById("summaryCard").classList.remove("hidden");
-      document.getElementById("summaryDayLabel").textContent = `Day${currentTrial}`;
-      document.getElementById("summaryScoreText").textContent = `${score}/${maxScore} (${pct}%)`;
-      document.getElementById("summaryUsedTime").textContent = usedTime;
-
-      const nextParams = new URLSearchParams({
-        code: stuCode,
-        name: stuName,
-        game: GAME_CODE,
-        level: String(LEVEL_NUM + 1),
-        trial: String(currentTrial),
-        day: `Day${currentTrial}`,
-        sheetId: SHEET_ID
-      });
-      document.getElementById("nextLevelLink").href = `26-27_T2_S5_${GAME_CODE}_L${LEVEL_NUM + 1}.html?${nextParams.toString()}`;
-
-      if (!submittedOnce) {
-        submitLevelResult(false);
-      }
-    }
-
-    async function submitLevelResult(manualClick) {
-      if (submittedOnce && !manualClick) return;
-      const { score, maxScore } = computeScore();
-      const usedTime = formatHMS(elapsedSec);
-      const statusBox = document.getElementById("submitStatusBox");
-      statusBox.textContent = "Submitting trial result to Google Sheet...";
-
-      const payload = {
-        action: "saveGameRecord",
-        submittedDate: getTodayDDMMMYY(),
-        submittedTime: getNowTimeHHMMSS(),
-        shortCode: stuCode,
-        studentName: stuName,
-        gameCode: GAME_CODE,
-        activityCode: ACTIVITY_CODE,
-        medium: "EN",
-        level: LEVEL_NUM,
-        levelTag: `Level${LEVEL_NUM}-${GAME_CODE}-${ACTIVITY_CODE}`,
-        dayLabel: `Day${currentTrial}`,
-        trial: currentTrial,
-        score: score,
-        maxScore: maxScore,
-        elapsedSeconds: elapsedSec,
-        usedTime: usedTime,
-        school: "PUPS Anjalam Melur"
-      };
-
+    function playSound(t) {
       try {
-        const res = await fetch(GAS_WEBAPP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        submittedOnce = true;
-        if (data && data.duplicateToday) {
-          statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300";
-          statusBox.textContent = data.message || `Day${currentTrial} already submitted today. Retry tomorrow.`;
-        } else if (data && data.ok) {
-          statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
-          statusBox.textContent = data.message || `Saved ${GAME_CODE} L${LEVEL_NUM} Day${currentTrial} (${score}/${maxScore}) in ${usedTime}.`;
-        } else {
-          statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300";
-          statusBox.textContent = `Could not confirm save: ${(data && data.error) || "Unknown error"}`;
-        }
-      } catch (err) {
-        statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300";
-        statusBox.textContent = "Network/CORS note while sending. Check Sheet or click Save Result to Sheet again.";
-      }
+        if (typeof Tone === "undefined") return;
+        if (!synth) { synth = new Tone.PolySynth(Tone.Synth).toDestination(); synth.volume.value = -10; }
+        if (Tone.context.state !== "running") Tone.start();
+        if (t === "place") synth.triggerAttackRelease("C5", "16n");
+        else if (t === "remove") synth.triggerAttackRelease("A4", "16n");
+        else if (t === "success") synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n");
+        else if (t === "error") synth.triggerAttackRelease(["E4", "Eb4"], "8n");
+        else synth.triggerAttackRelease(["G4", "C5"], "16n");
+      } catch (e) {}
+    }
+    function formatSec(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+    function totalElapsed() { return trials[1].seconds + trials[2].seconds + trials[3].seconds; }
+    function bestCorrect() { return Math.max(trials[1].correct, trials[2].correct, trials[3].correct); }
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      levelStartTime = Date.now();
+      timerInterval = setInterval(() => { if (!levelCompleted) { trials[currentTrial].seconds = Math.floor((Date.now() - levelStartTime) / 1000); document.getElementById("timerDisplay").textContent = formatSec(totalElapsed()); } }, 1000);
+    }
+    function updateHeader() {
+      document.getElementById("gameCodeBadge").textContent = lmsContext.gameCode;
+      document.getElementById("studentInfoBadge").textContent = lmsContext.studentId !== "GUEST" ? `${lmsContext.gameCode} • ${LEVEL_TAG} • ${lmsContext.studentId} (${lmsContext.name})` : `${lmsContext.gameCode} • ${LEVEL_TAG} • Measurements`;
+      document.getElementById("trialBadge").textContent = `Trial ${currentTrial}/3`;
+      document.getElementById("scoreCounter").textContent = `Score: ${bestCorrect()}/${MAX_Q}`;
     }
 
-    (function initLevel1() {
-      selectTrial(currentTrial);
-      timerInterval = setInterval(() => {
-        elapsedSec++;
-        document.getElementById("headerTimer").textContent = formatHMS(elapsedSec);
-      }, 1000);
-    })();
+    function setupTrial(tNum) {
+      if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+      currentTrial = tNum; levelCompleted = false; placedAnswers = [null, null, null, null];
+      l1UnitAnswers = ["", "", "", ""]; selectedOptionId = null;
+      currentRows = shuffleArray(LEVEL1_POOL).slice(0, MAX_Q);
+      optionTiles = shuffleArray(currentRows);
+      if (optionTiles.every((o, i) => o.id === currentRows[i].id)) optionTiles.reverse();
+      document.getElementById("checkBtn").classList.remove("hidden");
+      document.getElementById("clearBtn").classList.remove("hidden");
+      document.getElementById("feedbackBanner").classList.add("hidden");
+      renderLengthScales(); applyMediumHeaders(); updateHeader(); startTimer(); renderBoard();
+    }
+    function startTrial(tNum, savePrev) {
+      if (savePrev && currentTrial !== tNum && !levelCompleted) { recordSnapshot(0, false); syncSheet(); }
+      playSound("reset"); setupTrial(tNum);
+    }
+    function clearCurrentSlots() {
+      if (levelCompleted) return;
+      playSound("remove"); placedAnswers = [null, null, null, null]; l1UnitAnswers = ["", "", "", ""];
+      selectedOptionId = null; document.getElementById("feedbackBanner").classList.add("hidden"); renderBoard();
+    }
+    function updateL1Unit(i, v) {
+      if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); }
+    }
+
+    function renderBoard() {
+      const rowsC = document.getElementById("rowsContainer"), optsC = document.getElementById("optionsContainer");
+      rowsC.innerHTML = ""; optsC.innerHTML = "";
+      const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
+      currentRows.forEach((row, idx) => {
+        const minW = Math.max(20, Math.round((row.cm / maxCm) * 100));
+        const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between gap-2 sm:gap-4";
+        div.innerHTML = `<div class="flex-1 flex items-center min-w-0"><div class="ribbon-bar h-12 sm:h-14 flex items-center px-3 sm:px-4" style="min-width:${minW}%;"><span class="ribbon-label text-sm sm:text-lg md:text-xl">${row.cm} c.m.</span></div><button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn ml-2">🔊</button></div><div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 sm:px-2.5 min-w-[126px] sm:min-w-[144px] h-14 sm:h-16 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-300 text-xs sm:text-sm font-semibold pointer-events-none">?</span>`}${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}</div>`;
+        rowsC.appendChild(div);
+      });
+      optionTiles.forEach((opt, idx) => {
+        const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
+        const tile = document.createElement("div");
+        tile.draggable = !used && !levelCompleted;
+        tile.className = `fraction-tile w-24 sm:w-28 h-16 sm:h-20 flex items-center justify-center ${idx % 2 === 1 ? "sm:mt-3" : ""} ${used ? "used" : ""} ${sel ? "selected" : ""}`;
+        tile.innerHTML = renderFractionHTML(opt, "", false);
+        if (!used && !levelCompleted) {
+          tile.onclick = () => { selectedOptionId = selectedOptionId === opt.id ? null : opt.id; playSound("place"); renderBoard(); };
+          tile.ondragstart = (e) => { draggedOptionId = opt.id; draggedFromSlotIndex = null; selectedOptionId = opt.id; e.dataTransfer?.setData("text/plain", opt.id); };
+          tile.ondragend = handleDragEnd;
+        }
+        optsC.appendChild(tile);
+      });
+    }
+    function handleSlotClick(idx) {
+      if (levelCompleted) return;
+      if (placedAnswers[idx] !== null) { placedAnswers[idx] = null; selectedOptionId = null; playSound("remove"); renderBoard(); return; }
+      if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound("place"); renderBoard(); }
+    }
+    function handlePlacedDragStart(e, id, fromIdx) { e.stopPropagation(); draggedOptionId = id; draggedFromSlotIndex = fromIdx; selectedOptionId = null; e.dataTransfer?.setData("text/plain", id); }
+    function handleDragEnd() { draggedOptionId = null; draggedFromSlotIndex = null; document.querySelectorAll(".answer-slot").forEach(el => el.classList.remove("drag-over")); }
+    function handleDragOver(e, idx) { e.preventDefault(); if (placedAnswers[idx] === null || draggedFromSlotIndex === idx) document.getElementById(`slot-${idx}`)?.classList.add("drag-over"); }
+    function handleDragLeave(idx) { document.getElementById(`slot-${idx}`)?.classList.remove("drag-over"); }
+    function handleDrop(e, idx) {
+      e.preventDefault(); document.getElementById(`slot-${idx}`)?.classList.remove("drag-over");
+      const id = draggedOptionId || e.dataTransfer?.getData("text/plain");
+      if (!id || draggedFromSlotIndex === idx || placedAnswers[idx] !== null) { handleDragEnd(); return; }
+      if (draggedFromSlotIndex !== null && placedAnswers[draggedFromSlotIndex] === id) placedAnswers[draggedFromSlotIndex] = null;
+      placedAnswers[idx] = id; selectedOptionId = null; handleDragEnd(); playSound("place"); renderBoard();
+    }
+
+    function showBanner(msg, type) {
+      const b = document.getElementById("feedbackBanner");
+      const cls = { success: "bg-emerald-100 text-emerald-900 border-emerald-300", error: "bg-rose-100 text-rose-900 border-rose-300", warning: "bg-amber-100 text-amber-900 border-amber-300" };
+      b.className = `mt-2.5 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border ${cls[type] || cls.warning}`;
+      b.textContent = msg; b.classList.remove("hidden");
+    }
+    function checkAnswers() {
+      if (levelCompleted) return;
+      if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) { playSound("error"); showBanner("Please place an answer card and select a unit (m.) in all 4 boxes!", "warning"); return; }
+      let c = 0;
+      currentRows.forEach((r, idx) => { const el = document.getElementById(`slot-${idx}`); el.classList.remove("correct", "incorrect"); if (placedAnswers[idx] === r.id && l1UnitAnswers[idx] === "m") { c++; el.classList.add("correct"); } else el.classList.add("incorrect"); });
+      levelCompleted = true;
+      document.querySelectorAll("#rowsContainer select").forEach(s => s.disabled = true);
+      document.getElementById("checkBtn").classList.add("hidden"); document.getElementById("clearBtn").classList.add("hidden");
+      recordSnapshot(c, true); syncSheet();
+      playSound(c === MAX_Q ? "success" : "error");
+      if (currentTrial < 3) { showBanner(`${LEVEL_TAG} Trial ${currentTrial}/3: ${c}/${MAX_Q}. Moving to Trial ${currentTrial + 1}/3...`, c === MAX_Q ? "success" : "error"); autoAdvanceTimeout = setTimeout(() => setupTrial(currentTrial + 1), 1500); }
+      else { showBanner(`${LEVEL_TAG} Trial 3/3: ${c}/${MAX_Q}. Complete!`, c === MAX_Q ? "success" : "error"); autoAdvanceTimeout = setTimeout(openSummary, 1300); }
+    }
+    function recordSnapshot(c, done) { trials[currentTrial].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); trials[currentTrial].correct = c; if (done) trials[currentTrial].done = true; updateHeader(); }
+    async function syncSheet() {
+      if (lmsContext.studentId === "GUEST") return;
+      const t = trials[currentTrial], pct = Math.round((t.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
+      let audioB64 = "", audioMime = "";
+      if (qaRecordedBlob && !lastUploadedAudioUrl) { try { audioB64 = await blobToBase64(qaRecordedBlob); audioMime = qaRecordedBlob.type || "audio/webm;codecs=opus"; lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; } catch (e) {} }
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, trialId: `L1-T${currentTrial}`, trialNumber: String(currentTrial), medium: currentMedium, levelScore: `${t.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(t.seconds), levelTime: formatSec(t.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
+    }
+    function openSummary() {
+      document.getElementById("sumStudentId").textContent = lmsContext.studentId; document.getElementById("sumStudentName").textContent = lmsContext.name;
+      document.getElementById("sumL1").textContent = `${bestCorrect()}/${MAX_Q} (${formatSec(totalElapsed())}) [T1:${trials[1].correct}/${MAX_Q}, T2:${trials[2].correct}/${MAX_Q}, T3:${trials[3].correct}/${MAX_Q}]`;
+      document.getElementById("completionModal").classList.remove("hidden");
+    }
+    function playAgainFullGame() { trials = { 1: { correct: 0, seconds: 0, done: false }, 2: { correct: 0, seconds: 0, done: false }, 3: { correct: 0, seconds: 0, done: false } }; document.getElementById("completionModal").classList.add("hidden"); setupTrial(1); }
+    function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
+    async function startQaRecording() { if (!navigator.mediaDevices?.getUserMedia) return; const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); qaChunks = []; qaRecordedBlob = null; qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 }); qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); }; qaMediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" }); const a = document.getElementById("qaAudioPreview"); a.src = URL.createObjectURL(qaRecordedBlob); a.classList.remove("hidden"); document.getElementById("recUploadBtn").disabled = false; document.getElementById("qaUploadStatus").textContent = `Recorded ${(qaRecordedBlob.size / 1024).toFixed(1)} KB`; }; qaMediaRecorder.start(); qaRecSeconds = 0; document.getElementById("recStartBtn").disabled = true; document.getElementById("recStopBtn").disabled = false; qaRecInterval = setInterval(() => { qaRecSeconds++; document.getElementById("recTimerLabel").textContent = `${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`; }, 1000); }
+    function stopQaRecording() { if (qaRecInterval) clearInterval(qaRecInterval); if (qaMediaRecorder && qaMediaRecorder.state !== "inactive") qaMediaRecorder.stop(); document.getElementById("recStartBtn").disabled = false; document.getElementById("recStopBtn").disabled = true; }
+    async function uploadQaRecordingNow() { if (!qaRecordedBlob) return; document.getElementById("recUploadBtn").disabled = true; const b64 = await blobToBase64(qaRecordedBlob); await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, trialId: `L1-T${currentTrial}`, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() }); lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; document.getElementById("qaUploadStatus").innerHTML = `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`; }
+    window.addEventListener("DOMContentLoaded", () => setupTrial(1));
   </script>
 </body>
 </html>
