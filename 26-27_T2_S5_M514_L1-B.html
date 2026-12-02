@@ -53,7 +53,11 @@
       font-size: 9.5px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
     }
     .ruler-frac-label {
-      position: absolute; top: 25px; transform: translateX(-50%);
+      position: absolute; top: 15px; transform: translateX(-50%);
+      font-size: 9.5px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
+    }
+    .ruler-sub-label {
+      position: absolute; top: 26px; transform: translateX(-50%);
       font-size: 8px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
     }
     .ruler-pointer-line {
@@ -67,31 +71,31 @@
       border-right: 5px solid transparent; border-top: 7px solid #dc2626;
     }
     .badge-l1 {
-      background: #ffffff; border: 2px solid #0284c7;
-      border-radius: 8px 8px 8px 2px; color: #0369a1;
+      background: #ffffff; border: 1.5px solid #38bdf8;
+      border-radius: 7px 7px 7px 2px; color: #0369a1;
       font-family: 'Inter', sans-serif; font-weight: 800;
     }
     .instruction-marquee-box {
       overflow: hidden;
       white-space: nowrap;
       background: #fef9c3;
-      border: 1.5px solid #eab308;
-      border-radius: 7px;
-      padding: 2px 8px;
-      height: 22px;
+      border: 1px solid #eab308;
+      border-radius: 6px;
+      padding: 1px 6px;
+      height: 20px;
       display: flex;
       align-items: center;
-      flex: 1 1 260px;
-      min-width: 180px;
+      width: 150px;
+      max-width: 170px;
     }
     .instruction-marquee-track {
       display: inline-block;
       padding-left: 100%;
       animation: howToPlayScroll 18s linear infinite;
-      font-size: 12.5px;
+      font-size: 11px;
       font-weight: 800;
       color: #713f12;
-      line-height: 1.2;
+      line-height: 1.15;
     }
     @keyframes howToPlayScroll {
       0% { transform: translateX(0); }
@@ -150,14 +154,16 @@
       box-shadow: inset 0 2px 6px rgba(251, 146, 60, 0.18);
     }
     .fraction-tile {
-      background: #ffffff; border: 2px solid #60a5fa; border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.12); cursor: grab;
+      background: #ffffff; border: 2px solid #60a5fa; border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(37, 99, 235, 0.14); cursor: grab;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
-      flex: 0 0 auto;
+      flex: 1 1 0;
+      min-width: 68px;
+      max-width: 112px;
     }
     .fraction-tile:hover:not(.used) {
       transform: translateY(-2px); border-color: #2563eb;
-      box-shadow: 0 5px 10px rgba(37, 99, 235, 0.2);
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.22);
     }
     .fraction-tile.selected {
       border-color: #2563eb; background-color: #eff6ff;
@@ -168,22 +174,60 @@
     }
     .frac {
       display: inline-flex; flex-direction: column; align-items: center;
-      justify-content: center; line-height: 1.05; font-family: 'Inter', sans-serif; font-weight: 700;
+      justify-content: center; line-height: 1.05; font-family: 'Inter', sans-serif; font-weight: 800;
     }
-    .frac-num { padding: 0 3px 1px 3px; border-bottom: 1.8px solid #1e293b; }
-    .frac-den { padding: 1px 3px 0 3px; }
+    .frac-num { padding: 0 4px 1.5px 4px; border-bottom: 2px solid #1e293b; }
+    .frac-den { padding: 1.5px 4px 0 4px; }
     .tts-btn {
-      display: inline-flex; align-items: center; gap: 2px; background: #ffffff;
-      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 6px;
-      padding: 1px 5px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      display: inline-flex; align-items: center; gap: 1px; background: #ffffff;
+      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 5px;
+      padding: 1px 4px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
     .mini-ctrl-btn {
       display: inline-flex; align-items: center; gap: 2px; border-radius: 6px;
-      padding: 1.5px 5px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      padding: 1.5px 6px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
+    .audio-cycle-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; border-radius: 9999px;
+      padding: 0 6px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      color: #ffffff; border: 1.5px solid rgba(15, 23, 42, 0.25);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .audio-cycle-btn:active { transform: scale(0.95); }
+    .audio-mode-record { background-color: #dc2626; }
+    .audio-mode-pause { background-color: #d97706; }
+    .audio-mode-stop { background-color: #475569; }
+    .audio-mode-play { background-color: #059669; }
+    .audio-mode-save { background-color: #4f46e5; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .unified-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle; }
+
+    /* Universal tooltip for touch, mouse, keyboard, and smartboards */
+    [data-tip] { position: relative; }
+    #universalTooltipToast {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 70;
+      max-width: min(92vw, 640px);
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    #universalTooltipToast.visible { opacity: 1; }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -198,45 +242,41 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <!-- Always-Visible Merged Floating Top Bar -->
-  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2.5 py-1.5 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-wrap items-center justify-between gap-1.5 text-xs sm:text-sm">
-    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
-      <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center text-xs">🏠</a>
-      <div class="inline-flex items-center gap-0.5 bg-slate-700 border border-slate-500 rounded-md px-1 py-0.5 text-xs">
-        <button type="button" onclick="adjustZoom(-0.1)" title="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">-</button>
-        <button type="button" onclick="toggleFullScreenMode()" title="Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">[]</button>
-        <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">+</button>
-        <span id="zoomLabel" class="font-mono font-bold text-sky-300 px-1">100%</span>
+  <!-- Single Combined Floating Top Bar with Resized Icons & How-to-Play Marquee + TTS -->
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
+    <div class="flex items-center gap-1 shrink-0">
+      <a href="index.html" aria-label="Home" data-tip="Home: Go back to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
+      <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
+        <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out (-10%)" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
+        <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
+        <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In (+10%)" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
+        <span id="zoomLabel" data-tip="Current page zoom level" class="font-mono font-bold text-sky-300 px-0.5">100%</span>
       </div>
-      <div class="badge-l1 px-2 py-0.5 text-xs tracking-tight" id="badgeActivityCode">4.1</div>
-      <h1 id="mainQuestionTitle" class="text-xs sm:text-sm font-extrabold text-sky-100 truncate">Write the length of the ribbon in metres.</h1>
+      <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
+      <span id="mainQuestionTitle" data-tip="Main question prompt" class="text-[11px] font-extrabold text-sky-100 whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
+        <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
+      </div>
+      <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" data-tip="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊</button>
     </div>
-    <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
-      <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
-        <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
-        <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
+    <div class="flex items-center gap-1 shrink-0">
+      <div class="inline-flex rounded overflow-hidden border border-slate-500 text-[10px] font-extrabold">
+        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="Switch language to English" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
+        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Switch language to Tamil" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
-      <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold text-xs" id="timerDisplay">00:00:00</span>
-      <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
-      <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/8</span>
-      <button id="checkBtn" onclick="checkAnswers()" title="Submit answers (100% required)" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
-      <button id="clearBtn" onclick="clearCurrentSlots()" title="Clear placed answers and units" class="px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
-      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotRecallModal()" title="Recall previous submission screenshots" class="px-2 py-0.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs cursor-pointer">🖼</button>
-      <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
-      <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
-      <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
+      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time across days">00:00:00</span>
+      <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">Day 1/3</span>
+      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-emerald-300 font-bold text-[10px]" id="scoreCounter" data-tip="Best score out of 8">Score: 0/8</span>
+      <button id="checkBtn" onclick="checkAnswers()" data-tip="Submit answers (100% score required)" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">Submit</button>
+      <button id="clearBtn" onclick="clearCurrentSlots()" data-tip="Clear placed answer cards and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">Clear</button>
+      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotRecallModal()" data-tip="Recall previous submission screenshots" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
+      <button id="day2Btn" onclick="startDay(2, true)" data-tip="Start Day 2 (after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
+      <button id="day3Btn" onclick="startDay(3, true)" data-tip="Start Day 3 (after 1-day gap from Day 2 100%)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
+      <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" data-tip="Skip to Level 2 (password required)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[10px] cursor-pointer">⏭</button>
     </div>
   </div>
 
   <div id="captureRoot" class="w-full max-w-5xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
-    <!-- Compact How-to-Play Scrolling Instruction Bar + TTS -->
-    <div id="instructionStrip" class="bg-sky-100/90 border-b border-sky-200 px-2.5 py-1 flex items-center justify-between gap-2">
-      <div class="instruction-marquee-box" title="How to play">
-        <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
-      </div>
-      <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" title="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊 TTS</button>
-    </div>
-
     <main id="gameMain" class="p-2 sm:p-3 bg-white">
       <div id="virtualRulerContainer" class="mb-2.5"></div>
 
@@ -247,29 +287,32 @@
         </table>
       </div>
 
-      <!-- Single-Row Answer Cards + Distractors with Minimal Gaps -->
-      <div class="option-bank px-2 py-1.5 mt-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/80 uppercase tracking-wider mb-1 px-0.5">
-          <span>Answer Cards + Distractors</span>
-          <span id="liveStatusReadout" class="normal-case font-semibold text-slate-700">Ready</span>
+      <!-- Single-Row Answer Cards + Distractors Spread Evenly with Gap -->
+      <div class="option-bank px-2.5 py-2 mt-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/80 uppercase tracking-wider mb-1.5 px-0.5">
+          <span data-tip="Tap or drag fraction cards into answer slots">Answer Cards + Distractors</span>
+          <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="normal-case font-semibold text-slate-700">Ready</span>
         </div>
-        <div id="optionsContainer" class="flex flex-nowrap items-center gap-1 overflow-x-auto pb-0.5"></div>
+        <div id="optionsContainer" class="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pb-0.5"></div>
       </div>
 
       <div id="feedbackBanner" class="mt-2 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
     </main>
   </div>
 
+  <!-- Universal Floating Tooltip Readout for Touch, Smartboards, Mouse & Keyboard -->
+  <div id="universalTooltipToast" role="status" aria-live="polite"></div>
+
   <!-- Previous Submission Screenshots Recall Modal -->
   <div id="screenshotRecallModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border-2 border-sky-300 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Previous Submission Screenshots</h2>
-        <button type="button" onclick="closeScreenshotRecallModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
+        <button type="button" onclick="closeScreenshotRecallModal()" data-tip="Close screenshot gallery" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
       </div>
       <div id="screenshotGalleryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
       <div class="flex justify-end pt-1">
-        <a href="https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link" target="_blank" class="text-xs font-extrabold text-indigo-700 underline">Open Google Drive Folder →</a>
+        <a href="https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link" target="_blank" data-tip="Open Google Drive folder in new tab" class="text-xs font-extrabold text-indigo-700 underline">Open Google Drive Folder →</a>
       </div>
     </div>
   </div>
@@ -286,8 +329,8 @@
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-        <button onclick="playAgainFullGame()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
-        <a href="26-27_T2_S5_M514_L2.html" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
+        <button onclick="playAgainFullGame()" data-tip="Replay current day" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
+        <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
     </div>
   </div>
@@ -343,14 +386,224 @@
       2: { correct: 0, seconds: 0, done: false },
       3: { correct: 0, seconds: 0, done: false }
     };
-    let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecSeconds = 0,
-      qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "q1";
+
+    /* Per-Button Isolated Audio Cycle State Machine: record -> pause -> stop -> play -> save -> record */
+    const AUDIO_MODES = ["record", "pause", "stop", "play", "save"];
+    const audioSlots = {};
+    let activeAudioSlotKey = null;
+
+    function getAudioSlot(key) {
+      if (!audioSlots[key]) {
+        audioSlots[key] = {
+          mode: "record",
+          mediaRecorder: null,
+          stream: null,
+          chunks: [],
+          blob: null,
+          url: "",
+          previewAudio: null,
+          seconds: 0,
+          interval: null,
+          uploaded: false
+        };
+      }
+      return audioSlots[key];
+    }
+
+    function stopSlotTimer(slot) {
+      if (slot && slot.interval) {
+        clearInterval(slot.interval);
+        slot.interval = null;
+      }
+    }
+
+    function stopSlotPreview(slot) {
+      if (slot && slot.previewAudio) {
+        try {
+          slot.previewAudio.pause();
+          slot.previewAudio.currentTime = 0;
+        } catch (e) {}
+      }
+    }
+
+    function cleanupSlotRecorder(slot) {
+      if (!slot) return;
+      stopSlotTimer(slot);
+      if (slot.mediaRecorder && (slot.mediaRecorder.state === "recording" || slot.mediaRecorder.state === "paused")) {
+        try { slot.mediaRecorder.stop(); } catch (e) {}
+      }
+      if (slot.stream) {
+        try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        slot.stream = null;
+      }
+      slot.mediaRecorder = null;
+    }
+
+    function resetAllAudioSlots() {
+      Object.keys(audioSlots).forEach((k) => {
+        const s = audioSlots[k];
+        cleanupSlotRecorder(s);
+        stopSlotPreview(s);
+        if (s.url) {
+          try { URL.revokeObjectURL(s.url); } catch (e) {}
+        }
+        delete audioSlots[k];
+      });
+      activeAudioSlotKey = null;
+    }
+
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
       mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 12, stepSize: 2.5, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
       cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 4, stepSize: 25, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
       m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 4, stepSize: 250, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
+
+    /* Universal Tooltip System for All Devices & Platforms (Mouse, Touch, Smartboard, Keyboard) */
+    let tooltipHideTimer = null;
+    let longPressTimer = null;
+    function showUniversalTooltip(text, durationMs = 2400) {
+      if (!text) return;
+      const toast = document.getElementById("universalTooltipToast");
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add("visible");
+      if (tooltipHideTimer) clearTimeout(tooltipHideTimer);
+      tooltipHideTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, durationMs);
+    }
+    function initUniversalTooltips() {
+      document.addEventListener("mouseover", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (el) showUniversalTooltip(el.getAttribute("data-tip"), 2200);
+      }, { passive: true });
+      document.addEventListener("focusin", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (el) showUniversalTooltip(el.getAttribute("data-tip"), 2200);
+      }, { passive: true });
+      document.addEventListener("touchstart", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (!el) return;
+        const tip = el.getAttribute("data-tip");
+        if (longPressTimer) clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          showUniversalTooltip(tip, 2800);
+        }, 420);
+      }, { passive: true });
+      document.addEventListener("touchend", () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+      }, { passive: true });
+      document.addEventListener("touchcancel", () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+      }, { passive: true });
+    }
+
+    function getAudioCycleMeta(mode, key) {
+      switch (mode) {
+        case "record":
+          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice (next: Pause)` };
+        case "pause":
+          return { icon: "❚❚", cls: "audio-mode-pause", tip: `[${key}] Recording — Tap to PAUSE (next: Stop)` };
+        case "stop":
+          return { icon: "■", cls: "audio-mode-stop", tip: `[${key}] Paused — Tap to STOP recording (next: Play)` };
+        case "play":
+          return { icon: "▶", cls: "audio-mode-play", tip: `[${key}] Stopped — Tap to PLAY recording (next: Save)` };
+        case "save":
+          return { icon: "☁", cls: "audio-mode-save", tip: `[${key}] Tap to SAVE recording to Drive (next: Record)` };
+        default:
+          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice` };
+      }
+    }
+
+    function setSlotAudioMode(key, nextMode) {
+      const slot = getAudioSlot(key);
+      slot.mode = AUDIO_MODES.includes(nextMode) ? nextMode : "record";
+      renderBoard();
+    }
+
+    async function handleAudioCycleButton(contextTag = "q1") {
+      /* If another button is currently recording/paused, finalize it cleanly first so only the tapped button runs */
+      if (activeAudioSlotKey && activeAudioSlotKey !== contextTag) {
+        const prevSlot = getAudioSlot(activeAudioSlotKey);
+        if (prevSlot.mode === "pause" || prevSlot.mode === "stop") {
+          stopSlotTimer(prevSlot);
+          if (prevSlot.mediaRecorder && (prevSlot.mediaRecorder.state === "recording" || prevSlot.mediaRecorder.state === "paused")) {
+            try { prevSlot.mediaRecorder.stop(); } catch (e) {}
+          }
+          prevSlot.mode = "play";
+        }
+        stopSlotPreview(prevSlot);
+      }
+
+      activeAudioSlotKey = contextTag;
+      const slot = getAudioSlot(contextTag);
+
+      if (slot.mode === "record") {
+        stopSlotPreview(slot);
+        const started = await startSlotRecording(contextTag);
+        if (started) {
+          setSlotAudioMode(contextTag, "pause");
+          showUniversalTooltip(`[${contextTag}] Recording — tap again to Pause`, 2200);
+        }
+        return;
+      }
+
+      if (slot.mode === "pause") {
+        if (slot.mediaRecorder && slot.mediaRecorder.state === "recording" && typeof slot.mediaRecorder.pause === "function") {
+          try { slot.mediaRecorder.pause(); } catch (e) {}
+        }
+        stopSlotTimer(slot);
+        setStatusReadout(`[${contextTag}] Paused (${String(Math.floor(slot.seconds / 60)).padStart(2, "0")}:${String(slot.seconds % 60).padStart(2, "0")})`);
+        setSlotAudioMode(contextTag, "stop");
+        showUniversalTooltip(`[${contextTag}] Paused — tap to Stop`, 2200);
+        return;
+      }
+
+      if (slot.mode === "stop") {
+        stopSlotTimer(slot);
+        if (slot.mediaRecorder && (slot.mediaRecorder.state === "recording" || slot.mediaRecorder.state === "paused")) {
+          try { slot.mediaRecorder.stop(); } catch (e) {}
+        }
+        setStatusReadout(`[${contextTag}] Stopped — ready to Play`);
+        setSlotAudioMode(contextTag, "play");
+        showUniversalTooltip(`[${contextTag}] Stopped — tap to Play`, 2200);
+        return;
+      }
+
+      if (slot.mode === "play") {
+        if (!slot.blob) {
+          setStatusReadout(`[${contextTag}] No recording yet`);
+          setSlotAudioMode(contextTag, "record");
+          showUniversalTooltip(`[${contextTag}] No recording found — tap to Record`, 2200);
+          return;
+        }
+        if (!slot.url) {
+          slot.url = URL.createObjectURL(slot.blob);
+        }
+        stopSlotPreview(slot);
+        slot.previewAudio = new Audio(slot.url);
+        slot.previewAudio.onended = () => {
+          setStatusReadout(`[${contextTag}] Played — ready to Save`);
+        };
+        slot.previewAudio.play().catch(() => {});
+        setStatusReadout(`[${contextTag}] Playing...`);
+        setSlotAudioMode(contextTag, "save");
+        showUniversalTooltip(`[${contextTag}] Playing — tap to Save to Drive`, 2200);
+        return;
+      }
+
+      if (slot.mode === "save") {
+        stopSlotPreview(slot);
+        if (slot.blob) {
+          await uploadSlotRecordingNow(contextTag);
+        } else {
+          setStatusReadout(`[${contextTag}] Nothing recorded to save`);
+        }
+        setSlotAudioMode(contextTag, "record");
+        showUniversalTooltip(`[${contextTag}] Ready for next recording (Record)`, 2200);
+      }
+    }
 
     function setStatusReadout(msg) {
       const el = document.getElementById("liveStatusReadout");
@@ -499,7 +752,7 @@
         if (!btn) return;
         const status = checkDayEligibility(d);
         btn.classList.toggle("opacity-75", !status.allowed);
-        btn.title = status.allowed ? `Start Day ${d}` : status.reason;
+        btn.setAttribute("data-tip", status.allowed ? `Start Day ${d}` : status.reason);
       });
     }
 
@@ -657,7 +910,7 @@
       for (let m = 0; m <= cfg.maxMain; m++) {
         const basePct = (m / cfg.maxMain) * 100;
         const subVal = m * cfg.subPerMain;
-        ticksHTML += `<div class="ruler-major-tick" style="left:${basePct}%;"></div><div class="ruler-major-label" style="left:${basePct}%;">${m} ${cfg.mainUnit}</div><div class="ruler-frac-label" style="left:${basePct}%;">${subVal} ${cfg.subUnit}</div>`;
+        ticksHTML += `<div class="ruler-major-tick" style="left:${basePct}%;"></div><div class="ruler-major-label" style="left:${basePct}%;">${m} ${cfg.mainUnit}</div><div class="ruler-sub-label" style="left:${basePct}%;">${subVal} ${cfg.subUnit}</div>`;
         if (m < cfg.maxMain) {
           const q1Pct = ((m + 0.25) / cfg.maxMain) * 100;
           const halfPct = ((m + 0.5) / cfg.maxMain) * 100;
@@ -668,14 +921,14 @@
         }
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
-      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
       currentMedium = m === "TA" ? "TA" : "EN";
-      document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
-      document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+      document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
+      document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
       applyMediumHeaders(); renderLengthScales(); renderBoard();
     }
     function applyMediumHeaders() {
@@ -704,8 +957,8 @@
 
     function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
     function renderFractionHTML(item, unitLabel = "", compact = false) {
-      const sz = compact ? "text-xs" : "text-sm", fz = compact ? "text-[10.5px]" : "text-xs";
-      let h = `<div class="inline-flex items-center justify-center gap-0.5 text-slate-900 font-extrabold ${sz}">`;
+      const sz = compact ? "text-xs" : "text-base sm:text-lg", fz = compact ? "text-[10.5px]" : "text-xs sm:text-sm";
+      let h = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sz}">`;
       if (item.whole !== "" && item.whole !== 0 && item.whole !== "0") h += `<span>${item.whole}</span>`;
       if (item.num && item.den) h += `<span class="frac ${fz}"><span class="frac-num">${item.num}</span><span class="frac-den">${item.den}</span></span>`;
       if (unitLabel) h += `<span class="text-slate-800 font-bold ml-0.5">${unitLabel}</span>`;
@@ -713,7 +966,7 @@
     }
     function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
       const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
-      return `<select ${disabledAttr} title="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+      return `<select ${disabledAttr} data-tip="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
     }
     function playSound(t) {
       try {
@@ -744,6 +997,7 @@
 
     function setupDay(dNum) {
       if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+      resetAllAudioSlots();
       currentDay = dNum; levelCompleted = false;
       placedAnswers = Array(MAX_Q).fill(null);
       l1UnitAnswers = Array(MAX_Q).fill("");
@@ -784,39 +1038,43 @@
       const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
       tbody.innerHTML = ""; optsC.innerHTML = "";
       const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
+
       currentRows.forEach((row, idx) => {
         const widthPct = Math.max(25, Math.round((row.cm / maxCm) * 100));
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
+        const qKey = `q${idx + 1}`;
+        const aKey = `a${idx + 1}`;
+        const qMeta = getAudioCycleMeta(getAudioSlot(qKey).mode, qKey);
+        const aMeta = getAudioCycleMeta(getAudioSlot(aKey).mode, aKey);
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
             <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
               <div class="flex-1 min-w-[140px]">
-                <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;">
+                <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;" data-tip="Ribbon length: ${row.cm} centimetres">
                   <span class="ribbon-label">${row.cm} c.m.</span>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1 shrink-0">
-                <button type="button" onclick="speakText('${row.cm} centimetres')" title="TTS: Listen to question ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('q${idx + 1}')" title="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="startQaRecording('q${idx + 1}')" title="Record: Record voice for question ${idx + 1}" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
-                <button type="button" onclick="uploadQaRecordingNow()" title="Save: Upload voice recording to Drive" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
-                <button type="button" onclick="recallSavedState()" title="Recall: Restore saved progress for this day" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                <button type="button" onclick="speakText('${row.cm} centimetres')" data-tip="TTS: Listen to question ${idx + 1}" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('${qKey}')" data-tip="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="handleAudioCycleButton('${qKey}')" data-tip="${qMeta.tip}" class="audio-cycle-btn ${qMeta.cls}">${qMeta.icon}</button>
+                <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved progress for this day" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
           </td>
           <td class="w-56 sm:w-64">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
-                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${idx + 1}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="speakPlacedAnswer(${idx})" title="TTS: Read placed answer ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('a${idx + 1}')" title="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="startQaRecording('a${idx + 1}')" title="Record: Record voice response for answer ${idx + 1}" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
-                <button type="button" onclick="uploadQaRecordingNow()" title="Save: Save recorded audio to Drive" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
-                <button type="button" onclick="recallSavedState()" title="Recall: Restore saved answer state" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                <button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TTS: Read placed answer ${idx + 1}" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('${aKey}')" data-tip="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="handleAudioCycleButton('${aKey}')" data-tip="${aMeta.tip}" class="audio-cycle-btn ${aMeta.cls}">${aMeta.icon}</button>
+                <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved answer state" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
           </td>
@@ -827,7 +1085,8 @@
         const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
         const tile = document.createElement("div");
         tile.draggable = !used && !levelCompleted;
-        tile.className = `fraction-tile px-2.5 h-10 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
+        tile.setAttribute("data-tip", used ? "Card already placed" : "Tap or drag fraction card to an answer box");
+        tile.className = `fraction-tile px-3 py-1.5 h-12 sm:h-13 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
         tile.innerHTML = renderFractionHTML(opt, "", false);
         if (!used && !levelCompleted) {
           tile.onclick = () => { selectedOptionId = selectedOptionId === opt.id ? null : opt.id; playSound("place"); renderBoard(); };
@@ -918,7 +1177,14 @@
       }
       const d = days[currentDay], pct = Math.round((d.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
       let audioB64 = "", audioMime = "";
-      if (qaRecordedBlob && !lastUploadedAudioUrl) { try { audioB64 = await blobToBase64(qaRecordedBlob); audioMime = qaRecordedBlob.type || "audio/webm;codecs=opus"; lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; } catch (e) {} }
+      const latestSlot = activeAudioSlotKey ? audioSlots[activeAudioSlotKey] : Object.values(audioSlots).find(s => s.blob && !s.uploaded);
+      if (latestSlot && latestSlot.blob && !latestSlot.uploaded) {
+        try {
+          audioB64 = await blobToBase64(latestSlot.blob);
+          audioMime = latestSlot.blob.type || "audio/webm;codecs=opus";
+          latestSlot.uploaded = true;
+        } catch (e) {}
+      }
       fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
     }
     function openSummary() {
@@ -940,34 +1206,83 @@
       setupDay(currentDay);
     }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
-    async function startQaRecording(contextTag = "q1") {
-      if (!navigator.mediaDevices?.getUserMedia) return;
-      activeRecordingContext = contextTag;
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      qaChunks = []; qaRecordedBlob = null;
-      qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
-      qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); };
-      qaMediaRecorder.onstop = () => {
-        stream.getTracks().forEach(t => t.stop());
-        qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" });
-        setStatusReadout(`[${activeRecordingContext}] ${(qaRecordedBlob.size / 1024).toFixed(1)} KB ready`);
-        renderBoard();
-      };
-      qaMediaRecorder.start(); qaRecSeconds = 0;
-      setStatusReadout(`Recording ${activeRecordingContext}...`);
-      qaRecInterval = setInterval(() => {
-        qaRecSeconds++;
-        setStatusReadout(`Rec ${activeRecordingContext}: ${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`);
-      }, 1000);
+    async function startSlotRecording(contextTag = "q1") {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setStatusReadout("Mic not supported");
+        return false;
+      }
+      const slot = getAudioSlot(contextTag);
+      cleanupSlotRecorder(slot);
+      if (slot.url) {
+        try { URL.revokeObjectURL(slot.url); } catch (e) {}
+        slot.url = "";
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        slot.stream = stream;
+        slot.chunks = [];
+        slot.blob = null;
+        slot.uploaded = false;
+        const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
+        slot.mediaRecorder = recorder;
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) slot.chunks.push(e.data); };
+        recorder.onstop = () => {
+          stopSlotTimer(slot);
+          if (slot.stream) {
+            try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            slot.stream = null;
+          }
+          slot.blob = new Blob(slot.chunks, { type: recorder.mimeType || "audio/webm" });
+          slot.url = URL.createObjectURL(slot.blob);
+          setStatusReadout(`[${contextTag}] ${(slot.blob.size / 1024).toFixed(1)} KB ready`);
+          renderBoard();
+        };
+        recorder.start();
+        slot.seconds = 0;
+        setStatusReadout(`Recording [${contextTag}]...`);
+        slot.interval = setInterval(() => {
+          if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
+            slot.seconds++;
+            setStatusReadout(`Rec [${contextTag}]: ${String(Math.floor(slot.seconds / 60)).padStart(2, "0")}:${String(slot.seconds % 60).padStart(2, "0")}`);
+          }
+        }, 1000);
+        return true;
+      } catch (err) {
+        setStatusReadout(`Mic blocked [${contextTag}]`);
+        return false;
+      }
     }
-    async function uploadQaRecordingNow() {
-      if (!qaRecordedBlob) return;
-      const b64 = await blobToBase64(qaRecordedBlob);
-      await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, itemContext: activeRecordingContext, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() });
-      lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL;
-      setStatusReadout(`Saved [${activeRecordingContext}] to Drive ✓`);
+    async function uploadSlotRecordingNow(contextTag = "q1") {
+      const slot = getAudioSlot(contextTag);
+      if (!slot.blob) {
+        setStatusReadout(`[${contextTag}] No audio recording to save`);
+        return;
+      }
+      setStatusReadout(`Saving [${contextTag}]...`);
+      const b64 = await blobToBase64(slot.blob);
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams({
+          action: "saveVoiceQA",
+          gameCode: lmsContext.gameCode,
+          studentId: lmsContext.studentId,
+          name: lmsContext.name,
+          level: LEVEL_TAG,
+          dayId: `L1-D${currentDay}`,
+          itemContext: contextTag,
+          audioMime: slot.blob.type || "audio/webm",
+          audioBase64: b64
+        }).toString()
+      });
+      slot.uploaded = true;
+      setStatusReadout(`Saved [${contextTag}] to Drive ✓`);
     }
-    window.addEventListener("DOMContentLoaded", () => setupDay(1));
+    window.addEventListener("DOMContentLoaded", () => {
+      initUniversalTooltips();
+      setupDay(1);
+    });
   </script>
 </body>
 </html>
