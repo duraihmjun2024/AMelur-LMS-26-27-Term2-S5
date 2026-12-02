@@ -387,12 +387,70 @@
       3: { correct: 0, seconds: 0, done: false }
     };
 
-    /* Audio Cycle State Machine: record -> pause -> stop -> play -> save -> record */
+    /* Per-Button Isolated Audio Cycle State Machine: record -> pause -> stop -> play -> save -> record */
     const AUDIO_MODES = ["record", "pause", "stop", "play", "save"];
-    let audioCycleMode = "record";
-    let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecordedUrl = "",
-      qaPreviewAudio = null, qaRecSeconds = 0, qaRecInterval = null,
-      lastUploadedAudioUrl = "", activeRecordingContext = "q1";
+    const audioSlots = {};
+    let activeAudioSlotKey = null;
+
+    function getAudioSlot(key) {
+      if (!audioSlots[key]) {
+        audioSlots[key] = {
+          mode: "record",
+          mediaRecorder: null,
+          stream: null,
+          chunks: [],
+          blob: null,
+          url: "",
+          previewAudio: null,
+          seconds: 0,
+          interval: null,
+          uploaded: false
+        };
+      }
+      return audioSlots[key];
+    }
+
+    function stopSlotTimer(slot) {
+      if (slot && slot.interval) {
+        clearInterval(slot.interval);
+        slot.interval = null;
+      }
+    }
+
+    function stopSlotPreview(slot) {
+      if (slot && slot.previewAudio) {
+        try {
+          slot.previewAudio.pause();
+          slot.previewAudio.currentTime = 0;
+        } catch (e) {}
+      }
+    }
+
+    function cleanupSlotRecorder(slot) {
+      if (!slot) return;
+      stopSlotTimer(slot);
+      if (slot.mediaRecorder && (slot.mediaRecorder.state === "recording" || slot.mediaRecorder.state === "paused")) {
+        try { slot.mediaRecorder.stop(); } catch (e) {}
+      }
+      if (slot.stream) {
+        try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        slot.stream = null;
+      }
+      slot.mediaRecorder = null;
+    }
+
+    function resetAllAudioSlots() {
+      Object.keys(audioSlots).forEach((k) => {
+        const s = audioSlots[k];
+        cleanupSlotRecorder(s);
+        stopSlotPreview(s);
+        if (s.url) {
+          try { URL.revokeObjectURL(s.url); } catch (e) {}
+        }
+        delete audioSlots[k];
+      });
+      activeAudioSlotKey = null;
+    }
 
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
@@ -441,108 +499,109 @@
       }, { passive: true });
     }
 
-    function getAudioCycleMeta(mode) {
+    function getAudioCycleMeta(mode, key) {
       switch (mode) {
         case "record":
-          return { icon: "●", cls: "audio-mode-record", tip: "Audio Cycle: Tap to RECORD voice (next: Pause)" };
+          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice (next: Pause)` };
         case "pause":
-          return { icon: "❚❚", cls: "audio-mode-pause", tip: "Audio Cycle: Recording — Tap to PAUSE (next: Stop)" };
+          return { icon: "❚❚", cls: "audio-mode-pause", tip: `[${key}] Recording — Tap to PAUSE (next: Stop)` };
         case "stop":
-          return { icon: "■", cls: "audio-mode-stop", tip: "Audio Cycle: Paused — Tap to STOP recording (next: Play)" };
+          return { icon: "■", cls: "audio-mode-stop", tip: `[${key}] Paused — Tap to STOP recording (next: Play)` };
         case "play":
-          return { icon: "▶", cls: "audio-mode-play", tip: "Audio Cycle: Stopped — Tap to PLAY recording (next: Save)" };
+          return { icon: "▶", cls: "audio-mode-play", tip: `[${key}] Stopped — Tap to PLAY recording (next: Save)` };
         case "save":
-          return { icon: "☁", cls: "audio-mode-save", tip: "Audio Cycle: Tap to SAVE recording to Drive (next: Record)" };
+          return { icon: "☁", cls: "audio-mode-save", tip: `[${key}] Tap to SAVE recording to Drive (next: Record)` };
         default:
-          return { icon: "●", cls: "audio-mode-record", tip: "Audio Cycle: Tap to RECORD voice" };
+          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice` };
       }
     }
 
-    function setAudioCycleMode(nextMode) {
-      audioCycleMode = AUDIO_MODES.includes(nextMode) ? nextMode : "record";
+    function setSlotAudioMode(key, nextMode) {
+      const slot = getAudioSlot(key);
+      slot.mode = AUDIO_MODES.includes(nextMode) ? nextMode : "record";
       renderBoard();
     }
 
-    function stopRecordingTimer() {
-      if (qaRecInterval) {
-        clearInterval(qaRecInterval);
-        qaRecInterval = null;
-      }
-    }
-
-    function stopPreviewPlayback() {
-      if (qaPreviewAudio) {
-        try {
-          qaPreviewAudio.pause();
-          qaPreviewAudio.currentTime = 0;
-        } catch (e) {}
-      }
-    }
-
     async function handleAudioCycleButton(contextTag = "q1") {
-      activeRecordingContext = contextTag;
-
-      if (audioCycleMode === "record") {
-        stopPreviewPlayback();
-        await startQaRecording(contextTag);
-        setAudioCycleMode("pause");
-        showUniversalTooltip(`Recording ${contextTag} — tap again to Pause`, 2200);
-        return;
-      }
-
-      if (audioCycleMode === "pause") {
-        if (qaMediaRecorder && qaMediaRecorder.state === "recording" && typeof qaMediaRecorder.pause === "function") {
-          try { qaMediaRecorder.pause(); } catch (e) {}
+      /* If another button is currently recording/paused, finalize it cleanly first so only the tapped button runs */
+      if (activeAudioSlotKey && activeAudioSlotKey !== contextTag) {
+        const prevSlot = getAudioSlot(activeAudioSlotKey);
+        if (prevSlot.mode === "pause" || prevSlot.mode === "stop") {
+          stopSlotTimer(prevSlot);
+          if (prevSlot.mediaRecorder && (prevSlot.mediaRecorder.state === "recording" || prevSlot.mediaRecorder.state === "paused")) {
+            try { prevSlot.mediaRecorder.stop(); } catch (e) {}
+          }
+          prevSlot.mode = "play";
         }
-        stopRecordingTimer();
-        setStatusReadout(`Paused ${contextTag} (${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")})`);
-        setAudioCycleMode("stop");
-        showUniversalTooltip(`Paused ${contextTag} — tap to Stop`, 2200);
-        return;
+        stopSlotPreview(prevSlot);
       }
 
-      if (audioCycleMode === "stop") {
-        stopRecordingTimer();
-        if (qaMediaRecorder && (qaMediaRecorder.state === "recording" || qaMediaRecorder.state === "paused")) {
-          try { qaMediaRecorder.stop(); } catch (e) {}
+      activeAudioSlotKey = contextTag;
+      const slot = getAudioSlot(contextTag);
+
+      if (slot.mode === "record") {
+        stopSlotPreview(slot);
+        const started = await startSlotRecording(contextTag);
+        if (started) {
+          setSlotAudioMode(contextTag, "pause");
+          showUniversalTooltip(`[${contextTag}] Recording — tap again to Pause`, 2200);
         }
-        setStatusReadout(`Stopped ${contextTag} — ready to Play`);
-        setAudioCycleMode("play");
-        showUniversalTooltip(`Stopped ${contextTag} — tap to Play`, 2200);
         return;
       }
 
-      if (audioCycleMode === "play") {
-        if (!qaRecordedBlob) {
-          setStatusReadout(`No recording yet for ${contextTag}`);
-          setAudioCycleMode("record");
-          showUniversalTooltip("No recording found — tap to Record", 2200);
+      if (slot.mode === "pause") {
+        if (slot.mediaRecorder && slot.mediaRecorder.state === "recording" && typeof slot.mediaRecorder.pause === "function") {
+          try { slot.mediaRecorder.pause(); } catch (e) {}
+        }
+        stopSlotTimer(slot);
+        setStatusReadout(`[${contextTag}] Paused (${String(Math.floor(slot.seconds / 60)).padStart(2, "0")}:${String(slot.seconds % 60).padStart(2, "0")})`);
+        setSlotAudioMode(contextTag, "stop");
+        showUniversalTooltip(`[${contextTag}] Paused — tap to Stop`, 2200);
+        return;
+      }
+
+      if (slot.mode === "stop") {
+        stopSlotTimer(slot);
+        if (slot.mediaRecorder && (slot.mediaRecorder.state === "recording" || slot.mediaRecorder.state === "paused")) {
+          try { slot.mediaRecorder.stop(); } catch (e) {}
+        }
+        setStatusReadout(`[${contextTag}] Stopped — ready to Play`);
+        setSlotAudioMode(contextTag, "play");
+        showUniversalTooltip(`[${contextTag}] Stopped — tap to Play`, 2200);
+        return;
+      }
+
+      if (slot.mode === "play") {
+        if (!slot.blob) {
+          setStatusReadout(`[${contextTag}] No recording yet`);
+          setSlotAudioMode(contextTag, "record");
+          showUniversalTooltip(`[${contextTag}] No recording found — tap to Record`, 2200);
           return;
         }
-        if (!qaRecordedUrl) {
-          qaRecordedUrl = URL.createObjectURL(qaRecordedBlob);
+        if (!slot.url) {
+          slot.url = URL.createObjectURL(slot.blob);
         }
-        stopPreviewPlayback();
-        qaPreviewAudio = new Audio(qaRecordedUrl);
-        qaPreviewAudio.onended = () => {
-          setStatusReadout(`Played ${contextTag} — ready to Save`);
+        stopSlotPreview(slot);
+        slot.previewAudio = new Audio(slot.url);
+        slot.previewAudio.onended = () => {
+          setStatusReadout(`[${contextTag}] Played — ready to Save`);
         };
-        qaPreviewAudio.play().catch(() => {});
-        setStatusReadout(`Playing ${contextTag}...`);
-        setAudioCycleMode("save");
-        showUniversalTooltip(`Playing ${contextTag} — tap to Save to Drive`, 2200);
+        slot.previewAudio.play().catch(() => {});
+        setStatusReadout(`[${contextTag}] Playing...`);
+        setSlotAudioMode(contextTag, "save");
+        showUniversalTooltip(`[${contextTag}] Playing — tap to Save to Drive`, 2200);
         return;
       }
 
-      if (audioCycleMode === "save") {
-        stopPreviewPlayback();
-        if (qaRecordedBlob) {
-          await uploadQaRecordingNow();
+      if (slot.mode === "save") {
+        stopSlotPreview(slot);
+        if (slot.blob) {
+          await uploadSlotRecordingNow(contextTag);
         } else {
-          setStatusReadout(`Nothing recorded to save for ${contextTag}`);
+          setStatusReadout(`[${contextTag}] Nothing recorded to save`);
         }
-        setAudioCycleMode("record");
-        showUniversalTooltip("Ready for next recording (Record)", 2200);
+        setSlotAudioMode(contextTag, "record");
+        showUniversalTooltip(`[${contextTag}] Ready for next recording (Record)`, 2200);
       }
     }
 
@@ -938,9 +997,7 @@
 
     function setupDay(dNum) {
       if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
-      stopRecordingTimer();
-      stopPreviewPlayback();
-      audioCycleMode = "record";
+      resetAllAudioSlots();
       currentDay = dNum; levelCompleted = false;
       placedAnswers = Array(MAX_Q).fill(null);
       l1UnitAnswers = Array(MAX_Q).fill("");
@@ -981,11 +1038,15 @@
       const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
       tbody.innerHTML = ""; optsC.innerHTML = "";
       const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
-      const cycleMeta = getAudioCycleMeta(audioCycleMode);
 
       currentRows.forEach((row, idx) => {
         const widthPct = Math.max(25, Math.round((row.cm / maxCm) * 100));
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
+        const qKey = `q${idx + 1}`;
+        const aKey = `a${idx + 1}`;
+        const qMeta = getAudioCycleMeta(getAudioSlot(qKey).mode, qKey);
+        const aMeta = getAudioCycleMeta(getAudioSlot(aKey).mode, aKey);
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
@@ -997,8 +1058,8 @@
               </div>
               <div class="flex flex-wrap items-center gap-1 shrink-0">
                 <button type="button" onclick="speakText('${row.cm} centimetres')" data-tip="TTS: Listen to question ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('q${idx + 1}')" data-tip="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="handleAudioCycleButton('q${idx + 1}')" data-tip="${cycleMeta.tip}" class="audio-cycle-btn ${cycleMeta.cls}">${cycleMeta.icon}</button>
+                <button type="button" onclick="toggleSpeechToText('${qKey}')" data-tip="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="handleAudioCycleButton('${qKey}')" data-tip="${qMeta.tip}" class="audio-cycle-btn ${qMeta.cls}">${qMeta.icon}</button>
                 <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved progress for this day" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
@@ -1011,8 +1072,8 @@
               </div>
               <div class="flex items-center gap-1">
                 <button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TTS: Read placed answer ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('a${idx + 1}')" data-tip="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="handleAudioCycleButton('a${idx + 1}')" data-tip="${cycleMeta.tip}" class="audio-cycle-btn ${cycleMeta.cls}">${cycleMeta.icon}</button>
+                <button type="button" onclick="toggleSpeechToText('${aKey}')" data-tip="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="handleAudioCycleButton('${aKey}')" data-tip="${aMeta.tip}" class="audio-cycle-btn ${aMeta.cls}">${aMeta.icon}</button>
                 <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved answer state" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
@@ -1116,7 +1177,14 @@
       }
       const d = days[currentDay], pct = Math.round((d.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
       let audioB64 = "", audioMime = "";
-      if (qaRecordedBlob && !lastUploadedAudioUrl) { try { audioB64 = await blobToBase64(qaRecordedBlob); audioMime = qaRecordedBlob.type || "audio/webm;codecs=opus"; lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; } catch (e) {} }
+      const latestSlot = activeAudioSlotKey ? audioSlots[activeAudioSlotKey] : Object.values(audioSlots).find(s => s.blob && !s.uploaded);
+      if (latestSlot && latestSlot.blob && !latestSlot.uploaded) {
+        try {
+          audioB64 = await blobToBase64(latestSlot.blob);
+          audioMime = latestSlot.blob.type || "audio/webm;codecs=opus";
+          latestSlot.uploaded = true;
+        } catch (e) {}
+      }
       fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
     }
     function openSummary() {
@@ -1138,48 +1206,78 @@
       setupDay(currentDay);
     }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
-    async function startQaRecording(contextTag = "q1") {
+    async function startSlotRecording(contextTag = "q1") {
       if (!navigator.mediaDevices?.getUserMedia) {
         setStatusReadout("Mic not supported");
-        return;
+        return false;
       }
-      stopRecordingTimer();
-      if (qaRecordedUrl) {
-        try { URL.revokeObjectURL(qaRecordedUrl); } catch (e) {}
-        qaRecordedUrl = "";
+      const slot = getAudioSlot(contextTag);
+      cleanupSlotRecorder(slot);
+      if (slot.url) {
+        try { URL.revokeObjectURL(slot.url); } catch (e) {}
+        slot.url = "";
       }
-      activeRecordingContext = contextTag;
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      qaChunks = []; qaRecordedBlob = null; lastUploadedAudioUrl = "";
-      qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
-      qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); };
-      qaMediaRecorder.onstop = () => {
-        stopRecordingTimer();
-        stream.getTracks().forEach(t => t.stop());
-        qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" });
-        qaRecordedUrl = URL.createObjectURL(qaRecordedBlob);
-        setStatusReadout(`[${activeRecordingContext}] ${(qaRecordedBlob.size / 1024).toFixed(1)} KB ready`);
-        renderBoard();
-      };
-      qaMediaRecorder.start(); qaRecSeconds = 0;
-      setStatusReadout(`Recording ${activeRecordingContext}...`);
-      qaRecInterval = setInterval(() => {
-        if (qaMediaRecorder && qaMediaRecorder.state === "recording") {
-          qaRecSeconds++;
-          setStatusReadout(`Rec ${activeRecordingContext}: ${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`);
-        }
-      }, 1000);
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        slot.stream = stream;
+        slot.chunks = [];
+        slot.blob = null;
+        slot.uploaded = false;
+        const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
+        slot.mediaRecorder = recorder;
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) slot.chunks.push(e.data); };
+        recorder.onstop = () => {
+          stopSlotTimer(slot);
+          if (slot.stream) {
+            try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            slot.stream = null;
+          }
+          slot.blob = new Blob(slot.chunks, { type: recorder.mimeType || "audio/webm" });
+          slot.url = URL.createObjectURL(slot.blob);
+          setStatusReadout(`[${contextTag}] ${(slot.blob.size / 1024).toFixed(1)} KB ready`);
+          renderBoard();
+        };
+        recorder.start();
+        slot.seconds = 0;
+        setStatusReadout(`Recording [${contextTag}]...`);
+        slot.interval = setInterval(() => {
+          if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
+            slot.seconds++;
+            setStatusReadout(`Rec [${contextTag}]: ${String(Math.floor(slot.seconds / 60)).padStart(2, "0")}:${String(slot.seconds % 60).padStart(2, "0")}`);
+          }
+        }, 1000);
+        return true;
+      } catch (err) {
+        setStatusReadout(`Mic blocked [${contextTag}]`);
+        return false;
+      }
     }
-    async function uploadQaRecordingNow() {
-      if (!qaRecordedBlob) {
-        setStatusReadout("No audio recording to save");
+    async function uploadSlotRecordingNow(contextTag = "q1") {
+      const slot = getAudioSlot(contextTag);
+      if (!slot.blob) {
+        setStatusReadout(`[${contextTag}] No audio recording to save`);
         return;
       }
-      setStatusReadout(`Saving [${activeRecordingContext}]...`);
-      const b64 = await blobToBase64(qaRecordedBlob);
-      await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, itemContext: activeRecordingContext, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() });
-      lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL;
-      setStatusReadout(`Saved [${activeRecordingContext}] to Drive ✓`);
+      setStatusReadout(`Saving [${contextTag}]...`);
+      const b64 = await blobToBase64(slot.blob);
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams({
+          action: "saveVoiceQA",
+          gameCode: lmsContext.gameCode,
+          studentId: lmsContext.studentId,
+          name: lmsContext.name,
+          level: LEVEL_TAG,
+          dayId: `L1-D${currentDay}`,
+          itemContext: contextTag,
+          audioMime: slot.blob.type || "audio/webm",
+          audioBase64: b64
+        }).toString()
+      });
+      slot.uploaded = true;
+      setStatusReadout(`Saved [${contextTag}] to Drive ✓`);
     }
     window.addEventListener("DOMContentLoaded", () => {
       initUniversalTooltips();
