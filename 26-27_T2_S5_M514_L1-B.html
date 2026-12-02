@@ -49,11 +49,11 @@
     .ruler-major-tick { position: absolute; top: 0; width: 2.5px; height: 26px; background: #0f172a; }
     .ruler-major-label {
       position: absolute; top: 28px; transform: translateX(-50%);
-      font-size: 12px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
+      font-size: 11.5px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
     }
     .ruler-frac-label {
       position: absolute; top: 44px; transform: translateX(-50%);
-      font-size: 10.5px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
+      font-size: 10px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
     }
     .ruler-pointer-line {
       position: absolute; top: 0; bottom: 0; width: 2.5px; background: #dc2626;
@@ -85,8 +85,8 @@
       border: 1.5px solid #eab308;
       border-radius: 8px;
       padding: 3px 8px;
-      min-width: 180px;
-      flex: 1 1 220px;
+      min-width: 170px;
+      flex: 1 1 200px;
     }
     .scrolling-marquee-track {
       display: inline-block;
@@ -195,44 +195,36 @@
     .animate-pop { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
   </style>
 </head>
-<body class="flex flex-col items-center justify-center p-1.5 sm:p-3 md:p-4">
-  <div id="captureRoot" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
-    <!-- Row 1: Combined Top Bar (without Home or Recall) -->
-    <div class="bg-slate-800 text-white px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-      <div class="flex flex-wrap items-center gap-2 min-w-0">
-        <span class="font-extrabold text-sky-200 truncate" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</span>
+<body class="flex flex-col items-center justify-start p-1.5 sm:p-3 md:p-4">
+  <!-- Floating Always-Visible Upper Bar with Home & Zoom on Left -->
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-4xl bg-slate-800/95 backdrop-blur text-white px-3 py-1.5 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+    <div class="flex flex-wrap items-center gap-2 min-w-0">
+      <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center text-xs">🏠</a>
+      <div class="inline-flex items-center gap-1 bg-slate-700 border border-slate-500 rounded-md px-1.5 py-0.5 text-xs">
+        <button type="button" onclick="adjustZoom(-0.1)" title="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">-</button>
+        <button type="button" onclick="toggleFullScreenMode()" title="Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">[]</button>
+        <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">+</button>
+        <span id="zoomLabel" class="font-mono font-bold text-sky-300 px-1">100%</span>
       </div>
-      <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
-        <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
-          <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
-          <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
-        </div>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold text-xs" id="timerDisplay">00:00:00</span>
-        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/4</span>
-        <button id="checkBtn" onclick="checkAnswers()" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
-        <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2.5 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
-        <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
-        <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
-        <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
-      </div>
+      <span class="font-extrabold text-sky-200 truncate hidden md:inline" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1</span>
     </div>
-
-    <!-- Row 2: Home Button on Left + Zoom Out (-), Full Screen ([]), Zoom In (+) -->
-    <div id="secondRowBar" class="bg-sky-100/90 border-b border-sky-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2">
-        <a href="index.html" aria-label="Home" title="Home" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-600 transition inline-flex items-center justify-center">🏠</a>
-        <div class="inline-flex items-center gap-1 bg-white border border-sky-300 rounded-md px-1.5 py-0.5">
-          <button type="button" onclick="adjustZoom(-0.1)" title="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">-</button>
-          <button type="button" onclick="toggleFullScreenMode()" title="Full Screen" aria-label="Full Screen" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">[]</button>
-          <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">+</button>
-          <span id="zoomLabel" class="font-mono font-bold text-sky-900 px-1">100%</span>
-        </div>
+    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+      <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
+        <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
+        <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
-      <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/90 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
+      <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold text-xs" id="timerDisplay">00:00:00</span>
+      <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
+      <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/4</span>
+      <button id="checkBtn" onclick="checkAnswers()" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
+      <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2.5 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
+      <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
+      <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
+      <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
     </div>
+  </div>
 
-    <!-- Row 3: 4.1 Badge & Instructions on Left + Title on Right as Scrolling Text -->
+  <div id="captureRoot" class="w-full max-w-4xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
     <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 flex-wrap min-w-0">
         <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-base tracking-tight" id="badgeActivityCode">4.1</div>
@@ -246,7 +238,7 @@
     <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
       <div id="virtualRulerContainer" class="mb-3"></div>
 
-      <!-- Single Table Above Questions & Answer Cards: All Instruction, Question, and Answer TTS/STT/Record/Save/Recall -->
+      <!-- Single Table Above Questions & Answer Cards -->
       <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-3 bg-slate-50/40 shadow-inner overflow-x-auto">
         <table class="unified-table">
           <tbody>
@@ -289,7 +281,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
       <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
       <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
-      <p class="text-sm text-slate-600 font-medium">Submission recorded for Day <span id="sumDayNum">1</span>/3.</p>
+      <p class="text-sm text-slate-600 font-medium">100% Score Submission recorded for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
@@ -318,14 +310,14 @@
         iBtn: "🔊 Instruction TTS",
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
-        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.).`
+        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.). Score 100% before submitting.`
       },
       TA: {
         qBtn: "🔊 கேள்வி TTS",
         iBtn: "🔊 வழிமுறை TTS",
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
-        inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
+        inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும். 100% மதிப்பெண் பெற்ற பின் சமர்ப்பிக்கவும்.`
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
@@ -407,12 +399,13 @@
       }
     }
 
-    function saveSubmissionRecord(dayNum) {
+    function saveSubmissionRecord(dayNum, isPerfect100) {
+      if (!isPerfect100) return;
       const nowTs = Date.now();
       const dateKey = getDateKey(nowTs);
       const log = loadSubmissionLog();
-      log.byDate[dateKey] = { day: dayNum, ts: nowTs };
-      log.byDay[String(dayNum)] = { dateKey, ts: nowTs };
+      log.byDate[dateKey] = { day: dayNum, ts: nowTs, score: 100 };
+      log.byDay[String(dayNum)] = { dateKey, ts: nowTs, score: 100 };
       log.lastSubmissionTs = nowTs;
       try {
         localStorage.setItem(getSubmissionStorageKey(), JSON.stringify(log));
@@ -422,11 +415,12 @@
     function checkDayEligibility(targetDay, nowTs = Date.now()) {
       const log = loadSubmissionLog();
       const todayKey = getDateKey(nowTs);
+      const todaySub = log.byDate[todayKey];
 
-      if (log.byDate[todayKey]) {
+      if (todaySub && todaySub.score === 100) {
         return {
           allowed: false,
-          reason: `1 submission/day/level limit reached today (${todayKey}) for ${LEVEL_TAG}. Try tomorrow.`
+          reason: `100% submission limit reached today (${todayKey}) for ${LEVEL_TAG}. Try tomorrow.`
         };
       }
 
@@ -436,7 +430,7 @@
         if (!referenceTs) {
           return {
             allowed: false,
-            reason: `Complete and submit Day ${targetDay - 1} first, then wait 1 day (24 hours) before Day ${targetDay}.`
+            reason: `Complete Day ${targetDay - 1} with 100% first, then wait 1 day (24 hours) before Day ${targetDay}.`
           };
         }
         const elapsedMs = nowTs - referenceTs;
@@ -445,7 +439,7 @@
           const remainingHours = Math.max(1, Math.ceil((ONE_DAY_MS - elapsedMs) / (60 * 60 * 1000)));
           return {
             allowed: false,
-            reason: `Day ${targetDay} unlocks after a 1-day gap from previous submission (~${remainingHours} hr remaining).`
+            reason: `Day ${targetDay} unlocks after a 1-day gap from previous 100% submission (~${remainingHours} hr remaining).`
           };
         }
       }
@@ -608,27 +602,36 @@
       const cfg = RULER_MODES[activeRulerMode];
       const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
       const totalWidthPx = 48 + maxSteps * cfg.pxPerStep;
+      const hintText = MEDIUM_TEXT[currentMedium].hint;
       let ticksHTML = "";
       for (let s = 0; s <= maxSteps; s++) {
         const x = 24 + s * cfg.pxPerStep;
-        if (s % cfg.majorEvery === 0) ticksHTML += `<div class="ruler-major-tick" style="left:${x}px;"></div><div class="ruler-major-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.mainUnit})` : (s * cfg.stepSize) / cfg.subPerMain}</div><div class="ruler-frac-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.subUnit})` : s * cfg.stepSize}</div>`;
-        else if (s % cfg.midEvery === 0) ticksHTML += `<div class="ruler-mid-tick" style="left:${x}px;"></div><div class="ruler-frac-label" style="left:${x}px;">${activeRulerMode === "mm_cm" ? (s * cfg.stepSize) / 10 : s * cfg.stepSize}</div>`;
-        else ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
+        if (s % cfg.majorEvery === 0) {
+          const wholeVal = (s * cfg.stepSize) / cfg.subPerMain;
+          const subVal = s * cfg.stepSize;
+          ticksHTML += `<div class="ruler-major-tick" style="left:${x}px;"></div><div class="ruler-major-label" style="left:${x}px;">${wholeVal} ${cfg.mainUnit}</div><div class="ruler-frac-label" style="left:${x}px;">${subVal} ${cfg.subUnit}</div>`;
+        } else if (s % cfg.midEvery === 0) {
+          const midVal = activeRulerMode === "mm_cm" ? (s * cfg.stepSize) / 10 : s * cfg.stepSize;
+          ticksHTML += `<div class="ruler-mid-tick" style="left:${x}px;"></div><div class="ruler-frac-label" style="left:${x}px;">${midVal}</div>`;
+        } else {
+          ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
+        }
       }
       const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-2 py-0.5 rounded-lg border text-xs font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px;min-width:${totalWidthPx}px;">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div></div></div><div class="ruler-slider-row"><span class="text-[11px] font-extrabold text-slate-600">0</span><input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value,true)" class="ruler-slider" /><span class="text-[11px] font-extrabold text-slate-600">${cfg.maxMain} ${cfg.mainUnit}</span></div></div>`;
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" class="text-xs font-extrabold text-sky-900 bg-white px-2.5 py-0.5 rounded-lg border border-sky-300">${hintText}</span><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px;min-width:${totalWidthPx}px;">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div></div></div><div class="ruler-slider-row"><span class="text-[11px] font-extrabold text-slate-600">0 ${cfg.mainUnit}</span><input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value,true)" class="ruler-slider" /><span class="text-[11px] font-extrabold text-slate-600">${cfg.maxMain} ${cfg.mainUnit}</span></div></div>`;
     }
 
     function setMedium(m) {
       currentMedium = m === "TA" ? "TA" : "EN";
       document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
       document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
-      applyMediumHeaders(); renderBoard();
+      applyMediumHeaders(); renderLengthScales(); renderBoard();
     }
     function applyMediumHeaders() {
       const p = MEDIUM_TEXT[currentMedium];
       document.getElementById("mainQuestionTitle").textContent = p.title;
-      document.getElementById("conversionHintBadge").textContent = p.hint;
+      const hintEl = document.getElementById("conversionHintBadge");
+      if (hintEl) hintEl.textContent = p.hint;
       document.getElementById("qTtsBtn").textContent = p.qBtn;
       document.getElementById("iTtsBtn").textContent = p.iBtn;
     }
@@ -807,22 +810,43 @@
         showBanner(dayCheck.reason, "warning");
         return;
       }
-      if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) { playSound("error"); showBanner("Please place an answer card and select a unit (m.) in all 4 rows!", "warning"); return; }
+      if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) {
+        playSound("error");
+        showBanner("Please place an answer card and select a unit (m.) in all 4 rows!", "warning");
+        return;
+      }
       let c = 0;
-      currentRows.forEach((r, idx) => { const el = document.getElementById(`slot-${idx}`); el.classList.remove("correct", "incorrect"); if (placedAnswers[idx] === r.id && l1UnitAnswers[idx] === "m") { c++; el.classList.add("correct"); } else el.classList.add("incorrect"); });
+      currentRows.forEach((r, idx) => {
+        const el = document.getElementById(`slot-${idx}`);
+        el.classList.remove("correct", "incorrect");
+        if (placedAnswers[idx] === r.id && l1UnitAnswers[idx] === "m") {
+          c++;
+          el.classList.add("correct");
+        } else {
+          el.classList.add("incorrect");
+        }
+      });
+
+      if (c < MAX_Q) {
+        playSound("error");
+        showBanner(`Score: ${c}/${MAX_Q}. 100% (${MAX_Q}/${MAX_Q}) is required before submission! Fix the red boxes and try again.`, "error");
+        return;
+      }
+
       levelCompleted = true;
       document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = true);
-      document.getElementById("checkBtn").classList.add("hidden"); document.getElementById("clearBtn").classList.add("hidden");
+      document.getElementById("checkBtn").classList.add("hidden");
+      document.getElementById("clearBtn").classList.add("hidden");
       recordSnapshot(c, true);
-      saveSubmissionRecord(currentDay);
+      saveSubmissionRecord(currentDay, true);
       saveLocalRecallState();
       syncSheet(true);
-      playSound(c === MAX_Q ? "success" : "error");
+      playSound("success");
       if (currentDay < 3) {
-        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted (${c}/${MAX_Q}). Next day unlocks after a 1-day gap.`, c === MAX_Q ? "success" : "error");
+        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Next day unlocks after a 1-day gap.`, "success");
         autoAdvanceTimeout = setTimeout(openSummary, 1400);
       } else {
-        showBanner(`${LEVEL_TAG} Day 3/3 submitted (${c}/${MAX_Q}). Complete!`, c === MAX_Q ? "success" : "error");
+        showBanner(`${LEVEL_TAG} Day 3/3 submitted with 100% (${c}/${MAX_Q})! Complete!`, "success");
         autoAdvanceTimeout = setTimeout(openSummary, 1300);
       }
     }
