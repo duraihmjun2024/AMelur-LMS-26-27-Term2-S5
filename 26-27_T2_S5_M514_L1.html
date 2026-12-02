@@ -186,10 +186,48 @@
     .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
     .mini-ctrl-btn {
       display: inline-flex; align-items: center; gap: 2px; border-radius: 6px;
-      padding: 1.5px 5px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      padding: 1.5px 6px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
+    .audio-cycle-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 24px; height: 22px; border-radius: 9999px;
+      padding: 0 6px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      color: #ffffff; border: 1.5px solid rgba(15, 23, 42, 0.25);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .audio-cycle-btn:active { transform: scale(0.95); }
+    .audio-mode-record { background-color: #dc2626; }
+    .audio-mode-pause { background-color: #d97706; }
+    .audio-mode-stop { background-color: #475569; }
+    .audio-mode-play { background-color: #059669; }
+    .audio-mode-save { background-color: #4f46e5; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .unified-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle; }
+
+    /* Universal tooltip for touch, mouse, keyboard, and smartboards */
+    [data-tip] { position: relative; }
+    #universalTooltipToast {
+      position: fixed;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 70;
+      max-width: min(92vw, 640px);
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    #universalTooltipToast.visible { opacity: 1; }
+
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -207,34 +245,34 @@
   <!-- Single Combined Floating Top Bar with Resized Icons & How-to-Play Marquee + TTS -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
     <div class="flex items-center gap-1 shrink-0">
-      <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
+      <a href="index.html" aria-label="Home" data-tip="Home: Go back to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
-        <button type="button" onclick="adjustZoom(-0.1)" title="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
-        <button type="button" onclick="toggleFullScreenMode()" title="Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
-        <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
-        <span id="zoomLabel" class="font-mono font-bold text-sky-300 px-0.5">100%</span>
+        <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out (-10%)" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
+        <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
+        <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In (+10%)" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
+        <span id="zoomLabel" data-tip="Current page zoom level" class="font-mono font-bold text-sky-300 px-0.5">100%</span>
       </div>
-      <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode">4.1</div>
-      <span id="mainQuestionTitle" class="text-[11px] font-extrabold text-sky-100 whitespace-nowrap">Write the length of the ribbon in metres.</span>
-      <div class="instruction-marquee-box shrink-0" title="How to play">
+      <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
+      <span id="mainQuestionTitle" data-tip="Main question prompt" class="text-[11px] font-extrabold text-sky-100 whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
       </div>
-      <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" title="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊</button>
+      <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" data-tip="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊</button>
     </div>
     <div class="flex items-center gap-1 shrink-0">
       <div class="inline-flex rounded overflow-hidden border border-slate-500 text-[10px] font-extrabold">
-        <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
-        <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
+        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="Switch language to English" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
+        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Switch language to Tamil" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
-      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay">00:00:00</span>
-      <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge">Day 1/3</span>
-      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-emerald-300 font-bold text-[10px]" id="scoreCounter">Score: 0/8</span>
-      <button id="checkBtn" onclick="checkAnswers()" title="Submit answers (100% required)" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">Submit</button>
-      <button id="clearBtn" onclick="clearCurrentSlots()" title="Clear placed answers and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">Clear</button>
-      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotRecallModal()" title="Recall previous submission screenshots" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
-      <button id="day2Btn" onclick="startDay(2, true)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
-      <button id="day3Btn" onclick="startDay(3, true)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
-      <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[10px] cursor-pointer">⏭</button>
+      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time across days">00:00:00</span>
+      <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">Day 1/3</span>
+      <span class="bg-slate-700 px-1.5 py-0.5 rounded text-emerald-300 font-bold text-[10px]" id="scoreCounter" data-tip="Best score out of 8">Score: 0/8</span>
+      <button id="checkBtn" onclick="checkAnswers()" data-tip="Submit answers (100% score required)" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">Submit</button>
+      <button id="clearBtn" onclick="clearCurrentSlots()" data-tip="Clear placed answer cards and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">Clear</button>
+      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotRecallModal()" data-tip="Recall previous submission screenshots" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
+      <button id="day2Btn" onclick="startDay(2, true)" data-tip="Start Day 2 (after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
+      <button id="day3Btn" onclick="startDay(3, true)" data-tip="Start Day 3 (after 1-day gap from Day 2 100%)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
+      <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" data-tip="Skip to Level 2 (password required)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[10px] cursor-pointer">⏭</button>
     </div>
   </div>
 
@@ -252,8 +290,8 @@
       <!-- Single-Row Answer Cards + Distractors Spread Evenly with Gap -->
       <div class="option-bank px-2.5 py-2 mt-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/80 uppercase tracking-wider mb-1.5 px-0.5">
-          <span>Answer Cards + Distractors</span>
-          <span id="liveStatusReadout" class="normal-case font-semibold text-slate-700">Ready</span>
+          <span data-tip="Tap or drag fraction cards into answer slots">Answer Cards + Distractors</span>
+          <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="normal-case font-semibold text-slate-700">Ready</span>
         </div>
         <div id="optionsContainer" class="flex flex-nowrap items-center justify-between gap-2 overflow-x-auto pb-0.5"></div>
       </div>
@@ -262,16 +300,19 @@
     </main>
   </div>
 
+  <!-- Universal Floating Tooltip Readout for Touch, Smartboards, Mouse & Keyboard -->
+  <div id="universalTooltipToast" role="status" aria-live="polite"></div>
+
   <!-- Previous Submission Screenshots Recall Modal -->
   <div id="screenshotRecallModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border-2 border-sky-300 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
         <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Previous Submission Screenshots</h2>
-        <button type="button" onclick="closeScreenshotRecallModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
+        <button type="button" onclick="closeScreenshotRecallModal()" data-tip="Close screenshot gallery" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
       </div>
       <div id="screenshotGalleryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
       <div class="flex justify-end pt-1">
-        <a href="https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link" target="_blank" class="text-xs font-extrabold text-indigo-700 underline">Open Google Drive Folder →</a>
+        <a href="https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link" target="_blank" data-tip="Open Google Drive folder in new tab" class="text-xs font-extrabold text-indigo-700 underline">Open Google Drive Folder →</a>
       </div>
     </div>
   </div>
@@ -288,8 +329,8 @@
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-        <button onclick="playAgainFullGame()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
-        <a href="26-27_T2_S5_M514_L2.html" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
+        <button onclick="playAgainFullGame()" data-tip="Replay current day" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
+        <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
     </div>
   </div>
@@ -345,14 +386,165 @@
       2: { correct: 0, seconds: 0, done: false },
       3: { correct: 0, seconds: 0, done: false }
     };
-    let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecSeconds = 0,
-      qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "q1";
+
+    /* Audio Cycle State Machine: record -> pause -> stop -> play -> save -> record */
+    const AUDIO_MODES = ["record", "pause", "stop", "play", "save"];
+    let audioCycleMode = "record";
+    let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecordedUrl = "",
+      qaPreviewAudio = null, qaRecSeconds = 0, qaRecInterval = null,
+      lastUploadedAudioUrl = "", activeRecordingContext = "q1";
+
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
       mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 12, stepSize: 2.5, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
       cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 4, stepSize: 25, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
       m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 4, stepSize: 250, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
+
+    /* Universal Tooltip System for All Devices & Platforms (Mouse, Touch, Smartboard, Keyboard) */
+    let tooltipHideTimer = null;
+    let longPressTimer = null;
+    function showUniversalTooltip(text, durationMs = 2400) {
+      if (!text) return;
+      const toast = document.getElementById("universalTooltipToast");
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add("visible");
+      if (tooltipHideTimer) clearTimeout(tooltipHideTimer);
+      tooltipHideTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, durationMs);
+    }
+    function initUniversalTooltips() {
+      document.addEventListener("mouseover", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (el) showUniversalTooltip(el.getAttribute("data-tip"), 2200);
+      }, { passive: true });
+      document.addEventListener("focusin", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (el) showUniversalTooltip(el.getAttribute("data-tip"), 2200);
+      }, { passive: true });
+      document.addEventListener("touchstart", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (!el) return;
+        const tip = el.getAttribute("data-tip");
+        if (longPressTimer) clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          showUniversalTooltip(tip, 2800);
+        }, 420);
+      }, { passive: true });
+      document.addEventListener("touchend", () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+      }, { passive: true });
+      document.addEventListener("touchcancel", () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+      }, { passive: true });
+    }
+
+    function getAudioCycleMeta(mode) {
+      switch (mode) {
+        case "record":
+          return { icon: "●", cls: "audio-mode-record", tip: "Audio Cycle: Tap to RECORD voice (next: Pause)" };
+        case "pause":
+          return { icon: "❚❚", cls: "audio-mode-pause", tip: "Audio Cycle: Recording — Tap to PAUSE (next: Stop)" };
+        case "stop":
+          return { icon: "■", cls: "audio-mode-stop", tip: "Audio Cycle: Paused — Tap to STOP recording (next: Play)" };
+        case "play":
+          return { icon: "▶", cls: "audio-mode-play", tip: "Audio Cycle: Stopped — Tap to PLAY recording (next: Save)" };
+        case "save":
+          return { icon: "☁", cls: "audio-mode-save", tip: "Audio Cycle: Tap to SAVE recording to Drive (next: Record)" };
+        default:
+          return { icon: "●", cls: "audio-mode-record", tip: "Audio Cycle: Tap to RECORD voice" };
+      }
+    }
+
+    function setAudioCycleMode(nextMode) {
+      audioCycleMode = AUDIO_MODES.includes(nextMode) ? nextMode : "record";
+      renderBoard();
+    }
+
+    function stopRecordingTimer() {
+      if (qaRecInterval) {
+        clearInterval(qaRecInterval);
+        qaRecInterval = null;
+      }
+    }
+
+    function stopPreviewPlayback() {
+      if (qaPreviewAudio) {
+        try {
+          qaPreviewAudio.pause();
+          qaPreviewAudio.currentTime = 0;
+        } catch (e) {}
+      }
+    }
+
+    async function handleAudioCycleButton(contextTag = "q1") {
+      activeRecordingContext = contextTag;
+
+      if (audioCycleMode === "record") {
+        stopPreviewPlayback();
+        await startQaRecording(contextTag);
+        setAudioCycleMode("pause");
+        showUniversalTooltip(`Recording ${contextTag} — tap again to Pause`, 2200);
+        return;
+      }
+
+      if (audioCycleMode === "pause") {
+        if (qaMediaRecorder && qaMediaRecorder.state === "recording" && typeof qaMediaRecorder.pause === "function") {
+          try { qaMediaRecorder.pause(); } catch (e) {}
+        }
+        stopRecordingTimer();
+        setStatusReadout(`Paused ${contextTag} (${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")})`);
+        setAudioCycleMode("stop");
+        showUniversalTooltip(`Paused ${contextTag} — tap to Stop`, 2200);
+        return;
+      }
+
+      if (audioCycleMode === "stop") {
+        stopRecordingTimer();
+        if (qaMediaRecorder && (qaMediaRecorder.state === "recording" || qaMediaRecorder.state === "paused")) {
+          try { qaMediaRecorder.stop(); } catch (e) {}
+        }
+        setStatusReadout(`Stopped ${contextTag} — ready to Play`);
+        setAudioCycleMode("play");
+        showUniversalTooltip(`Stopped ${contextTag} — tap to Play`, 2200);
+        return;
+      }
+
+      if (audioCycleMode === "play") {
+        if (!qaRecordedBlob) {
+          setStatusReadout(`No recording yet for ${contextTag}`);
+          setAudioCycleMode("record");
+          showUniversalTooltip("No recording found — tap to Record", 2200);
+          return;
+        }
+        if (!qaRecordedUrl) {
+          qaRecordedUrl = URL.createObjectURL(qaRecordedBlob);
+        }
+        stopPreviewPlayback();
+        qaPreviewAudio = new Audio(qaRecordedUrl);
+        qaPreviewAudio.onended = () => {
+          setStatusReadout(`Played ${contextTag} — ready to Save`);
+        };
+        qaPreviewAudio.play().catch(() => {});
+        setStatusReadout(`Playing ${contextTag}...`);
+        setAudioCycleMode("save");
+        showUniversalTooltip(`Playing ${contextTag} — tap to Save to Drive`, 2200);
+        return;
+      }
+
+      if (audioCycleMode === "save") {
+        stopPreviewPlayback();
+        if (qaRecordedBlob) {
+          await uploadQaRecordingNow();
+        } else {
+          setStatusReadout(`Nothing recorded to save for ${contextTag}`);
+        }
+        setAudioCycleMode("record");
+        showUniversalTooltip("Ready for next recording (Record)", 2200);
+      }
+    }
 
     function setStatusReadout(msg) {
       const el = document.getElementById("liveStatusReadout");
@@ -501,7 +693,7 @@
         if (!btn) return;
         const status = checkDayEligibility(d);
         btn.classList.toggle("opacity-75", !status.allowed);
-        btn.title = status.allowed ? `Start Day ${d}` : status.reason;
+        btn.setAttribute("data-tip", status.allowed ? `Start Day ${d}` : status.reason);
       });
     }
 
@@ -670,8 +862,8 @@
         }
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
-      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -715,7 +907,7 @@
     }
     function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
       const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
-      return `<select ${disabledAttr} title="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+      return `<select ${disabledAttr} data-tip="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
     }
     function playSound(t) {
       try {
@@ -746,6 +938,9 @@
 
     function setupDay(dNum) {
       if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+      stopRecordingTimer();
+      stopPreviewPlayback();
+      audioCycleMode = "record";
       currentDay = dNum; levelCompleted = false;
       placedAnswers = Array(MAX_Q).fill(null);
       l1UnitAnswers = Array(MAX_Q).fill("");
@@ -786,6 +981,8 @@
       const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
       tbody.innerHTML = ""; optsC.innerHTML = "";
       const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
+      const cycleMeta = getAudioCycleMeta(audioCycleMode);
+
       currentRows.forEach((row, idx) => {
         const widthPct = Math.max(25, Math.round((row.cm / maxCm) * 100));
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
@@ -794,31 +991,29 @@
           <td>
             <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
               <div class="flex-1 min-w-[140px]">
-                <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;">
+                <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;" data-tip="Ribbon length: ${row.cm} centimetres">
                   <span class="ribbon-label">${row.cm} c.m.</span>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1 shrink-0">
-                <button type="button" onclick="speakText('${row.cm} centimetres')" title="TTS: Listen to question ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('q${idx + 1}')" title="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="startQaRecording('q${idx + 1}')" title="Record: Record voice for question ${idx + 1}" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
-                <button type="button" onclick="uploadQaRecordingNow()" title="Save: Upload voice recording to Drive" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
-                <button type="button" onclick="recallSavedState()" title="Recall: Restore saved progress for this day" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                <button type="button" onclick="speakText('${row.cm} centimetres')" data-tip="TTS: Listen to question ${idx + 1}" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('q${idx + 1}')" data-tip="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="handleAudioCycleButton('q${idx + 1}')" data-tip="${cycleMeta.tip}" class="audio-cycle-btn ${cycleMeta.cls}">${cycleMeta.icon}</button>
+                <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved progress for this day" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
           </td>
           <td class="w-56 sm:w-64">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
-                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${idx + 1}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="speakPlacedAnswer(${idx})" title="TTS: Read placed answer ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('a${idx + 1}')" title="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="startQaRecording('a${idx + 1}')" title="Record: Record voice response for answer ${idx + 1}" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
-                <button type="button" onclick="uploadQaRecordingNow()" title="Save: Save recorded audio to Drive" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
-                <button type="button" onclick="recallSavedState()" title="Recall: Restore saved answer state" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                <button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TTS: Read placed answer ${idx + 1}" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('a${idx + 1}')" data-tip="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="handleAudioCycleButton('a${idx + 1}')" data-tip="${cycleMeta.tip}" class="audio-cycle-btn ${cycleMeta.cls}">${cycleMeta.icon}</button>
+                <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved answer state" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
           </td>
@@ -829,6 +1024,7 @@
         const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
         const tile = document.createElement("div");
         tile.draggable = !used && !levelCompleted;
+        tile.setAttribute("data-tip", used ? "Card already placed" : "Tap or drag fraction card to an answer box");
         tile.className = `fraction-tile px-3 py-1.5 h-12 sm:h-13 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
         tile.innerHTML = renderFractionHTML(opt, "", false);
         if (!used && !levelCompleted) {
@@ -943,33 +1139,52 @@
     }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
     async function startQaRecording(contextTag = "q1") {
-      if (!navigator.mediaDevices?.getUserMedia) return;
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setStatusReadout("Mic not supported");
+        return;
+      }
+      stopRecordingTimer();
+      if (qaRecordedUrl) {
+        try { URL.revokeObjectURL(qaRecordedUrl); } catch (e) {}
+        qaRecordedUrl = "";
+      }
       activeRecordingContext = contextTag;
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      qaChunks = []; qaRecordedBlob = null;
+      qaChunks = []; qaRecordedBlob = null; lastUploadedAudioUrl = "";
       qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
       qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); };
       qaMediaRecorder.onstop = () => {
+        stopRecordingTimer();
         stream.getTracks().forEach(t => t.stop());
         qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" });
+        qaRecordedUrl = URL.createObjectURL(qaRecordedBlob);
         setStatusReadout(`[${activeRecordingContext}] ${(qaRecordedBlob.size / 1024).toFixed(1)} KB ready`);
         renderBoard();
       };
       qaMediaRecorder.start(); qaRecSeconds = 0;
       setStatusReadout(`Recording ${activeRecordingContext}...`);
       qaRecInterval = setInterval(() => {
-        qaRecSeconds++;
-        setStatusReadout(`Rec ${activeRecordingContext}: ${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`);
+        if (qaMediaRecorder && qaMediaRecorder.state === "recording") {
+          qaRecSeconds++;
+          setStatusReadout(`Rec ${activeRecordingContext}: ${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`);
+        }
       }, 1000);
     }
     async function uploadQaRecordingNow() {
-      if (!qaRecordedBlob) return;
+      if (!qaRecordedBlob) {
+        setStatusReadout("No audio recording to save");
+        return;
+      }
+      setStatusReadout(`Saving [${activeRecordingContext}]...`);
       const b64 = await blobToBase64(qaRecordedBlob);
       await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, itemContext: activeRecordingContext, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() });
       lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL;
       setStatusReadout(`Saved [${activeRecordingContext}] to Drive ✓`);
     }
-    window.addEventListener("DOMContentLoaded", () => setupDay(1));
+    window.addEventListener("DOMContentLoaded", () => {
+      initUniversalTooltips();
+      setupDay(1);
+    });
   </script>
 </body>
 </html>
