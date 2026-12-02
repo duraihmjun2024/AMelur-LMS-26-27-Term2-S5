@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      min-height: 100vh;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #captureRoot {
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+    .virtual-ruler-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+    .ruler-scroll-viewport {
+      overflow-x: auto;
+      background: #fffbeb;
+      border: 1.5px solid #334155;
+      border-radius: 6px;
+      scrollbar-width: thin;
+      position: relative;
+    }
+    .ruler-strip {
+      position: relative;
+      height: 62px;
+      min-width: 1260px;
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+    }
+    .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 10px; background: #64748b; }
+    .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 18px; background: #1e293b; }
+    .ruler-major-tick { position: absolute; top: 0; width: 2.5px; height: 26px; background: #0f172a; }
+    .ruler-major-label {
+      position: absolute; top: 28px; transform: translateX(-50%);
+      font-size: 12px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
+    }
+    .ruler-frac-label {
+      position: absolute; top: 44px; transform: translateX(-50%);
+      font-size: 10.5px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
+    }
+    .ruler-pointer-line {
+      position: absolute; top: 0; bottom: 0; width: 2.5px; background: #dc2626;
+      z-index: 15; pointer-events: none; box-shadow: 0 0 6px rgba(220, 38, 38, 0.55);
+      transition: left 0.05s linear;
+    }
+    .ruler-pointer-head {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 0; border-left: 7px solid transparent;
+      border-right: 7px solid transparent; border-top: 10px solid #dc2626;
+    }
+    .ruler-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .ruler-slider { flex: 1; accent-color: #dc2626; cursor: pointer; }
+    .textbook-header-l1 {
+      background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.12);
+    }
+    .badge-l1 {
+      background: #ffffff; border: 2px solid #0284c7;
+      border-radius: 10px 10px 10px 2px; color: #0369a1;
+      font-family: 'Inter', sans-serif; font-weight: 800;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
+    }
+    .scrolling-marquee-box {
+      overflow: hidden;
+      white-space: nowrap;
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      border-radius: 8px;
+      padding: 3px 8px;
+      min-width: 180px;
+      flex: 1 1 220px;
+    }
+    .scrolling-marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 16s linear infinite;
+      font-size: 12px;
+      font-weight: 800;
+      color: #854d0e;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .ribbon-bar {
+      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
+      border: 2px solid #156b54; border-radius: 6px;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.14);
+      transition: min-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      position: relative; overflow: visible; width: fit-content; max-width: 100%;
+    }
+    .ribbon-bar::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 35%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 100%);
+      pointer-events: none; border-radius: 4px 4px 0 0;
+    }
+    .ribbon-label {
+      color: #ffffff; font-weight: 800;
+      text-shadow: -1.5px -1.5px 0 #114b3c, 1.5px -1.5px 0 #114b3c, -1.5px 1.5px 0 #114b3c, 1.5px 1.5px 0 #114b3c, 0px 2px 3px rgba(0,0,0,0.45);
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .answer-slot {
+      background-color: #ffffff; border: 2.5px solid #f472b6; border-radius: 10px;
+      box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.12); transition: all 0.2s ease;
+    }
+    .answer-slot.drag-over, .answer-slot.ready-target {
+      border-color: #ec4899; background-color: #fdf2f8; transform: scale(1.04);
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+    }
+    .answer-slot.locked-filled { border-color: #db2777; background-color: #fffafd; }
+    .answer-slot.correct {
+      border-color: #16a34a; background-color: #f0fdf4;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+    .answer-slot.incorrect {
+      border-color: #dc2626; background-color: #fef2f2;
+      animation: shake 0.38s ease-in-out;
+    }
+    .dropped-card-chip {
+      background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 7px;
+      padding: 2px 7px; cursor: grab; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.15);
+    }
+    .unit-select {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 800;
+      text-align: center; border: 2px solid #cbd5e1; border-radius: 7px;
+      background-color: #fff1f2; color: #db2777; outline: none; cursor: pointer;
+    }
+    .option-bank {
+      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+      border: 2px solid #fb923c; border-radius: 14px;
+      box-shadow: inset 0 2px 8px rgba(251, 146, 60, 0.18);
+    }
+    .fraction-tile {
+      background: #ffffff; border: 2px solid #60a5fa; border-radius: 10px;
+      box-shadow: 0 3px 6px rgba(37, 99, 235, 0.12); cursor: grab;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+    }
+    .fraction-tile:hover:not(.used) {
+      transform: translateY(-2px); border-color: #2563eb;
+      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+    }
+    .fraction-tile.selected {
+      border-color: #2563eb; background-color: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3); transform: scale(1.05);
+    }
+    .fraction-tile.used {
+      opacity: 0.32; cursor: default; pointer-events: none; border-style: dashed;
+    }
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center;
+      justify-content: center; line-height: 1.05; font-family: 'Inter', sans-serif; font-weight: 700;
+    }
+    .frac-num { padding: 0 4px 2px 4px; border-bottom: 2px solid #1e293b; }
+    .frac-den { padding: 2px 4px 0 4px; }
+    .tts-btn {
+      display: inline-flex; align-items: center; gap: 3px; background: #ffffff;
+      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 7px;
+      padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
+    }
+    .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+    .mini-ctrl-btn {
+      display: inline-flex; align-items: center; gap: 2px; border-radius: 7px;
+      padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
+    }
+    .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .unified-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: middle; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center p-1.5 sm:p-3 md:p-4">
+  <div id="captureRoot" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
+    <!-- Row 1: Combined Top Bar (without Home or Recall) -->
+    <div class="bg-slate-800 text-white px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span class="font-extrabold text-sky-200 truncate" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+        <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
+          <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
+          <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
+        </div>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold text-xs" id="timerDisplay">00:00:00</span>
+        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/4</span>
+        <button id="checkBtn" onclick="checkAnswers()" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
+        <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2.5 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
+        <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
+        <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
+        <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
+      </div>
+    </div>
+
+    <!-- Row 2: Home Button on Left + Zoom Out (-), Full Screen ([]), Zoom In (+) -->
+    <div id="secondRowBar" class="bg-sky-100/90 border-b border-sky-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <a href="index.html" aria-label="Home" title="Home" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-600 transition inline-flex items-center justify-center">🏠</a>
+        <div class="inline-flex items-center gap-1 bg-white border border-sky-300 rounded-md px-1.5 py-0.5">
+          <button type="button" onclick="adjustZoom(-0.1)" title="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">-</button>
+          <button type="button" onclick="toggleFullScreenMode()" title="Full Screen" aria-label="Full Screen" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">[]</button>
+          <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">+</button>
+          <span id="zoomLabel" class="font-mono font-bold text-sky-900 px-1">100%</span>
+        </div>
+      </div>
+      <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/90 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
+    </div>
+
+    <!-- Row 3: 4.1 Badge & Instructions on Left + Title on Right as Scrolling Text -->
+    <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-base tracking-tight" id="badgeActivityCode">4.1</div>
+        <h1 id="mainQuestionTitle" class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
+      </div>
+      <div class="scrolling-marquee-box" title="Title">
+        <div class="scrolling-marquee-track" id="scrollingTitleTrack">AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</div>
+      </div>
+    </header>
+
+    <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
+      <div id="virtualRulerContainer" class="mb-3"></div>
+
+      <!-- Single Table Above Questions: All Instruction, Question, and Answer TTS/STT/Record/Save/Recall -->
+      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-3 bg-slate-50/40 shadow-inner overflow-x-auto">
+        <table class="unified-table">
+          <tbody>
+            <tr>
+              <td colspan="2" class="bg-amber-50/80">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="qTtsBtn" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question TTS</button>
+                    <button type="button" id="iTtsBtn" onclick="speakInstruction()" class="tts-btn">🔊 Instruction TTS</button>
+                    <button type="button" id="sttBtn" onclick="toggleSpeechToText('instruction')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤 STT</button>
+                    <span id="sttOutput" class="text-xs font-semibold text-slate-700">Instruction STT ready</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="recStartBtn" onclick="startQaRecording('instruction')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">● Record</button>
+                    <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="mini-ctrl-btn bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white">■ Stop</button>
+                    <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
+                    <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁ Save</button>
+                    <button type="button" id="tableRecallBtn" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺ Recall</button>
+                    <audio id="qaAudioPreview" controls class="h-6 max-w-[125px] hidden"></audio>
+                    <span id="qaUploadStatus" class="text-[11px] font-semibold text-slate-600">Drive Ready</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+          <tbody id="questionsAnswersTableBody"></tbody>
+        </table>
+
+        <div class="option-bank p-2.5 mt-3">
+          <div class="text-center text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2">Answer Cards (Tap or Drag into Answer Boxes Above)</div>
+          <div id="optionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 place-items-center"></div>
+        </div>
+      </div>
+
+      <div id="feedbackBanner" class="mt-2.5 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
+    </main>
+  </div>
+
+  <div id="completionModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
+      <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
+      <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
+      <p class="text-sm text-slate-600 font-medium">Submission recorded for Day <span id="sumDayNum">1</span>/3.</p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">26-27_T2_S5_M514_L1:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button onclick="playAgainFullGame()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
+        <a href="26-27_T2_S5_M514_L2.html" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MAX_Q = 4;
+    const LEVEL_TAG = "26-27_T2_S5_M514_L1";
+    const SKIP_PASSWORD = "DURAI";
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7T7bX5DWDRxYPFvJEjNCDSrGRhwzvdJEMhG_We4NX6EGUDpY-yLsbo2NsFLCKIndP/exec";
+    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
+    let currentMedium = "EN";
+    let currentZoom = 1;
+    const MEDIUM_TEXT = {
+      EN: {
+        qBtn: "🔊 Question TTS",
+        iBtn: "🔊 Instruction TTS",
+        title: "Write the length of the ribbon in metres.",
+        hint: "100 c.m. = 1 m.",
+        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.).`
+      },
+      TA: {
+        qBtn: "🔊 கேள்வி TTS",
+        iBtn: "🔊 வழிமுறை TTS",
+        title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
+        hint: "100 செ.மீ. = 1 மீ.",
+        inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
+      }
+    };
+    const urlParams = new URLSearchParams(window.location.search);
+    const lmsContext = {
+      gameCode: (urlParams.get("gameCode") || "T2_NovW3_M514a").trim(),
+      studentId: (urlParams.get("studentId") || "GUEST").trim().toUpperCase(),
+      name: (urlParams.get("name") || "Student").trim(),
+      school: (urlParams.get("school") || "PUPS Anjalam Melur").trim(),
+      whatsapp: (urlParams.get("whatsapp") || "").trim()
+    };
+    const LEVEL1_POOL = [
+      { id: "c25", cm: 25, whole: "", num: "1", den: "4" }, { id: "c50", cm: 50, whole: "", num: "1", den: "2" },
+      { id: "c75", cm: 75, whole: "", num: "3", den: "4" }, { id: "c100", cm: 100, whole: "1", num: "", den: "" },
+      { id: "c125", cm: 125, whole: "1", num: "1", den: "4" }, { id: "c150", cm: 150, whole: "1", num: "1", den: "2" },
+      { id: "c175", cm: 175, whole: "1", num: "3", den: "4" }, { id: "c200", cm: 200, whole: "2", num: "", den: "" },
+      { id: "c225", cm: 225, whole: "2", num: "1", den: "4" }, { id: "c250", cm: 250, whole: "2", num: "1", den: "2" },
+      { id: "c275", cm: 275, whole: "2", num: "3", den: "4" }, { id: "c300", cm: 300, whole: "3", num: "", den: "" }
+    ];
+    const ENGLISH_UNIT_OPTIONS = [
+      { value: "mm", label: "m.m." }, { value: "cm", label: "c.m." },
+      { value: "m", label: "m." }, { value: "km", label: "k.m." }
+    ];
+    let currentDay = 1, currentRows = [], optionTiles = [], placedAnswers = [null, null, null, null],
+      l1UnitAnswers = ["", "", "", ""], selectedOptionId = null, draggedOptionId = null,
+      draggedFromSlotIndex = null, levelCompleted = false, levelStartTime = Date.now(),
+      timerInterval = null, autoAdvanceTimeout = null, synth = null, recognition = null;
+    let days = {
+      1: { correct: 0, seconds: 0, done: false },
+      2: { correct: 0, seconds: 0, done: false },
+      3: { correct: 0, seconds: 0, done: false }
+    };
+    let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecSeconds = 0,
+      qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "instruction";
+    let activeRulerMode = "cm_m", rulerPointerSteps = 0;
+    const RULER_MODES = {
+      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 1, pxPerStep: 4, minorEvery: 1, midEvery: 5, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
+      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const cm = s * 5, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
+      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 10, stepSize: 50, pxPerStep: 8.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const m = s * 50, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
+    };
+
+    function adjustZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.7, Number((currentZoom + delta).toFixed(2))));
+      const root = document.getElementById("captureRoot");
+      if (root) root.style.transform = `scale(${currentZoom})`;
+      const lbl = document.getElementById("zoomLabel");
+      if (lbl) lbl.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function toggleFullScreenMode() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function getDateKey(ts = Date.now()) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getSubmissionStorageKey() {
+      return `sub_${LEVEL_TAG}_${lmsContext.gameCode}_${lmsContext.studentId}`;
+    }
+
+    function loadSubmissionLog() {
+      try {
+        const raw = localStorage.getItem(getSubmissionStorageKey());
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          byDate: parsed.byDate && typeof parsed.byDate === "object" ? parsed.byDate : {},
+          byDay: parsed.byDay && typeof parsed.byDay === "object" ? parsed.byDay : {},
+          lastSubmissionTs: typeof parsed.lastSubmissionTs === "number" ? parsed.lastSubmissionTs : 0
+        };
+      } catch (e) {
+        return { byDate: {}, byDay: {}, lastSubmissionTs: 0 };
+      }
+    }
+
+    function saveSubmissionRecord(dayNum) {
+      const nowTs = Date.now();
+      const dateKey = getDateKey(nowTs);
+      const log = loadSubmissionLog();
+      log.byDate[dateKey] = { day: dayNum, ts: nowTs };
+      log.byDay[String(dayNum)] = { dateKey, ts: nowTs };
+      log.lastSubmissionTs = nowTs;
+      try {
+        localStorage.setItem(getSubmissionStorageKey(), JSON.stringify(log));
+      } catch (e) {}
+    }
+
+    function checkDayEligibility(targetDay, nowTs = Date.now()) {
+      const log = loadSubmissionLog();
+      const todayKey = getDateKey(nowTs);
+
+      if (log.byDate[todayKey]) {
+        return {
+          allowed: false,
+          reason: `1 submission/day/level limit reached today (${todayKey}) for ${LEVEL_TAG}. Try tomorrow.`
+        };
+      }
+
+      if (targetDay > 1) {
+        const prevEntry = log.byDay[String(targetDay - 1)];
+        const referenceTs = prevEntry?.ts || log.lastSubmissionTs || 0;
+        if (!referenceTs) {
+          return {
+            allowed: false,
+            reason: `Complete and submit Day ${targetDay - 1} first, then wait 1 day (24 hours) before Day ${targetDay}.`
+          };
+        }
+        const elapsedMs = nowTs - referenceTs;
+        const prevDateKey = prevEntry?.dateKey || getDateKey(referenceTs);
+        if (elapsedMs < ONE_DAY_MS || prevDateKey === todayKey) {
+          const remainingHours = Math.max(1, Math.ceil((ONE_DAY_MS - elapsedMs) / (60 * 60 * 1000)));
+          return {
+            allowed: false,
+            reason: `Day ${targetDay} unlocks after a 1-day gap from previous submission (~${remainingHours} hr remaining).`
+          };
+        }
+      }
+
+      return { allowed: true, reason: "" };
+    }
+
+    function refreshDayButtonsUI() {
+      [2, 3].forEach((d) => {
+        const btn = document.getElementById(`day${d}Btn`);
+        if (!btn) return;
+        const status = checkDayEligibility(d);
+        btn.classList.toggle("opacity-75", !status.allowed);
+        btn.title = status.allowed ? `Start Day ${d}` : status.reason;
+      });
+    }
+
+    function promptSkipLevel() {
+      const entered = prompt("Enter password to skip to Level 2:");
+      if (entered === null) return;
+      if (String(entered).trim() === SKIP_PASSWORD) {
+        window.location.href = "26-27_T2_S5_M514_L2.html";
+      } else {
+        showBanner("Incorrect password.", "error");
+      }
+    }
+
+    function saveLocalRecallState() {
+      try {
+        const key = `recall_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
+        localStorage.setItem(key, JSON.stringify({
+          rowIds: currentRows.map(r => r.id),
+          placedAnswers,
+          l1UnitAnswers,
+          days,
+          currentDay
+        }));
+      } catch (e) {}
+    }
+
+    function recallSavedState() {
+      try {
+        const key = `recall_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
+        const raw = localStorage.getItem(key);
+        if (!raw) { showBanner("No saved recall snapshot found for this Day yet.", "warning"); return; }
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.rowIds) && data.rowIds.length === MAX_Q) {
+          const restoredRows = data.rowIds.map(id => LEVEL1_POOL.find(x => x.id === id)).filter(Boolean);
+          if (restoredRows.length === MAX_Q) currentRows = restoredRows;
+        }
+        if (Array.isArray(data.placedAnswers) && data.placedAnswers.length === MAX_Q) placedAnswers = [...data.placedAnswers];
+        if (Array.isArray(data.l1UnitAnswers) && data.l1UnitAnswers.length === MAX_Q) l1UnitAnswers = [...data.l1UnitAnswers];
+        levelCompleted = false;
+        selectedOptionId = null;
+        document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = false);
+        document.getElementById("checkBtn").classList.remove("hidden");
+        document.getElementById("clearBtn").classList.remove("hidden");
+        renderBoard();
+        updateHeader();
+        showBanner(`Recalled saved state for Day ${currentDay}/3.`, "success");
+      } catch (e) {
+        showBanner("Could not recall saved state.", "error");
+      }
+    }
+
+    function toggleSpeechToText(contextTag = "instruction") {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const out = document.getElementById("sttOutput");
+      if (!SR) { out.textContent = "STT not supported"; return; }
+      try {
+        recognition = new SR();
+        recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
+        recognition.interimResults = false;
+        out.textContent = `Listening (${contextTag})...`;
+        recognition.onresult = (ev) => {
+          const transcript = ev.results?.[0]?.[0]?.transcript || "";
+          out.textContent = transcript ? `[${contextTag}] "${transcript}"` : "No speech heard";
+        };
+        recognition.onerror = () => { out.textContent = "STT error"; };
+        recognition.start();
+      } catch (e) {
+        out.textContent = "STT unavailable";
+      }
+    }
+
+    async function captureFullScreenToDrive() {
+      try {
+        let dataUrl = "";
+        if (navigator.mediaDevices?.getDisplayMedia) {
+          try {
+            const stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: "monitor" }, audio: false });
+            const track = stream.getVideoTracks()[0];
+            const video = document.createElement("video");
+            video.srcObject = stream;
+            await video.play();
+            const canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth || window.innerWidth;
+            canvas.height = video.videoHeight || window.innerHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+            dataUrl = canvas.toDataURL("image/png", 0.85);
+            track.stop();
+            stream.getTracks().forEach(t => t.stop());
+          } catch (e) {}
+        }
+        if (!dataUrl) {
+          const w = window.innerWidth, h = window.innerHeight;
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#f0f9ff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 20px Inter, sans-serif";
+          ctx.fillText(`${LEVEL_TAG} • Day ${currentDay}/3 • ${lmsContext.studentId} (${lmsContext.name})`, 24, 44);
+          ctx.font = "15px Inter, sans-serif";
+          ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)} • ${new Date().toISOString()}`, 24, 74);
+          dataUrl = canvas.toDataURL("image/png", 0.85);
+        }
+        const base64Png = dataUrl.split(",")[1] || "";
+        if (base64Png) {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: new URLSearchParams({
+              action: "saveScreenshot",
+              gameCode: lmsContext.gameCode,
+              studentId: lmsContext.studentId,
+              name: lmsContext.name,
+              level: LEVEL_TAG,
+              dayId: `L1-D${currentDay}`,
+              imageMime: "image/png",
+              imageBase64: base64Png
+            }).toString()
+          });
+        }
+      } catch (e) {}
+    }
+
+    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
+    function updateRulerPointer(stepVal, shouldAutoScroll = true) {
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
+      rulerPointerSteps = Math.max(0, Math.min(maxSteps, parseInt(stepVal, 10) || 0));
+      const leftPx = 24 + rulerPointerSteps * cfg.pxPerStep;
+      const pEl = document.getElementById("rulerPointerLine"), rEl = document.getElementById("rulerPointerReadout"),
+        sEl = document.getElementById("rulerRangeSlider"), vEl = document.getElementById("rulerScrollViewport");
+      if (pEl) pEl.style.left = `${leftPx}px`;
+      if (rEl) rEl.textContent = cfg.formatReadout(rulerPointerSteps);
+      if (sEl && parseInt(sEl.value, 10) !== rulerPointerSteps) sEl.value = String(rulerPointerSteps);
+      if (shouldAutoScroll && vEl) vEl.scrollTo({ left: Math.max(0, leftPx - vEl.clientWidth * 0.5), behavior: "smooth" });
+    }
+    function handleRulerStripClick(ev) {
+      const el = document.getElementById("rulerStripCanvas"); if (!el) return;
+      const cfg = RULER_MODES[activeRulerMode];
+      updateRulerPointer(Math.round((ev.clientX - el.getBoundingClientRect().left - 24) / cfg.pxPerStep), false);
+    }
+    function renderLengthScales() {
+      const container = document.getElementById("virtualRulerContainer"); if (!container) return;
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
+      const totalWidthPx = 48 + maxSteps * cfg.pxPerStep;
+      let ticksHTML = "";
+      for (let s = 0; s <= maxSteps; s++) {
+        const x = 24 + s * cfg.pxPerStep;
+        if (s % cfg.majorEvery === 0) ticksHTML += `<div class="ruler-major-tick" style="left:${x}px;"></div><div class="ruler-major-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.mainUnit})` : (s * cfg.stepSize) / cfg.subPerMain}</div><div class="ruler-frac-label" style="left:${x}px;">${s === 0 ? `0 (${cfg.subUnit})` : s * cfg.stepSize}</div>`;
+        else if (s % cfg.midEvery === 0) ticksHTML += `<div class="ruler-mid-tick" style="left:${x}px;"></div><div class="ruler-frac-label" style="left:${x}px;">${activeRulerMode === "mm_cm" ? (s * cfg.stepSize) / 10 : s * cfg.stepSize}</div>`;
+        else ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
+      }
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-2 py-0.5 rounded-lg border text-xs font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px;min-width:${totalWidthPx}px;">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div></div></div><div class="ruler-slider-row"><span class="text-[11px] font-extrabold text-slate-600">0</span><input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value,true)" class="ruler-slider" /><span class="text-[11px] font-extrabold text-slate-600">${cfg.maxMain} ${cfg.mainUnit}</span></div></div>`;
+    }
+
+    function setMedium(m) {
+      currentMedium = m === "TA" ? "TA" : "EN";
+      document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+      document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer";
+      applyMediumHeaders(); renderBoard();
+    }
+    function applyMediumHeaders() {
+      const p = MEDIUM_TEXT[currentMedium];
+      document.getElementById("mainQuestionTitle").textContent = p.title;
+      document.getElementById("conversionHintBadge").textContent = p.hint;
+      document.getElementById("qTtsBtn").textContent = p.qBtn;
+      document.getElementById("iTtsBtn").textContent = p.iBtn;
+    }
+    function speakText(txt) {
+      if (!("speechSynthesis" in window)) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+    function speakQuestionTitle() { speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].hint}`); }
+    function speakInstruction() { speakText(MEDIUM_TEXT[currentMedium].inst(currentDay)); }
+    function speakPlacedAnswer(idx) {
+      const id = placedAnswers[idx];
+      const unit = l1UnitAnswers[idx] || "";
+      const item = id ? LEVEL1_POOL.find(x => x.id === id) : null;
+      if (!item) { speakText("No answer card placed yet"); return; }
+      const wholeTxt = item.whole ? `${item.whole} ` : "";
+      const fracTxt = item.num && item.den ? `${item.num} by ${item.den} ` : "";
+      speakText(`${wholeTxt}${fracTxt}${unit}`.trim());
+    }
+
+    function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function renderFractionHTML(item, unitLabel = "", compact = false) {
+      const sz = compact ? "text-sm sm:text-base" : "text-lg sm:text-xl", fz = compact ? "text-xs" : "text-sm sm:text-base";
+      let h = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sz}">`;
+      if (item.whole !== "" && item.whole !== 0 && item.whole !== "0") h += `<span>${item.whole}</span>`;
+      if (item.num && item.den) h += `<span class="frac ${fz}"><span class="frac-num">${item.num}</span><span class="frac-den">${item.den}</span></span>`;
+      if (unitLabel) h += `<span class="text-slate-800 font-bold ml-0.5">${unitLabel}</span>`;
+      return h + `</div>`;
+    }
+    function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
+      const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
+      return `<select ${disabledAttr} onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs sm:text-sm"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+    }
+    function playSound(t) {
+      try {
+        if (typeof Tone === "undefined") return;
+        if (!synth) { synth = new Tone.PolySynth(Tone.Synth).toDestination(); synth.volume.value = -10; }
+        const ctx = typeof Tone.getContext === "function" ? Tone.getContext() : Tone.context;
+        if (ctx && ctx.state !== "running") Tone.start();
+        if (t === "place") synth.triggerAttackRelease("C5", "16n");
+        else if (t === "remove") synth.triggerAttackRelease("A4", "16n");
+        else if (t === "success") synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n");
+        else if (t === "error") synth.triggerAttackRelease(["E4", "Eb4"], "8n");
+        else synth.triggerAttackRelease(["G4", "C5"], "16n");
+      } catch (e) {}
+    }
+    function formatSec(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+    function totalElapsed() { return days[1].seconds + days[2].seconds + days[3].seconds; }
+    function bestCorrect() { return Math.max(days[1].correct, days[2].correct, days[3].correct); }
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      levelStartTime = Date.now();
+      timerInterval = setInterval(() => { if (!levelCompleted) { days[currentDay].seconds = Math.floor((Date.now() - levelStartTime) / 1000); document.getElementById("timerDisplay").textContent = formatSec(totalElapsed()); } }, 1000);
+    }
+    function updateHeader() {
+      document.getElementById("dayBadge").textContent = `Day ${currentDay}/3`;
+      document.getElementById("scoreCounter").textContent = `Score: ${bestCorrect()}/${MAX_Q}`;
+      refreshDayButtonsUI();
+    }
+
+    function setupDay(dNum) {
+      if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+      currentDay = dNum; levelCompleted = false; placedAnswers = [null, null, null, null];
+      l1UnitAnswers = ["", "", "", ""]; selectedOptionId = null;
+      currentRows = shuffleArray(LEVEL1_POOL).slice(0, MAX_Q);
+      optionTiles = shuffleArray(currentRows);
+      if (optionTiles.every((o, i) => o.id === currentRows[i].id)) optionTiles.reverse();
+      document.getElementById("checkBtn").classList.remove("hidden");
+      document.getElementById("clearBtn").classList.remove("hidden");
+      document.getElementById("feedbackBanner").classList.add("hidden");
+      renderLengthScales(); applyMediumHeaders(); updateHeader(); startTimer(); renderBoard();
+    }
+    function startDay(dNum, savePrev) {
+      if (dNum > 1) {
+        const check = checkDayEligibility(dNum);
+        if (!check.allowed) {
+          playSound("error");
+          showBanner(check.reason, "warning");
+          return;
+        }
+      }
+      if (savePrev && currentDay !== dNum && !levelCompleted) { recordSnapshot(0, false); syncSheet(false); }
+      playSound("reset"); setupDay(dNum);
+    }
+    function clearCurrentSlots() {
+      if (levelCompleted) return;
+      playSound("remove"); placedAnswers = [null, null, null, null]; l1UnitAnswers = ["", "", "", ""];
+      selectedOptionId = null; document.getElementById("feedbackBanner").classList.add("hidden"); renderBoard();
+    }
+    function updateL1Unit(i, v) {
+      if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); saveLocalRecallState(); }
+    }
+
+    function renderBoard() {
+      const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
+      tbody.innerHTML = ""; optsC.innerHTML = "";
+      const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
+      currentRows.forEach((row, idx) => {
+        const minW = Math.max(25, Math.round((row.cm / maxCm) * 100));
+        const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
+              <div class="ribbon-bar h-10 sm:h-11 flex items-center px-3" style="min-width:${minW}%;">
+                <span class="ribbon-label text-sm sm:text-base">${row.cm} c.m.</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('Q${idx + 1}')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="startQaRecording('Q${idx + 1}')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
+                <button type="button" onclick="uploadQaRecordingNow()" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
+                <button type="button" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+              </div>
+            </div>
+          </td>
+          <td class="w-56 sm:w-64">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 min-w-[120px] h-11 flex items-center justify-center gap-1.5 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs sm:text-sm font-bold pointer-events-none">?</span>`}
+                ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="speakPlacedAnswer(${idx})" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('A${idx + 1}')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="startQaRecording('A${idx + 1}')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
+                <button type="button" onclick="uploadQaRecordingNow()" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
+                <button type="button" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+              </div>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      optionTiles.forEach((opt) => {
+        const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
+        const tile = document.createElement("div");
+        tile.draggable = !used && !levelCompleted;
+        tile.className = `fraction-tile w-24 sm:w-28 h-14 sm:h-16 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
+        tile.innerHTML = renderFractionHTML(opt, "", false);
+        if (!used && !levelCompleted) {
+          tile.onclick = () => { selectedOptionId = selectedOptionId === opt.id ? null : opt.id; playSound("place"); renderBoard(); };
+          tile.ondragstart = (e) => { draggedOptionId = opt.id; draggedFromSlotIndex = null; selectedOptionId = opt.id; e.dataTransfer?.setData("text/plain", opt.id); };
+          tile.ondragend = handleDragEnd;
+        }
+        optsC.appendChild(tile);
+      });
+    }
+    function handleSlotClick(idx) {
+      if (levelCompleted) return;
+      if (placedAnswers[idx] !== null) { placedAnswers[idx] = null; selectedOptionId = null; playSound("remove"); renderBoard(); saveLocalRecallState(); return; }
+      if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound("place"); renderBoard(); saveLocalRecallState(); }
+    }
+    function handlePlacedDragStart(e, id, fromIdx) { e.stopPropagation(); draggedOptionId = id; draggedFromSlotIndex = fromIdx; selectedOptionId = null; e.dataTransfer?.setData("text/plain", id); }
+    function handleDragEnd() { draggedOptionId = null; draggedFromSlotIndex = null; document.querySelectorAll(".answer-slot").forEach(el => el.classList.remove("drag-over")); }
+    function handleDragOver(e, idx) { e.preventDefault(); if (placedAnswers[idx] === null || draggedFromSlotIndex === idx) document.getElementById(`slot-${idx}`)?.classList.add("drag-over"); }
+    function handleDragLeave(idx) { document.getElementById(`slot-${idx}`)?.classList.remove("drag-over"); }
+    function handleDrop(e, idx) {
+      e.preventDefault(); document.getElementById(`slot-${idx}`)?.classList.remove("drag-over");
+      const id = draggedOptionId || e.dataTransfer?.getData("text/plain");
+      if (!id || draggedFromSlotIndex === idx || placedAnswers[idx] !== null) { handleDragEnd(); return; }
+      if (draggedFromSlotIndex !== null && placedAnswers[draggedFromSlotIndex] === id) placedAnswers[draggedFromSlotIndex] = null;
+      placedAnswers[idx] = id; selectedOptionId = null; handleDragEnd(); playSound("place"); renderBoard(); saveLocalRecallState();
+    }
+
+    function showBanner(msg, type) {
+      const b = document.getElementById("feedbackBanner");
+      const cls = { success: "bg-emerald-100 text-emerald-900 border-emerald-300", error: "bg-rose-100 text-rose-900 border-rose-300", warning: "bg-amber-100 text-amber-900 border-amber-300" };
+      b.className = `mt-2.5 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border ${cls[type] || cls.warning}`;
+      b.textContent = msg; b.classList.remove("hidden");
+    }
+    function checkAnswers() {
+      if (levelCompleted) return;
+      const dayCheck = checkDayEligibility(currentDay);
+      if (!dayCheck.allowed) {
+        playSound("error");
+        showBanner(dayCheck.reason, "warning");
+        return;
+      }
+      if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) { playSound("error"); showBanner("Please place an answer card and select a unit (m.) in all 4 rows!", "warning"); return; }
+      let c = 0;
+      currentRows.forEach((r, idx) => { const el = document.getElementById(`slot-${idx}`); el.classList.remove("correct", "incorrect"); if (placedAnswers[idx] === r.id && l1UnitAnswers[idx] === "m") { c++; el.classList.add("correct"); } else el.classList.add("incorrect"); });
+      levelCompleted = true;
+      document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = true);
+      document.getElementById("checkBtn").classList.add("hidden"); document.getElementById("clearBtn").classList.add("hidden");
+      recordSnapshot(c, true);
+      saveSubmissionRecord(currentDay);
+      saveLocalRecallState();
+      syncSheet(true);
+      playSound(c === MAX_Q ? "success" : "error");
+      if (currentDay < 3) {
+        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted (${c}/${MAX_Q}). Next day unlocks after a 1-day gap.`, c === MAX_Q ? "success" : "error");
+        autoAdvanceTimeout = setTimeout(openSummary, 1400);
+      } else {
+        showBanner(`${LEVEL_TAG} Day 3/3 submitted (${c}/${MAX_Q}). Complete!`, c === MAX_Q ? "success" : "error");
+        autoAdvanceTimeout = setTimeout(openSummary, 1300);
+      }
+    }
+    function recordSnapshot(c, done) { days[currentDay].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); days[currentDay].correct = c; if (done) days[currentDay].done = true; updateHeader(); }
+    async function syncSheet(captureScreen = false) {
+      if (captureScreen) await captureFullScreenToDrive();
+      if (lmsContext.studentId === "GUEST") {
+        const el = document.getElementById("sumSyncStatus");
+        if (el) el.textContent = "Saved Locally (Guest)";
+        return;
+      }
+      const d = days[currentDay], pct = Math.round((d.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
+      let audioB64 = "", audioMime = "";
+      if (qaRecordedBlob && !lastUploadedAudioUrl) { try { audioB64 = await blobToBase64(qaRecordedBlob); audioMime = qaRecordedBlob.type || "audio/webm;codecs=opus"; lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; } catch (e) {} }
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
+    }
+    function openSummary() {
+      document.getElementById("sumDayNum").textContent = String(currentDay);
+      document.getElementById("sumStudentId").textContent = lmsContext.studentId;
+      document.getElementById("sumStudentName").textContent = lmsContext.name;
+      document.getElementById("sumL1").textContent = `${bestCorrect()}/${MAX_Q} (${formatSec(totalElapsed())}) [D1:${days[1].correct}/${MAX_Q}, D2:${days[2].correct}/${MAX_Q}, D3:${days[3].correct}/${MAX_Q}]`;
+      document.getElementById("completionModal").classList.remove("hidden");
+    }
+    function playAgainFullGame() {
+      const check = checkDayEligibility(currentDay);
+      if (!check.allowed) {
+        document.getElementById("completionModal").classList.add("hidden");
+        showBanner(check.reason, "warning");
+        return;
+      }
+      days = { 1: { correct: 0, seconds: 0, done: false }, 2: { correct: 0, seconds: 0, done: false }, 3: { correct: 0, seconds: 0, done: false } };
+      document.getElementById("completionModal").classList.add("hidden");
+      setupDay(currentDay);
+    }
+    function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
+    async function startQaRecording(contextTag = "instruction") {
+      if (!navigator.mediaDevices?.getUserMedia) return;
+      activeRecordingContext = contextTag;
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      qaChunks = []; qaRecordedBlob = null;
+      qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
+      qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); };
+      qaMediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" });
+        const a = document.getElementById("qaAudioPreview");
+        a.src = URL.createObjectURL(qaRecordedBlob);
+        a.classList.remove("hidden");
+        document.getElementById("recUploadBtn").disabled = false;
+        document.getElementById("qaUploadStatus").textContent = `[${activeRecordingContext}] ${(qaRecordedBlob.size / 1024).toFixed(1)} KB`;
+        renderBoard();
+      };
+      qaMediaRecorder.start(); qaRecSeconds = 0;
+      document.getElementById("recStartBtn").disabled = true;
+      document.getElementById("recStopBtn").disabled = false;
+      qaRecInterval = setInterval(() => {
+        qaRecSeconds++;
+        document.getElementById("recTimerLabel").textContent = `${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`;
+      }, 1000);
+    }
+    function stopQaRecording() { if (qaRecInterval) clearInterval(qaRecInterval); if (qaMediaRecorder && qaMediaRecorder.state !== "inactive") qaMediaRecorder.stop(); document.getElementById("recStartBtn").disabled = false; document.getElementById("recStopBtn").disabled = true; }
+    async function uploadQaRecordingNow() { if (!qaRecordedBlob) return; document.getElementById("recUploadBtn").disabled = true; const b64 = await blobToBase64(qaRecordedBlob); await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, itemContext: activeRecordingContext, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() }); lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; document.getElementById("qaUploadStatus").innerHTML = `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`; }
+    window.addEventListener("DOMContentLoaded", () => setupDay(1));
+  </script>
+</body>
+</html>
