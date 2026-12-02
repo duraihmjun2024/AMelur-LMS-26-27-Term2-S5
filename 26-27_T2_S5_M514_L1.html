@@ -34,7 +34,7 @@
     }
     .ruler-strip {
       position: relative;
-      height: 66px;
+      height: 62px;
       min-width: 1260px;
       background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
       color: #0f172a;
@@ -42,13 +42,13 @@
     }
     .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 10px; background: #64748b; }
     .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 18px; background: #1e293b; }
-    .ruler-major-tick { position: absolute; top: 0; width: 2.5px; height: 27px; background: #0f172a; }
+    .ruler-major-tick { position: absolute; top: 0; width: 2.5px; height: 26px; background: #0f172a; }
     .ruler-major-label {
-      position: absolute; top: 29px; transform: translateX(-50%);
+      position: absolute; top: 28px; transform: translateX(-50%);
       font-size: 12px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
     }
     .ruler-frac-label {
-      position: absolute; top: 46px; transform: translateX(-50%);
+      position: absolute; top: 44px; transform: translateX(-50%);
       font-size: 10.5px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
     }
     .ruler-pointer-line {
@@ -61,7 +61,7 @@
       width: 0; height: 0; border-left: 7px solid transparent;
       border-right: 7px solid transparent; border-top: 10px solid #dc2626;
     }
-    .ruler-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 7px; }
+    .ruler-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
     .ruler-slider { flex: 1; accent-color: #dc2626; cursor: pointer; }
     .textbook-header-l1 {
       background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
@@ -150,9 +150,9 @@
       padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
-    .media-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .media-table th, .media-table td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; vertical-align: middle; }
-    .media-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
+    .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .unified-table th, .unified-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: middle; }
+    .unified-table th { background: #e0f2fe; color: #0f172a; font-weight: 800; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -168,20 +168,26 @@
 </head>
 <body class="flex flex-col items-center justify-center p-1.5 sm:p-3 md:p-4">
   <div id="captureRoot" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
-    <div class="bg-slate-800 text-white px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
+    <!-- Combined Top Bar (Home + Title + Status + Submission/Action Controls) -->
+    <div class="bg-slate-800 text-white px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex flex-wrap items-center gap-2 min-w-0">
         <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center">🏠</a>
+        <span class="font-extrabold text-sky-200 truncate" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</span>
       </div>
-      <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+      <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
         <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
           <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
           <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
         </div>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold" id="timerDisplay">00:00:00</span>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-amber-300 font-bold" id="levelDisplay">AMelur-LMS-26-27_T2_S5_M514_L1</span>
-        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500" id="dayBadge">Day 1/3</span>
-        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold" id="scoreCounter">Score: 0/4</span>
-        <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold text-xs" id="timerDisplay">00:00:00</span>
+        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
+        <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/4</span>
+        <button id="checkBtn" onclick="checkAnswers()" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
+        <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
+        <button id="actionRecallBtn" onclick="recallSavedState()" class="px-2.5 py-0.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs cursor-pointer">Recall</button>
+        <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
+        <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
+        <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
       </div>
     </div>
 
@@ -194,74 +200,51 @@
     </header>
 
     <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
-      <div class="mb-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/70 p-2">
-        <table class="media-table">
+      <div id="virtualRulerContainer" class="mb-3"></div>
+
+      <!-- Single Table Above Questions: Instruction TTS, STT, Record + All Questions + All Answers -->
+      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-3 bg-slate-50/40 shadow-inner overflow-x-auto">
+        <table class="unified-table">
           <thead>
             <tr>
-              <th>TTS (Listen)</th>
-              <th>STT (Speech-to-Text)</th>
-              <th>Record &amp; Save Voice</th>
-              <th>Recall</th>
+              <th>Instruction Controls (TTS • STT • Record)</th>
+              <th>Question (Ribbon Length)</th>
+              <th>Answer &amp; Unit</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="whitespace-nowrap">
-                <div class="flex flex-wrap gap-1.5">
-                  <button type="button" id="qTtsBtn" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question</button>
-                  <button type="button" id="iTtsBtn" onclick="speakInstruction()" class="tts-btn">🔊 Help</button>
+              <td colspan="3" class="bg-amber-50/80">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="qTtsBtn" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question</button>
+                    <button type="button" id="iTtsBtn" onclick="speakInstruction()" class="tts-btn">🔊 Instruction</button>
+                    <button type="button" id="sttBtn" onclick="toggleSpeechToText()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">🎤 STT</button>
+                    <span id="sttOutput" class="text-xs font-semibold text-slate-700">Tap STT to speak</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" id="recStartBtn" onclick="startQaRecording()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">● Record</button>
+                    <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">■ Stop</button>
+                    <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
+                    <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">☁ Save</button>
+                    <button type="button" id="tableRecallBtn" onclick="recallSavedState()" class="bg-cyan-700 hover:bg-cyan-800 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">↺ Recall</button>
+                    <audio id="qaAudioPreview" controls class="h-6 max-w-[130px] hidden"></audio>
+                    <span id="qaUploadStatus" class="text-[11px] font-semibold text-slate-600">Drive Ready</span>
+                  </div>
                 </div>
-              </td>
-              <td>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" id="sttBtn" onclick="toggleSpeechToText()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">🎤 STT</button>
-                  <span id="sttOutput" class="text-xs font-semibold text-slate-700">Tap STT to speak answer</span>
-                </div>
-              </td>
-              <td>
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" id="recStartBtn" onclick="startQaRecording()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">● Record</button>
-                  <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">■ Stop</button>
-                  <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
-                  <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">☁ Save</button>
-                  <audio id="qaAudioPreview" controls class="h-6 max-w-[140px] hidden"></audio>
-                  <span id="qaUploadStatus" class="text-[11px] font-semibold text-slate-600">Drive Folder Ready</span>
-                </div>
-              </td>
-              <td class="whitespace-nowrap">
-                <button type="button" id="tableRecallBtn" onclick="recallSavedState()" class="bg-cyan-700 hover:bg-cyan-800 text-white font-extrabold px-2.5 py-1 rounded-md text-xs cursor-pointer">↺ Recall</button>
               </td>
             </tr>
           </tbody>
+          <tbody id="questionsAnswersTableBody"></tbody>
         </table>
-      </div>
 
-      <div id="virtualRulerContainer" class="mb-3"></div>
-      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-4 bg-slate-50/40 shadow-inner">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <div id="rowsContainer" class="lg:col-span-8 flex flex-col justify-between gap-3 sm:gap-4"></div>
-          <div id="optionBankWrapper" class="lg:col-span-4 flex flex-col">
-            <div class="option-bank p-3 flex-1 flex flex-col justify-center">
-              <div class="text-center text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2">Answer Cards (Options)</div>
-              <div id="optionsContainer" class="grid grid-cols-2 gap-3 place-items-center"></div>
-            </div>
-          </div>
+        <div class="option-bank p-2.5 mt-3">
+          <div class="text-center text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2">Answer Cards (Tap or Drag into Answer Boxes Above)</div>
+          <div id="optionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 place-items-center"></div>
         </div>
       </div>
 
       <div id="feedbackBanner" class="mt-2.5 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
-
-      <div class="mt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-        <button id="checkBtn" onclick="checkAnswers()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
-          <span>Check Answers</span>
-        </button>
-        <button id="clearBtn" onclick="clearCurrentSlots()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
-          <span>Clear</span>
-        </button>
-        <button id="actionRecallBtn" onclick="recallSavedState()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer">Recall</button>
-        <button id="day2Btn" onclick="startDay(2, true)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-sky-300">Day 2</button>
-        <button id="day3Btn" onclick="startDay(3, true)" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-purple-300">Day 3</button>
-      </div>
     </main>
   </div>
 
@@ -269,7 +252,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
       <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
       <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
-      <p class="text-sm text-slate-600 font-medium">You completed all 3 days of Level 1 (4.1).</p>
+      <p class="text-sm text-slate-600 font-medium">Submission recorded for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
@@ -294,17 +277,17 @@
     const MEDIUM_TEXT = {
       EN: {
         qBtn: "🔊 Question",
-        iBtn: "🔊 Help",
+        iBtn: "🔊 Instruction",
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
-        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card on the right to place it in an empty box, then select the unit (m.).`
+        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.).`
       },
       TA: {
         qBtn: "🔊 கேள்வி",
-        iBtn: "🔊 உதவி",
+        iBtn: "🔊 வழிமுறை",
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
-        inst: (d) => `நிலை 1 (நாள் ${d}/3): வலப்புறம் உள்ள விடை அட்டையை இழுத்து அல்லது தொட்டு காலிப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
+        inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
@@ -419,15 +402,8 @@
         const btn = document.getElementById(`day${d}Btn`);
         if (!btn) return;
         const status = checkDayEligibility(d);
-        if (status.allowed) {
-          btn.disabled = false;
-          btn.classList.remove("opacity-45", "cursor-not-allowed");
-          btn.title = `Start Day ${d}`;
-        } else {
-          btn.disabled = false;
-          btn.classList.add("opacity-75");
-          btn.title = status.reason;
-        }
+        btn.classList.toggle("opacity-75", !status.allowed);
+        btn.title = status.allowed ? `Start Day ${d}` : status.reason;
       });
     }
 
@@ -468,7 +444,7 @@
         if (Array.isArray(data.l1UnitAnswers) && data.l1UnitAnswers.length === MAX_Q) l1UnitAnswers = [...data.l1UnitAnswers];
         levelCompleted = false;
         selectedOptionId = null;
-        document.querySelectorAll("#rowsContainer select").forEach(s => s.disabled = false);
+        document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = false);
         document.getElementById("checkBtn").classList.remove("hidden");
         document.getElementById("clearBtn").classList.remove("hidden");
         renderBoard();
@@ -482,7 +458,7 @@
     function toggleSpeechToText() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const out = document.getElementById("sttOutput");
-      if (!SR) { out.textContent = "STT not supported in this browser"; return; }
+      if (!SR) { out.textContent = "STT not supported"; return; }
       try {
         recognition = new SR();
         recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
@@ -492,10 +468,10 @@
           const transcript = ev.results?.[0]?.[0]?.transcript || "";
           out.textContent = transcript ? `"${transcript}"` : "No speech heard";
         };
-        recognition.onerror = () => { out.textContent = "STT error; try again"; };
+        recognition.onerror = () => { out.textContent = "STT error"; };
         recognition.start();
       } catch (e) {
-        out.textContent = "Unable to start STT";
+        out.textContent = "STT unavailable";
       }
     }
 
@@ -583,8 +559,8 @@
         else if (s % cfg.midEvery === 0) ticksHTML += `<div class="ruler-mid-tick" style="left:${x}px;"></div><div class="ruler-frac-label" style="left:${x}px;">${activeRulerMode === "mm_cm" ? (s * cfg.stepSize) / 10 : s * cfg.stepSize}</div>`;
         else ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
       }
-      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-2.5 py-1 rounded-lg border text-xs font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs sm:text-sm font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px;min-width:${totalWidthPx}px;">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div></div></div><div class="ruler-slider-row"><span class="text-[11px] font-extrabold text-slate-600">0</span><input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value,true)" class="ruler-slider" /><span class="text-[11px] font-extrabold text-slate-600">${cfg.maxMain} ${cfg.mainUnit}</span></div></div>`;
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-2 py-0.5 rounded-lg border text-xs font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px;min-width:${totalWidthPx}px;">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div></div></div><div class="ruler-slider-row"><span class="text-[11px] font-extrabold text-slate-600">0</span><input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value,true)" class="ruler-slider" /><span class="text-[11px] font-extrabold text-slate-600">${cfg.maxMain} ${cfg.mainUnit}</span></div></div>`;
     }
 
     function setMedium(m) {
@@ -681,22 +657,37 @@
     }
 
     function renderBoard() {
-      const rowsC = document.getElementById("rowsContainer"), optsC = document.getElementById("optionsContainer");
-      rowsC.innerHTML = ""; optsC.innerHTML = "";
+      const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
+      tbody.innerHTML = ""; optsC.innerHTML = "";
       const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
       currentRows.forEach((row, idx) => {
-        const minW = Math.max(20, Math.round((row.cm / maxCm) * 100));
+        const minW = Math.max(25, Math.round((row.cm / maxCm) * 100));
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
-        const div = document.createElement("div");
-        div.className = "flex items-center justify-between gap-2 sm:gap-4";
-        div.innerHTML = `<div class="flex-1 flex items-center min-w-0"><div class="ribbon-bar h-12 sm:h-14 flex items-center px-3 sm:px-4" style="min-width:${minW}%;"><span class="ribbon-label text-sm sm:text-lg md:text-xl">${row.cm} c.m.</span></div><button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn ml-2">🔊</button></div><div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 sm:px-2.5 min-w-[126px] sm:min-w-[144px] h-14 sm:h-16 flex items-center justify-center gap-1.5 cursor-pointer shrink-0 ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-300 text-xs sm:text-sm font-semibold pointer-events-none">?</span>`}${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}</div>`;
-        rowsC.appendChild(div);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="w-12 font-extrabold text-slate-700 text-center">Q${idx + 1}</td>
+          <td>
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="ribbon-bar h-10 sm:h-11 flex items-center px-3" style="min-width:${minW}%;">
+                <span class="ribbon-label text-sm sm:text-base">${row.cm} c.m.</span>
+              </div>
+              <button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn">🔊</button>
+            </div>
+          </td>
+          <td class="w-44 sm:w-52">
+            <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 min-w-[126px] h-12 flex items-center justify-center gap-1.5 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+              ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs sm:text-sm font-bold pointer-events-none">?</span>`}
+              ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
       });
-      optionTiles.forEach((opt, idx) => {
+      optionTiles.forEach((opt) => {
         const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
         const tile = document.createElement("div");
         tile.draggable = !used && !levelCompleted;
-        tile.className = `fraction-tile w-24 sm:w-28 h-16 sm:h-20 flex items-center justify-center ${idx % 2 === 1 ? "sm:mt-3" : ""} ${used ? "used" : ""} ${sel ? "selected" : ""}`;
+        tile.className = `fraction-tile w-24 sm:w-28 h-14 sm:h-16 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
         tile.innerHTML = renderFractionHTML(opt, "", false);
         if (!used && !levelCompleted) {
           tile.onclick = () => { selectedOptionId = selectedOptionId === opt.id ? null : opt.id; playSound("place"); renderBoard(); };
@@ -737,11 +728,11 @@
         showBanner(dayCheck.reason, "warning");
         return;
       }
-      if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) { playSound("error"); showBanner("Please place an answer card and select a unit (m.) in all 4 boxes!", "warning"); return; }
+      if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) { playSound("error"); showBanner("Please place an answer card and select a unit (m.) in all 4 rows!", "warning"); return; }
       let c = 0;
       currentRows.forEach((r, idx) => { const el = document.getElementById(`slot-${idx}`); el.classList.remove("correct", "incorrect"); if (placedAnswers[idx] === r.id && l1UnitAnswers[idx] === "m") { c++; el.classList.add("correct"); } else el.classList.add("incorrect"); });
       levelCompleted = true;
-      document.querySelectorAll("#rowsContainer select").forEach(s => s.disabled = true);
+      document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = true);
       document.getElementById("checkBtn").classList.add("hidden"); document.getElementById("clearBtn").classList.add("hidden");
       recordSnapshot(c, true);
       saveSubmissionRecord(currentDay);
@@ -770,7 +761,9 @@
       fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
     }
     function openSummary() {
-      document.getElementById("sumStudentId").textContent = lmsContext.studentId; document.getElementById("sumStudentName").textContent = lmsContext.name;
+      document.getElementById("sumDayNum").textContent = String(currentDay);
+      document.getElementById("sumStudentId").textContent = lmsContext.studentId;
+      document.getElementById("sumStudentName").textContent = lmsContext.name;
       document.getElementById("sumL1").textContent = `${bestCorrect()}/${MAX_Q} (${formatSec(totalElapsed())}) [D1:${days[1].correct}/${MAX_Q}, D2:${days[2].correct}/${MAX_Q}, D3:${days[3].correct}/${MAX_Q}]`;
       document.getElementById("completionModal").classList.remove("hidden");
     }
