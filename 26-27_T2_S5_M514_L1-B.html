@@ -24,9 +24,9 @@
     .virtual-ruler-panel {
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border: 2px solid #94a3b8;
-      border-radius: 12px;
-      padding: 8px 10px;
-      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+      border-radius: 10px;
+      padding: 6px 8px;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
     }
     .ruler-scroll-viewport {
       overflow-x: auto;
@@ -38,35 +38,34 @@
     }
     .ruler-strip {
       position: relative;
-      height: 62px;
-      min-width: 1260px;
+      height: 36px;
+      width: 100%;
+      min-width: 100%;
       background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
       color: #0f172a;
       font-family: 'Inter', sans-serif;
     }
-    .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 10px; background: #64748b; }
-    .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 18px; background: #1e293b; }
-    .ruler-major-tick { position: absolute; top: 0; width: 2.5px; height: 26px; background: #0f172a; }
+    .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 6px; background: #64748b; }
+    .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 10px; background: #1e293b; }
+    .ruler-major-tick { position: absolute; top: 0; width: 2px; height: 15px; background: #0f172a; }
     .ruler-major-label {
-      position: absolute; top: 28px; transform: translateX(-50%);
-      font-size: 11.5px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
+      position: absolute; top: 16px; transform: translateX(-50%);
+      font-size: 9.5px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
     }
     .ruler-frac-label {
-      position: absolute; top: 44px; transform: translateX(-50%);
-      font-size: 10px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
+      position: absolute; top: 26px; transform: translateX(-50%);
+      font-size: 8.5px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
     }
     .ruler-pointer-line {
-      position: absolute; top: 0; bottom: 0; width: 2.5px; background: #dc2626;
-      z-index: 15; pointer-events: none; box-shadow: 0 0 6px rgba(220, 38, 38, 0.55);
+      position: absolute; top: 0; bottom: 0; width: 2px; background: #dc2626;
+      z-index: 15; pointer-events: none; box-shadow: 0 0 5px rgba(220, 38, 38, 0.55);
       transition: left 0.05s linear;
     }
     .ruler-pointer-head {
       position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 0; height: 0; border-left: 7px solid transparent;
-      border-right: 7px solid transparent; border-top: 10px solid #dc2626;
+      width: 0; height: 0; border-left: 5px solid transparent;
+      border-right: 5px solid transparent; border-top: 7px solid #dc2626;
     }
-    .ruler-slider-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
-    .ruler-slider { flex: 1; accent-color: #dc2626; cursor: pointer; }
     .textbook-header-l1 {
       background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
       border-bottom: 3px dashed #ffffff;
@@ -78,36 +77,23 @@
       font-family: 'Inter', sans-serif; font-weight: 800;
       box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
     }
-    .scrolling-marquee-box {
-      overflow: hidden;
-      white-space: nowrap;
+    .how-to-play-box {
       background: #fef9c3;
       border: 1.5px solid #eab308;
       border-radius: 8px;
-      padding: 3px 8px;
-      min-width: 170px;
-      flex: 1 1 200px;
+      padding: 4px 8px;
+      color: #713f12;
+      font-size: 11.5px;
+      font-weight: 700;
+      max-width: 440px;
     }
-    .scrolling-marquee-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marqueeScroll 16s linear infinite;
-      font-size: 12px;
-      font-weight: 800;
-      color: #854d0e;
-    }
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-    /* 50% reduced ribbon height (20px on mobile, 22px on sm+) */
     .ribbon-bar {
       height: 20px;
       background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
       border: 1.5px solid #156b54; border-radius: 5px;
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0, 0, 0, 0.12);
-      transition: min-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
-      position: relative; overflow: visible; width: fit-content; max-width: 100%;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+      position: relative; overflow: visible; max-width: 100%;
     }
     @media (min-width: 640px) {
       .ribbon-bar { height: 22px; }
@@ -201,7 +187,7 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-3 md:p-4">
-  <!-- Single Merged Floating Top Bar (Home + Zoom + Status + Submit/Day/Skip) -->
+  <!-- Single Merged Floating Top Bar -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2.5 py-1.5 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-wrap items-center justify-between gap-1.5 text-xs sm:text-sm">
     <div class="flex flex-wrap items-center gap-1.5 min-w-0">
       <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center text-xs">🏠</a>
@@ -221,8 +207,9 @@
       <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold text-xs" id="timerDisplay">00:00:00</span>
       <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
       <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/8</span>
-      <button id="checkBtn" onclick="checkAnswers()" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
-      <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
+      <button id="checkBtn" onclick="checkAnswers()" title="Submit answers (100% required)" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
+      <button id="clearBtn" onclick="clearCurrentSlots()" title="Clear placed answers and units" class="px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
+      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotRecallModal()" title="Recall previous submission screenshots" class="px-2 py-0.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs cursor-pointer">🖼</button>
       <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
       <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
       <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
@@ -235,8 +222,12 @@
         <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-base tracking-tight" id="badgeActivityCode">4.1</div>
         <h1 id="mainQuestionTitle" class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
       </div>
-      <div class="scrolling-marquee-box" title="Title">
-        <div class="scrolling-marquee-track" id="scrollingTitleTrack">AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</div>
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="how-to-play-box" id="howToPlayBox">
+          <span class="font-extrabold uppercase text-[10px] tracking-wide mr-1">How to play:</span>
+          <span id="howToPlayText">Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</span>
+        </div>
+        <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" title="Listen to How to play instructions (TTS)" class="tts-btn">🔊 TTS</button>
       </div>
     </header>
 
@@ -262,11 +253,25 @@
     </main>
   </div>
 
+  <!-- Previous Submission Screenshots Recall Modal -->
+  <div id="screenshotRecallModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border-2 border-sky-300 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Previous Submission Screenshots</h2>
+        <button type="button" onclick="closeScreenshotRecallModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
+      </div>
+      <div id="screenshotGalleryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      <div class="flex justify-end pt-1">
+        <a href="https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link" target="_blank" class="text-xs font-extrabold text-indigo-700 underline">Open Google Drive Folder →</a>
+      </div>
+    </div>
+  </div>
+
   <div id="completionModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
       <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
       <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
-      <p class="text-sm text-slate-600 font-medium">100% Score Submission recorded for Day <span id="sumDayNum">1</span>/3.</p>
+      <p class="text-sm text-slate-600 font-medium">100% Score Submission &amp; Screenshot recorded for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
@@ -293,12 +298,12 @@
       EN: {
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
-        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.). Answer all 8 questions 100% correctly before submitting.`
+        howToPlay: "Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit."
       },
       TA: {
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
-        inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும். 8 கேள்விகளுக்கும் 100% சரியாக விடையளித்த பின் சமர்ப்பிக்கவும்.`
+        howToPlay: "ஒவ்வொரு விடைப் பெட்டியிலும் பின்ன அட்டையை வைத்து, மீ. அலகைத் தேர்ந்தெடுத்து, 8 கேள்விகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்."
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
@@ -335,9 +340,9 @@
       qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "q1";
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
-      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 1, pxPerStep: 4, minorEvery: 1, midEvery: 5, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
-      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const cm = s * 5, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
-      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 10, stepSize: 50, pxPerStep: 8.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const m = s * 50, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
+      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 10, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
+      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 100, majorEvery: 100, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
+      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 5, stepSize: 1000, majorEvery: 1000, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
 
     function setStatusReadout(msg) {
@@ -361,6 +366,53 @@
           document.exitFullscreen?.().catch(() => {});
         }
       } catch (e) {}
+    }
+
+    function getScreenshotArchiveKey() {
+      return `shots_${LEVEL_TAG}_${lmsContext.studentId}`;
+    }
+
+    function storeLocalScreenshot(dataUrl, dayNum) {
+      try {
+        const raw = localStorage.getItem(getScreenshotArchiveKey());
+        const list = raw ? JSON.parse(raw) : [];
+        list.unshift({
+          id: `${Date.now()}`,
+          day: dayNum,
+          savedAt: new Date().toLocaleString(),
+          dataUrl
+        });
+        localStorage.setItem(getScreenshotArchiveKey(), JSON.stringify(list.slice(0, 12)));
+      } catch (e) {}
+    }
+
+    function openScreenshotRecallModal() {
+      const modal = document.getElementById("screenshotRecallModal");
+      const listEl = document.getElementById("screenshotGalleryList");
+      if (!modal || !listEl) return;
+      let items = [];
+      try {
+        const raw = localStorage.getItem(getScreenshotArchiveKey());
+        items = raw ? JSON.parse(raw) : [];
+      } catch (e) {}
+      if (!items.length) {
+        listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No local submission screenshots saved yet for ${LEVEL_TAG}.</div>`;
+      } else {
+        listEl.innerHTML = items.map(item => `
+          <div class="border border-slate-200 rounded-xl p-2 bg-slate-50 space-y-1.5">
+            <img src="${item.dataUrl}" alt="Day ${item.day} submission screenshot" class="w-full h-36 object-cover rounded-lg border border-slate-300 bg-white" />
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
+              <span>Day ${item.day}/3</span>
+              <span>${item.savedAt}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function closeScreenshotRecallModal() {
+      document.getElementById("screenshotRecallModal")?.classList.add("hidden");
     }
 
     function getDateKey(ts = Date.now()) {
@@ -545,6 +597,7 @@
           ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)} • ${new Date().toISOString()}`, 24, 74);
           dataUrl = canvas.toDataURL("image/png", 0.85);
         }
+        storeLocalScreenshot(dataUrl, currentDay);
         const base64Png = dataUrl.split(",")[1] || "";
         if (base64Png) {
           await fetch(GOOGLE_SCRIPT_URL, {
@@ -567,45 +620,45 @@
     }
 
     function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
-    function updateRulerPointer(stepVal, shouldAutoScroll = true) {
+    function updateRulerPointer(stepVal) {
       const cfg = RULER_MODES[activeRulerMode];
-      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
-      rulerPointerSteps = Math.max(0, Math.min(maxSteps, parseInt(stepVal, 10) || 0));
-      const leftPx = 24 + rulerPointerSteps * cfg.pxPerStep;
-      const pEl = document.getElementById("rulerPointerLine"), rEl = document.getElementById("rulerPointerReadout"),
-        sEl = document.getElementById("rulerRangeSlider"), vEl = document.getElementById("rulerScrollViewport");
-      if (pEl) pEl.style.left = `${leftPx}px`;
+      const maxVal = cfg.maxMain * cfg.subPerMain;
+      rulerPointerSteps = Math.max(0, Math.min(maxVal, Number(stepVal) || 0));
+      const pct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
+      const pEl = document.getElementById("rulerPointerLine");
+      const rEl = document.getElementById("rulerPointerReadout");
+      if (pEl) pEl.style.left = `calc(${pct}% - 1px)`;
       if (rEl) rEl.textContent = cfg.formatReadout(rulerPointerSteps);
-      if (sEl && parseInt(sEl.value, 10) !== rulerPointerSteps) sEl.value = String(rulerPointerSteps);
-      if (shouldAutoScroll && vEl) vEl.scrollTo({ left: Math.max(0, leftPx - vEl.clientWidth * 0.5), behavior: "smooth" });
     }
     function handleRulerStripClick(ev) {
-      const el = document.getElementById("rulerStripCanvas"); if (!el) return;
+      const el = document.getElementById("rulerStripCanvas");
+      if (!el) return;
       const cfg = RULER_MODES[activeRulerMode];
-      updateRulerPointer(Math.round((ev.clientX - el.getBoundingClientRect().left - 24) / cfg.pxPerStep), false);
+      const maxVal = cfg.maxMain * cfg.subPerMain;
+      const rect = el.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+      const snapped = Math.round((ratio * maxVal) / cfg.stepSize) * cfg.stepSize;
+      updateRulerPointer(snapped);
     }
     function renderLengthScales() {
-      const container = document.getElementById("virtualRulerContainer"); if (!container) return;
+      const container = document.getElementById("virtualRulerContainer");
+      if (!container) return;
       const cfg = RULER_MODES[activeRulerMode];
-      const maxSteps = Math.round((cfg.maxMain * cfg.subPerMain) / cfg.stepSize);
-      const totalWidthPx = 48 + maxSteps * cfg.pxPerStep;
+      const maxVal = cfg.maxMain * cfg.subPerMain;
       const hintText = MEDIUM_TEXT[currentMedium].hint;
       let ticksHTML = "";
-      for (let s = 0; s <= maxSteps; s++) {
-        const x = 24 + s * cfg.pxPerStep;
-        if (s % cfg.majorEvery === 0) {
-          const wholeVal = (s * cfg.stepSize) / cfg.subPerMain;
-          const subVal = s * cfg.stepSize;
-          ticksHTML += `<div class="ruler-major-tick" style="left:${x}px;"></div><div class="ruler-major-label" style="left:${x}px;">${wholeVal} ${cfg.mainUnit}</div><div class="ruler-frac-label" style="left:${x}px;">${subVal} ${cfg.subUnit}</div>`;
-        } else if (s % cfg.midEvery === 0) {
-          const midVal = activeRulerMode === "mm_cm" ? (s * cfg.stepSize) / 10 : s * cfg.stepSize;
-          ticksHTML += `<div class="ruler-mid-tick" style="left:${x}px;"></div><div class="ruler-frac-label" style="left:${x}px;">${midVal}</div>`;
-        } else {
-          ticksHTML += `<div class="ruler-minor-tick" style="left:${x}px;"></div>`;
+      for (let m = 0; m <= cfg.maxMain; m++) {
+        const pct = (m / cfg.maxMain) * 100;
+        const subVal = m * cfg.subPerMain;
+        ticksHTML += `<div class="ruler-major-tick" style="left:${pct}%;"></div><div class="ruler-major-label" style="left:${pct}%;">${m} ${cfg.mainUnit}</div><div class="ruler-frac-label" style="left:${pct}%;">${subVal} ${cfg.subUnit}</div>`;
+        if (m < cfg.maxMain) {
+          const midPct = ((m + 0.5) / cfg.maxMain) * 100;
+          ticksHTML += `<div class="ruler-mid-tick" style="left:${midPct}%;"></div>`;
         }
       }
-      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-2 py-0.5 rounded-lg border text-xs font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1.5"><div class="flex items-center gap-1.5 flex-wrap"><span class="text-xs font-extrabold text-slate-700 uppercase tracking-wide mr-1">Virtual Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" class="text-xs font-extrabold text-sky-900 bg-white px-2.5 py-0.5 rounded-lg border border-sky-300">${hintText}</span><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2.5 py-0.5 rounded-lg text-xs font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair" style="width:${totalWidthPx}px;min-width:${totalWidthPx}px;">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:${24 + rulerPointerSteps * cfg.pxPerStep}px;"><div class="ruler-pointer-head"></div></div></div></div><div class="ruler-slider-row"><span class="text-[11px] font-extrabold text-slate-600">0 ${cfg.mainUnit}</span><input id="rulerRangeSlider" type="range" min="0" max="${maxSteps}" step="1" value="${rulerPointerSteps}" oninput="updateRulerPointer(this.value,true)" class="ruler-slider" /><span class="text-[11px] font-extrabold text-slate-600">${cfg.maxMain} ${cfg.mainUnit}</span></div></div>`;
+      const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -617,12 +670,16 @@
     function applyMediumHeaders() {
       const p = MEDIUM_TEXT[currentMedium];
       document.getElementById("mainQuestionTitle").textContent = p.title;
+      document.getElementById("howToPlayText").textContent = p.howToPlay;
       const hintEl = document.getElementById("conversionHintBadge");
       if (hintEl) hintEl.textContent = p.hint;
     }
     function speakText(txt) {
       if (!("speechSynthesis" in window)) return;
       try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+    function speakHowToPlay() {
+      speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].howToPlay}`);
     }
     function speakPlacedAnswer(idx) {
       const id = placedAnswers[idx];
@@ -645,7 +702,7 @@
     }
     function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
       const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
-      return `<select ${disabledAttr} onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+      return `<select ${disabledAttr} title="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
     }
     function playSound(t) {
       try {
@@ -717,21 +774,23 @@
       tbody.innerHTML = ""; optsC.innerHTML = "";
       const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
       currentRows.forEach((row, idx) => {
-        const minW = Math.max(25, Math.round((row.cm / maxCm) * 100));
+        const widthPct = Math.max(25, Math.round((row.cm / maxCm) * 100));
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
             <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
-              <div class="ribbon-bar flex items-center px-2.5" style="min-width:${minW}%;">
-                <span class="ribbon-label">${row.cm} c.m.</span>
+              <div class="flex-1 min-w-[140px]">
+                <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;">
+                  <span class="ribbon-label">${row.cm} c.m.</span>
+                </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1">
-                <button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('q${idx + 1}')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="startQaRecording('q${idx + 1}')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
-                <button type="button" onclick="uploadQaRecordingNow()" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
-                <button type="button" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+              <div class="flex flex-wrap items-center gap-1 shrink-0">
+                <button type="button" onclick="speakText('${row.cm} centimetres')" title="TTS: Listen to question ${idx + 1}" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('q${idx + 1}')" title="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="startQaRecording('q${idx + 1}')" title="Record: Record voice for question ${idx + 1}" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
+                <button type="button" onclick="uploadQaRecordingNow()" title="Save: Upload voice recording to Drive" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
+                <button type="button" onclick="recallSavedState()" title="Recall: Restore saved progress for this day" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
           </td>
@@ -742,11 +801,11 @@
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="speakPlacedAnswer(${idx})" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('a${idx + 1}')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="startQaRecording('a${idx + 1}')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
-                <button type="button" onclick="uploadQaRecordingNow()" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
-                <button type="button" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                <button type="button" onclick="speakPlacedAnswer(${idx})" title="TTS: Read placed answer ${idx + 1}" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('a${idx + 1}')" title="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="startQaRecording('a${idx + 1}')" title="Record: Record voice response for answer ${idx + 1}" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
+                <button type="button" onclick="uploadQaRecordingNow()" title="Save: Save recorded audio to Drive" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
+                <button type="button" onclick="recallSavedState()" title="Recall: Restore saved answer state" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
           </td>
@@ -831,10 +890,10 @@
       syncSheet(true);
       playSound("success");
       if (currentDay < 3) {
-        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Next day unlocks after a 1-day gap.`, "success");
+        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved. Next day unlocks after a 1-day gap.`, "success");
         autoAdvanceTimeout = setTimeout(openSummary, 1400);
       } else {
-        showBanner(`${LEVEL_TAG} Day 3/3 submitted with 100% (${c}/${MAX_Q})! Complete!`, "success");
+        showBanner(`${LEVEL_TAG} Day 3/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved. Complete!`, "success");
         autoAdvanceTimeout = setTimeout(openSummary, 1300);
       }
     }
