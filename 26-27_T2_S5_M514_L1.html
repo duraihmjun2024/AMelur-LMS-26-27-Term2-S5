@@ -183,10 +183,16 @@
       color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 5px;
       padding: 1px 4px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
-    .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+    .tts-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; }
     .mini-ctrl-btn {
       display: inline-flex; align-items: center; gap: 2px; border-radius: 6px;
       padding: 1.5px 6px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
+    }
+    .mini-ctrl-btn:disabled, .tts-btn:disabled, .audio-cycle-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      pointer-events: none;
+      filter: grayscale(0.75);
     }
     .audio-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -203,6 +209,30 @@
     .audio-mode-save { background-color: #4f46e5; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .unified-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle; }
+    .recall-tray {
+      margin-top: 5px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #ecfeff;
+      border: 1px solid #67e8f9;
+      font-size: 11px;
+      color: #0f172a;
+    }
+    .recall-link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: #ffffff;
+      border: 1px solid #0284c7;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 10.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .recall-link-chip:hover { background: #e0f2fe; }
 
     /* Universal tooltip for touch, mouse, keyboard, and smartboards */
     [data-tip] { position: relative; }
@@ -261,8 +291,8 @@
     </div>
     <div class="flex items-center gap-1 shrink-0">
       <div class="inline-flex rounded overflow-hidden border border-slate-500 text-[10px] font-extrabold">
-        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="Switch language to English" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
-        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Switch language to Tamil" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
+        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium: Enables left side buttons, disables right side" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
+        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium: Enables right side buttons, disables left side" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time across days">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">Day 1/3</span>
@@ -391,6 +421,72 @@
     const AUDIO_MODES = ["record", "pause", "stop", "play", "save"];
     const audioSlots = {};
     let activeAudioSlotKey = null;
+    let expandedRecallRowIdx = null;
+    let activeRecallAudio = null;
+
+    function getRecordingsArchiveKey() {
+      return `rec_links_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
+    }
+
+    function loadSavedRecordingLinks() {
+      try {
+        const raw = localStorage.getItem(getRecordingsArchiveKey());
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecordingLinkEntry(entry) {
+      try {
+        const list = loadSavedRecordingLinks();
+        list.unshift(entry);
+        localStorage.setItem(getRecordingsArchiveKey(), JSON.stringify(list.slice(0, 40)));
+      } catch (e) {}
+    }
+
+    function getQuestionRecordingLinks(qNum, mediumFilter = currentMedium) {
+      const list = loadSavedRecordingLinks();
+      const matching = list.filter(item =>
+        Number(item.qNum) === Number(qNum) &&
+        (!mediumFilter || item.medium === mediumFilter)
+      );
+      if (matching.length > 0) return matching;
+      return [{
+        id: `demo-q${qNum}-${mediumFilter}`,
+        qNum,
+        medium: mediumFilter,
+        label: `Q${qNum} (${mediumFilter}) Drive Recording`,
+        url: AUDIO_DRIVE_FOLDER_URL,
+        audioDataUrl: "",
+        savedAt: "Drive Folder Link"
+      }];
+    }
+
+    function toggleQuestionRecallLinks(rowIdx) {
+      expandedRecallRowIdx = expandedRecallRowIdx === rowIdx ? null : rowIdx;
+      renderBoard();
+    }
+
+    function playRecalledRecording(entryId, qNum, fallbackUrl) {
+      const list = loadSavedRecordingLinks();
+      const found = list.find(x => x.id === entryId);
+      if (found && found.audioDataUrl) {
+        if (activeRecallAudio) {
+          try { activeRecallAudio.pause(); } catch (e) {}
+        }
+        activeRecallAudio = new Audio(found.audioDataUrl);
+        activeRecallAudio.play().catch(() => {});
+        setStatusReadout(`Playing Q${qNum} (${found.medium}) saved recording...`);
+        showUniversalTooltip(`Playing Q${qNum} (${found.medium}) recording`, 2200);
+        return;
+      }
+      if (fallbackUrl) {
+        window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+        setStatusReadout(`Opened Q${qNum} recording link`);
+      }
+    }
 
     function getAudioSlot(key) {
       if (!audioSlots[key]) {
@@ -450,6 +546,7 @@
         delete audioSlots[k];
       });
       activeAudioSlotKey = null;
+      expandedRecallRowIdx = null;
     }
 
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
@@ -523,7 +620,6 @@
     }
 
     async function handleAudioCycleButton(contextTag = "q1") {
-      /* If another button is currently recording/paused, finalize it cleanly first so only the tapped button runs */
       if (activeAudioSlotKey && activeAudioSlotKey !== contextTag) {
         const prevSlot = getAudioSlot(activeAudioSlotKey);
         if (prevSlot.mode === "pause" || prevSlot.mode === "stop") {
@@ -1038,14 +1134,31 @@
       const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
       tbody.innerHTML = ""; optsC.innerHTML = "";
       const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
+      const leftEnabled = currentMedium === "EN";
+      const rightEnabled = currentMedium === "TA";
 
       currentRows.forEach((row, idx) => {
+        const qNum = idx + 1;
         const widthPct = Math.max(25, Math.round((row.cm / maxCm) * 100));
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
-        const qKey = `q${idx + 1}`;
-        const aKey = `a${idx + 1}`;
+        const qKey = `q${qNum}`;
+        const aKey = `a${qNum}`;
         const qMeta = getAudioCycleMeta(getAudioSlot(qKey).mode, qKey);
         const aMeta = getAudioCycleMeta(getAudioSlot(aKey).mode, aKey);
+        const leftDisAttr = leftEnabled ? "" : "disabled";
+        const rightDisAttr = rightEnabled ? "" : "disabled";
+        const linksForRow = getQuestionRecordingLinks(qNum, currentMedium);
+        const recallHtml = expandedRecallRowIdx === idx ? `
+          <div class="recall-tray flex flex-wrap items-center gap-1.5">
+            <span class="font-extrabold text-cyan-900">Q${qNum} (${currentMedium}) Recordings:</span>
+            ${linksForRow.map(rec => `
+              <button type="button" onclick="playRecalledRecording('${rec.id}', ${qNum}, '${rec.url}')" data-tip="Play recording: ${rec.label}" class="recall-link-chip">
+                ▶ ${rec.label} <span class="text-slate-500 font-semibold">(${rec.savedAt})</span>
+              </button>
+            `).join("")}
+            <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" rel="noopener noreferrer" data-tip="Open Google Drive folder" class="recall-link-chip">↗ Drive</a>
+          </div>
+        ` : "";
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -1057,24 +1170,25 @@
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1 shrink-0">
-                <button type="button" onclick="speakText('${row.cm} centimetres')" data-tip="TTS: Listen to question ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('${qKey}')" data-tip="STT: Speak answer for question ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="handleAudioCycleButton('${qKey}')" data-tip="${qMeta.tip}" class="audio-cycle-btn ${qMeta.cls}">${qMeta.icon}</button>
-                <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved progress for this day" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                <button type="button" ${leftDisAttr} onclick="speakText('${row.cm} centimetres')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊</button>
+                <button type="button" ${leftDisAttr} onclick="toggleSpeechToText('${qKey}')" data-tip="EN STT: Speak answer for question ${qNum}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" ${leftDisAttr} onclick="handleAudioCycleButton('${qKey}')" data-tip="${qMeta.tip}" class="audio-cycle-btn ${qMeta.cls}">${qMeta.icon}</button>
+                <button type="button" ${leftDisAttr} onclick="toggleQuestionRecallLinks(${idx})" data-tip="EN Recall: Show saved recording links for Q${qNum}" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
+            ${recallHtml}
           </td>
           <td class="w-56 sm:w-64">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${idx + 1}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
                 ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TTS: Read placed answer ${idx + 1}" class="tts-btn">🔊</button>
-                <button type="button" onclick="toggleSpeechToText('${aKey}')" data-tip="STT: Voice-to-text for answer ${idx + 1}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" onclick="handleAudioCycleButton('${aKey}')" data-tip="${aMeta.tip}" class="audio-cycle-btn ${aMeta.cls}">${aMeta.icon}</button>
-                <button type="button" onclick="recallSavedState()" data-tip="Recall: Restore saved answer state" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                <button type="button" ${rightDisAttr} onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊</button>
+                <button type="button" ${rightDisAttr} onclick="toggleSpeechToText('${aKey}')" data-tip="TA STT: Voice-to-text for answer ${qNum}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" ${rightDisAttr} onclick="handleAudioCycleButton('${aKey}')" data-tip="${aMeta.tip}" class="audio-cycle-btn ${aMeta.cls}">${aMeta.icon}</button>
+                <button type="button" ${rightDisAttr} onclick="toggleQuestionRecallLinks(${idx})" data-tip="TA Recall: Show saved recording links for Q${qNum}" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
           </td>
@@ -1206,6 +1320,8 @@
       setupDay(currentDay);
     }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
+    function blobToDataUrl(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "")); r.onerror = rej; r.readAsDataURL(b); }); }
+
     async function startSlotRecording(contextTag = "q1") {
       if (!navigator.mediaDevices?.getUserMedia) {
         setStatusReadout("Mic not supported");
@@ -1226,7 +1342,7 @@
         const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
         slot.mediaRecorder = recorder;
         recorder.ondataavailable = (e) => { if (e.data.size > 0) slot.chunks.push(e.data); };
-        recorder.onstop = () => {
+        recorder.onstop = async () => {
           stopSlotTimer(slot);
           if (slot.stream) {
             try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
@@ -1234,6 +1350,20 @@
           }
           slot.blob = new Blob(slot.chunks, { type: recorder.mimeType || "audio/webm" });
           slot.url = URL.createObjectURL(slot.blob);
+          const qNumMatch = contextTag.match(/(\d+)/);
+          const qNum = qNumMatch ? Number(qNumMatch[1]) : 1;
+          let audioDataUrl = "";
+          try { audioDataUrl = await blobToDataUrl(slot.blob); } catch (e) {}
+          saveRecordingLinkEntry({
+            id: `${Date.now()}-${contextTag}`,
+            qNum,
+            contextTag,
+            medium: currentMedium,
+            label: `Q${qNum} (${currentMedium}) • ${new Date().toLocaleTimeString()}`,
+            url: AUDIO_DRIVE_FOLDER_URL,
+            audioDataUrl,
+            savedAt: new Date().toLocaleTimeString()
+          });
           setStatusReadout(`[${contextTag}] ${(slot.blob.size / 1024).toFixed(1)} KB ready`);
           renderBoard();
         };
@@ -1252,6 +1382,7 @@
         return false;
       }
     }
+
     async function uploadSlotRecordingNow(contextTag = "q1") {
       const slot = getAudioSlot(contextTag);
       if (!slot.blob) {
@@ -1279,6 +1410,7 @@
       slot.uploaded = true;
       setStatusReadout(`Saved [${contextTag}] to Drive ✓`);
     }
+
     window.addEventListener("DOMContentLoaded", () => {
       initUniversalTooltips();
       setupDay(1);
