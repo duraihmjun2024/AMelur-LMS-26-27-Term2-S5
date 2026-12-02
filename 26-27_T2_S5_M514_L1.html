@@ -3,684 +3,378 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>T2_NovW3_M514a - Level 4.1: Length &amp; Unit Conversion | AMelur-LMS-26-27T2</title>
+  <title>26-27_T2_S5_M514_L1 • Term-2 Maths &amp; Story (Level 1)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap');
+
     body {
-      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
-      overflow-x: hidden;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
-    #fullGameCaptureRoot {
-      width: 100%;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+    .card-box {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
 
-    #gameZoomStage {
-      transform-origin: top center;
-      transition: transform 0.15s ease;
-    }
-
-    /* Level 4.1 Header Banner */
-    .textbook-header-l1 {
-      background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.12);
-    }
-
-    .badge-l1 {
-      background: #ffffff;
-      border: 2px solid #0284c7;
-      border-radius: 10px 10px 10px 2px;
-      color: #0369a1;
-      font-family: 'Inter', sans-serif;
-      font-weight: 800;
-      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
-    }
-
-    /* Yellow Scrolling How-to-Play Marquee */
-    .how-to-play-marquee {
-      flex: 1 1 250px;
-      min-width: 180px;
-      max-width: 540px;
-      background: #fef08a;
-      color: #0f172a;
-      border: 2px solid #0f172a;
-      border-radius: 999px;
-      padding: 2px 10px;
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
-    }
-    .how-to-play-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: howToPlayScroll 18s linear infinite;
-      font-size: 0.85rem;
-      font-weight: 800;
-    }
-    .how-to-play-marquee:hover .how-to-play-track {
-      animation-play-state: paused;
-    }
-    @keyframes howToPlayScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* Top Audio Control Table (TTS, STT, Red Rec Button — No Icons) */
-    .audio-ctrl-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.68rem;
-      line-height: 1.1;
-      background: #ffffff;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #cbd5e1;
-    }
-    .audio-ctrl-table th,
-    .audio-ctrl-table td {
-      border: 1px solid #cbd5e1;
-      padding: 1px 5px;
-      text-align: center;
-      vertical-align: middle;
-    }
-    .audio-ctrl-table thead th {
-      background: #0f172a;
-      color: #fef08a;
-      font-weight: 800;
-      font-size: 0.66rem;
-      padding: 2px 5px;
-    }
-    .tts-btn {
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      border-radius: 5px;
-      padding: 1px 7px;
-      font-size: 0.66rem;
-      font-weight: 800;
-      line-height: 1.15;
-      cursor: pointer;
-    }
-    .tts-btn:hover { background: #0369a1; }
-
-    .stt-btn {
-      background: #7c3aed;
-      color: #ffffff;
-      border: none;
-      border-radius: 5px;
-      padding: 1px 7px;
-      font-size: 0.66rem;
-      font-weight: 800;
-      line-height: 1.15;
-      cursor: pointer;
-    }
-    .stt-btn:hover { background: #6d28d9; }
-    .stt-btn.listening {
-      background: #e11d48;
-      animation: pulseRec 1s infinite;
-    }
-
-    .rec-tts-btn {
-      background: #dc2626;
-      color: #ffffff;
-      border: 1px solid #991b1b;
-      border-radius: 5px;
-      padding: 1px 8px;
-      font-size: 0.66rem;
-      font-weight: 900;
-      line-height: 1.15;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .rec-tts-btn:hover { background: #b91c1c; }
-    .rec-tts-btn.recording {
-      background: #991b1b;
-      color: #fef08a;
-      border-color: #7f1d1d;
-      animation: pulseRec 1s infinite;
-    }
-    .rec-tts-btn.saved {
-      background: #b91c1c;
-      color: #fef08a;
-      border-color: #7f1d1d;
-    }
-    @keyframes pulseRec {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
-
-    /* Horizontal Scrollable Virtual Ruler (Collapsed by default & auto-collapses on 100%) */
-    .virtual-ruler-panel {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 2px solid #94a3b8;
-      border-radius: 12px;
-      padding: 6px 8px;
-      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
-    }
-    .ruler-scroll-viewport {
-      overflow-x: auto;
-      background: #fffbeb;
-      border: 1.5px solid #334155;
-      border-radius: 6px;
-      scrollbar-width: thin;
-      position: relative;
-    }
-    .ruler-strip {
-      position: relative;
-      height: 60px;
-      min-width: 1260px;
-      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
-      color: #0f172a;
-      font-family: 'Inter', sans-serif;
-    }
-    .ruler-minor-tick {
-      position: absolute;
-      top: 0;
-      width: 1px;
-      height: 9px;
-      background: #64748b;
-    }
-    .ruler-mid-tick {
-      position: absolute;
-      top: 0;
-      width: 1.5px;
-      height: 16px;
+    .option-btn {
       background: #1e293b;
-    }
-    .ruler-major-tick {
-      position: absolute;
-      top: 0;
-      width: 2.5px;
-      height: 24px;
-      background: #0f172a;
-    }
-    .ruler-major-label {
-      position: absolute;
-      top: 26px;
-      transform: translateX(-50%);
-      font-size: 11px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .ruler-frac-label {
-      position: absolute;
-      top: 42px;
-      transform: translateX(-50%);
-      font-size: 10px;
+      border: 1.5px solid #334155;
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 14px;
       font-weight: 700;
-      color: #0369a1;
-      line-height: 1;
-      white-space: nowrap;
-    }
-    .ruler-pointer-line {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 2.5px;
-      background: #dc2626;
-      z-index: 15;
-      pointer-events: none;
-      box-shadow: 0 0 6px rgba(220, 38, 38, 0.55);
-      transition: left 0.05s linear;
-    }
-    .ruler-pointer-head {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 7px solid transparent;
-      border-right: 7px solid transparent;
-      border-top: 10px solid #dc2626;
-    }
-    .ruler-slider-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 5px;
-    }
-    .ruler-slider {
-      flex: 1;
-      accent-color: #dc2626;
-      cursor: pointer;
-    }
-
-    /* Card & Option Styling */
-    .option-card {
-      transition: all 0.15s ease;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .option-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px -2px rgba(15, 23, 42, 0.14);
-    }
-    .option-card.selected {
-      outline: 3px solid #2563eb;
-      background-color: #eff6ff;
-      border-color: #2563eb;
-      transform: scale(1.02);
-    }
-    .option-card.matched {
-      background-color: #dcfce7 !important;
-      border-color: #16a34a !important;
-      color: #14532d !important;
-      opacity: 0.92;
-    }
-    .option-card.wrong-flash {
-      background-color: #fee2e2 !important;
-      border-color: #dc2626 !important;
-      animation: shake 0.32s ease-in-out;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(3px);
-      z-index: 60;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.active {
-      display: flex;
-    }
-
-    /* Toast Notification */
-    #toastBox {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      z-index: 80;
-      opacity: 0;
-      transition: all 0.25s ease;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      pointer-events: none;
-    }
-    #toastBox.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* Hidden Skip Arrow Button (Top Right, Password Protected) */
-    .skip-arrow-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(255, 255, 255, 0.18);
-      color: rgba(15, 23, 42, 0.24);
       font-size: 0.9rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      text-align: left;
+      transition: all 0.14s ease;
       cursor: pointer;
-      opacity: 0.22;
-      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .skip-arrow-btn:hover {
-      opacity: 0.85;
-      background: #fef08a;
-      color: #0f172a;
-      border-color: #0f172a;
+
+    .option-btn:hover:not(:disabled) {
+      border-color: #38bdf8;
+      background: #0f2942;
+      transform: translateY(-1px);
+    }
+
+    .option-btn.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
+    }
+
+    .option-btn.correct {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.24);
+      color: #a7f3d0;
+    }
+
+    .option-btn.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
     }
   </style>
 </head>
-<body>
-  <div id="fullGameCaptureRoot" class="p-1.5 sm:p-2.5">
-    <div id="gameZoomStage" class="max-w-7xl mx-auto space-y-2">
+<body class="flex flex-col">
 
-      <!-- Top Compact Header Bar (Session Info + Zoom + Fullscreen) -->
-      <div class="bg-slate-900 text-white rounded-xl px-3 py-1.5 shadow flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">T2_NovW3_M514a &bull; L1</span>
-          <span id="headerPlayerBadge" class="font-bold text-sky-200">Loading Student...</span>
-          <span id="headerTrialBadge" class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-bold border border-slate-700">Trial: -</span>
+  <!-- Top Bar -->
+  <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <a href="index.html" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+        &larr; Home
+      </a>
+      <div>
+        <div class="text-xs sm:text-sm font-black text-white">
+          M514 &bull; Level 1 <span id="headerTrialBadge" class="ml-1 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px]">Day1</span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <span id="headerScoreBadge" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-extrabold">Score: 0 / 4</span>
-          <button type="button" onclick="adjustGameZoom(-0.08)" title="Zoom Out" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-extrabold">A-</button>
-          <span id="zoomPercentLabel" class="text-[11px] font-bold text-slate-300 w-10 text-center">100%</span>
-          <button type="button" onclick="adjustGameZoom(0.08)" title="Zoom In" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-extrabold">A+</button>
-          <button type="button" onclick="resetGameZoom()" title="Reset Zoom" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold">100%</button>
-          <button type="button" onclick="toggleFullscreenMode()" title="Toggle Fullscreen" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">[ ]</button>
+        <div class="text-[11px] text-slate-400 font-semibold">
+          Student: <span id="headerStuInfo" class="text-sky-300 font-mono">5B15</span> &bull;
+          Time: <span id="headerTimer" class="text-amber-300 font-mono">00:00:00</span>
         </div>
       </div>
-
-      <!-- Compact Top Audio Control Table (TTS, STT, Red Rec Button — Above Questions, No Icons) -->
-      <div class="bg-white/95 rounded-xl p-1.5 shadow border border-slate-200">
-        <table class="audio-ctrl-table">
-          <thead>
-            <tr>
-              <th style="width: 22%;">Section</th>
-              <th style="width: 26%;">Listen (TTS)</th>
-              <th style="width: 26%;">Speak (STT)</th>
-              <th style="width: 26%;">Voice Record</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="font-extrabold text-slate-800 text-left">Level 4.1</td>
-              <td><button type="button" class="tts-btn" onclick="speakLevelPrompt()">Listen Level</button></td>
-              <td><button type="button" class="stt-btn" id="sttLevelBtn" onclick="toggleSTT('level')">Speak Answer</button></td>
-              <td><button type="button" class="rec-tts-btn" id="recLevelBtn" onclick="toggleRecord('level')">REC</button></td>
-            </tr>
-            <tr>
-              <td class="font-extrabold text-slate-800 text-left">Active Question</td>
-              <td><button type="button" class="tts-btn" onclick="speakActiveQuestion()">Listen Q</button></td>
-              <td><button type="button" class="stt-btn" id="sttQBtn" onclick="toggleSTT('question')">Speak Q</button></td>
-              <td><button type="button" class="rec-tts-btn" id="recQBtn" onclick="toggleRecord('question')">REC</button></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Collapsible Horizontal Scrollable Virtual Ruler (Collapsed by default & auto-collapses on 100%) -->
-      <div class="virtual-ruler-panel">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-extrabold text-slate-800">Virtual Scale / Ruler (cm &amp; mm)</span>
-            <span id="rulerReadingBadge" class="px-2 py-0.5 rounded-full bg-amber-200 text-slate-950 text-[11px] font-extrabold border border-amber-500">0.0 cm (0 mm)</span>
-          </div>
-          <button type="button" id="toggleRulerBtn" onclick="toggleVirtualRuler()" class="px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-extrabold">
-            Show Ruler
-          </button>
-        </div>
-        <div id="virtualRulerBody" class="hidden mt-1.5">
-          <div class="ruler-scroll-viewport" id="rulerScrollViewport">
-            <div class="ruler-strip" id="rulerStrip">
-              <div class="ruler-pointer-line" id="rulerPointerLine" style="left: 16px;">
-                <div class="ruler-pointer-head"></div>
-              </div>
-            </div>
-          </div>
-          <div class="ruler-slider-row">
-            <span class="text-[11px] font-extrabold text-slate-700">Slide:</span>
-            <input type="range" id="rulerRangeSlider" class="ruler-slider" min="0" max="250" step="1" value="0" oninput="setRulerByMm(Number(this.value))" />
-            <button type="button" onclick="setRulerByMm(0)" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-[11px] font-bold text-slate-800">Reset</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== LEVEL 4.1: LENGTH & UNIT CONVERSION ==================== -->
-      <section id="levelSection-1" class="level-section bg-white rounded-2xl shadow-md border border-sky-200 overflow-hidden">
-        <div class="textbook-header-l1 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="badge-l1 px-2.5 py-0.5 text-sm">4.1</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Length &amp; Unit Conversion</h2>
-          </div>
-
-          <div class="how-to-play-marquee" title="How to Play Level 4.1">
-            <div class="how-to-play-track">
-              How to Play: Convert cm to mm (1 cm = 10 mm) or m to cm (1 m = 100 cm) and pick the matching answer card for each item! Score 100% (4/4) to complete Level 4.1.
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <span id="levelStatus-1" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/90 text-sky-900 border border-sky-300">0 / 4</span>
-            <button type="button" onclick="requestSkipLevel()" title="Skip Level (Password)" class="skip-arrow-btn">&rarr;</button>
-          </div>
-        </div>
-
-        <div class="p-3 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-          <div id="l1QuestionsContainer" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-          <div class="lg:col-span-5 bg-sky-50/80 border-2 border-sky-200 rounded-xl p-2.5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold uppercase tracking-wide text-sky-900">Answer Cards (Options)</span>
-              <span class="text-[11px] font-bold text-sky-700">Tap question, then tap card</span>
-            </div>
-            <div id="l1OptionsContainer" class="grid grid-cols-2 gap-2"></div>
-          </div>
-        </div>
-      </section>
-
     </div>
-  </div>
 
-  <!-- Pre-Game Trial Status Modal -->
-  <div id="preGameTrialModal" class="modal-backdrop">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-sky-500 text-center space-y-3">
-      <div class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">AMelur-LMS &bull; T2_NovW3_M514a (Level 4.1)</div>
-      <h3 id="preGameTitle" class="text-xl font-extrabold text-slate-900">Ready to Start Level 4.1?</h3>
-      <p id="preGameSubtitle" class="text-sm font-semibold text-slate-600">Checking student session and trial status...</p>
-      <div id="preGameTrialBox" class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs text-left space-y-1 font-semibold text-slate-700"></div>
-      <div class="pt-1 flex justify-center gap-2">
-        <button type="button" id="startTrialBtn" onclick="beginGameSession()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow">
-          Start Level 4.1
+    <div class="flex items-center gap-2">
+      <div id="trialSelectorGroup" class="flex items-center gap-1 bg-slate-800 p-1 rounded-lg border border-slate-700">
+        <button type="button" onclick="selectTrial(1)" data-trial-btn="1" class="trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer bg-emerald-600 text-white">Day1</button>
+        <button type="button" onclick="selectTrial(2)" data-trial-btn="2" class="trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-700">Day2</button>
+        <button type="button" onclick="selectTrial(3)" data-trial-btn="3" class="trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-700">Day3</button>
+      </div>
+      <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen"
+        class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-800 text-sky-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+        [ ]
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto p-3 sm:p-5 space-y-4">
+
+    <!-- Progress Strip -->
+    <div class="card-box p-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs font-bold text-slate-300">
+        Question <span id="qIndexLabel" class="text-sky-400 font-black">1</span> of <span id="qTotalLabel" class="font-black">6</span>
+      </div>
+      <div class="flex-1 max-w-xs bg-slate-800 h-2.5 rounded-full overflow-hidden mx-2">
+        <div id="progressBarFill" class="bg-emerald-500 h-full transition-all duration-200" style="width: 16.6%;"></div>
+      </div>
+      <div class="text-xs font-mono font-bold text-emerald-300">
+        Score: <span id="liveScoreLabel">0</span>/<span id="liveMaxLabel">6</span>
+      </div>
+    </div>
+
+    <!-- Active Question Card -->
+    <div id="questionCard" class="card-box p-4 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <span id="qSectionTag" class="px-2.5 py-0.5 rounded-md bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-extrabold">
+          Section 6.1 &bull; Place Value &amp; Number Sense
+        </span>
+        <span id="qTrialNote" class="text-xs font-mono text-slate-400">Day1 (Trial 1)</span>
+      </div>
+
+      <h2 id="questionPrompt" class="text-base sm:text-lg font-extrabold text-white leading-snug"></h2>
+
+      <div id="questionContextBox" class="hidden bg-slate-900/90 border border-slate-800 rounded-xl p-3 text-xs sm:text-sm text-slate-200 leading-relaxed"></div>
+
+      <div id="optionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+      <div id="feedbackBanner" class="hidden rounded-xl p-3 text-xs sm:text-sm font-bold"></div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+        <button type="button" onclick="prevQuestion()" id="prevBtn"
+          class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-300 disabled:opacity-40 cursor-pointer">
+          &larr; Previous
+        </button>
+        <button type="button" onclick="nextOrFinish()" id="nextBtn"
+          class="px-4 py-2 rounded-xl text-xs font-black bg-sky-600 hover:bg-sky-500 text-white cursor-pointer">
+          Next &rarr;
         </button>
       </div>
     </div>
-  </div>
 
-  <!-- Level 4.1 Completion / Result Modal -->
-  <div id="levelCompleteModal" class="modal-backdrop">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-emerald-500 text-center space-y-3">
-      <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">Level 4.1 Completed (100%)</div>
-      <h3 class="text-xl font-extrabold text-slate-900">Excellent Work!</h3>
-      <p id="levelCompleteSummary" class="text-sm font-semibold text-slate-600">You scored 4 / 4 (100%) in Level 4.1.</p>
-      <div id="uploadStatusBanner" class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 rounded-lg p-2">
-        Saving result &amp; screenshot to AMelur-LMS...
+    <!-- Summary & Submit Card -->
+    <div id="summaryCard" class="card-box p-4 sm:p-6 hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-xs font-black uppercase text-emerald-400">Level 1 Completed</span>
+          <h2 class="text-lg sm:text-xl font-black text-white">
+            <span id="summaryDayLabel">Day1</span> Result &bull; <span id="summaryScoreText" class="text-emerald-400">0/6 (0%)</span>
+          </h2>
+        </div>
+        <div class="text-right font-mono text-xs text-slate-300">
+          Used Time: <strong id="summaryUsedTime" class="text-amber-300">00:00:00</strong>
+        </div>
       </div>
-      <div class="pt-1 flex flex-wrap justify-center gap-2">
-        <button type="button" onclick="proceedToNextLevelPage()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm shadow">
-          Next: Level 4.2 &rarr;
+
+      <div id="submitStatusBox" class="rounded-xl p-3 text-xs sm:text-sm font-bold bg-slate-900 border border-slate-700 text-sky-300">
+        Ready to record your submission to Google Sheet.
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button type="button" onclick="submitLevelResult(true)" id="submitResultBtn"
+          class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
+          Save Result to Sheet
         </button>
-        <button type="button" onclick="location.reload()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm">
-          Play Again
-        </button>
+
+        <div class="flex items-center gap-2">
+          <a href="26-27_T2_S5_M514_L2.html" id="nextLevelLink"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-sky-600 hover:bg-sky-500 text-white shadow">
+            Next Level (L2) &rarr;
+          </a>
+          <a href="index.html"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+            Back to Home
+          </a>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div id="toastBox"></div>
+  </main>
 
   <script>
-    /* ==========================================================================
-       CONFIGURATION & SESSION STATE (Standalone Part 1: Level 4.1)
-       ========================================================================== */
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyv-ZcNjwv27jYO_h7AUlrIMfmHhXgfR8D_wl5R1y6wD7f78McGDkx-RhIQlOTpM_Rt/exec";
-    const GAME_CODE = "T2_NovW3_M514a";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbz7T7bX5DWDRxYPFvJEjNCDSrGRhwzvdJEMhG_We4NX6EGUDpY-yLsbo2NsFLCKIndP/exec";
+    const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
+    const GAME_CODE = "M514";
     const LEVEL_NUM = 1;
-    const LEVEL_CODE = "4.1";
-    const NEXT_LEVEL_FILE = "26-27_T2_S5_M514_L2.html";
-    const SKIP_PASSWORD = "DURAI";
+    const ACTIVITY_CODE = "1.1";
+    const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const sessionState = {
-      studentId: urlParams.get("studentId") || localStorage.getItem("amelur_studentId") || "GUEST_S5",
-      studentName: urlParams.get("studentName") || localStorage.getItem("amelur_studentName") || "Student",
-      emisId: urlParams.get("emisId") || localStorage.getItem("amelur_emisId") || "0000000000",
-      memberName: urlParams.get("memberName") || localStorage.getItem("amelur_memberName") || "Member",
-      classStd: urlParams.get("classStd") || localStorage.getItem("amelur_classStd") || "Std-5",
-      trialNumber: 1,
-      startTime: Date.now(),
-      zoom: 1.0,
-      rulerOpen: false,
-      activeQuestionIdx: 0,
-      selectedQuestionId: null,
-      matchedCount: 0,
-      attempts: 0,
-      completed: false,
-      audioRecordings: {}
+    // 3 Trials per Level: Day1, Day2, Day3 (6 questions per trial)
+    const TRIAL_BANKS = {
+      1: {
+        dayLabel: "Day1",
+        questions: [
+          {
+            section: "6.1 • Place Value",
+            prompt: "In the number 4,582, what is the place value of the digit 5?",
+            context: "",
+            options: ["5 ones", "5 tens", "5 hundreds", "5 thousands"],
+            answerIndex: 2
+          },
+          {
+            section: "6.1 • Expanded Form",
+            prompt: "Which expression equals 3,040 + 60 + 8?",
+            context: "",
+            options: ["3,468", "3,108", "3,408", "3,048"],
+            answerIndex: 1
+          },
+          {
+            section: "6.2 • Addition & Subtraction",
+            prompt: "Anjalam Melur school library had 425 books. Students added 180 new books and returned 45 damaged ones. How many books are available now?",
+            context: "Start with 425 books, add 180, then subtract 45.",
+            options: ["560 books", "650 books", "550 books", "605 books"],
+            answerIndex: 0
+          },
+          {
+            section: "6.3 • Multiplication",
+            prompt: "Each tablet rotation group has 7 students. If there are 8 groups, how many students rotate in total?",
+            context: "7 students × 8 groups",
+            options: ["49 students", "56 students", "63 students", "48 students"],
+            answerIndex: 1
+          },
+          {
+            section: "6.4 • Division & Sharing",
+            prompt: "72 pencils are shared equally among 9 students. How many pencils does each student get?",
+            context: "72 ÷ 9",
+            options: ["7 pencils", "9 pencils", "8 pencils", "6 pencils"],
+            answerIndex: 2
+          },
+          {
+            section: "Uthaman Story Sequence",
+            prompt: "In Uthaman's morning routine, which step comes right after packing the school bag?",
+            context: "Steps: (1) Wake up & brush → (2) Have breakfast → (3) Pack school bag → (4) Walk to school",
+            options: ["Wake up & brush", "Have breakfast", "Walk to school", "Finish homework"],
+            answerIndex: 2
+          }
+        ]
+      },
+      2: {
+        dayLabel: "Day2",
+        questions: [
+          {
+            section: "6.1 • Place Value",
+            prompt: "What is the value of the digit 7 in 7,319?",
+            context: "",
+            options: ["70", "700", "7,000", "7"],
+            answerIndex: 2
+          },
+          {
+            section: "6.1 • Ordering Numbers",
+            prompt: "Arrange 1,245, 1,542, and 1,425 from smallest to largest.",
+            context: "",
+            options: [
+              "1,245 < 1,425 < 1,542",
+              "1,542 < 1,425 < 1,245",
+              "1,245 < 1,542 < 1,425",
+              "1,425 < 1,245 < 1,542"
+            ],
+            answerIndex: 0
+          },
+          {
+            section: "6.2 • Word Problem",
+            prompt: "A shopkeeper sold 290 notebooks on Monday and 315 notebooks on Tuesday. How many notebooks were sold on both days?",
+            context: "",
+            options: ["595 notebooks", "605 notebooks", "615 notebooks", "585 notebooks"],
+            answerIndex: 1
+          },
+          {
+            section: "6.3 • Multiplication",
+            prompt: "Find the product of 12 and 6.",
+            context: "",
+            options: ["62", "68", "72", "84"],
+            answerIndex: 2
+          },
+          {
+            section: "6.4 • Division",
+            prompt: "What is 84 divided by 4?",
+            context: "",
+            options: ["19", "21", "22", "24"],
+            answerIndex: 1
+          },
+          {
+            section: "Uthaman Story Sequence",
+            prompt: "Which event happens FIRST in Uthaman's story?",
+            context: "Uthaman waters the tulsi plant, eats idli, wears his uniform, and greets his teacher.",
+            options: ["Greets his teacher", "Wears his uniform", "Waters the tulsi plant", "Packs his lunchbox"],
+            answerIndex: 2
+          }
+        ]
+      },
+      3: {
+        dayLabel: "Day3",
+        questions: [
+          {
+            section: "6.1 • Place Value",
+            prompt: "Which number has 6 in the hundreds place and 9 in the ones place?",
+            context: "",
+            options: ["2,639", "6,293", "2,963", "6,923"],
+            answerIndex: 0
+          },
+          {
+            section: "6.1 • Rounding",
+            prompt: "Round 486 to the nearest ten.",
+            context: "",
+            options: ["480", "490", "500", "400"],
+            answerIndex: 1
+          },
+          {
+            section: "6.2 • Subtraction",
+            prompt: "Out of 800 seeds in a packet, 345 seeds are planted. How many seeds remain?",
+            context: "",
+            options: ["465", "455", "545", "445"],
+            answerIndex: 1
+          },
+          {
+            section: "6.3 • Multiplication",
+            prompt: "9 boxes hold 15 oranges each. Total oranges =",
+            context: "",
+            options: ["125", "130", "135", "145"],
+            answerIndex: 2
+          },
+          {
+            section: "6.4 • Division",
+            prompt: "96 mangoes are packed into boxes of 8. How many boxes are filled?",
+            context: "",
+            options: ["11", "12", "13", "14"],
+            answerIndex: 1
+          },
+          {
+            section: "Uthaman Story Sequence",
+            prompt: "Which step comes LAST when Uthaman returns home from school?",
+            context: "Steps: (1) Wash hands & face → (2) Change uniform → (3) Have evening snack → (4) Read & revise lessons",
+            options: ["Change uniform", "Have evening snack", "Read & revise lessons", "Wash hands & face"],
+            answerIndex: 2
+          }
+        ]
+      }
     };
 
-    /* ==========================================================================
-       RANDOMIZED QUESTION POOL FOR LEVEL 4.1 (Imitated from M05)
-       ========================================================================== */
-    const L1_QUESTION_POOL = [
-      { id: "q1", label: "Pencil Length", prompt: "7 cm 5 mm = ____ mm", answer: "75 mm", speech: "7 centimetres 5 millimetres equals how many millimetres?" },
-      { id: "q2", label: "Ribbon Length", prompt: "4 m 25 cm = ____ cm", answer: "425 cm", speech: "4 metres 25 centimetres equals how many centimetres?" },
-      { id: "q3", label: "Chalk Piece", prompt: "65 mm = ____ cm ____ mm", answer: "6 cm 5 mm", speech: "65 millimetres equals how many centimetres and millimetres?" },
-      { id: "q4", label: "Classroom Door", prompt: "210 cm = ____ m ____ cm", answer: "2 m 10 cm", speech: "210 centimetres equals how many metres and centimetres?" },
-      { id: "q5", label: "Notebook Width", prompt: "14 cm 8 mm = ____ mm", answer: "148 mm", speech: "14 centimetres 8 millimetres equals how many millimetres?" },
-      { id: "q6", label: "Cloth Roll", prompt: "6 m 5 cm = ____ cm", answer: "605 cm", speech: "6 metres 5 centimetres equals how many centimetres?" },
-      { id: "q7", label: "Crayon Stick", prompt: "92 mm = ____ cm ____ mm", answer: "9 cm 2 mm", speech: "92 millimetres equals how many centimetres and millimetres?" },
-      { id: "q8", label: "Skipping Rope", prompt: "345 cm = ____ m ____ cm", answer: "3 m 45 cm", speech: "345 centimetres equals how many metres and centimetres?" }
-    ];
+    const urlParams = new URLSearchParams(window.location.search);
+    const stuCode = (urlParams.get("code") || "5B15").trim().toUpperCase().slice(0, 4);
+    const stuName = (urlParams.get("name") || stuCode).trim();
+    let currentTrial = [1, 2, 3].includes(Number(urlParams.get("trial"))) ? Number(urlParams.get("trial")) : 1;
 
-    const L1_DISTRACTORS = [
-      "705 mm", "4250 cm", "65 cm 0 mm", "21 m 0 cm", "1408 mm", "650 cm", "90 cm 2 mm", "34 m 5 cm"
-    ];
+    let qIndex = 0;
+    let selections = {};
+    let elapsedSec = 0;
+    let timerInterval = null;
+    let submittedOnce = false;
 
-    let activeL1Questions = [];
-    let activeL1Options = [];
-    let matchedMap = {};
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+    function getTodayDDMMMYY() {
+      const dt = new Date();
+      return (
+        String(dt.getDate()).padStart(2, "0") +
+        MONTHS[dt.getMonth()] +
+        String(dt.getFullYear()).slice(-2)
+      );
     }
 
-    /* ==========================================================================
-       SOUND EFFECTS (Tone.js) & TOAST
-       ========================================================================== */
-    function playTone(type) {
-      try {
-        if (typeof Tone === "undefined") return;
-        const synth = new Tone.Synth().toDestination();
-        if (type === "good") {
-          synth.triggerAttackRelease("C5", "16n");
-          setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 90);
-          setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 180);
-        } else if (type === "bad") {
-          synth.triggerAttackRelease("F3", "8n");
-        } else if (type === "win") {
-          synth.triggerAttackRelease("C5", "16n");
-          setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 100);
-          setTimeout(() => synth.triggerAttackRelease("G5", "16n"), 200);
-          setTimeout(() => synth.triggerAttackRelease("C6", "4n"), 300);
-        }
-      } catch (e) {}
+    function getNowTimeHHMMSS() {
+      const dt = new Date();
+      return (
+        String(dt.getHours()).padStart(2, "0") +
+        ":" +
+        String(dt.getMinutes()).padStart(2, "0") +
+        ":" +
+        String(dt.getSeconds()).padStart(2, "0")
+      );
     }
 
-    function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      box.textContent = msg;
-      box.classList.add("show");
-      clearTimeout(box._timer);
-      box._timer = setTimeout(() => box.classList.remove("show"), 2600);
+    function formatHMS(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const hh = String(Math.floor(s / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+      const ss = String(s % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
     }
 
-    /* ==========================================================================
-       VIRTUAL RULER INITIALIZATION & AUTO-COLLAPSE ON 100%
-       ========================================================================== */
-    function buildVirtualRuler() {
-      const strip = document.getElementById("rulerStrip");
-      const maxMm = 250;
-      const pxPerMm = 4.8;
-      const startOffset = 16;
-
-      for (let mm = 0; mm <= maxMm; mm++) {
-        const x = startOffset + mm * pxPerMm;
-        const tick = document.createElement("div");
-        if (mm % 10 === 0) {
-          tick.className = "ruler-major-tick";
-          const cmVal = mm / 10;
-          const lbl = document.createElement("div");
-          lbl.className = "ruler-major-label";
-          lbl.style.left = x + "px";
-          lbl.textContent = cmVal + " cm";
-          strip.appendChild(lbl);
-
-          const mmLbl = document.createElement("div");
-          mmLbl.className = "ruler-frac-label";
-          mmLbl.style.left = x + "px";
-          mmLbl.textContent = mm + "mm";
-          strip.appendChild(mmLbl);
-        } else if (mm % 5 === 0) {
-          tick.className = "ruler-mid-tick";
-        } else {
-          tick.className = "ruler-minor-tick";
-        }
-        tick.style.left = x + "px";
-        strip.appendChild(tick);
-      }
-    }
-
-    function toggleVirtualRuler(forceState) {
-      const body = document.getElementById("virtualRulerBody");
-      const btn = document.getElementById("toggleRulerBtn");
-      sessionState.rulerOpen = typeof forceState === "boolean" ? forceState : !sessionState.rulerOpen;
-      if (sessionState.rulerOpen) {
-        body.classList.remove("hidden");
-        btn.textContent = "Hide Ruler";
-      } else {
-        body.classList.add("hidden");
-        btn.textContent = "Show Ruler";
-      }
-    }
-
-    function setRulerByMm(mm) {
-      const pxPerMm = 4.8;
-      const startOffset = 16;
-      const pointer = document.getElementById("rulerPointerLine");
-      const badge = document.getElementById("rulerReadingBadge");
-      const slider = document.getElementById("rulerRangeSlider");
-      const viewport = document.getElementById("rulerScrollViewport");
-
-      const x = startOffset + mm * pxPerMm;
-      pointer.style.left = x + "px";
-      slider.value = mm;
-      badge.textContent = `${(mm / 10).toFixed(1)} cm (${mm} mm)`;
-      if (viewport) {
-        viewport.scrollLeft = Math.max(0, x - viewport.clientWidth / 2);
-      }
-    }
-
-    /* ==========================================================================
-       ZOOM & FULLSCREEN CONTROLS
-       ========================================================================== */
-    function adjustGameZoom(delta) {
-      sessionState.zoom = Math.min(1.4, Math.max(0.68, +(sessionState.zoom + delta).toFixed(2)));
-      applyZoom();
-    }
-    function resetGameZoom() {
-      sessionState.zoom = 1.0;
-      applyZoom();
-    }
-    function applyZoom() {
-      const stage = document.getElementById("gameZoomStage");
-      stage.style.transform = `scale(${sessionState.zoom})`;
-      document.getElementById("zoomPercentLabel").textContent = Math.round(sessionState.zoom * 100) + "%";
-    }
-    function toggleFullscreenMode() {
+    function toggleFullScreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else {
@@ -688,356 +382,207 @@
       }
     }
 
-    /* ==========================================================================
-       AUDIO CONTROLS: TTS, STT & RED VOICE RECORDER
-       ========================================================================== */
-    function speakText(text) {
-      if (!("speechSynthesis" in window)) {
-        showToast("TTS not supported on this browser.");
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-IN";
-      utter.rate = 0.92;
-      window.speechSynthesis.speak(utter);
+    function getQuestions() {
+      return (TRIAL_BANKS[currentTrial] && TRIAL_BANKS[currentTrial].questions) || TRIAL_BANKS[1].questions;
     }
 
-    function speakLevelPrompt() {
-      speakText("Level 4.1: Length and Unit Conversion. Convert centimetres to millimetres or metres to centimetres and tap the matching answer card.");
-    }
+    function selectTrial(tNum) {
+      currentTrial = [1, 2, 3].includes(Number(tNum)) ? Number(tNum) : 1;
+      qIndex = 0;
+      selections = {};
+      submittedOnce = false;
+      document.getElementById("summaryCard").classList.add("hidden");
+      document.getElementById("questionCard").classList.remove("hidden");
 
-    function speakActiveQuestion() {
-      const q = activeL1Questions[sessionState.activeQuestionIdx] || activeL1Questions[0];
-      if (q) speakText(`${q.label}: ${q.speech}`);
-    }
-
-    let recognition = null;
-    function toggleSTT(scope) {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRec) {
-        showToast("Speech recognition not available on this device.");
-        return;
-      }
-      const btn = document.getElementById(scope === "level" ? "sttLevelBtn" : "sttQBtn");
-      if (recognition) {
-        recognition.stop();
-        recognition = null;
-        btn.classList.remove("listening");
-        btn.textContent = scope === "level" ? "Speak Answer" : "Speak Q";
-        return;
-      }
-      recognition = new SpeechRec();
-      recognition.lang = "en-IN";
-      recognition.interimResults = false;
-      btn.classList.add("listening");
-      btn.textContent = "Listening...";
-
-      recognition.onresult = (event) => {
-        const spoken = event.results[0][0].transcript.trim().toLowerCase();
-        showToast(`Heard: "${spoken}"`);
-        matchSpokenAnswerToOption(spoken);
-      };
-      recognition.onend = () => {
-        btn.classList.remove("listening");
-        btn.textContent = scope === "level" ? "Speak Answer" : "Speak Q";
-        recognition = null;
-      };
-      recognition.onerror = () => {
-        btn.classList.remove("listening");
-        btn.textContent = scope === "level" ? "Speak Answer" : "Speak Q";
-        recognition = null;
-      };
-      recognition.start();
-    }
-
-    function matchSpokenAnswerToOption(spoken) {
-      const cleanSpoken = spoken.replace(/\s+/g, "");
-      const optIdx = activeL1Options.findIndex(opt => cleanSpoken.includes(opt.value.toLowerCase().replace(/\s+/g, "")));
-      if (optIdx !== -1) {
-        handleOptionClick(optIdx);
-      }
-    }
-
-    let mediaRecorder = null;
-    let recChunks = [];
-    let activeRecScope = null;
-
-    async function toggleRecord(scope) {
-      const btn = document.getElementById(scope === "level" ? "recLevelBtn" : "recQBtn");
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-        return;
-      }
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        recChunks = [];
-        activeRecScope = scope;
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recChunks.push(e.data); };
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(recChunks, { type: "audio/webm" });
-          const reader = new FileReader();
-          reader.onloadend = () => {
-            sessionState.audioRecordings[`L1_${activeRecScope}_${Date.now()}`] = reader.result;
-            btn.classList.remove("recording");
-            btn.classList.add("saved");
-            btn.textContent = "REC SAVED";
-            showToast("Voice recording saved!");
-          };
-          reader.readAsDataURL(blob);
-          stream.getTracks().forEach(t => t.stop());
-        };
-        mediaRecorder.start();
-        btn.classList.add("recording");
-        btn.textContent = "STOP REC";
-      } catch (err) {
-        showToast("Microphone access denied or unavailable.");
-      }
-    }
-
-    /* ==========================================================================
-       LEVEL 4.1 GAMEPLAY & RENDERING (4 QUESTIONS)
-       ========================================================================== */
-    function initLevel1() {
-      activeL1Questions = shuffleArray(L1_QUESTION_POOL).slice(0, 4);
-      matchedMap = {};
-      sessionState.matchedCount = 0;
-      sessionState.attempts = 0;
-      sessionState.completed = false;
-      sessionState.selectedQuestionId = activeL1Questions[0].id;
-      sessionState.activeQuestionIdx = 0;
-
-      const correctAnswers = activeL1Questions.map(q => q.answer);
-      const extraOptions = shuffleArray(L1_DISTRACTORS.filter(d => !correctAnswers.includes(d))).slice(0, 4);
-      activeL1Options = shuffleArray([...correctAnswers, ...extraOptions]).map((val, idx) => ({
-        id: "opt_" + idx,
-        value: val,
-        used: false
-      }));
-
-      renderLevel1();
-    }
-
-    function renderLevel1() {
-      const qContainer = document.getElementById("l1QuestionsContainer");
-      const oContainer = document.getElementById("l1OptionsContainer");
-      qContainer.innerHTML = "";
-      oContainer.innerHTML = "";
-
-      activeL1Questions.forEach((q, idx) => {
-        const isMatched = Boolean(matchedMap[q.id]);
-        const isSelected = sessionState.selectedQuestionId === q.id && !isMatched;
-
-        const card = document.createElement("div");
-        card.id = `qCard_${q.id}`;
-        card.className = `option-card rounded-xl border-2 p-3 flex flex-col justify-between gap-2 ${
-          isMatched ? "matched border-emerald-500" : isSelected ? "selected border-blue-600" : "bg-slate-50 border-slate-300"
-        }`;
-        card.onclick = () => {
-          if (isMatched) return;
-          sessionState.selectedQuestionId = q.id;
-          sessionState.activeQuestionIdx = idx;
-          renderLevel1();
-        };
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded bg-sky-100 text-sky-900">Q${idx + 1} &bull; ${q.label}</span>
-            <span class="text-xs font-extrabold ${isMatched ? "text-emerald-700" : "text-slate-400"}">${isMatched ? "Matched" : "Select"}</span>
-          </div>
-          <div class="text-base sm:text-lg font-extrabold text-slate-900 py-1">${q.prompt}</div>
-          <div class="rounded-lg px-2.5 py-1.5 text-center font-extrabold text-sm border ${
-            isMatched ? "bg-emerald-600 text-white border-emerald-700" : "bg-white text-slate-500 border-dashed border-slate-400"
-          }">
-            ${isMatched ? matchedMap[q.id] : "Tap matching card →"}
-          </div>
-        `;
-        qContainer.appendChild(card);
+      document.querySelectorAll(".trial-pill").forEach(btn => {
+        const active = Number(btn.dataset.trialBtn) === currentTrial;
+        btn.className = active
+          ? "trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer bg-emerald-600 text-white"
+          : "trial-pill px-2.5 py-1 rounded text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-700";
       });
 
-      activeL1Options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.id = `optBtn_${idx}`;
-        btn.disabled = opt.used;
-        btn.className = `option-card rounded-xl border-2 px-3 py-3 font-extrabold text-sm sm:text-base text-center shadow-sm ${
-          opt.used
-            ? "matched opacity-40 cursor-not-allowed"
-            : "bg-white hover:bg-sky-100 border-sky-300 text-slate-900"
-        }`;
-        btn.textContent = opt.value;
-        btn.onclick = () => handleOptionClick(idx);
-        oContainer.appendChild(btn);
-      });
-
-      updateProgressBadges();
+      document.getElementById("headerTrialBadge").textContent = `Day${currentTrial}`;
+      renderQuestion();
     }
 
-    function handleOptionClick(optIdx) {
-      if (sessionState.completed) return;
-      const opt = activeL1Options[optIdx];
-      if (!opt || opt.used) return;
+    function computeScore() {
+      const qs = getQuestions();
+      let score = 0;
+      qs.forEach((q, idx) => {
+        if (selections[idx] === q.answerIndex) score++;
+      });
+      return { score, maxScore: qs.length };
+    }
 
-      let targetQ = activeL1Questions.find(q => q.id === sessionState.selectedQuestionId && !matchedMap[q.id]);
-      if (!targetQ) {
-        targetQ = activeL1Questions.find(q => !matchedMap[q.id]);
-        if (targetQ) sessionState.selectedQuestionId = targetQ.id;
+    function updateHeaderAndProgress() {
+      const qs = getQuestions();
+      const { score, maxScore } = computeScore();
+      document.getElementById("headerStuInfo").textContent = `${stuCode} (${stuName})`;
+      document.getElementById("headerTimer").textContent = formatHMS(elapsedSec);
+      document.getElementById("qIndexLabel").textContent = String(qIndex + 1);
+      document.getElementById("qTotalLabel").textContent = String(qs.length);
+      document.getElementById("progressBarFill").style.width = `${((qIndex + 1) / qs.length) * 100}%`;
+      document.getElementById("liveScoreLabel").textContent = String(score);
+      document.getElementById("liveMaxLabel").textContent = String(maxScore);
+      document.getElementById("prevBtn").disabled = qIndex === 0;
+      document.getElementById("nextBtn").textContent = qIndex === qs.length - 1 ? "Finish & View Result" : "Next →";
+    }
+
+    function renderQuestion() {
+      const qs = getQuestions();
+      const q = qs[qIndex];
+      const chosen = selections[qIndex];
+
+      document.getElementById("qSectionTag").textContent = q.section;
+      document.getElementById("qTrialNote").textContent = `Day${currentTrial} (Trial ${currentTrial} of Level ${LEVEL_NUM})`;
+      document.getElementById("questionPrompt").textContent = q.prompt;
+
+      const ctxBox = document.getElementById("questionContextBox");
+      if (q.context) {
+        ctxBox.textContent = q.context;
+        ctxBox.classList.remove("hidden");
+      } else {
+        ctxBox.classList.add("hidden");
       }
-      if (!targetQ) return;
 
-      sessionState.attempts++;
-
-      if (opt.value === targetQ.answer) {
-        playTone("good");
-        matchedMap[targetQ.id] = opt.value;
-        opt.used = true;
-        sessionState.matchedCount = Object.keys(matchedMap).length;
-
-        const nextUnmatchedIdx = activeL1Questions.findIndex(q => !matchedMap[q.id]);
-        if (nextUnmatchedIdx !== -1) {
-          sessionState.selectedQuestionId = activeL1Questions[nextUnmatchedIdx].id;
-          sessionState.activeQuestionIdx = nextUnmatchedIdx;
+      const optWrap = document.getElementById("optionsContainer");
+      optWrap.innerHTML = q.options.map((optText, idx) => {
+        let cls = "option-btn";
+        if (chosen !== undefined) {
+          if (idx === q.answerIndex) cls += " correct";
+          else if (idx === chosen) cls += " wrong";
         }
-        renderLevel1();
+        return `
+          <button type="button" class="${cls}" onclick="chooseOption(${idx})">
+            <span class="font-mono text-sky-400 mr-2">${String.fromCharCode(65 + idx)}.</span>${optText}
+          </button>
+        `;
+      }).join("");
 
-        if (sessionState.matchedCount === activeL1Questions.length) {
-          onLevel1Completed();
+      const fb = document.getElementById("feedbackBanner");
+      if (chosen !== undefined) {
+        fb.classList.remove("hidden");
+        if (chosen === q.answerIndex) {
+          fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+          fb.textContent = "Correct answer!";
+        } else {
+          fb.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300";
+          fb.textContent = `Not quite. Correct answer: ${q.options[q.answerIndex]}`;
         }
       } else {
-        playTone("bad");
-        const qEl = document.getElementById(`qCard_${targetQ.id}`);
-        const oEl = document.getElementById(`optBtn_${optIdx}`);
-        if (qEl) { qEl.classList.add("wrong-flash"); setTimeout(() => qEl.classList.remove("wrong-flash"), 350); }
-        if (oEl) { oEl.classList.add("wrong-flash"); setTimeout(() => oEl.classList.remove("wrong-flash"), 350); }
-        showToast("Try again! Check cm to mm or m to cm.");
+        fb.classList.add("hidden");
+      }
+
+      updateHeaderAndProgress();
+    }
+
+    function chooseOption(idx) {
+      selections[qIndex] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (qIndex > 0) {
+        qIndex--;
+        renderQuestion();
       }
     }
 
-    function updateProgressBadges() {
-      const total = activeL1Questions.length;
-      const done = sessionState.matchedCount;
-      document.getElementById("levelStatus-1").textContent = `${done} / ${total}`;
-      document.getElementById("headerScoreBadge").textContent = `Score: ${done} / ${total}`;
+    function nextOrFinish() {
+      const qs = getQuestions();
+      if (qIndex < qs.length - 1) {
+        qIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
     }
 
-    /* ==========================================================================
-       100% SCORE GATE, RULER AUTO-COLLAPSE, SCREENSHOT & GAS UPLOAD
-       ========================================================================== */
-    async function onLevel1Completed() {
-      if (sessionState.completed) return;
-      sessionState.completed = true;
-      playTone("win");
+    function showSummary() {
+      const { score, maxScore } = computeScore();
+      const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+      const usedTime = formatHMS(elapsedSec);
 
-      // Auto-collapse Virtual Ruler on 100% completion
-      toggleVirtualRuler(false);
+      document.getElementById("questionCard").classList.add("hidden");
+      document.getElementById("summaryCard").classList.remove("hidden");
+      document.getElementById("summaryDayLabel").textContent = `Day${currentTrial}`;
+      document.getElementById("summaryScoreText").textContent = `${score}/${maxScore} (${pct}%)`;
+      document.getElementById("summaryUsedTime").textContent = usedTime;
 
-      const elapsedSec = Math.max(1, Math.round((Date.now() - sessionState.startTime) / 1000));
-      document.getElementById("levelCompleteSummary").textContent =
-        `You scored 4 / 4 (100%) in Level 4.1 in ${elapsedSec}s!`;
-      document.getElementById("levelCompleteModal").classList.add("active");
+      const nextParams = new URLSearchParams({
+        code: stuCode,
+        name: stuName,
+        game: GAME_CODE,
+        level: String(LEVEL_NUM + 1),
+        trial: String(currentTrial),
+        day: `Day${currentTrial}`,
+        sheetId: SHEET_ID
+      });
+      document.getElementById("nextLevelLink").href = `26-27_T2_S5_${GAME_CODE}_L${LEVEL_NUM + 1}.html?${nextParams.toString()}`;
 
-      await captureAndSubmitLevel1(elapsedSec);
+      if (!submittedOnce) {
+        submitLevelResult(false);
+      }
     }
 
-    async function captureAndSubmitLevel1(elapsedSec) {
-      const banner = document.getElementById("uploadStatusBanner");
-      let screenshotBase64 = "";
-
-      try {
-        if (typeof html2canvas !== "undefined") {
-          const root = document.getElementById("fullGameCaptureRoot");
-          const canvas = await html2canvas(root, { scale: 0.85, useCORS: true, logging: false });
-          screenshotBase64 = canvas.toDataURL("image/jpeg", 0.72);
-        }
-      } catch (e) {}
+    async function submitLevelResult(manualClick) {
+      if (submittedOnce && !manualClick) return;
+      const { score, maxScore } = computeScore();
+      const usedTime = formatHMS(elapsedSec);
+      const statusBox = document.getElementById("submitStatusBox");
+      statusBox.textContent = "Submitting trial result to Google Sheet...";
 
       const payload = {
-        action: "saveLevelResult",
+        action: "saveGameRecord",
+        submittedDate: getTodayDDMMMYY(),
+        submittedTime: getNowTimeHHMMSS(),
+        shortCode: stuCode,
+        studentName: stuName,
         gameCode: GAME_CODE,
-        levelCode: LEVEL_CODE,
-        levelNumber: LEVEL_NUM,
-        studentId: sessionState.studentId,
-        studentName: sessionState.studentName,
-        emisId: sessionState.emisId,
-        memberName: sessionState.memberName,
-        classStd: sessionState.classStd,
-        trialNumber: sessionState.trialNumber,
-        score: 4,
-        maxScore: 4,
-        percentage: 100,
-        attempts: sessionState.attempts,
-        durationSec: elapsedSec,
-        screenshotBase64: screenshotBase64,
-        recordings: sessionState.audioRecordings,
-        timestamp: new Date().toISOString()
+        activityCode: ACTIVITY_CODE,
+        medium: "EN",
+        level: LEVEL_NUM,
+        levelTag: `Level${LEVEL_NUM}-${GAME_CODE}-${ACTIVITY_CODE}`,
+        dayLabel: `Day${currentTrial}`,
+        trial: currentTrial,
+        score: score,
+        maxScore: maxScore,
+        elapsedSeconds: elapsedSec,
+        usedTime: usedTime,
+        school: "PUPS Anjalam Melur"
       };
 
       try {
-        await fetch(GAS_WEBAPP_URL, {
+        const res = await fetch(GAS_WEBAPP_URL, {
           method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        banner.textContent = "Saved to AMelur-LMS successfully! Ready for Level 4.2.";
+        const data = await res.json();
+        submittedOnce = true;
+        if (data && data.duplicateToday) {
+          statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300";
+          statusBox.textContent = data.message || `Day${currentTrial} already submitted today. Retry tomorrow.`;
+        } else if (data && data.ok) {
+          statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-emerald-500/15 border border-emerald-500/40 text-emerald-300";
+          statusBox.textContent = data.message || `Saved ${GAME_CODE} L${LEVEL_NUM} Day${currentTrial} (${score}/${maxScore}) in ${usedTime}.`;
+        } else {
+          statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-rose-500/15 border border-rose-500/40 text-rose-300";
+          statusBox.textContent = `Could not confirm save: ${(data && data.error) || "Unknown error"}`;
+        }
       } catch (err) {
-        banner.textContent = "Completed locally (offline mode). Ready for Level 4.2.";
+        statusBox.className = "rounded-xl p-3 text-xs sm:text-sm font-bold bg-amber-500/15 border border-amber-500/40 text-amber-300";
+        statusBox.textContent = "Network/CORS note while sending. Check Sheet or click Save Result to Sheet again.";
       }
     }
 
-    function requestSkipLevel() {
-      const pwd = prompt("Enter teacher password to skip Level 4.1:");
-      if (pwd === null) return;
-      if (pwd.trim().toUpperCase() === SKIP_PASSWORD) {
-        activeL1Questions.forEach(q => { matchedMap[q.id] = q.answer; });
-        activeL1Options.forEach(o => { o.used = true; });
-        sessionState.matchedCount = activeL1Questions.length;
-        renderLevel1();
-        onLevel1Completed();
-      } else {
-        showToast("Incorrect password.");
-      }
-    }
-
-    function proceedToNextLevelPage() {
-      const qs = window.location.search || "";
-      window.location.href = NEXT_LEVEL_FILE + qs;
-    }
-
-    /* ==========================================================================
-       PRE-GAME TRIAL MODAL & INITIALIZATION
-       ========================================================================== */
-    function initPreGameModal() {
-      document.getElementById("headerPlayerBadge").textContent =
-        `${sessionState.studentName} (${sessionState.studentId})`;
-      document.getElementById("headerTrialBadge").textContent = `Trial: ${sessionState.trialNumber} / 3`;
-
-      document.getElementById("preGameSubtitle").textContent =
-        `Welcome ${sessionState.studentName}! Complete all 4 length conversion items (100%) to unlock Level 4.2.`;
-
-      document.getElementById("preGameTrialBox").innerHTML = `
-        <div><strong>Student:</strong> ${sessionState.studentName} (${sessionState.studentId})</div>
-        <div><strong>EMIS ID:</strong> ${sessionState.emisId} &bull; <strong>Class:</strong> ${sessionState.classStd}</div>
-        <div><strong>Game &amp; Level:</strong> ${GAME_CODE} &mdash; Level 4.1 (4 Questions)</div>
-        <div><strong>Allowed Trials:</strong> Up to 3 trials per day</div>
-      `;
-
-      document.getElementById("preGameTrialModal").classList.add("active");
-    }
-
-    function beginGameSession() {
-      document.getElementById("preGameTrialModal").classList.remove("active");
-      sessionState.startTime = Date.now();
-      toggleFullscreenMode();
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      buildVirtualRuler();
-      setRulerByMm(0);
-      initLevel1();
-      initPreGameModal();
-    });
+    (function initLevel1() {
+      selectTrial(currentTrial);
+      timerInterval = setInterval(() => {
+        elapsedSec++;
+        document.getElementById("headerTimer").textContent = formatHMS(elapsedSec);
+      }, 1000);
+    })();
   </script>
 </body>
 </html>
