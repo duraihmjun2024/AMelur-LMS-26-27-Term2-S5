@@ -100,12 +100,17 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
+    /* 50% reduced ribbon height (20px on mobile, 22px on sm+) */
     .ribbon-bar {
+      height: 20px;
       background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
-      border: 2px solid #156b54; border-radius: 6px;
-      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.35), 0 3px 6px rgba(0, 0, 0, 0.14);
+      border: 1.5px solid #156b54; border-radius: 5px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0, 0, 0, 0.12);
       transition: min-width 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
       position: relative; overflow: visible; width: fit-content; max-width: 100%;
+    }
+    @media (min-width: 640px) {
+      .ribbon-bar { height: 22px; }
     }
     .ribbon-bar::after {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 35%;
@@ -113,17 +118,17 @@
       pointer-events: none; border-radius: 4px 4px 0 0;
     }
     .ribbon-label {
-      color: #ffffff; font-weight: 800;
+      color: #ffffff; font-weight: 800; font-size: 11px; line-height: 1;
       text-shadow: -1.5px -1.5px 0 #114b3c, 1.5px -1.5px 0 #114b3c, -1.5px 1.5px 0 #114b3c, 1.5px 1.5px 0 #114b3c, 0px 2px 3px rgba(0,0,0,0.45);
       letter-spacing: 0.02em; white-space: nowrap;
     }
     .answer-slot {
-      background-color: #ffffff; border: 2.5px solid #f472b6; border-radius: 10px;
+      background-color: #ffffff; border: 2px solid #f472b6; border-radius: 9px;
       box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.12); transition: all 0.2s ease;
     }
     .answer-slot.drag-over, .answer-slot.ready-target {
-      border-color: #ec4899; background-color: #fdf2f8; transform: scale(1.04);
-      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2);
+      border-color: #ec4899; background-color: #fdf2f8; transform: scale(1.03);
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
     }
     .answer-slot.locked-filled { border-color: #db2777; background-color: #fffafd; }
     .answer-slot.correct {
@@ -135,12 +140,12 @@
       animation: shake 0.38s ease-in-out;
     }
     .dropped-card-chip {
-      background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 7px;
-      padding: 2px 7px; cursor: grab; box-shadow: 0 1px 3px rgba(37, 99, 235, 0.15);
+      background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 6px;
+      padding: 1px 6px; cursor: grab; box-shadow: 0 1px 2px rgba(37, 99, 235, 0.15);
     }
     .unit-select {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 800;
-      text-align: center; border: 2px solid #cbd5e1; border-radius: 7px;
+      text-align: center; border: 1.5px solid #cbd5e1; border-radius: 6px;
       background-color: #fff1f2; color: #db2777; outline: none; cursor: pointer;
     }
     .option-bank {
@@ -168,20 +173,20 @@
       display: inline-flex; flex-direction: column; align-items: center;
       justify-content: center; line-height: 1.05; font-family: 'Inter', sans-serif; font-weight: 700;
     }
-    .frac-num { padding: 0 4px 2px 4px; border-bottom: 2px solid #1e293b; }
-    .frac-den { padding: 2px 4px 0 4px; }
+    .frac-num { padding: 0 4px 1.5px 4px; border-bottom: 2px solid #1e293b; }
+    .frac-den { padding: 1.5px 4px 0 4px; }
     .tts-btn {
-      display: inline-flex; align-items: center; gap: 3px; background: #ffffff;
-      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 7px;
-      padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      display: inline-flex; align-items: center; gap: 2px; background: #ffffff;
+      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 6px;
+      padding: 1.5px 5px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
     .mini-ctrl-btn {
-      display: inline-flex; align-items: center; gap: 2px; border-radius: 7px;
-      padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      display: inline-flex; align-items: center; gap: 2px; border-radius: 6px;
+      padding: 1.5px 5px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .unified-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: middle; }
+    .unified-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -196,35 +201,35 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-3 md:p-4">
-  <!-- Floating Always-Visible Upper Bar with Home & Zoom on Left -->
-  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-4xl bg-slate-800/95 backdrop-blur text-white px-3 py-1.5 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-    <div class="flex flex-wrap items-center gap-2 min-w-0">
-      <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center text-xs">🏠</a>
-      <div class="inline-flex items-center gap-1 bg-slate-700 border border-slate-500 rounded-md px-1.5 py-0.5 text-xs">
+  <!-- Single Merged Floating Top Bar (Home + Zoom + Status + Submit/Day/Skip) -->
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2.5 py-1.5 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-wrap items-center justify-between gap-1.5 text-xs sm:text-sm">
+    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+      <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center text-xs">🏠</a>
+      <div class="inline-flex items-center gap-0.5 bg-slate-700 border border-slate-500 rounded-md px-1 py-0.5 text-xs">
         <button type="button" onclick="adjustZoom(-0.1)" title="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">-</button>
         <button type="button" onclick="toggleFullScreenMode()" title="Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">[]</button>
         <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">+</button>
         <span id="zoomLabel" class="font-mono font-bold text-sky-300 px-1">100%</span>
       </div>
-      <span class="font-extrabold text-sky-200 truncate hidden md:inline" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1</span>
+      <span class="font-extrabold text-sky-200 truncate hidden xl:inline" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1</span>
     </div>
-    <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+    <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
       <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
         <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
         <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
       <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold text-xs" id="timerDisplay">00:00:00</span>
       <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
-      <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/4</span>
+      <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/8</span>
       <button id="checkBtn" onclick="checkAnswers()" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
-      <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2.5 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
+      <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
       <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
       <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
       <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
     </div>
   </div>
 
-  <div id="captureRoot" class="w-full max-w-4xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
+  <div id="captureRoot" class="w-full max-w-5xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
     <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 flex-wrap min-w-0">
         <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-base tracking-tight" id="badgeActivityCode">4.1</div>
@@ -238,38 +243,18 @@
     <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
       <div id="virtualRulerContainer" class="mb-3"></div>
 
-      <!-- Single Table Above Questions & Answer Cards -->
-      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-3 bg-slate-50/40 shadow-inner overflow-x-auto">
+      <!-- Questions & Answers Table + Answer Cards with Distractors -->
+      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2 sm:p-3 bg-slate-50/40 shadow-inner overflow-x-auto">
         <table class="unified-table">
-          <tbody>
-            <tr>
-              <td colspan="2" class="bg-amber-50/80">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" id="qTtsBtn" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question TTS</button>
-                    <button type="button" id="iTtsBtn" onclick="speakInstruction()" class="tts-btn">🔊 Instruction TTS</button>
-                    <button type="button" id="sttBtn" onclick="toggleSpeechToText('instruction')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤 STT</button>
-                    <span id="sttOutput" class="text-xs font-semibold text-slate-700">Instruction STT ready</span>
-                  </div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" id="recStartBtn" onclick="startQaRecording('instruction')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">● Record</button>
-                    <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="mini-ctrl-btn bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white">■ Stop</button>
-                    <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
-                    <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁ Save</button>
-                    <button type="button" id="tableRecallBtn" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺ Recall</button>
-                    <audio id="qaAudioPreview" controls class="h-6 max-w-[125px] hidden"></audio>
-                    <span id="qaUploadStatus" class="text-[11px] font-semibold text-slate-600">Drive Ready</span>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </tbody>
           <tbody id="questionsAnswersTableBody"></tbody>
         </table>
 
         <div class="option-bank p-2.5 mt-3">
-          <div class="text-center text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2">Answer Cards (Tap or Drag into Answer Boxes Above)</div>
-          <div id="optionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 place-items-center"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2 px-1">
+            <span>Answer Cards + Distractors (Tap or Drag into Answer Boxes Above)</span>
+            <span id="liveStatusReadout" class="normal-case font-semibold text-slate-700">Ready</span>
+          </div>
+          <div id="optionsContainer" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 place-items-center"></div>
         </div>
       </div>
 
@@ -296,7 +281,7 @@
   </div>
 
   <script>
-    const MAX_Q = 4;
+    const MAX_Q = 8;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
@@ -306,18 +291,14 @@
     let currentZoom = 1;
     const MEDIUM_TEXT = {
       EN: {
-        qBtn: "🔊 Question TTS",
-        iBtn: "🔊 Instruction TTS",
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
-        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.). Score 100% before submitting.`
+        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.). Answer all 8 questions 100% correctly before submitting.`
       },
       TA: {
-        qBtn: "🔊 கேள்வி TTS",
-        iBtn: "🔊 வழிமுறை TTS",
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
-        inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும். 100% மதிப்பெண் பெற்ற பின் சமர்ப்பிக்கவும்.`
+        inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும். 8 கேள்விகளுக்கும் 100% சரியாக விடையளித்த பின் சமர்ப்பிக்கவும்.`
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
@@ -340,23 +321,29 @@
       { value: "mm", label: "m.m." }, { value: "cm", label: "c.m." },
       { value: "m", label: "m." }, { value: "km", label: "k.m." }
     ];
-    let currentDay = 1, currentRows = [], optionTiles = [], placedAnswers = [null, null, null, null],
-      l1UnitAnswers = ["", "", "", ""], selectedOptionId = null, draggedOptionId = null,
-      draggedFromSlotIndex = null, levelCompleted = false, levelStartTime = Date.now(),
-      timerInterval = null, autoAdvanceTimeout = null, synth = null, recognition = null;
+    let currentDay = 1, currentRows = [], optionTiles = [],
+      placedAnswers = Array(MAX_Q).fill(null), l1UnitAnswers = Array(MAX_Q).fill(""),
+      selectedOptionId = null, draggedOptionId = null, draggedFromSlotIndex = null,
+      levelCompleted = false, levelStartTime = Date.now(), timerInterval = null,
+      autoAdvanceTimeout = null, synth = null, recognition = null;
     let days = {
       1: { correct: 0, seconds: 0, done: false },
       2: { correct: 0, seconds: 0, done: false },
       3: { correct: 0, seconds: 0, done: false }
     };
     let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecSeconds = 0,
-      qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "instruction";
+      qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "q1";
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
       mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 1, pxPerStep: 4, minorEvery: 1, midEvery: 5, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
       cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const cm = s * 5, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
       m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 10, stepSize: 50, pxPerStep: 8.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const m = s * 50, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
+
+    function setStatusReadout(msg) {
+      const el = document.getElementById("liveStatusReadout");
+      if (el) el.textContent = msg;
+    }
 
     function adjustZoom(delta) {
       currentZoom = Math.min(1.4, Math.max(0.7, Number((currentZoom + delta).toFixed(2))));
@@ -499,29 +486,29 @@
         document.getElementById("clearBtn").classList.remove("hidden");
         renderBoard();
         updateHeader();
+        setStatusReadout(`Recalled Day ${currentDay}/3`);
         showBanner(`Recalled saved state for Day ${currentDay}/3.`, "success");
       } catch (e) {
         showBanner("Could not recall saved state.", "error");
       }
     }
 
-    function toggleSpeechToText(contextTag = "instruction") {
+    function toggleSpeechToText(contextTag = "q1") {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const out = document.getElementById("sttOutput");
-      if (!SR) { out.textContent = "STT not supported"; return; }
+      if (!SR) { setStatusReadout("STT not supported"); return; }
       try {
         recognition = new SR();
         recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
         recognition.interimResults = false;
-        out.textContent = `Listening (${contextTag})...`;
+        setStatusReadout(`Listening (${contextTag})...`);
         recognition.onresult = (ev) => {
           const transcript = ev.results?.[0]?.[0]?.transcript || "";
-          out.textContent = transcript ? `[${contextTag}] "${transcript}"` : "No speech heard";
+          setStatusReadout(transcript ? `[${contextTag}] "${transcript}"` : "No speech heard");
         };
-        recognition.onerror = () => { out.textContent = "STT error"; };
+        recognition.onerror = () => { setStatusReadout("STT error"); };
         recognition.start();
       } catch (e) {
-        out.textContent = "STT unavailable";
+        setStatusReadout("STT unavailable");
       }
     }
 
@@ -632,15 +619,11 @@
       document.getElementById("mainQuestionTitle").textContent = p.title;
       const hintEl = document.getElementById("conversionHintBadge");
       if (hintEl) hintEl.textContent = p.hint;
-      document.getElementById("qTtsBtn").textContent = p.qBtn;
-      document.getElementById("iTtsBtn").textContent = p.iBtn;
     }
     function speakText(txt) {
       if (!("speechSynthesis" in window)) return;
       try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
     }
-    function speakQuestionTitle() { speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].hint}`); }
-    function speakInstruction() { speakText(MEDIUM_TEXT[currentMedium].inst(currentDay)); }
     function speakPlacedAnswer(idx) {
       const id = placedAnswers[idx];
       const unit = l1UnitAnswers[idx] || "";
@@ -653,7 +636,7 @@
 
     function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
     function renderFractionHTML(item, unitLabel = "", compact = false) {
-      const sz = compact ? "text-sm sm:text-base" : "text-lg sm:text-xl", fz = compact ? "text-xs" : "text-sm sm:text-base";
+      const sz = compact ? "text-xs sm:text-sm" : "text-base sm:text-lg", fz = compact ? "text-[11px]" : "text-xs sm:text-sm";
       let h = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sz}">`;
       if (item.whole !== "" && item.whole !== 0 && item.whole !== "0") h += `<span>${item.whole}</span>`;
       if (item.num && item.den) h += `<span class="frac ${fz}"><span class="frac-num">${item.num}</span><span class="frac-den">${item.den}</span></span>`;
@@ -662,7 +645,7 @@
     }
     function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
       const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
-      return `<select ${disabledAttr} onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs sm:text-sm"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+      return `<select ${disabledAttr} onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
     }
     function playSound(t) {
       try {
@@ -693,11 +676,14 @@
 
     function setupDay(dNum) {
       if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
-      currentDay = dNum; levelCompleted = false; placedAnswers = [null, null, null, null];
-      l1UnitAnswers = ["", "", "", ""]; selectedOptionId = null;
-      currentRows = shuffleArray(LEVEL1_POOL).slice(0, MAX_Q);
-      optionTiles = shuffleArray(currentRows);
-      if (optionTiles.every((o, i) => o.id === currentRows[i].id)) optionTiles.reverse();
+      currentDay = dNum; levelCompleted = false;
+      placedAnswers = Array(MAX_Q).fill(null);
+      l1UnitAnswers = Array(MAX_Q).fill("");
+      selectedOptionId = null;
+      const shuffledPool = shuffleArray(LEVEL1_POOL);
+      currentRows = shuffledPool.slice(0, MAX_Q);
+      const distractors = shuffledPool.slice(MAX_Q, MAX_Q + 4);
+      optionTiles = shuffleArray([...currentRows, ...distractors]);
       document.getElementById("checkBtn").classList.remove("hidden");
       document.getElementById("clearBtn").classList.remove("hidden");
       document.getElementById("feedbackBanner").classList.add("hidden");
@@ -717,7 +703,9 @@
     }
     function clearCurrentSlots() {
       if (levelCompleted) return;
-      playSound("remove"); placedAnswers = [null, null, null, null]; l1UnitAnswers = ["", "", "", ""];
+      playSound("remove");
+      placedAnswers = Array(MAX_Q).fill(null);
+      l1UnitAnswers = Array(MAX_Q).fill("");
       selectedOptionId = null; document.getElementById("feedbackBanner").classList.add("hidden"); renderBoard();
     }
     function updateL1Unit(i, v) {
@@ -734,9 +722,9 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
-            <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
-              <div class="ribbon-bar h-10 sm:h-11 flex items-center px-3" style="min-width:${minW}%;">
-                <span class="ribbon-label text-sm sm:text-base">${row.cm} c.m.</span>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+              <div class="ribbon-bar flex items-center px-2.5" style="min-width:${minW}%;">
+                <span class="ribbon-label">${row.cm} c.m.</span>
               </div>
               <div class="flex flex-wrap items-center gap-1">
                 <button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn">🔊</button>
@@ -748,9 +736,9 @@
             </div>
           </td>
           <td class="w-56 sm:w-64">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 min-w-[120px] h-11 flex items-center justify-center gap-1.5 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
-                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs sm:text-sm font-bold pointer-events-none">?</span>`}
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
               <div class="flex items-center gap-1">
@@ -769,7 +757,7 @@
         const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
         const tile = document.createElement("div");
         tile.draggable = !used && !levelCompleted;
-        tile.className = `fraction-tile w-24 sm:w-28 h-14 sm:h-16 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
+        tile.className = `fraction-tile w-24 sm:w-28 h-12 sm:h-14 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
         tile.innerHTML = renderFractionHTML(opt, "", false);
         if (!used && !levelCompleted) {
           tile.onclick = () => { selectedOptionId = selectedOptionId === opt.id ? null : opt.id; playSound("place"); renderBoard(); };
@@ -812,7 +800,7 @@
       }
       if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) {
         playSound("error");
-        showBanner("Please place an answer card and select a unit (m.) in all 4 rows!", "warning");
+        showBanner(`Please place an answer card and select a unit (m.) in all ${MAX_Q} rows!`, "warning");
         return;
       }
       let c = 0;
@@ -829,7 +817,7 @@
 
       if (c < MAX_Q) {
         playSound("error");
-        showBanner(`Score: ${c}/${MAX_Q}. 100% (${MAX_Q}/${MAX_Q}) is required before submission! Fix the red boxes and try again.`, "error");
+        showBanner(`Score: ${c}/${MAX_Q}. You can submit only after answering all ${MAX_Q} questions 100% correctly!`, "error");
         return;
       }
 
@@ -882,7 +870,7 @@
       setupDay(currentDay);
     }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
-    async function startQaRecording(contextTag = "instruction") {
+    async function startQaRecording(contextTag = "q1") {
       if (!navigator.mediaDevices?.getUserMedia) return;
       activeRecordingContext = contextTag;
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -892,23 +880,23 @@
       qaMediaRecorder.onstop = () => {
         stream.getTracks().forEach(t => t.stop());
         qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" });
-        const a = document.getElementById("qaAudioPreview");
-        a.src = URL.createObjectURL(qaRecordedBlob);
-        a.classList.remove("hidden");
-        document.getElementById("recUploadBtn").disabled = false;
-        document.getElementById("qaUploadStatus").textContent = `[${activeRecordingContext}] ${(qaRecordedBlob.size / 1024).toFixed(1)} KB`;
+        setStatusReadout(`[${activeRecordingContext}] ${(qaRecordedBlob.size / 1024).toFixed(1)} KB ready`);
         renderBoard();
       };
       qaMediaRecorder.start(); qaRecSeconds = 0;
-      document.getElementById("recStartBtn").disabled = true;
-      document.getElementById("recStopBtn").disabled = false;
+      setStatusReadout(`Recording ${activeRecordingContext}...`);
       qaRecInterval = setInterval(() => {
         qaRecSeconds++;
-        document.getElementById("recTimerLabel").textContent = `${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`;
+        setStatusReadout(`Rec ${activeRecordingContext}: ${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`);
       }, 1000);
     }
-    function stopQaRecording() { if (qaRecInterval) clearInterval(qaRecInterval); if (qaMediaRecorder && qaMediaRecorder.state !== "inactive") qaMediaRecorder.stop(); document.getElementById("recStartBtn").disabled = false; document.getElementById("recStopBtn").disabled = true; }
-    async function uploadQaRecordingNow() { if (!qaRecordedBlob) return; document.getElementById("recUploadBtn").disabled = true; const b64 = await blobToBase64(qaRecordedBlob); await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, itemContext: activeRecordingContext, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() }); lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; document.getElementById("qaUploadStatus").innerHTML = `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`; }
+    async function uploadQaRecordingNow() {
+      if (!qaRecordedBlob) return;
+      const b64 = await blobToBase64(qaRecordedBlob);
+      await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, itemContext: activeRecordingContext, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() });
+      lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL;
+      setStatusReadout(`Saved [${activeRecordingContext}] to Drive ✓`);
+    }
     window.addEventListener("DOMContentLoaded", () => setupDay(1));
   </script>
 </body>
