@@ -25,7 +25,7 @@
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border: 2px solid #94a3b8;
       border-radius: 10px;
-      padding: 6px 8px;
+      padding: 5px 8px;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
     }
     .ruler-scroll-viewport {
@@ -45,16 +45,16 @@
       color: #0f172a;
       font-family: 'Inter', sans-serif;
     }
-    .ruler-minor-tick { position: absolute; top: 0; width: 1px; height: 6px; background: #64748b; }
-    .ruler-mid-tick { position: absolute; top: 0; width: 1.5px; height: 10px; background: #1e293b; }
-    .ruler-major-tick { position: absolute; top: 0; width: 2px; height: 15px; background: #0f172a; }
+    .ruler-quarter-tick { position: absolute; top: 0; width: 1px; height: 6px; background: #64748b; }
+    .ruler-half-tick { position: absolute; top: 0; width: 1.5px; height: 10px; background: #1e293b; }
+    .ruler-major-tick { position: absolute; top: 0; width: 2px; height: 14px; background: #0f172a; }
     .ruler-major-label {
-      position: absolute; top: 16px; transform: translateX(-50%);
+      position: absolute; top: 15px; transform: translateX(-50%);
       font-size: 9.5px; font-weight: 800; color: #0f172a; line-height: 1; white-space: nowrap;
     }
     .ruler-frac-label {
-      position: absolute; top: 26px; transform: translateX(-50%);
-      font-size: 8.5px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
+      position: absolute; top: 25px; transform: translateX(-50%);
+      font-size: 8px; font-weight: 700; color: #0369a1; line-height: 1; white-space: nowrap;
     }
     .ruler-pointer-line {
       position: absolute; top: 0; bottom: 0; width: 2px; background: #dc2626;
@@ -66,26 +66,36 @@
       width: 0; height: 0; border-left: 5px solid transparent;
       border-right: 5px solid transparent; border-top: 7px solid #dc2626;
     }
-    .textbook-header-l1 {
-      background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
-      border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.12);
-    }
     .badge-l1 {
       background: #ffffff; border: 2px solid #0284c7;
-      border-radius: 10px 10px 10px 2px; color: #0369a1;
+      border-radius: 8px 8px 8px 2px; color: #0369a1;
       font-family: 'Inter', sans-serif; font-weight: 800;
-      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
     }
-    .how-to-play-box {
+    .instruction-marquee-box {
+      overflow: hidden;
+      white-space: nowrap;
       background: #fef9c3;
       border: 1.5px solid #eab308;
-      border-radius: 8px;
-      padding: 4px 8px;
+      border-radius: 7px;
+      padding: 2px 8px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      flex: 1 1 260px;
+      min-width: 180px;
+    }
+    .instruction-marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: howToPlayScroll 18s linear infinite;
+      font-size: 12.5px;
+      font-weight: 800;
       color: #713f12;
-      font-size: 11.5px;
-      font-weight: 700;
-      max-width: 440px;
+      line-height: 1.2;
+    }
+    @keyframes howToPlayScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
     .ribbon-bar {
       height: 20px;
@@ -136,21 +146,22 @@
     }
     .option-bank {
       background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
-      border: 2px solid #fb923c; border-radius: 14px;
-      box-shadow: inset 0 2px 8px rgba(251, 146, 60, 0.18);
+      border: 2px solid #fb923c; border-radius: 12px;
+      box-shadow: inset 0 2px 6px rgba(251, 146, 60, 0.18);
     }
     .fraction-tile {
-      background: #ffffff; border: 2px solid #60a5fa; border-radius: 10px;
-      box-shadow: 0 3px 6px rgba(37, 99, 235, 0.12); cursor: grab;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.2s ease;
+      background: #ffffff; border: 2px solid #60a5fa; border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.12); cursor: grab;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
+      flex: 0 0 auto;
     }
     .fraction-tile:hover:not(.used) {
       transform: translateY(-2px); border-color: #2563eb;
-      box-shadow: 0 6px 12px rgba(37, 99, 235, 0.2);
+      box-shadow: 0 5px 10px rgba(37, 99, 235, 0.2);
     }
     .fraction-tile.selected {
       border-color: #2563eb; background-color: #eff6ff;
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3); transform: scale(1.05);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); transform: scale(1.04);
     }
     .fraction-tile.used {
       opacity: 0.32; cursor: default; pointer-events: none; border-style: dashed;
@@ -159,12 +170,12 @@
       display: inline-flex; flex-direction: column; align-items: center;
       justify-content: center; line-height: 1.05; font-family: 'Inter', sans-serif; font-weight: 700;
     }
-    .frac-num { padding: 0 4px 1.5px 4px; border-bottom: 2px solid #1e293b; }
-    .frac-den { padding: 1.5px 4px 0 4px; }
+    .frac-num { padding: 0 3px 1px 3px; border-bottom: 1.8px solid #1e293b; }
+    .frac-den { padding: 1px 3px 0 3px; }
     .tts-btn {
       display: inline-flex; align-items: center; gap: 2px; background: #ffffff;
       color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 6px;
-      padding: 1.5px 5px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      padding: 1px 5px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
     .mini-ctrl-btn {
@@ -186,8 +197,8 @@
     .animate-pop { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
   </style>
 </head>
-<body class="flex flex-col items-center justify-start p-1.5 sm:p-3 md:p-4">
-  <!-- Single Merged Floating Top Bar -->
+<body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
+  <!-- Always-Visible Merged Floating Top Bar -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2.5 py-1.5 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-wrap items-center justify-between gap-1.5 text-xs sm:text-sm">
     <div class="flex flex-wrap items-center gap-1.5 min-w-0">
       <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center text-xs">🏠</a>
@@ -197,7 +208,8 @@
         <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1.5 py-0.5 rounded cursor-pointer">+</button>
         <span id="zoomLabel" class="font-mono font-bold text-sky-300 px-1">100%</span>
       </div>
-      <span class="font-extrabold text-sky-200 truncate hidden xl:inline" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1</span>
+      <div class="badge-l1 px-2 py-0.5 text-xs tracking-tight" id="badgeActivityCode">4.1</div>
+      <h1 id="mainQuestionTitle" class="text-xs sm:text-sm font-extrabold text-sky-100 truncate">Write the length of the ribbon in metres.</h1>
     </div>
     <div class="flex flex-wrap items-center justify-end gap-1 shrink-0">
       <div class="inline-flex rounded-md overflow-hidden border border-slate-500 text-xs font-extrabold">
@@ -217,39 +229,34 @@
   </div>
 
   <div id="captureRoot" class="w-full max-w-5xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
-    <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 flex-wrap min-w-0">
-        <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-base tracking-tight" id="badgeActivityCode">4.1</div>
-        <h1 id="mainQuestionTitle" class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
+    <!-- Compact How-to-Play Scrolling Instruction Bar + TTS -->
+    <div id="instructionStrip" class="bg-sky-100/90 border-b border-sky-200 px-2.5 py-1 flex items-center justify-between gap-2">
+      <div class="instruction-marquee-box" title="How to play">
+        <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
       </div>
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <div class="how-to-play-box" id="howToPlayBox">
-          <span class="font-extrabold uppercase text-[10px] tracking-wide mr-1">How to play:</span>
-          <span id="howToPlayText">Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</span>
-        </div>
-        <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" title="Listen to How to play instructions (TTS)" class="tts-btn">🔊</button>
-      </div>
-    </header>
+      <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" title="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊 TTS</button>
+    </div>
 
-    <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
-      <div id="virtualRulerContainer" class="mb-3"></div>
+    <main id="gameMain" class="p-2 sm:p-3 bg-white">
+      <div id="virtualRulerContainer" class="mb-2.5"></div>
 
-      <!-- Questions & Answers Table + Answer Cards with Distractors -->
-      <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2 sm:p-3 bg-slate-50/40 shadow-inner overflow-x-auto">
+      <!-- Questions & Answers Table Directly on Page (No Outer Container) -->
+      <div class="overflow-x-auto">
         <table class="unified-table">
           <tbody id="questionsAnswersTableBody"></tbody>
         </table>
-
-        <div class="option-bank p-2.5 mt-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-orange-900/80 uppercase tracking-wider mb-2 px-1">
-            <span>Answer Cards + Distractors (Tap or Drag into Answer Boxes Above)</span>
-            <span id="liveStatusReadout" class="normal-case font-semibold text-slate-700">Ready</span>
-          </div>
-          <div id="optionsContainer" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 place-items-center"></div>
-        </div>
       </div>
 
-      <div id="feedbackBanner" class="mt-2.5 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
+      <!-- Single-Row Answer Cards + Distractors with Minimal Gaps -->
+      <div class="option-bank px-2 py-1.5 mt-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/80 uppercase tracking-wider mb-1 px-0.5">
+          <span>Answer Cards + Distractors</span>
+          <span id="liveStatusReadout" class="normal-case font-semibold text-slate-700">Ready</span>
+        </div>
+        <div id="optionsContainer" class="flex flex-nowrap items-center gap-1 overflow-x-auto pb-0.5"></div>
+      </div>
+
+      <div id="feedbackBanner" class="mt-2 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
     </main>
   </div>
 
@@ -298,12 +305,12 @@
       EN: {
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
-        howToPlay: "Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit."
+        howToPlay: "How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit."
       },
       TA: {
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
-        howToPlay: "ஒவ்வொரு விடைப் பெட்டியிலும் பின்ன அட்டையை வைத்து, மீ. அலகைத் தேர்ந்தெடுத்து, 8 கேள்விகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்."
+        howToPlay: "விளையாடும் முறை: ஒவ்வொரு விடைப் பெட்டியிலும் பின்ன அட்டையை வைத்து, மீ. அலகைத் தேர்ந்தெடுத்து, 8 கேள்விகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்."
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
@@ -340,9 +347,9 @@
       qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "q1";
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
-      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 10, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
-      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 100, majorEvery: 100, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
-      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 5, stepSize: 1000, majorEvery: 1000, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
+      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 12, stepSize: 2.5, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
+      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 4, stepSize: 25, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
+      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 4, stepSize: 250, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
 
     function setStatusReadout(msg) {
@@ -648,12 +655,16 @@
       const hintText = MEDIUM_TEXT[currentMedium].hint;
       let ticksHTML = "";
       for (let m = 0; m <= cfg.maxMain; m++) {
-        const pct = (m / cfg.maxMain) * 100;
+        const basePct = (m / cfg.maxMain) * 100;
         const subVal = m * cfg.subPerMain;
-        ticksHTML += `<div class="ruler-major-tick" style="left:${pct}%;"></div><div class="ruler-major-label" style="left:${pct}%;">${m} ${cfg.mainUnit}</div><div class="ruler-frac-label" style="left:${pct}%;">${subVal} ${cfg.subUnit}</div>`;
+        ticksHTML += `<div class="ruler-major-tick" style="left:${basePct}%;"></div><div class="ruler-major-label" style="left:${basePct}%;">${m} ${cfg.mainUnit}</div><div class="ruler-frac-label" style="left:${basePct}%;">${subVal} ${cfg.subUnit}</div>`;
         if (m < cfg.maxMain) {
-          const midPct = ((m + 0.5) / cfg.maxMain) * 100;
-          ticksHTML += `<div class="ruler-mid-tick" style="left:${midPct}%;"></div>`;
+          const q1Pct = ((m + 0.25) / cfg.maxMain) * 100;
+          const halfPct = ((m + 0.5) / cfg.maxMain) * 100;
+          const q3Pct = ((m + 0.75) / cfg.maxMain) * 100;
+          ticksHTML += `<div class="ruler-quarter-tick" style="left:${q1Pct}%;"></div><div class="ruler-frac-label" style="left:${q1Pct}%;">¼</div>`;
+          ticksHTML += `<div class="ruler-half-tick" style="left:${halfPct}%;"></div><div class="ruler-frac-label" style="left:${halfPct}%;">½</div>`;
+          ticksHTML += `<div class="ruler-quarter-tick" style="left:${q3Pct}%;"></div><div class="ruler-frac-label" style="left:${q3Pct}%;">¾</div>`;
         }
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
@@ -670,7 +681,7 @@
     function applyMediumHeaders() {
       const p = MEDIUM_TEXT[currentMedium];
       document.getElementById("mainQuestionTitle").textContent = p.title;
-      document.getElementById("howToPlayText").textContent = p.howToPlay;
+      document.getElementById("howToPlayScrollingTrack").textContent = p.howToPlay;
       const hintEl = document.getElementById("conversionHintBadge");
       if (hintEl) hintEl.textContent = p.hint;
     }
@@ -693,8 +704,8 @@
 
     function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
     function renderFractionHTML(item, unitLabel = "", compact = false) {
-      const sz = compact ? "text-xs sm:text-sm" : "text-base sm:text-lg", fz = compact ? "text-[11px]" : "text-xs sm:text-sm";
-      let h = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sz}">`;
+      const sz = compact ? "text-xs" : "text-sm", fz = compact ? "text-[10.5px]" : "text-xs";
+      let h = `<div class="inline-flex items-center justify-center gap-0.5 text-slate-900 font-extrabold ${sz}">`;
       if (item.whole !== "" && item.whole !== 0 && item.whole !== "0") h += `<span>${item.whole}</span>`;
       if (item.num && item.den) h += `<span class="frac ${fz}"><span class="frac-num">${item.num}</span><span class="frac-den">${item.den}</span></span>`;
       if (unitLabel) h += `<span class="text-slate-800 font-bold ml-0.5">${unitLabel}</span>`;
@@ -816,7 +827,7 @@
         const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
         const tile = document.createElement("div");
         tile.draggable = !used && !levelCompleted;
-        tile.className = `fraction-tile w-24 sm:w-28 h-12 sm:h-14 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
+        tile.className = `fraction-tile px-2.5 h-10 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
         tile.innerHTML = renderFractionHTML(opt, "", false);
         if (!used && !levelCompleted) {
           tile.onclick = () => { selectedOptionId = selectedOptionId === opt.id ? null : opt.id; playSound("place"); renderBoard(); };
@@ -846,7 +857,7 @@
     function showBanner(msg, type) {
       const b = document.getElementById("feedbackBanner");
       const cls = { success: "bg-emerald-100 text-emerald-900 border-emerald-300", error: "bg-rose-100 text-rose-900 border-rose-300", warning: "bg-amber-100 text-amber-900 border-amber-300" };
-      b.className = `mt-2.5 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border ${cls[type] || cls.warning}`;
+      b.className = `mt-2 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border ${cls[type] || cls.warning}`;
       b.textContent = msg; b.classList.remove("hidden");
     }
     function checkAnswers() {
