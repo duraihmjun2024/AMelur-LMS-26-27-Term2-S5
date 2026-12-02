@@ -227,8 +227,7 @@
           <span id="zoomLabel" class="font-mono font-bold text-sky-900 px-1">100%</span>
         </div>
       </div>
-      <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/90 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
-    </div>
+          </div>
 
     <!-- Row 3: 4.1 Badge & Instructions on Left + Title on Right as Scrolling Text -->
     <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
@@ -358,6 +357,8 @@
     let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecSeconds = 0,
       qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "instruction";
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
+    <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/90 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
+
     const RULER_MODES = {
       mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 1, pxPerStep: 4, minorEvery: 1, midEvery: 5, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
       cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const cm = s * 5, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
