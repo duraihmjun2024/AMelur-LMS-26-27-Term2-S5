@@ -150,6 +150,9 @@
       padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+    .media-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .media-table th, .media-table td { border: 1px solid #cbd5e1; padding: 5px 8px; text-align: left; vertical-align: middle; }
+    .media-table th { background: #f1f5f9; color: #0f172a; font-weight: 800; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -164,7 +167,7 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-center p-1.5 sm:p-3 md:p-4">
-  <div class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
+  <div id="captureRoot" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
     <div class="bg-slate-800 text-white px-3 py-1.5 flex items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex flex-wrap items-center gap-2 min-w-0">
         <a href="index.html" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-500 transition">← Home</a>
@@ -176,10 +179,11 @@
           <button type="button" id="langEnBtn" onclick="setMedium('EN')" class="bg-teal-500 text-slate-950 px-2 py-0.5 cursor-pointer">EN</button>
           <button type="button" id="langTaBtn" onclick="setMedium('TA')" class="bg-slate-700 text-slate-200 px-2 py-0.5 cursor-pointer">தமிழ்</button>
         </div>
-        <button type="button" id="readAllTtsBtn" onclick="speakCurrentScreen()" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">🔊 Read All</button>
+        <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭ Skip Level</button>
+        <button type="button" id="topRecallBtn" onclick="recallSavedState()" class="bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">↺ Recall</button>
         <span class="bg-slate-700 px-2 py-0.5 rounded-md text-sky-300 font-mono font-bold" id="timerDisplay">00:00:00</span>
         <span class="bg-slate-700 px-2 py-0.5 rounded-md text-amber-300 font-bold" id="levelDisplay">26-27_T2_S5_M514_L1</span>
-        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500" id="trialBadge">Trial 1/3</span>
+        <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500" id="dayBadge">Day 1/3</span>
         <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold" id="scoreCounter">Score: 0/4</span>
       </div>
     </div>
@@ -188,31 +192,53 @@
       <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
         <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight" id="badgeActivityCode">4.1</div>
         <h1 id="mainQuestionTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
-        <button type="button" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question</button>
       </div>
       <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
     </header>
 
-    <div class="bg-sky-50/80 border-b border-sky-100 px-3 py-1.5 flex flex-wrap items-center justify-center gap-2 text-center text-xs text-slate-700 font-medium">
-      <span id="levelSubHeader">26-27_T2_S5_M514_L1 (Trial 1/3): Drag or tap an answer card on the right to place it in an empty box, then select the unit (m.).</span>
-      <button type="button" onclick="speakInstruction()" class="tts-btn">🔊 Instruction</button>
-    </div>
-
-    <div class="bg-amber-50/80 border-b border-amber-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="flex items-center gap-2 flex-wrap">
-        <span class="font-extrabold text-amber-950">🎙️ Student Q&amp;A Reply:</span>
-        <button type="button" id="recStartBtn" onclick="startQaRecording()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">● Record</button>
-        <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">■ Stop</button>
-        <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
-        <audio id="qaAudioPreview" controls class="h-7 max-w-[200px] hidden"></audio>
-      </div>
-      <div class="flex items-center gap-2 flex-wrap">
-        <span id="qaUploadStatus" class="font-semibold text-slate-600">Compact Opus (~2 KB/s) → Drive Folder</span>
-        <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold px-2.5 py-1 rounded-lg cursor-pointer">☁ Save Voice</button>
-      </div>
-    </div>
-
     <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
+      <div class="mb-3 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50/70 p-2">
+        <table class="media-table">
+          <thead>
+            <tr>
+              <th>TTS (Listen)</th>
+              <th>STT (Speech-to-Text)</th>
+              <th>Record &amp; Save Voice</th>
+              <th>Recall</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="whitespace-nowrap">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" id="qTtsBtn" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question</button>
+                  <button type="button" id="iTtsBtn" onclick="speakInstruction()" class="tts-btn">🔊 Help</button>
+                </div>
+              </td>
+              <td>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="sttBtn" onclick="toggleSpeechToText()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">🎤 STT</button>
+                  <span id="sttOutput" class="text-xs font-semibold text-slate-700">Tap STT to speak answer</span>
+                </div>
+              </td>
+              <td>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" id="recStartBtn" onclick="startQaRecording()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">● Record</button>
+                  <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">■ Stop</button>
+                  <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
+                  <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">☁ Save</button>
+                  <audio id="qaAudioPreview" controls class="h-6 max-w-[140px] hidden"></audio>
+                  <span id="qaUploadStatus" class="text-[11px] font-semibold text-slate-600">Drive Folder Ready</span>
+                </div>
+              </td>
+              <td class="whitespace-nowrap">
+                <button type="button" id="tableRecallBtn" onclick="recallSavedState()" class="bg-cyan-700 hover:bg-cyan-800 text-white font-extrabold px-2.5 py-1 rounded-md text-xs cursor-pointer">↺ Recall</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <div id="virtualRulerContainer" class="mb-3"></div>
       <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-4 bg-slate-50/40 shadow-inner">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
@@ -228,15 +254,16 @@
 
       <div id="feedbackBanner" class="mt-2.5 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
 
-      <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-        <button id="checkBtn" onclick="checkAnswers()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <button id="checkBtn" onclick="checkAnswers()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
           <span>Check Answers</span>
         </button>
         <button id="clearBtn" onclick="clearCurrentSlots()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center gap-2 cursor-pointer">
           <span>Clear</span>
         </button>
-        <button id="trial2Btn" onclick="startTrial(2, true)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-sky-300">Trial 2</button>
-        <button id="trial3Btn" onclick="startTrial(3, true)" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-purple-300">Trial 3</button>
+        <button id="actionRecallBtn" onclick="recallSavedState()" class="px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer">Recall</button>
+        <button id="day2Btn" onclick="startDay(2, true)" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-sky-300">Day 2</button>
+        <button id="day3Btn" onclick="startDay(3, true)" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 active:scale-95 text-white font-bold text-sm sm:text-base shadow-md transition cursor-pointer ring-2 ring-purple-300">Day 3</button>
       </div>
     </main>
   </div>
@@ -245,12 +272,12 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
       <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
       <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
-      <p class="text-sm text-slate-600 font-medium">You completed all 3 trials of Level 1 (4.1).</p>
+      <p class="text-sm text-slate-600 font-medium">You completed all 3 days of Level 1 (4.1).</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">26-27_T2_S5_M514_L1:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">LMS Status:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
         <button onclick="playAgainFullGame()" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
@@ -263,25 +290,24 @@
     const FIXED_LEVEL = 1;
     const MAX_Q = 4;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
+    const SKIP_PASSWORD = "DURAI";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7T7bX5DWDRxYPFvJEjNCDSrGRhwzvdJEMhG_We4NX6EGUDpY-yLsbo2NsFLCKIndP/exec";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     let currentMedium = "EN";
     const MEDIUM_TEXT = {
       EN: {
-        readAll: "🔊 Read All",
         qBtn: "🔊 Question",
-        iBtn: "🔊 Instruction",
+        iBtn: "🔊 Help",
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
-        inst: (t) => `${LEVEL_TAG} (Trial ${t}/3): Drag or tap an answer card on the right to place it in an empty box, then select the unit (m.).`
+        inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card on the right to place it in an empty box, then select the unit (m.).`
       },
       TA: {
-        readAll: "🔊 அனைத்தையும் வாசி",
         qBtn: "🔊 கேள்வி",
-        iBtn: "🔊 வழிமுறை",
+        iBtn: "🔊 உதவி",
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
-        inst: (t) => `நிலை 1 (முயற்சி ${t}/3): வலப்புறம் உள்ள விடை அட்டையை இழுத்து அல்லது தொட்டு காலிப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
+        inst: (d) => `நிலை 1 (நாள் ${d}/3): வலப்புறம் உள்ள விடை அட்டையை இழுத்து அல்லது தொட்டு காலிப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
@@ -304,11 +330,11 @@
       { value: "mm", label: "m.m." }, { value: "cm", label: "c.m." },
       { value: "m", label: "m." }, { value: "km", label: "k.m." }
     ];
-    let currentTrial = 1, currentRows = [], optionTiles = [], placedAnswers = [null, null, null, null],
+    let currentDay = 1, currentRows = [], optionTiles = [], placedAnswers = [null, null, null, null],
       l1UnitAnswers = ["", "", "", ""], selectedOptionId = null, draggedOptionId = null,
       draggedFromSlotIndex = null, levelCompleted = false, levelStartTime = Date.now(),
-      timerInterval = null, autoAdvanceTimeout = null, synth = null;
-    let trials = {
+      timerInterval = null, autoAdvanceTimeout = null, synth = null, recognition = null;
+    let days = {
       1: { correct: 0, seconds: 0, done: false },
       2: { correct: 0, seconds: 0, done: false },
       3: { correct: 0, seconds: 0, done: false }
@@ -321,6 +347,128 @@
       cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const cm = s * 5, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
       m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 10, stepSize: 50, pxPerStep: 8.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const m = s * 50, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
+
+    function promptSkipLevel() {
+      const entered = prompt("Enter password to skip to Level 2:");
+      if (entered === null) return;
+      if (String(entered).trim() === SKIP_PASSWORD) {
+        window.location.href = "26-27_T2_S5_M514_L2.html";
+      } else {
+        showBanner("Incorrect password.", "error");
+      }
+    }
+
+    function saveLocalRecallState() {
+      try {
+        const key = `recall_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
+        localStorage.setItem(key, JSON.stringify({
+          rowIds: currentRows.map(r => r.id),
+          placedAnswers,
+          l1UnitAnswers,
+          days,
+          currentDay
+        }));
+      } catch (e) {}
+    }
+
+    function recallSavedState() {
+      try {
+        const key = `recall_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
+        const raw = localStorage.getItem(key);
+        if (!raw) { showBanner("No saved recall snapshot found for this Day yet.", "warning"); return; }
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.rowIds) && data.rowIds.length === MAX_Q) {
+          const restoredRows = data.rowIds.map(id => LEVEL1_POOL.find(x => x.id === id)).filter(Boolean);
+          if (restoredRows.length === MAX_Q) currentRows = restoredRows;
+        }
+        if (Array.isArray(data.placedAnswers) && data.placedAnswers.length === MAX_Q) placedAnswers = [...data.placedAnswers];
+        if (Array.isArray(data.l1UnitAnswers) && data.l1UnitAnswers.length === MAX_Q) l1UnitAnswers = [...data.l1UnitAnswers];
+        levelCompleted = false;
+        selectedOptionId = null;
+        document.querySelectorAll("#rowsContainer select").forEach(s => s.disabled = false);
+        document.getElementById("checkBtn").classList.remove("hidden");
+        document.getElementById("clearBtn").classList.remove("hidden");
+        renderBoard();
+        updateHeader();
+        showBanner(`Recalled saved state for Day ${currentDay}/3.`, "success");
+      } catch (e) {
+        showBanner("Could not recall saved state.", "error");
+      }
+    }
+
+    function toggleSpeechToText() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const out = document.getElementById("sttOutput");
+      if (!SR) { out.textContent = "STT not supported in this browser"; return; }
+      try {
+        recognition = new SR();
+        recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
+        recognition.interimResults = false;
+        out.textContent = "Listening...";
+        recognition.onresult = (ev) => {
+          const transcript = ev.results?.[0]?.[0]?.transcript || "";
+          out.textContent = transcript ? `"${transcript}"` : "No speech heard";
+        };
+        recognition.onerror = () => { out.textContent = "STT error; try again"; };
+        recognition.start();
+      } catch (e) {
+        out.textContent = "Unable to start STT";
+      }
+    }
+
+    async function captureFullScreenToDrive() {
+      try {
+        let dataUrl = "";
+        if (navigator.mediaDevices?.getDisplayMedia) {
+          try {
+            const stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: "monitor" }, audio: false });
+            const track = stream.getVideoTracks()[0];
+            const video = document.createElement("video");
+            video.srcObject = stream;
+            await video.play();
+            const canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth || window.innerWidth;
+            canvas.height = video.videoHeight || window.innerHeight;
+            canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+            dataUrl = canvas.toDataURL("image/png", 0.85);
+            track.stop();
+            stream.getTracks().forEach(t => t.stop());
+          } catch (e) {}
+        }
+        if (!dataUrl) {
+          const w = window.innerWidth, h = window.innerHeight;
+          const canvas = document.createElement("canvas");
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#f0f9ff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 20px Inter, sans-serif";
+          ctx.fillText(`${LEVEL_TAG} • Day ${currentDay}/3 • ${lmsContext.studentId} (${lmsContext.name})`, 24, 44);
+          ctx.font = "15px Inter, sans-serif";
+          ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)} • ${new Date().toISOString()}`, 24, 74);
+          dataUrl = canvas.toDataURL("image/png", 0.85);
+        }
+        const base64Png = dataUrl.split(",")[1] || "";
+        if (base64Png) {
+          await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: new URLSearchParams({
+              action: "saveScreenshot",
+              gameCode: lmsContext.gameCode,
+              studentId: lmsContext.studentId,
+              name: lmsContext.name,
+              level: LEVEL_TAG,
+              dayId: `L1-D${currentDay}`,
+              imageMime: "image/png",
+              imageBase64: base64Png
+            }).toString()
+          });
+        }
+      } catch (e) {}
+    }
 
     function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
     function updateRulerPointer(stepVal, shouldAutoScroll = true) {
@@ -364,19 +512,17 @@
     }
     function applyMediumHeaders() {
       const p = MEDIUM_TEXT[currentMedium];
-      document.getElementById("readAllTtsBtn").textContent = p.readAll;
       document.getElementById("mainQuestionTitle").textContent = p.title;
       document.getElementById("conversionHintBadge").textContent = p.hint;
-      document.getElementById("levelSubHeader").textContent = p.inst(currentTrial);
-      document.querySelectorAll(".tts-btn").forEach((b, i) => { if (i < 2) b.textContent = i === 0 ? p.qBtn : p.iBtn; });
+      document.getElementById("qTtsBtn").textContent = p.qBtn;
+      document.getElementById("iTtsBtn").textContent = p.iBtn;
     }
     function speakText(txt) {
       if (!("speechSynthesis" in window)) return;
       try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
     }
     function speakQuestionTitle() { speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].hint}`); }
-    function speakInstruction() { speakText(MEDIUM_TEXT[currentMedium].inst(currentTrial)); }
-    function speakCurrentScreen() { speakText(`${MEDIUM_TEXT[currentMedium].title}. ${MEDIUM_TEXT[currentMedium].inst(currentTrial)}`); }
+    function speakInstruction() { speakText(MEDIUM_TEXT[currentMedium].inst(currentDay)); }
 
     function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
     function renderFractionHTML(item, unitLabel = "", compact = false) {
@@ -404,23 +550,23 @@
       } catch (e) {}
     }
     function formatSec(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
-    function totalElapsed() { return trials[1].seconds + trials[2].seconds + trials[3].seconds; }
-    function bestCorrect() { return Math.max(trials[1].correct, trials[2].correct, trials[3].correct); }
+    function totalElapsed() { return days[1].seconds + days[2].seconds + days[3].seconds; }
+    function bestCorrect() { return Math.max(days[1].correct, days[2].correct, days[3].correct); }
     function startTimer() {
       if (timerInterval) clearInterval(timerInterval);
       levelStartTime = Date.now();
-      timerInterval = setInterval(() => { if (!levelCompleted) { trials[currentTrial].seconds = Math.floor((Date.now() - levelStartTime) / 1000); document.getElementById("timerDisplay").textContent = formatSec(totalElapsed()); } }, 1000);
+      timerInterval = setInterval(() => { if (!levelCompleted) { days[currentDay].seconds = Math.floor((Date.now() - levelStartTime) / 1000); document.getElementById("timerDisplay").textContent = formatSec(totalElapsed()); } }, 1000);
     }
     function updateHeader() {
       document.getElementById("gameCodeBadge").textContent = lmsContext.gameCode;
       document.getElementById("studentInfoBadge").textContent = lmsContext.studentId !== "GUEST" ? `${lmsContext.gameCode} • ${LEVEL_TAG} • ${lmsContext.studentId} (${lmsContext.name})` : `${lmsContext.gameCode} • ${LEVEL_TAG} • Measurements`;
-      document.getElementById("trialBadge").textContent = `Trial ${currentTrial}/3`;
+      document.getElementById("dayBadge").textContent = `Day ${currentDay}/3`;
       document.getElementById("scoreCounter").textContent = `Score: ${bestCorrect()}/${MAX_Q}`;
     }
 
-    function setupTrial(tNum) {
+    function setupDay(dNum) {
       if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
-      currentTrial = tNum; levelCompleted = false; placedAnswers = [null, null, null, null];
+      currentDay = dNum; levelCompleted = false; placedAnswers = [null, null, null, null];
       l1UnitAnswers = ["", "", "", ""]; selectedOptionId = null;
       currentRows = shuffleArray(LEVEL1_POOL).slice(0, MAX_Q);
       optionTiles = shuffleArray(currentRows);
@@ -430,9 +576,9 @@
       document.getElementById("feedbackBanner").classList.add("hidden");
       renderLengthScales(); applyMediumHeaders(); updateHeader(); startTimer(); renderBoard();
     }
-    function startTrial(tNum, savePrev) {
-      if (savePrev && currentTrial !== tNum && !levelCompleted) { recordSnapshot(0, false); syncSheet(); }
-      playSound("reset"); setupTrial(tNum);
+    function startDay(dNum, savePrev) {
+      if (savePrev && currentDay !== dNum && !levelCompleted) { recordSnapshot(0, false); syncSheet(false); }
+      playSound("reset"); setupDay(dNum);
     }
     function clearCurrentSlots() {
       if (levelCompleted) return;
@@ -440,7 +586,7 @@
       selectedOptionId = null; document.getElementById("feedbackBanner").classList.add("hidden"); renderBoard();
     }
     function updateL1Unit(i, v) {
-      if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); }
+      if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); saveLocalRecallState(); }
     }
 
     function renderBoard() {
@@ -471,8 +617,8 @@
     }
     function handleSlotClick(idx) {
       if (levelCompleted) return;
-      if (placedAnswers[idx] !== null) { placedAnswers[idx] = null; selectedOptionId = null; playSound("remove"); renderBoard(); return; }
-      if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound("place"); renderBoard(); }
+      if (placedAnswers[idx] !== null) { placedAnswers[idx] = null; selectedOptionId = null; playSound("remove"); renderBoard(); saveLocalRecallState(); return; }
+      if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound("place"); renderBoard(); saveLocalRecallState(); }
     }
     function handlePlacedDragStart(e, id, fromIdx) { e.stopPropagation(); draggedOptionId = id; draggedFromSlotIndex = fromIdx; selectedOptionId = null; e.dataTransfer?.setData("text/plain", id); }
     function handleDragEnd() { draggedOptionId = null; draggedFromSlotIndex = null; document.querySelectorAll(".answer-slot").forEach(el => el.classList.remove("drag-over")); }
@@ -483,7 +629,7 @@
       const id = draggedOptionId || e.dataTransfer?.getData("text/plain");
       if (!id || draggedFromSlotIndex === idx || placedAnswers[idx] !== null) { handleDragEnd(); return; }
       if (draggedFromSlotIndex !== null && placedAnswers[draggedFromSlotIndex] === id) placedAnswers[draggedFromSlotIndex] = null;
-      placedAnswers[idx] = id; selectedOptionId = null; handleDragEnd(); playSound("place"); renderBoard();
+      placedAnswers[idx] = id; selectedOptionId = null; handleDragEnd(); playSound("place"); renderBoard(); saveLocalRecallState();
     }
 
     function showBanner(msg, type) {
@@ -500,30 +646,33 @@
       levelCompleted = true;
       document.querySelectorAll("#rowsContainer select").forEach(s => s.disabled = true);
       document.getElementById("checkBtn").classList.add("hidden"); document.getElementById("clearBtn").classList.add("hidden");
-      recordSnapshot(c, true); syncSheet();
+      recordSnapshot(c, true);
+      saveLocalRecallState();
+      syncSheet(true);
       playSound(c === MAX_Q ? "success" : "error");
-      if (currentTrial < 3) { showBanner(`${LEVEL_TAG} Trial ${currentTrial}/3: ${c}/${MAX_Q}. Moving to Trial ${currentTrial + 1}/3...`, c === MAX_Q ? "success" : "error"); autoAdvanceTimeout = setTimeout(() => setupTrial(currentTrial + 1), 1500); }
-      else { showBanner(`${LEVEL_TAG} Trial 3/3: ${c}/${MAX_Q}. Complete!`, c === MAX_Q ? "success" : "error"); autoAdvanceTimeout = setTimeout(openSummary, 1300); }
+      if (currentDay < 3) { showBanner(`${LEVEL_TAG} Day ${currentDay}/3: ${c}/${MAX_Q}. Moving to Day ${currentDay + 1}/3...`, c === MAX_Q ? "success" : "error"); autoAdvanceTimeout = setTimeout(() => setupDay(currentDay + 1), 1500); }
+      else { showBanner(`${LEVEL_TAG} Day 3/3: ${c}/${MAX_Q}. Complete!`, c === MAX_Q ? "success" : "error"); autoAdvanceTimeout = setTimeout(openSummary, 1300); }
     }
-    function recordSnapshot(c, done) { trials[currentTrial].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); trials[currentTrial].correct = c; if (done) trials[currentTrial].done = true; updateHeader(); }
-    async function syncSheet() {
+    function recordSnapshot(c, done) { days[currentDay].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); days[currentDay].correct = c; if (done) days[currentDay].done = true; updateHeader(); }
+    async function syncSheet(captureScreen = false) {
+      if (captureScreen) await captureFullScreenToDrive();
       if (lmsContext.studentId === "GUEST") return;
-      const t = trials[currentTrial], pct = Math.round((t.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
+      const d = days[currentDay], pct = Math.round((d.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
       let audioB64 = "", audioMime = "";
       if (qaRecordedBlob && !lastUploadedAudioUrl) { try { audioB64 = await blobToBase64(qaRecordedBlob); audioMime = qaRecordedBlob.type || "audio/webm;codecs=opus"; lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; } catch (e) {} }
-      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, trialId: `L1-T${currentTrial}`, trialNumber: String(currentTrial), medium: currentMedium, levelScore: `${t.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(t.seconds), levelTime: formatSec(t.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
     }
     function openSummary() {
       document.getElementById("sumStudentId").textContent = lmsContext.studentId; document.getElementById("sumStudentName").textContent = lmsContext.name;
-      document.getElementById("sumL1").textContent = `${bestCorrect()}/${MAX_Q} (${formatSec(totalElapsed())}) [T1:${trials[1].correct}/${MAX_Q}, T2:${trials[2].correct}/${MAX_Q}, T3:${trials[3].correct}/${MAX_Q}]`;
+      document.getElementById("sumL1").textContent = `${bestCorrect()}/${MAX_Q} (${formatSec(totalElapsed())}) [D1:${days[1].correct}/${MAX_Q}, D2:${days[2].correct}/${MAX_Q}, D3:${days[3].correct}/${MAX_Q}]`;
       document.getElementById("completionModal").classList.remove("hidden");
     }
-    function playAgainFullGame() { trials = { 1: { correct: 0, seconds: 0, done: false }, 2: { correct: 0, seconds: 0, done: false }, 3: { correct: 0, seconds: 0, done: false } }; document.getElementById("completionModal").classList.add("hidden"); setupTrial(1); }
+    function playAgainFullGame() { days = { 1: { correct: 0, seconds: 0, done: false }, 2: { correct: 0, seconds: 0, done: false }, 3: { correct: 0, seconds: 0, done: false } }; document.getElementById("completionModal").classList.add("hidden"); setupDay(1); }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
     async function startQaRecording() { if (!navigator.mediaDevices?.getUserMedia) return; const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); qaChunks = []; qaRecordedBlob = null; qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 }); qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); }; qaMediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" }); const a = document.getElementById("qaAudioPreview"); a.src = URL.createObjectURL(qaRecordedBlob); a.classList.remove("hidden"); document.getElementById("recUploadBtn").disabled = false; document.getElementById("qaUploadStatus").textContent = `Recorded ${(qaRecordedBlob.size / 1024).toFixed(1)} KB`; }; qaMediaRecorder.start(); qaRecSeconds = 0; document.getElementById("recStartBtn").disabled = true; document.getElementById("recStopBtn").disabled = false; qaRecInterval = setInterval(() => { qaRecSeconds++; document.getElementById("recTimerLabel").textContent = `${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`; }, 1000); }
     function stopQaRecording() { if (qaRecInterval) clearInterval(qaRecInterval); if (qaMediaRecorder && qaMediaRecorder.state !== "inactive") qaMediaRecorder.stop(); document.getElementById("recStartBtn").disabled = false; document.getElementById("recStopBtn").disabled = true; }
-    async function uploadQaRecordingNow() { if (!qaRecordedBlob) return; document.getElementById("recUploadBtn").disabled = true; const b64 = await blobToBase64(qaRecordedBlob); await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, trialId: `L1-T${currentTrial}`, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() }); lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; document.getElementById("qaUploadStatus").innerHTML = `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`; }
-    window.addEventListener("DOMContentLoaded", () => setupTrial(1));
+    async function uploadQaRecordingNow() { if (!qaRecordedBlob) return; document.getElementById("recUploadBtn").disabled = true; const b64 = await blobToBase64(qaRecordedBlob); await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() }); lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; document.getElementById("qaUploadStatus").innerHTML = `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`; }
+    window.addEventListener("DOMContentLoaded", () => setupDay(1));
   </script>
 </body>
 </html>
