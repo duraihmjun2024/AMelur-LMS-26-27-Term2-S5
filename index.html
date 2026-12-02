@@ -198,7 +198,7 @@
 <body class="min-h-screen flex flex-col">
 
   <div id="portraitHint" class="bg-amber-500/20 border-b border-amber-400/40 text-amber-200 text-xs font-bold px-3 py-1.5 items-center justify-center gap-2 text-center">
-    <span>📱 Rotate to Landscape mode for full-screen classroom view</span>
+    <span>Rotate to Landscape mode for full-screen classroom view</span>
   </div>
 
   <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
@@ -208,7 +208,7 @@
       </div>
       <div>
         <h1 class="text-sm sm:text-base font-black tracking-tight text-white leading-tight">
-          PUPS, Anjalam Melur • <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
+          PUPS, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
         </h1>
         <p class="text-[11px] text-slate-400 font-semibold">
           Term-2 Interactive Assessment Portal (Std 1 to 5)
@@ -227,7 +227,7 @@
       </button>
       <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen"
         class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
-        ⛶
+        [ ]
       </button>
     </div>
   </header>
@@ -245,13 +245,13 @@
               STEP 1
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Select a Standard tab &amp; tick (✓) a Term-2 Game Code:
+              Select a Standard tab &amp; tick a Term-2 Game Code:
             </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-amber-300">
-              Selected Game: <span id="selectedGameLabel">M514a (Std-5 Maths • Nov W3)</span>
+              Selected Game: <span id="selectedGameLabel">M514a (Std-5 Maths &bull; Nov W3)</span>
             </div>
 
             <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="step1StdBar">
@@ -267,7 +267,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-sky-400">📘 Weekly Games (Oct W1–W3 &amp; Nov W1–W3)</span>
+              <span class="text-xs font-extrabold text-sky-400">Weekly Games (Oct W1–W3 &amp; Nov W1–W3)</span>
               <span id="step1LeftStdTag" class="text-[11px] font-mono font-bold text-amber-300">Std-5</span>
             </div>
             <div class="overflow-x-auto rounded-lg border border-slate-700">
@@ -290,7 +290,7 @@
 
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-emerald-400">📗 Monthly &amp; Term-2 Tests (Oct, Nov, Dec)</span>
+              <span class="text-xs font-extrabold text-emerald-400">Monthly &amp; Term-2 Tests (Oct, Nov, Dec)</span>
               <span id="step1RightStdTag" class="text-[11px] font-mono font-bold text-amber-300">Std-5</span>
             </div>
             <div class="overflow-x-auto rounded-lg border border-slate-700">
@@ -334,7 +334,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-sky-400">👦 Boys Short Codes (01 to 15)</span>
+              <span class="text-xs font-extrabold text-sky-400">Boys Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + B + Serial (e.g., <span id="sampleBoyCode" class="text-sky-300 font-mono">5B15</span>)</span>
             </div>
             <div id="boysCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
@@ -342,7 +342,7 @@
 
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-pink-400">👧 Girls Short Codes (01 to 15)</span>
+              <span class="text-xs font-extrabold text-pink-400">Girls Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + G + Serial (e.g., <span id="sampleGirlCode" class="text-pink-300 font-mono">5G15</span>)</span>
             </div>
             <div id="girlsCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
@@ -363,7 +363,7 @@
             </h2>
           </div>
           <span class="text-[11px] text-slate-400 font-semibold">
-            Date(DDMMMYY) • Time(HH:MM:SS) • UsedTime(hh:mm:ss) from L1-T1 to L8-T3 &amp; upto L8-T3
+            Date(DDMMMYY) &bull; Time(HH:MM:SS) &bull; UsedTime(hh:mm:ss) from L1-T1 to L8-T3 &amp; upto L8-T3
           </span>
         </div>
 
@@ -377,13 +377,15 @@
 
     </section>
 
-    <!-- ==================== TAB 2: REPORTS & LEADERBOARD ==================== -->
+
+
+<!-- ==================== TAB 2: REPORTS & LEADERBOARD ==================== -->
     <section id="reportsView" class="hidden space-y-3">
       <div class="panel-box p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-sm sm:text-base font-black text-white">
-              📊 Term-2 Game Reports &amp; Leaderboard (Short Student Codes Only)
+              Term-2 Game Reports &amp; Leaderboard (Short Student Codes Only)
             </h2>
             <p class="text-xs text-slate-400">
               Click any 4-character student code below to expand/collapse the 24-trial progress table (L1-T1 to L8-T3).
@@ -391,7 +393,7 @@
           </div>
           <button type="button" onclick="loadLiveSheetRecords()"
             class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold cursor-pointer">
-            ↻ Refresh Report Data
+            Refresh Report Data
           </button>
         </div>
 
@@ -427,13 +429,13 @@
     <div class="bg-slate-900 border-2 border-sky-500/60 rounded-2xl max-w-3xl w-full p-3.5 sm:p-5 shadow-2xl my-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 mb-3">
         <div>
-          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Step 2 &amp; 3 • Trial Status &amp; Game Login</span>
+          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Step 2 &amp; 3 &bull; Trial Status &amp; Game Login</span>
           <h3 class="text-base sm:text-lg font-black text-white">
             Short Code: <span id="modalShortCodeBadge" class="text-amber-300 font-mono px-2 py-0.5 bg-slate-800 rounded-lg border border-amber-400/40">5B15</span>
-            <span class="text-xs font-bold text-slate-400 ml-2">→ Game: <strong id="modalTargetGame" class="text-sky-300">M514a</strong></span>
+            <span class="text-xs font-bold text-slate-400 ml-2">&rarr; Game: <strong id="modalTargetGame" class="text-sky-300">M514a</strong></span>
           </h3>
         </div>
-        <button type="button" onclick="closeStudentModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-white font-black cursor-pointer">✕</button>
+        <button type="button" onclick="closeStudentModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-rose-600 text-white font-black cursor-pointer">X</button>
       </div>
 
       <div class="mb-3 bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
@@ -519,7 +521,7 @@
         <input type="hidden" id="hiddenLongStuId" />
         <div class="bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <span class="text-slate-400 font-semibold">
-            🔒 15-Char Database Key Ready: <span id="dbIdStatusIndicator" class="text-emerald-400 font-bold">Auto-generated for Database Analysis Only</span>
+            15-Char Database Key Ready: <span id="dbIdStatusIndicator" class="text-emerald-400 font-bold">Auto-generated for Database Analysis Only</span>
           </span>
           <span class="text-amber-300 font-bold">
             Display Code in Game &amp; Reports: <span id="displayShortCodeConfirm" class="font-mono">5B15</span>
@@ -535,7 +537,7 @@
           </button>
           <button type="submit"
             class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-slate-950 text-xs sm:text-sm font-black shadow-lg cursor-pointer">
-            Save &amp; Start Game (<span id="btnStartShortCode">5B15</span>) ▶
+            Save &amp; Start Game (<span id="btnStartShortCode">5B15</span>)
           </button>
         </div>
       </form>
@@ -742,7 +744,7 @@
       const modCodeEl = document.getElementById('modalTrialStatusCode');
       const modHeadEl = document.getElementById('modalTrialStatusHead');
       const modBodyEl = document.getElementById('modalTrialStatusBody');
-      if (modCodeEl) modCodeEl.textContent = `${code} • ${selectedGameCode}`;
+      if (modCodeEl) modCodeEl.textContent = `${code} &bull; ${selectedGameCode}`;
       if (modHeadEl) modHeadEl.innerHTML = headHTML;
       if (modBodyEl) modBodyEl.innerHTML = bodyHTML;
     }
@@ -755,7 +757,7 @@
         : 'code-cell-locked';
 
       return `
-        <td class="${cellClass}" title="${stdLabel} • ${subjName} • ${slotLabel} (${code})">
+        <td class="${cellClass}" title="${stdLabel} &bull; ${subjName} &bull; ${slotLabel} (${code})">
           <div class="inline-flex items-center justify-center gap-1.5">
             <span class="font-mono font-extrabold ${ready ? 'text-white' : 'text-slate-500'}">${code}</span>
             <input
@@ -830,8 +832,8 @@
     function updateSelectedGameBanner() {
       const el = document.getElementById('selectedGameLabel');
       const modalGameEl = document.getElementById('modalTargetGame');
-      const text = `${selectedGameMeta.code} (${selectedGameMeta.stdLabel} ${selectedGameMeta.subject} • ${selectedGameMeta.slot})`;
-      if (el) el.textContent = text;
+      const text = `${selectedGameMeta.code} (${selectedGameMeta.stdLabel} ${selectedGameMeta.subject} &bull; ${selectedGameMeta.slot})`;
+      if (el) el.innerHTML = text;
       if (modalGameEl) modalGameEl.textContent = selectedGameMeta.code;
     }
 
@@ -1134,7 +1136,7 @@
       try {
         const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=getDashboard`, { cache: 'no-store' });
         const data = await res.json();
-        const rows = Array.isArray(data) ? data : (Array.isArray(data.records) ? data.records : []);
+        const rows = Array.isArray(data) ? data : (Array.isArray(data.records) ? data : []);
         sheetRecords = rows.filter((r) => {
           const idVal = String(r.studentId || r.stuId || r.Stu_ID || r.shortCode || '').trim();
           return idVal.length >= 4 && !/^(Std-|GameCodes|Timestamp)$/i.test(idVal);
@@ -1219,7 +1221,7 @@
 
       tbody.innerHTML = '';
       ranked.forEach((item, idx) => {
-        const rankBadge = idx === 0 ? '🥇 1' : idx === 1 ? '🥈 2' : idx === 2 ? '🥉 3' : `#${idx + 1}`;
+        const rankBadge = idx === 0 ? '1st' : idx === 1 ? '2nd' : idx === 2 ? '3rd' : `#${idx + 1}`;
         const rowDomId = `trial-row-${item.shortCode}-${item.gameCode}`;
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-800/60 transition';
@@ -1240,7 +1242,7 @@
           <td>
             <button type="button" onclick="toggleStudentTrialRow('${rowDomId}')"
               class="px-2 py-0.5 rounded bg-slate-800 hover:bg-sky-700 border border-slate-600 text-[11px] font-bold text-slate-200 cursor-pointer">
-              View Trials ▾
+              View Trials
             </button>
           </td>
         `;
@@ -1262,7 +1264,7 @@
               return lvlMatch && trlMatch;
             });
             if (matched) {
-              trialCells.push(`<td class="text-emerald-300 font-mono font-bold">${matched.levelScore || matched.score || '✓'}</td>`);
+              trialCells.push(`<td class="text-emerald-300 font-mono font-bold">${matched.levelScore || matched.score || 'Done'}</td>`);
             } else {
               const targetPage = GAME_PAGE_ROUTES[item.gameCode] || '26-27_T2_S5_M514.html';
               const linkUrl = `${targetPage}?gameCode=${encodeURIComponent(item.gameCode)}&shortCode=${encodeURIComponent(item.shortCode)}&studentId=${encodeURIComponent(item.shortCode)}&level=${lvl}&trialId=${t}`;
@@ -1274,7 +1276,7 @@
         detailTr.innerHTML = `
           <td colspan="9" class="p-2.5 text-left">
             <div class="text-[11px] font-extrabold text-sky-300 mb-1.5">
-              Student Code: <span class="font-mono text-amber-300">${item.shortCode}</span> • Game: <span class="font-mono text-emerald-300">${item.gameCode}</span> • 24-Trial Matrix (Click "Play" on any pending trial)
+              Student Code: <span class="font-mono text-amber-300">${item.shortCode}</span> &bull; Game: <span class="font-mono text-emerald-300">${item.gameCode}</span> &bull; 24-Trial Matrix (Click "Play" on any pending trial)
             </div>
             <div class="overflow-x-auto">
               <table class="trial-table">
@@ -1338,3 +1340,5 @@
   </script>
 </body>
 </html>
+
+    
