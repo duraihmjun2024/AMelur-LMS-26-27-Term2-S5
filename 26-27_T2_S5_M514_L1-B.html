@@ -17,6 +17,10 @@
       user-select: none;
       -webkit-user-select: none;
     }
+    #captureRoot {
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
     .virtual-ruler-panel {
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
       border: 2px solid #94a3b8;
@@ -73,6 +77,28 @@
       border-radius: 10px 10px 10px 2px; color: #0369a1;
       font-family: 'Inter', sans-serif; font-weight: 800;
       box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
+    }
+    .scrolling-marquee-box {
+      overflow: hidden;
+      white-space: nowrap;
+      background: #fef9c3;
+      border: 1.5px solid #eab308;
+      border-radius: 8px;
+      padding: 3px 8px;
+      min-width: 180px;
+      flex: 1 1 220px;
+    }
+    .scrolling-marquee-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeScroll 16s linear infinite;
+      font-size: 12px;
+      font-weight: 800;
+      color: #854d0e;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
     .ribbon-bar {
       background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
@@ -145,14 +171,17 @@
     .frac-num { padding: 0 4px 2px 4px; border-bottom: 2px solid #1e293b; }
     .frac-den { padding: 2px 4px 0 4px; }
     .tts-btn {
-      display: inline-flex; align-items: center; gap: 4px; background: #ffffff;
-      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 8px;
-      padding: 2px 8px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      display: inline-flex; align-items: center; gap: 3px; background: #ffffff;
+      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 7px;
+      padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .tts-btn:hover { background: #e0f2fe; border-color: #0284c7; }
+    .mini-ctrl-btn {
+      display: inline-flex; align-items: center; gap: 2px; border-radius: 7px;
+      padding: 2px 6px; font-size: 11px; font-weight: 800; cursor: pointer; vertical-align: middle;
+    }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .unified-table th, .unified-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: middle; }
-    .unified-table th { background: #e0f2fe; color: #0f172a; font-weight: 800; }
+    .unified-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; vertical-align: middle; }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-6px); }
@@ -168,10 +197,9 @@
 </head>
 <body class="flex flex-col items-center justify-center p-1.5 sm:p-3 md:p-4">
   <div id="captureRoot" class="w-full max-w-4xl bg-white rounded-2xl shadow-xl border border-sky-200 overflow-hidden">
-    <!-- Combined Top Bar (Home + Title + Status + Submission/Action Controls) -->
+    <!-- Row 1: Combined Top Bar (without Home or Recall) -->
     <div class="bg-slate-800 text-white px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
       <div class="flex flex-wrap items-center gap-2 min-w-0">
-        <a href="index.html" aria-label="Home" title="Home" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-500 transition inline-flex items-center justify-center">🏠</a>
         <span class="font-extrabold text-sky-200 truncate" id="topBarTitle">AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</span>
       </div>
       <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
@@ -183,52 +211,61 @@
         <span class="bg-indigo-700 px-2 py-0.5 rounded-md text-indigo-100 font-bold border border-indigo-500 text-xs" id="dayBadge">Day 1/3</span>
         <span class="bg-slate-700 px-2 py-0.5 rounded-md text-emerald-300 font-bold text-xs" id="scoreCounter">Score: 0/4</span>
         <button id="checkBtn" onclick="checkAnswers()" class="px-2.5 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs cursor-pointer">Submit</button>
-        <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
-        <button id="actionRecallBtn" onclick="recallSavedState()" class="px-2.5 py-0.5 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-xs cursor-pointer">Recall</button>
+        <button id="clearBtn" onclick="clearCurrentSlots()" class="px-2.5 py-0.5 rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs cursor-pointer">Clear</button>
         <button id="day2Btn" onclick="startDay(2, true)" class="px-2 py-0.5 rounded-md bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs cursor-pointer">Day 2</button>
         <button id="day3Btn" onclick="startDay(3, true)" class="px-2 py-0.5 rounded-md bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs cursor-pointer">Day 3</button>
         <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" title="Skip Level" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-2 py-0.5 rounded-md text-xs cursor-pointer">⏭</button>
       </div>
     </div>
 
-    <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-        <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-lg tracking-tight" id="badgeActivityCode">4.1</div>
-        <h1 id="mainQuestionTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
+    <!-- Row 2: Home Button on Left + Zoom Out (-), Full Screen ([]), Zoom In (+) -->
+    <div id="secondRowBar" class="bg-sky-100/90 border-b border-sky-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2">
+        <a href="index.html" aria-label="Home" title="Home" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-2.5 py-0.5 rounded-md border border-slate-600 transition inline-flex items-center justify-center">🏠</a>
+        <div class="inline-flex items-center gap-1 bg-white border border-sky-300 rounded-md px-1.5 py-0.5">
+          <button type="button" onclick="adjustZoom(-0.1)" title="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">-</button>
+          <button type="button" onclick="toggleFullScreenMode()" title="Full Screen" aria-label="Full Screen" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">[]</button>
+          <button type="button" onclick="adjustZoom(0.1)" title="Zoom In" aria-label="Zoom In" class="font-extrabold text-slate-800 hover:bg-sky-100 px-1.5 py-0.5 rounded cursor-pointer">+</button>
+          <span id="zoomLabel" class="font-mono font-bold text-sky-900 px-1">100%</span>
+        </div>
       </div>
-      <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/80 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
+      <span id="conversionHintBadge" class="text-xs font-semibold text-sky-900 bg-white/90 px-2.5 py-0.5 rounded-full border border-sky-300">100 c.m. = 1 m.</span>
+    </div>
+
+    <!-- Row 3: 4.1 Badge & Instructions on Left + Title on Right as Scrolling Text -->
+    <header id="textbookHeader" class="textbook-header-l1 px-3 py-2 sm:px-4 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap min-w-0">
+        <div class="badge-l1 px-2.5 py-0.5 text-sm sm:text-base tracking-tight" id="badgeActivityCode">4.1</div>
+        <h1 id="mainQuestionTitle" class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight">Write the length of the ribbon in metres.</h1>
+      </div>
+      <div class="scrolling-marquee-box" title="Title">
+        <div class="scrolling-marquee-track" id="scrollingTitleTrack">AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</div>
+      </div>
     </header>
 
     <main id="gameMain" class="p-2.5 sm:p-4 bg-white">
       <div id="virtualRulerContainer" class="mb-3"></div>
 
-      <!-- Single Table Above Questions: Instruction TTS, STT, Record + All Questions + All Answers -->
+      <!-- Single Table Above Questions & Answer Cards: All Instruction, Question, and Answer TTS/STT/Record/Save/Recall -->
       <div id="workspaceFrame" class="border-2 border-slate-200 rounded-2xl p-2.5 sm:p-3 bg-slate-50/40 shadow-inner overflow-x-auto">
         <table class="unified-table">
-          <thead>
-            <tr>
-              <th>Instruction Controls (TTS • STT • Record)</th>
-              <th>Question (Ribbon Length)</th>
-              <th>Answer &amp; Unit</th>
-            </tr>
-          </thead>
           <tbody>
             <tr>
-              <td colspan="3" class="bg-amber-50/80">
+              <td colspan="2" class="bg-amber-50/80">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" id="qTtsBtn" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question</button>
-                    <button type="button" id="iTtsBtn" onclick="speakInstruction()" class="tts-btn">🔊 Instruction</button>
-                    <button type="button" id="sttBtn" onclick="toggleSpeechToText()" class="bg-sky-600 hover:bg-sky-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">🎤 STT</button>
-                    <span id="sttOutput" class="text-xs font-semibold text-slate-700">Tap STT to speak</span>
+                    <button type="button" id="qTtsBtn" onclick="speakQuestionTitle()" class="tts-btn">🔊 Question TTS</button>
+                    <button type="button" id="iTtsBtn" onclick="speakInstruction()" class="tts-btn">🔊 Instruction TTS</button>
+                    <button type="button" id="sttBtn" onclick="toggleSpeechToText('instruction')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤 STT</button>
+                    <span id="sttOutput" class="text-xs font-semibold text-slate-700">Instruction STT ready</span>
                   </div>
                   <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" id="recStartBtn" onclick="startQaRecording()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">● Record</button>
-                    <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">■ Stop</button>
+                    <button type="button" id="recStartBtn" onclick="startQaRecording('instruction')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">● Record</button>
+                    <button type="button" id="recStopBtn" onclick="stopQaRecording()" disabled class="mini-ctrl-btn bg-slate-700 hover:bg-slate-800 disabled:opacity-40 text-white">■ Stop</button>
                     <span id="recTimerLabel" class="font-mono font-bold text-slate-700">00:00</span>
-                    <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">☁ Save</button>
-                    <button type="button" id="tableRecallBtn" onclick="recallSavedState()" class="bg-cyan-700 hover:bg-cyan-800 text-white font-extrabold px-2 py-1 rounded-md text-xs cursor-pointer">↺ Recall</button>
-                    <audio id="qaAudioPreview" controls class="h-6 max-w-[130px] hidden"></audio>
+                    <button type="button" id="recUploadBtn" onclick="uploadQaRecordingNow()" disabled class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁ Save</button>
+                    <button type="button" id="tableRecallBtn" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺ Recall</button>
+                    <audio id="qaAudioPreview" controls class="h-6 max-w-[125px] hidden"></audio>
                     <span id="qaUploadStatus" class="text-[11px] font-semibold text-slate-600">Drive Ready</span>
                   </div>
                 </div>
@@ -274,17 +311,18 @@
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz7T7bX5DWDRxYPFvJEjNCDSrGRhwzvdJEMhG_We4NX6EGUDpY-yLsbo2NsFLCKIndP/exec";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     let currentMedium = "EN";
+    let currentZoom = 1;
     const MEDIUM_TEXT = {
       EN: {
-        qBtn: "🔊 Question",
-        iBtn: "🔊 Instruction",
+        qBtn: "🔊 Question TTS",
+        iBtn: "🔊 Instruction TTS",
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
         inst: (d) => `${LEVEL_TAG} (Day ${d}/3): Drag or tap an answer card to place it in an answer box, then select the unit (m.).`
       },
       TA: {
-        qBtn: "🔊 கேள்வி",
-        iBtn: "🔊 வழிமுறை",
+        qBtn: "🔊 கேள்வி TTS",
+        iBtn: "🔊 வழிமுறை TTS",
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
         inst: (d) => `நிலை 1 (நாள் ${d}/3): விடை அட்டையை இழுத்து அல்லது தொட்டு விடைப் பெட்டியில் வைத்து, அலகை (மீ.) தேர்ந்தெடுக்கவும்.`
@@ -320,13 +358,31 @@
       3: { correct: 0, seconds: 0, done: false }
     };
     let qaMediaRecorder = null, qaChunks = [], qaRecordedBlob = null, qaRecSeconds = 0,
-      qaRecInterval = null, lastUploadedAudioUrl = "";
+      qaRecInterval = null, lastUploadedAudioUrl = "", activeRecordingContext = "instruction";
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
       mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 30, stepSize: 1, pxPerStep: 4, minorEvery: 1, midEvery: 5, majorEvery: 10, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
       cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 5, stepSize: 5, pxPerStep: 12.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const cm = s * 5, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
       m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 10, stepSize: 50, pxPerStep: 8.5, minorEvery: 1, midEvery: 10, majorEvery: 20, formatReadout: (s) => { const m = s * 50, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
+
+    function adjustZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.7, Number((currentZoom + delta).toFixed(2))));
+      const root = document.getElementById("captureRoot");
+      if (root) root.style.transform = `scale(${currentZoom})`;
+      const lbl = document.getElementById("zoomLabel");
+      if (lbl) lbl.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function toggleFullScreenMode() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      } catch (e) {}
+    }
 
     function getDateKey(ts = Date.now()) {
       const d = new Date(ts);
@@ -455,7 +511,7 @@
       }
     }
 
-    function toggleSpeechToText() {
+    function toggleSpeechToText(contextTag = "instruction") {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const out = document.getElementById("sttOutput");
       if (!SR) { out.textContent = "STT not supported"; return; }
@@ -463,10 +519,10 @@
         recognition = new SR();
         recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
         recognition.interimResults = false;
-        out.textContent = "Listening...";
+        out.textContent = `Listening (${contextTag})...`;
         recognition.onresult = (ev) => {
           const transcript = ev.results?.[0]?.[0]?.transcript || "";
-          out.textContent = transcript ? `"${transcript}"` : "No speech heard";
+          out.textContent = transcript ? `[${contextTag}] "${transcript}"` : "No speech heard";
         };
         recognition.onerror = () => { out.textContent = "STT error"; };
         recognition.start();
@@ -582,6 +638,15 @@
     }
     function speakQuestionTitle() { speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].hint}`); }
     function speakInstruction() { speakText(MEDIUM_TEXT[currentMedium].inst(currentDay)); }
+    function speakPlacedAnswer(idx) {
+      const id = placedAnswers[idx];
+      const unit = l1UnitAnswers[idx] || "";
+      const item = id ? LEVEL1_POOL.find(x => x.id === id) : null;
+      if (!item) { speakText("No answer card placed yet"); return; }
+      const wholeTxt = item.whole ? `${item.whole} ` : "";
+      const fracTxt = item.num && item.den ? `${item.num} by ${item.den} ` : "";
+      speakText(`${wholeTxt}${fracTxt}${unit}`.trim());
+    }
 
     function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
     function renderFractionHTML(item, unitLabel = "", compact = false) {
@@ -665,19 +730,33 @@
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td class="w-12 font-extrabold text-slate-700 text-center">Q${idx + 1}</td>
           <td>
-            <div class="flex items-center gap-2 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 min-w-0">
               <div class="ribbon-bar h-10 sm:h-11 flex items-center px-3" style="min-width:${minW}%;">
                 <span class="ribbon-label text-sm sm:text-base">${row.cm} c.m.</span>
               </div>
-              <button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn">🔊</button>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" onclick="speakText('${row.cm} centimetres')" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('q${idx + 1}')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="startQaRecording('q${idx + 1}')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
+                <button type="button" onclick="uploadQaRecordingNow()" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
+                <button type="button" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+              </div>
             </div>
           </td>
-          <td class="w-44 sm:w-52">
-            <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 min-w-[126px] h-12 flex items-center justify-center gap-1.5 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
-              ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs sm:text-sm font-bold pointer-events-none">?</span>`}
-              ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
+          <td class="w-56 sm:w-64">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" class="answer-slot px-2 min-w-[120px] h-11 flex items-center justify-center gap-1.5 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs sm:text-sm font-bold pointer-events-none">?</span>`}
+                ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="speakPlacedAnswer(${idx})" class="tts-btn">🔊</button>
+                <button type="button" onclick="toggleSpeechToText('a${idx + 1}')" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
+                <button type="button" onclick="startQaRecording('a${idx + 1}')" class="mini-ctrl-btn bg-rose-600 hover:bg-rose-700 text-white">●</button>
+                <button type="button" onclick="uploadQaRecordingNow()" ${qaRecordedBlob ? "" : "disabled"} class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white">☁</button>
+                <button type="button" onclick="recallSavedState()" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+              </div>
             </div>
           </td>
         `;
@@ -779,9 +858,33 @@
       setupDay(currentDay);
     }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
-    async function startQaRecording() { if (!navigator.mediaDevices?.getUserMedia) return; const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); qaChunks = []; qaRecordedBlob = null; qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 }); qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); }; qaMediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" }); const a = document.getElementById("qaAudioPreview"); a.src = URL.createObjectURL(qaRecordedBlob); a.classList.remove("hidden"); document.getElementById("recUploadBtn").disabled = false; document.getElementById("qaUploadStatus").textContent = `Recorded ${(qaRecordedBlob.size / 1024).toFixed(1)} KB`; }; qaMediaRecorder.start(); qaRecSeconds = 0; document.getElementById("recStartBtn").disabled = true; document.getElementById("recStopBtn").disabled = false; qaRecInterval = setInterval(() => { qaRecSeconds++; document.getElementById("recTimerLabel").textContent = `${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`; }, 1000); }
+    async function startQaRecording(contextTag = "instruction") {
+      if (!navigator.mediaDevices?.getUserMedia) return;
+      activeRecordingContext = contextTag;
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      qaChunks = []; qaRecordedBlob = null;
+      qaMediaRecorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
+      qaMediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) qaChunks.push(e.data); };
+      qaMediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        qaRecordedBlob = new Blob(qaChunks, { type: qaMediaRecorder.mimeType || "audio/webm" });
+        const a = document.getElementById("qaAudioPreview");
+        a.src = URL.createObjectURL(qaRecordedBlob);
+        a.classList.remove("hidden");
+        document.getElementById("recUploadBtn").disabled = false;
+        document.getElementById("qaUploadStatus").textContent = `[${activeRecordingContext}] ${(qaRecordedBlob.size / 1024).toFixed(1)} KB`;
+        renderBoard();
+      };
+      qaMediaRecorder.start(); qaRecSeconds = 0;
+      document.getElementById("recStartBtn").disabled = true;
+      document.getElementById("recStopBtn").disabled = false;
+      qaRecInterval = setInterval(() => {
+        qaRecSeconds++;
+        document.getElementById("recTimerLabel").textContent = `${String(Math.floor(qaRecSeconds / 60)).padStart(2, "0")}:${String(qaRecSeconds % 60).padStart(2, "0")}`;
+      }, 1000);
+    }
     function stopQaRecording() { if (qaRecInterval) clearInterval(qaRecInterval); if (qaMediaRecorder && qaMediaRecorder.state !== "inactive") qaMediaRecorder.stop(); document.getElementById("recStartBtn").disabled = false; document.getElementById("recStopBtn").disabled = true; }
-    async function uploadQaRecordingNow() { if (!qaRecordedBlob) return; document.getElementById("recUploadBtn").disabled = true; const b64 = await blobToBase64(qaRecordedBlob); await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() }); lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; document.getElementById("qaUploadStatus").innerHTML = `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`; }
+    async function uploadQaRecordingNow() { if (!qaRecordedBlob) return; document.getElementById("recUploadBtn").disabled = true; const b64 = await blobToBase64(qaRecordedBlob); await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveVoiceQA", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, itemContext: activeRecordingContext, audioMime: qaRecordedBlob.type || "audio/webm", audioBase64: b64 }).toString() }); lastUploadedAudioUrl = AUDIO_DRIVE_FOLDER_URL; document.getElementById("qaUploadStatus").innerHTML = `Saved to <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" class="underline font-extrabold text-indigo-700">Drive Folder ✓</a>`; }
     window.addEventListener("DOMContentLoaded", () => setupDay(1));
   </script>
 </body>
