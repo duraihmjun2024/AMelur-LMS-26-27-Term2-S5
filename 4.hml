@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>T2_NovW3_M514a - Level 4.4: Word Problems &amp; Time / Money | AMelur-LMS-26-27T2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #f8fafc 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #fullGameCaptureRoot {
+      width: 100%;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #f8fafc 100%);
+    }
+
+    #gameZoomStage {
+      transform-origin: top center;
+      transition: transform 0.15s ease;
+    }
+
+    /* Level 4.4 Header Banner */
+    .textbook-header-l4 {
+      background: linear-gradient(180deg, #bfdbfe 0%, #dbeafe 65%, #eff6ff 100%);
+      border-bottom: 3px dashed #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.14);
+    }
+
+    .badge-l4 {
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 10px 10px 10px 2px;
+      color: #1d4ed8;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Yellow Scrolling How-to-Play Marquee */
+    .how-to-play-marquee {
+      flex: 1 1 250px;
+      min-width: 180px;
+      max-width: 540px;
+      background: #fef08a;
+      color: #0f172a;
+      border: 2px solid #0f172a;
+      border-radius: 999px;
+      padding: 2px 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+    .how-to-play-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: howToPlayScroll 18s linear infinite;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .how-to-play-marquee:hover .how-to-play-track {
+      animation-play-state: paused;
+    }
+    @keyframes howToPlayScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Top Audio Control Table (TTS, STT, Red Rec Button — No Icons) */
+    .audio-ctrl-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.68rem;
+      line-height: 1.1;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .audio-ctrl-table th,
+    .audio-ctrl-table td {
+      border: 1px solid #cbd5e1;
+      padding: 1px 5px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .audio-ctrl-table thead th {
+      background: #0f172a;
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 0.66rem;
+      padding: 2px 5px;
+    }
+    .tts-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+    .tts-btn:hover { background: #0369a1; }
+
+    .stt-btn {
+      background: #7c3aed;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 1px 7px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1.15;
+      cursor: pointer;
+    }
+    .stt-btn:hover { background: #6d28d9; }
+    .stt-btn.listening {
+      background: #e11d48;
+      animation: pulseRec 1s infinite;
+    }
+
+    .rec-tts-btn {
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #991b1b;
+      border-radius: 5px;
+      padding: 1px 8px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      line-height: 1.15;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .rec-tts-btn:hover { background: #b91c1c; }
+    .rec-tts-btn.recording {
+      background: #991b1b;
+      color: #fef08a;
+      border-color: #7f1d1d;
+      animation: pulseRec 1s infinite;
+    }
+    .rec-tts-btn.saved {
+      background: #b91c1c;
+      color: #fef08a;
+      border-color: #7f1d1d;
+    }
+    @keyframes pulseRec {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* Horizontal Scrollable Virtual Ruler (Collapsed by default & auto-collapses on 100%) */
+    .virtual-ruler-panel {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      padding: 6px 8px;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+    .ruler-scroll-viewport {
+      overflow-x: auto;
+      background: #fffbeb;
+      border: 1.5px solid #334155;
+      border-radius: 6px;
+      scrollbar-width: thin;
+      position: relative;
+    }
+    .ruler-strip {
+      position: relative;
+      height: 60px;
+      min-width: 1260px;
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
+      color: #0f172a;
+      font-family: 'Inter', sans-serif;
+    }
+    .ruler-minor-tick {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      height: 9px;
+      background: #64748b;
+    }
+    .ruler-mid-tick {
+      position: absolute;
+      top: 0;
+      width: 1.5px;
+      height: 16px;
+      background: #1e293b;
+    }
+    .ruler-major-tick {
+      position: absolute;
+      top: 0;
+      width: 2.5px;
+      height: 24px;
+      background: #0f172a;
+    }
+    .ruler-major-label {
+      position: absolute;
+      top: 26px;
+      transform: translateX(-50%);
+      font-size: 11px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .ruler-frac-label {
+      position: absolute;
+      top: 42px;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 700;
+      color: #0369a1;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .ruler-pointer-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: #dc2626;
+      z-index: 15;
+      pointer-events: none;
+      box-shadow: 0 0 6px rgba(220, 38, 38, 0.55);
+      transition: left 0.05s linear;
+    }
+    .ruler-pointer-head {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 7px solid transparent;
+      border-right: 7px solid transparent;
+      border-top: 10px solid #dc2626;
+    }
+    .ruler-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 5px;
+    }
+    .ruler-slider {
+      flex: 1;
+      accent-color: #dc2626;
+      cursor: pointer;
+    }
+
+    /* Word Problem Card & Answer Chips */
+    .wp-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      transition: all 0.15s ease;
+    }
+    .wp-card.active-wp {
+      border-color: #2563eb;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    .wp-card.solved-wp {
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #16a34a;
+    }
+    .ans-option-btn {
+      border: 2px solid #94a3b8;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .ans-option-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .ans-option-btn.correct-btn {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+    .ans-option-btn.wrong-btn {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    /* Toast Notification */
+    #toastBox {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      z-index: 80;
+      opacity: 0;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+    }
+    #toastBox.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Hidden Skip Arrow Button (Top Right, Password Protected) */
+    .skip-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.18);
+      color: rgba(15, 23, 42, 0.24);
+      font-size: 0.9rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.22;
+      transition: opacity 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .skip-arrow-btn:hover {
+      opacity: 0.85;
+      background: #fef08a;
+      color: #0f172a;
+      border-color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <div id="fullGameCaptureRoot" class="p-1.5 sm:p-2.5">
+    <div id="gameZoomStage" class="max-w-7xl mx-auto space-y-2">
+
+      <!-- Top Compact Header Bar (Session Info + Zoom + Fullscreen) -->
+      <div class="bg-slate-900 text-white rounded-xl px-3 py-1.5 shadow flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">T2_NovW3_M514a &bull; L4</span>
+          <span id="headerPlayerBadge" class="font-bold text-sky-200">Loading Student...</span>
+          <span id="headerTrialBadge" class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-bold border border-slate-700">Trial: -</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span id="headerScoreBadge" class="px-2 py-0.5 rounded bg-blue-600 text-white font-extrabold">Score: 0 / 5</span>
+          <button type="button" onclick="adjustGameZoom(-0.08)" title="Zoom Out" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-extrabold">A-</button>
+          <span id="zoomPercentLabel" class="text-[11px] font-bold text-slate-300 w-10 text-center">100%</span>
+          <button type="button" onclick="adjustGameZoom(0.08)" title="Zoom In" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-extrabold">A+</button>
+          <button type="button" onclick="resetGameZoom()" title="Reset Zoom" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-bold">100%</button>
+          <button type="button" onclick="toggleFullscreenMode()" title="Toggle Fullscreen" class="px-2.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">[ ]</button>
+        </div>
+      </div>
+
+      <!-- Compact Top Audio Control Table (TTS, STT, Red Rec Button — Above Questions, No Icons) -->
+      <div class="bg-white/95 rounded-xl p-1.5 shadow border border-slate-200">
+        <table class="audio-ctrl-table">
+          <thead>
+            <tr>
+              <th style="width: 22%;">Section</th>
+              <th style="width: 26%;">Listen (TTS)</th>
+              <th style="width: 26%;">Speak (STT)</th>
+              <th style="width: 26%;">Voice Record</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-extrabold text-slate-800 text-left">Level 4.4</td>
+              <td><button type="button" class="tts-btn" onclick="speakLevelPrompt()">Listen Level</button></td>
+              <td><button type="button" class="stt-btn" id="sttLevelBtn" onclick="toggleSTT('level')">Speak Answer</button></td>
+              <td><button type="button" class="rec-tts-btn" id="recLevelBtn" onclick="toggleRecord('level')">REC</button></td>
+            </tr>
+            <tr>
+              <td class="font-extrabold text-slate-800 text-left">Active Problem</td>
+              <td><button type="button" class="tts-btn" onclick="speakActiveQuestion()">Listen Q</button></td>
+              <td><button type="button" class="stt-btn" id="sttQBtn" onclick="toggleSTT('question')">Speak Q</button></td>
+              <td><button type="button" class="rec-tts-btn" id="recQBtn" onclick="toggleRecord('question')">REC</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Collapsible Horizontal Scrollable Virtual Ruler (Collapsed by default & auto-collapses on 100%) -->
+      <div class="virtual-ruler-panel">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-slate-800">Virtual Scale / Ruler (cm &amp; mm)</span>
+            <span id="rulerReadingBadge" class="px-2 py-0.5 rounded-full bg-amber-200 text-slate-950 text-[11px] font-extrabold border border-amber-500">0.0 cm (0 mm)</span>
+          </div>
+          <button type="button" id="toggleRulerBtn" onclick="toggleVirtualRuler()" class="px-2.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-extrabold">
+            Show Ruler
+          </button>
+        </div>
+        <div id="virtualRulerBody" class="hidden mt-1.5">
+          <div class="ruler-scroll-viewport" id="rulerScrollViewport">
+            <div class="ruler-strip" id="rulerStrip">
+              <div class="ruler-pointer-line" id="rulerPointerLine" style="left: 16px;">
+                <div class="ruler-pointer-head"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ruler-slider-row">
+            <span class="text-[11px] font-extrabold text-slate-700">Slide:</span>
+            <input type="range" id="rulerRangeSlider" class="ruler-slider" min="0" max="250" step="1" value="0" oninput="setRulerByMm(Number(this.value))" />
+            <button type="button" onclick="setRulerByMm(0)" class="px-2 py-0.5 rounded bg-slate-200 hover:bg-slate-300 text-[11px] font-bold text-slate-800">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== LEVEL 4.4: WORD PROBLEMS & TIME / MONEY (5 QUESTIONS) ==================== -->
+      <section id="levelSection-4" class="level-section bg-white rounded-2xl shadow-md border border-blue-300 overflow-hidden">
+        <div class="textbook-header-l4 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="badge-l4 px-2.5 py-0.5 text-sm">4.4</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Word Problems &amp; Time / Money</h2>
+          </div>
+
+          <div class="how-to-play-marquee" title="How to Play Level 4.4">
+            <div class="how-to-play-track">
+              How to Play: Read each measurement, time, or money word problem carefully and tap the correct answer button! Score 100% (5/5) to complete T2_NovW3_M514a.
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="levelStatus-4" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/90 text-blue-900 border border-blue-400">0 / 5</span>
+            <button type="button" onclick="requestSkipLevel()" title="Skip Level (Password)" class="skip-arrow-btn">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="p-3">
+          <div id="l4ProblemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Pre-Game Trial Status Modal -->
+  <div id="preGameTrialModal" class="modal-backdrop">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-blue-500 text-center space-y-3">
+      <div class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-900 text-xs font-extrabold">AMelur-LMS &bull; T2_NovW3_M514a (Level 4.4)</div>
+      <h3 id="preGameTitle" class="text-xl font-extrabold text-slate-900">Ready to Start Level 4.4?</h3>
+      <p id="preGameSubtitle" class="text-sm font-semibold text-slate-600">Solve all 5 word problems (100%) to finish Level 4.4 and submit your score.</p>
+      <div id="preGameTrialBox" class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs text-left space-y-1 font-semibold text-slate-700"></div>
+      <div class="pt-1 flex justify-center gap-2">
+        <button type="button" id="startTrialBtn" onclick="beginGameSession()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow">
+          Start Level 4.4
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level 4.4 Completion / Result Modal -->
+  <div id="levelCompleteModal" class="modal-backdrop">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-emerald-500 text-center space-y-3">
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">Level 4.4 Completed (100%)</div>
+      <h3 class="text-xl font-extrabold text-slate-900">T2_NovW3_M514a Finished!</h3>
+      <p id="levelCompleteSummary" class="text-sm font-semibold text-slate-600">You scored 5 / 5 (100%) in Level 4.4.</p>
+      <div id="uploadStatusBanner" class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 rounded-lg p-2">
+        Saving result &amp; screenshot to AMelur-LMS...
+      </div>
+      <div class="pt-1 flex flex-wrap justify-center gap-2">
+        <button type="button" onclick="returnToHub()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-sm shadow">
+          Back to Home &rarr;
+        </button>
+        <button type="button" onclick="location.reload()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm">
+          Play Again
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox"></div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURATION & SESSION STATE (Standalone Part 4: Level 4.4)
+       ========================================================================== */
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx5yBWfQ4h9LUHxvXVAr4jK2asylBXDdMekbj1KdtBy5txIAX5jdRy4n4GWcff6Zoal/exec";
+    const GAME_CODE = "T2_NovW3_M514a";
+    const LEVEL_NUM = 4;
+    const LEVEL_CODE = "4.4";
+    const HOME_URL = "index.html";
+    const SKIP_PASSWORD = "DURAI";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionState = {
+      studentId: urlParams.get("studentId") || localStorage.getItem("amelur_studentId") || "GUEST_S5",
+      studentName: urlParams.get("studentName") || localStorage.getItem("amelur_studentName") || "Student",
+      emisId: urlParams.get("emisId") || localStorage.getItem("amelur_emisId") || "0000000000",
+      memberName: urlParams.get("memberName") || localStorage.getItem("amelur_memberName") || "Member",
+      classStd: urlParams.get("classStd") || localStorage.getItem("amelur_classStd") || "Std-5",
+      trialNumber: 1,
+      startTime: Date.now(),
+      zoom: 1.0,
+      rulerOpen: false,
+      activeProblemIdx: 0,
+      solvedCount: 0,
+      attempts: 0,
+      completed: false,
+      audioRecordings: {}
+    };
+
+    /* ==========================================================================
+       WORD PROBLEMS POOL FOR LEVEL 4.4 (5 QUESTIONS)
+       ========================================================================== */
+    const L4_PROBLEM_POOL = [
+      {
+        id: "wp1",
+        tag: "Length",
+        prompt: "Meena cut 1 m 25 cm of ribbon from 3 m. How much ribbon is left?",
+        answer: "1 m 75 cm",
+        choices: ["1 m 75 cm", "2 m 25 cm", "1 m 25 cm", "2 m 75 cm"],
+        triedWrong: []
+      },
+      {
+        id: "wp2",
+        tag: "Weight",
+        prompt: "A bag has 2 kg 400 g of rice and 1 kg 600 g of dal. Total weight is:",
+        answer: "4 kg",
+        choices: ["4 kg", "3 kg 600 g", "3 kg 400 g", "4 kg 200 g"],
+        triedWrong: []
+      },
+      {
+        id: "wp3",
+        tag: "Capacity",
+        prompt: "A jug holds 1 L 500 mL of milk. Two such jugs hold:",
+        answer: "3 L",
+        choices: ["3 L", "2 L 500 mL", "2 L", "3 L 500 mL"],
+        triedWrong: []
+      },
+      {
+        id: "wp4",
+        tag: "Time",
+        prompt: "School starts at 9:15 AM and morning break is 45 minutes later. Break starts at:",
+        answer: "10:00 AM",
+        choices: ["10:00 AM", "9:45 AM", "10:15 AM", "9:50 AM"],
+        triedWrong: []
+      },
+      {
+        id: "wp5",
+        tag: "Money",
+        prompt: "Anand bought a book for ₹45.50 and gave a ₹100 note. Change returned is:",
+        answer: "₹54.50",
+        choices: ["₹54.50", "₹64.50", "₹55.50", "₹44.50"],
+        triedWrong: []
+      }
+    ];
+
+    let activeProblems = [];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* ==========================================================================
+       SOUND EFFECTS (Tone.js) & TOAST
+       ========================================================================== */
+    function playTone(type) {
+      try {
+        if (typeof Tone === "undefined") return;
+        const synth = new Tone.Synth().toDestination();
+        if (type === "good") {
+          synth.triggerAttackRelease("C5", "16n");
+          setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 90);
+          setTimeout(() => synth.triggerAttackRelease("G5", "8n"), 180);
+        } else if (type === "bad") {
+          synth.triggerAttackRelease("F3", "8n");
+        } else if (type === "win") {
+          synth.triggerAttackRelease("C5", "16n");
+          setTimeout(() => synth.triggerAttackRelease("E5", "16n"), 100);
+          setTimeout(() => synth.triggerAttackRelease("G5", "16n"), 200);
+          setTimeout(() => synth.triggerAttackRelease("C6", "4n"), 300);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.remove("show"), 2600);
+    }
+
+    /* ==========================================================================
+       VIRTUAL RULER & AUTO-COLLAPSE ON 100%
+       ========================================================================== */
+    function buildVirtualRuler() {
+      const strip = document.getElementById("rulerStrip");
+      const maxMm = 250;
+      const pxPerMm = 4.8;
+      const startOffset = 16;
+
+      for (let mm = 0; mm <= maxMm; mm++) {
+        const x = startOffset + mm * pxPerMm;
+        const tick = document.createElement("div");
+        if (mm % 10 === 0) {
+          tick.className = "ruler-major-tick";
+          const cmVal = mm / 10;
+          const lbl = document.createElement("div");
+          lbl.className = "ruler-major-label";
+          lbl.style.left = x + "px";
+          lbl.textContent = cmVal + " cm";
+          strip.appendChild(lbl);
+
+          const mmLbl = document.createElement("div");
+          mmLbl.className = "ruler-frac-label";
+          mmLbl.style.left = x + "px";
+          mmLbl.textContent = mm + "mm";
+          strip.appendChild(mmLbl);
+        } else if (mm % 5 === 0) {
+          tick.className = "ruler-mid-tick";
+        } else {
+          tick.className = "ruler-minor-tick";
+        }
+        tick.style.left = x + "px";
+        strip.appendChild(tick);
+      }
+    }
+
+    function toggleVirtualRuler(forceState) {
+      const body = document.getElementById("virtualRulerBody");
+      const btn = document.getElementById("toggleRulerBtn");
+      sessionState.rulerOpen = typeof forceState === "boolean" ? forceState : !sessionState.rulerOpen;
+      if (sessionState.rulerOpen) {
+        body.classList.remove("hidden");
+        btn.textContent = "Hide Ruler";
+      } else {
+        body.classList.add("hidden");
+        btn.textContent = "Show Ruler";
+      }
+    }
+
+    function setRulerByMm(mm) {
+      const pxPerMm = 4.8;
+      const startOffset = 16;
+      const pointer = document.getElementById("rulerPointerLine");
+      const badge = document.getElementById("rulerReadingBadge");
+      const slider = document.getElementById("rulerRangeSlider");
+      const viewport = document.getElementById("rulerScrollViewport");
+
+      const x = startOffset + mm * pxPerMm;
+      pointer.style.left = x + "px";
+      slider.value = mm;
+      badge.textContent = `${(mm / 10).toFixed(1)} cm (${mm} mm)`;
+      if (viewport) {
+        viewport.scrollLeft = Math.max(0, x - viewport.clientWidth / 2);
+      }
+    }
+
+    /* ==========================================================================
+       ZOOM & FULLSCREEN CONTROLS
+       ========================================================================== */
+    function adjustGameZoom(delta) {
+      sessionState.zoom = Math.min(1.4, Math.max(0.68, +(sessionState.zoom + delta).toFixed(2)));
+      applyZoom();
+    }
+    function resetGameZoom() {
+      sessionState.zoom = 1.0;
+      applyZoom();
+    }
+    function applyZoom() {
+      const stage = document.getElementById("gameZoomStage");
+      stage.style.transform = `scale(${sessionState.zoom})`;
+      document.getElementById("zoomPercentLabel").textContent = Math.round(sessionState.zoom * 100) + "%";
+    }
+    function toggleFullscreenMode() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    /* ==========================================================================
+       AUDIO CONTROLS: TTS, STT & RED VOICE RECORDER
+       ========================================================================== */
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("TTS not supported on this browser.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-IN";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakLevelPrompt() {
+      speakText("Level 4.4: Word Problems and Time or Money. Read each problem and tap the right answer.");
+    }
+
+    function speakActiveQuestion() {
+      const p = activeProblems[sessionState.activeProblemIdx] || activeProblems[0];
+      if (p) speakText(`Question ${p.qNum}: ${p.prompt}`);
+    }
+
+    let recognition = null;
+    function toggleSTT(scope) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast("Speech recognition not available on this device.");
+        return;
+      }
+      const btn = document.getElementById(scope === "level" ? "sttLevelBtn" : "sttQBtn");
+      if (recognition) {
+        recognition.stop();
+        recognition = null;
+        btn.classList.remove("listening");
+        btn.textContent = scope === "level" ? "Speak Answer" : "Speak Q";
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = "en-IN";
+      recognition.interimResults = false;
+      btn.classList.add("listening");
+      btn.textContent = "Listening...";
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript.trim().toLowerCase();
+        showToast(`Heard: "${spoken}"`);
+        const p = activeProblems[sessionState.activeProblemIdx] || activeProblems[0];
+        if (p && !p.solved) {
+          const match = p.choices.find(c => spoken.includes(c.replace("₹", "").toLowerCase()));
+          if (match) selectProblemOption(sessionState.activeProblemIdx, match);
+        }
+      };
+      recognition.onend = () => {
+        btn.classList.remove("listening");
+        btn.textContent = scope === "level" ? "Speak Answer" : "Speak Q";
+        recognition = null;
+      };
+      recognition.onerror = () => {
+        btn.classList.remove("listening");
+        btn.textContent = scope === "level" ? "Speak Answer" : "Speak Q";
+        recognition = null;
+      };
+      recognition.start();
+    }
+
+    let mediaRecorder = null;
+    let recChunks = [];
+    let activeRecScope = null;
+
+    async function toggleRecord(scope) {
+      const btn = document.getElementById(scope === "level" ? "recLevelBtn" : "recQBtn");
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = [];
+        activeRecScope = scope;
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onloadend = () => {
+            sessionState.audioRecordings[`L4_${activeRecScope}_${Date.now()}`] = reader.result;
+            btn.classList.remove("recording");
+            btn.classList.add("saved");
+            btn.textContent = "REC SAVED";
+            showToast("Voice recording saved!");
+          };
+          reader.readAsDataURL(blob);
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+        btn.classList.add("recording");
+        btn.textContent = "STOP REC";
+      } catch (err) {
+        showToast("Microphone access denied or unavailable.");
+      }
+    }
+
+    /* ==========================================================================
+       LEVEL 4.4 GAMEPLAY & RENDERING (5 QUESTIONS)
+       ========================================================================== */
+    function initLevel4() {
+      activeProblems = L4_PROBLEM_POOL.map((item, idx) => ({
+        ...item,
+        qNum: idx + 1,
+        shuffledChoices: shuffleArray(item.choices),
+        selectedVal: "",
+        solved: false,
+        triedWrong: []
+      }));
+      sessionState.solvedCount = 0;
+      sessionState.attempts = 0;
+      sessionState.activeProblemIdx = 0;
+      sessionState.completed = false;
+      renderLevel4();
+    }
+
+    function renderLevel4() {
+      const grid = document.getElementById("l4ProblemsGrid");
+      grid.innerHTML = "";
+
+      activeProblems.forEach((p, idx) => {
+        const isActive = idx === sessionState.activeProblemIdx && !p.solved;
+        const card = document.createElement("div");
+        card.className = `wp-card p-3 flex flex-col justify-between gap-2.5 ${
+          p.solved ? "solved-wp" : isActive ? "active-wp" : ""
+        }`;
+        card.onclick = () => {
+          sessionState.activeProblemIdx = idx;
+          renderLevel4();
+        };
+
+        const buttonsHtml = p.shuffledChoices.map(opt => {
+          let cls = "ans-option-btn";
+          if (p.solved && opt === p.answer) cls += " correct-btn";
+          else if (p.triedWrong.includes(opt)) cls += " wrong-btn";
+
+          return `<button type="button" class="${cls}" ${p.solved ? "disabled" : ""}
+            onclick="event.stopPropagation(); selectProblemOption(${idx}, '${opt.replace(/'/g, "\\'")}')">
+            ${opt}
+          </button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-blue-100 text-blue-900">
+                Q${p.qNum} &bull; ${p.tag}
+              </span>
+              <span class="text-xs font-extrabold ${p.solved ? "text-emerald-700" : "text-slate-400"}">
+                ${p.solved ? "Solved" : "Pending"}
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">${p.prompt}</p>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-200">
+            ${buttonsHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      updateProgressBadges();
+    }
+
+    function selectProblemOption(idx, optVal) {
+      if (sessionState.completed) return;
+      const p = activeProblems[idx];
+      if (!p || p.solved) return;
+
+      sessionState.activeProblemIdx = idx;
+      sessionState.attempts++;
+
+      if (optVal === p.answer) {
+        p.solved = true;
+        p.selectedVal = optVal;
+        playTone("good");
+        sessionState.solvedCount = activeProblems.filter(item => item.solved).length;
+
+        const nextUnsolved = activeProblems.findIndex(item => !item.solved);
+        if (nextUnsolved !== -1) sessionState.activeProblemIdx = nextUnsolved;
+
+        renderLevel4();
+
+        if (sessionState.solvedCount === activeProblems.length) {
+          onLevel4Completed();
+        }
+      } else {
+        if (!p.triedWrong.includes(optVal)) p.triedWrong.push(optVal);
+        playTone("bad");
+        renderLevel4();
+        showToast("Try another choice!");
+      }
+    }
+
+    function updateProgressBadges() {
+      const total = activeProblems.length;
+      const done = sessionState.solvedCount;
+      document.getElementById("levelStatus-4").textContent = `${done} / ${total}`;
+      document.getElementById("headerScoreBadge").textContent = `Score: ${done} / ${total}`;
+    }
+
+    /* ==========================================================================
+       100% SCORE GATE, RULER AUTO-COLLAPSE, SCREENSHOT & GAS UPLOAD
+       ========================================================================== */
+    async function onLevel4Completed() {
+      if (sessionState.completed) return;
+      sessionState.completed = true;
+      playTone("win");
+
+      // Auto-collapse Virtual Ruler on 100% completion
+      toggleVirtualRuler(false);
+
+      const elapsedSec = Math.max(1, Math.round((Date.now() - sessionState.startTime) / 1000));
+      document.getElementById("levelCompleteSummary").textContent =
+        `You scored 5 / 5 (100%) in Level 4.4 in ${elapsedSec}s!`;
+      document.getElementById("levelCompleteModal").classList.add("active");
+
+      await captureAndSubmitLevel4(elapsedSec);
+    }
+
+    async function captureAndSubmitLevel4(elapsedSec) {
+      const banner = document.getElementById("uploadStatusBanner");
+      let screenshotBase64 = "";
+
+      try {
+        if (typeof html2canvas !== "undefined") {
+          const root = document.getElementById("fullGameCaptureRoot");
+          const canvas = await html2canvas(root, { scale: 0.85, useCORS: true, logging: false });
+          screenshotBase64 = canvas.toDataURL("image/jpeg", 0.72);
+        }
+      } catch (e) {}
+
+      const payload = {
+        action: "saveLevelResult",
+        gameCode: GAME_CODE,
+        levelCode: LEVEL_CODE,
+        levelNumber: LEVEL_NUM,
+        studentId: sessionState.studentId,
+        studentName: sessionState.studentName,
+        emisId: sessionState.emisId,
+        memberName: sessionState.memberName,
+        classStd: sessionState.classStd,
+        trialNumber: sessionState.trialNumber,
+        score: 5,
+        maxScore: 5,
+        percentage: 100,
+        attempts: sessionState.attempts,
+        durationSec: elapsedSec,
+        screenshotBase64: screenshotBase64,
+        recordings: sessionState.audioRecordings,
+        timestamp: new Date().toISOString()
+      };
+
+      try {
+        await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        banner.textContent = "Saved to AMelur-LMS successfully! All levels complete.";
+      } catch (err) {
+        banner.textContent = "Completed locally (offline mode). All levels complete.";
+      }
+    }
+
+    function requestSkipLevel() {
+      const pwd = prompt("Enter teacher password to skip Level 4.4:");
+      if (pwd === null) return;
+      if (pwd.trim().toUpperCase() === SKIP_PASSWORD) {
+        activeProblems.forEach(p => {
+          p.selectedVal = p.answer;
+          p.solved = true;
+        });
+        sessionState.solvedCount = activeProblems.length;
+        renderLevel4();
+        onLevel4Completed();
+      } else {
+        showToast("Incorrect password.");
+      }
+    }
+
+    function returnToHub() {
+      const qs = window.location.search || "";
+      window.location.href = HOME_URL + qs;
+    }
+
+    /* ==========================================================================
+       PRE-GAME TRIAL MODAL & INITIALIZATION
+       ========================================================================== */
+    function initPreGameModal() {
+      document.getElementById("headerPlayerBadge").textContent =
+        `${sessionState.studentName} (${sessionState.studentId})`;
+      document.getElementById("headerTrialBadge").textContent = `Trial: ${sessionState.trialNumber} / 3`;
+
+      document.getElementById("preGameSubtitle").textContent =
+        `Welcome ${sessionState.studentName}! Solve all 5 word problems (100%) to finish Level 4.4.`;
+
+      document.getElementById("preGameTrialBox").innerHTML = `
+        <div><strong>Student:</strong> ${sessionState.studentName} (${sessionState.studentId})</div>
+        <div><strong>EMIS ID:</strong> ${sessionState.emisId} &bull; <strong>Class:</strong> ${sessionState.classStd}</div>
+        <div><strong>Game &amp; Level:</strong> ${GAME_CODE} &mdash; Level 4.4 (5 Problems)</div>
+        <div><strong>Allowed Trials:</strong> Up to 3 trials per day</div>
+      `;
+
+      document.getElementById("preGameTrialModal").classList.add("active");
+    }
+
+    function beginGameSession() {
+      document.getElementById("preGameTrialModal").classList.remove("active");
+      sessionState.startTime = Date.now();
+      toggleFullscreenMode();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      buildVirtualRuler();
+      setRulerByMm(0);
+      initLevel4();
+      initPreGameModal();
+    });
+  </script>
+</body>
+</html>
