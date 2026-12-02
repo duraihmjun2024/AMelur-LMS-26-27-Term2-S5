@@ -1,9 +1,9 @@
-html_content = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>T2_NovW3_M514a - Level 4.1: Length &amp; Unit Conversion | AMelur-LMS-26-27T2</title>
+  <title>T2_NovW3_M514a - Level 4.3: Capacity &amp; Vehicles | AMelur-LMS-26-27T2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,7 @@ html_content = """<!DOCTYPE html>
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f8fafc 100%);
       min-height: 100vh;
       overflow-x: hidden;
       user-select: none;
@@ -23,7 +23,7 @@ html_content = """<!DOCTYPE html>
     #fullGameCaptureRoot {
       width: 100%;
       min-height: 100vh;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f8fafc 100%);
     }
 
     #gameZoomStage {
@@ -31,21 +31,21 @@ html_content = """<!DOCTYPE html>
       transition: transform 0.15s ease;
     }
 
-    /* Level 4.1 Header Banner */
-    .textbook-header-l1 {
-      background: linear-gradient(180deg, #b8e8fc 0%, #cceeff 65%, #e2f5fe 100%);
+    /* Level 4.3 Header Banner */
+    .textbook-header-l3 {
+      background: linear-gradient(180deg, #bbf7d0 0%, #dcfce7 65%, #f0fdf4 100%);
       border-bottom: 3px dashed #ffffff;
-      box-shadow: 0 2px 6px rgba(14, 116, 144, 0.12);
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.14);
     }
 
-    .badge-l1 {
+    .badge-l3 {
       background: #ffffff;
-      border: 2px solid #0284c7;
+      border: 2px solid #16a34a;
       border-radius: 10px 10px 10px 2px;
-      color: #0369a1;
+      color: #15803d;
       font-family: 'Inter', sans-serif;
       font-weight: 800;
-      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.15);
+      box-shadow: 0 2px 4px rgba(22, 163, 74, 0.15);
     }
 
     /* Yellow Scrolling How-to-Play Marquee */
@@ -261,38 +261,46 @@ html_content = """<!DOCTYPE html>
       cursor: pointer;
     }
 
-    /* Card & Option Styling */
-    .option-card {
+    /* Vehicle Card & Select Styling */
+    .vehicle-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
       transition: all 0.15s ease;
-      cursor: pointer;
-      touch-action: manipulation;
     }
-    .option-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px -2px rgba(15, 23, 42, 0.14);
+    .vehicle-card:hover {
+      border-color: #16a34a;
+      box-shadow: 0 5px 12px rgba(21, 128, 61, 0.12);
     }
-    .option-card.selected {
-      outline: 3px solid #2563eb;
-      background-color: #eff6ff;
-      border-color: #2563eb;
-      transform: scale(1.02);
-    }
-    .option-card.matched {
-      background-color: #dcfce7 !important;
-      border-color: #16a34a !important;
-      color: #14532d !important;
-      opacity: 0.92;
-    }
-    .option-card.wrong-flash {
-      background-color: #fee2e2 !important;
-      border-color: #dc2626 !important;
-      animation: shake 0.32s ease-in-out;
+    .vehicle-card.solved-card {
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #16a34a;
     }
 
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
+    select.game-select {
+      background-color: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      outline: none;
+      font-size: 0.85rem;
+    }
+    select.game-select:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+    }
+    select.game-select.correct-sel {
+      border-color: #16a34a;
+      background-color: #dcfce7;
+      color: #14532d;
+    }
+    select.game-select.wrong-sel {
+      border-color: #dc2626;
+      background-color: #fee2e2;
+      color: #7f1d1d;
     }
 
     /* Modals */
@@ -366,12 +374,12 @@ html_content = """<!DOCTYPE html>
       <!-- Top Compact Header Bar (Session Info + Zoom + Fullscreen) -->
       <div class="bg-slate-900 text-white rounded-xl px-3 py-1.5 shadow flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">T2_NovW3_M514a &bull; L1</span>
+          <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold">T2_NovW3_M514a &bull; L3</span>
           <span id="headerPlayerBadge" class="font-bold text-sky-200">Loading Student...</span>
           <span id="headerTrialBadge" class="px-2 py-0.5 rounded bg-slate-800 text-emerald-300 font-bold border border-slate-700">Trial: -</span>
         </div>
         <div class="flex items-center gap-1.5">
-          <span id="headerScoreBadge" class="px-2 py-0.5 rounded bg-indigo-600 text-white font-extrabold">Score: 0 / 4</span>
+          <span id="headerScoreBadge" class="px-2 py-0.5 rounded bg-emerald-600 text-white font-extrabold">Score: 0 / 6</span>
           <button type="button" onclick="adjustGameZoom(-0.08)" title="Zoom Out" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-extrabold">A-</button>
           <span id="zoomPercentLabel" class="text-[11px] font-bold text-slate-300 w-10 text-center">100%</span>
           <button type="button" onclick="adjustGameZoom(0.08)" title="Zoom In" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 font-extrabold">A+</button>
@@ -393,13 +401,13 @@ html_content = """<!DOCTYPE html>
           </thead>
           <tbody>
             <tr>
-              <td class="font-extrabold text-slate-800 text-left">Level 4.1</td>
+              <td class="font-extrabold text-slate-800 text-left">Level 4.3</td>
               <td><button type="button" class="tts-btn" onclick="speakLevelPrompt()">Listen Level</button></td>
               <td><button type="button" class="stt-btn" id="sttLevelBtn" onclick="toggleSTT('level')">Speak Answer</button></td>
               <td><button type="button" class="rec-tts-btn" id="recLevelBtn" onclick="toggleRecord('level')">REC</button></td>
             </tr>
             <tr>
-              <td class="font-extrabold text-slate-800 text-left">Active Question</td>
+              <td class="font-extrabold text-slate-800 text-left">Active Vehicle</td>
               <td><button type="button" class="tts-btn" onclick="speakActiveQuestion()">Listen Q</button></td>
               <td><button type="button" class="stt-btn" id="sttQBtn" onclick="toggleSTT('question')">Speak Q</button></td>
               <td><button type="button" class="rec-tts-btn" id="recQBtn" onclick="toggleRecord('question')">REC</button></td>
@@ -435,35 +443,28 @@ html_content = """<!DOCTYPE html>
         </div>
       </div>
 
-      <!-- ==================== LEVEL 4.1: LENGTH & UNIT CONVERSION ==================== -->
-      <section id="levelSection-1" class="level-section bg-white rounded-2xl shadow-md border border-sky-200 overflow-hidden">
-        <div class="textbook-header-l1 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- ==================== LEVEL 4.3: CAPACITY & VEHICLES (6 QUESTIONS) ==================== -->
+      <section id="levelSection-3" class="level-section bg-white rounded-2xl shadow-md border border-emerald-300 overflow-hidden">
+        <div class="textbook-header-l3 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="badge-l1 px-2.5 py-0.5 text-sm">4.1</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Length &amp; Unit Conversion</h2>
+            <span class="badge-l3 px-2.5 py-0.5 text-sm">4.3</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Capacity &amp; Vehicles</h2>
           </div>
 
-          <div class="how-to-play-marquee" title="How to Play Level 4.1">
+          <div class="how-to-play-marquee" title="How to Play Level 4.3">
             <div class="how-to-play-track">
-              How to Play: Convert cm to mm (1 cm = 10 mm) or m to cm (1 m = 100 cm) and pick the matching answer card for each item! Score 100% (4/4) to complete Level 4.1.
+              How to Play: Look at each vehicle's fuel / water tank capacity (L or mL) and pick the right capacity unit or conversion from the dropdown! Score 100% (6/6) to unlock Level 4.4.
             </div>
           </div>
 
           <div class="flex items-center gap-2">
-            <span id="levelStatus-1" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/90 text-sky-900 border border-sky-300">0 / 4</span>
+            <span id="levelStatus-3" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-white/90 text-emerald-900 border border-emerald-400">0 / 6</span>
             <button type="button" onclick="requestSkipLevel()" title="Skip Level (Password)" class="skip-arrow-btn">&rarr;</button>
           </div>
         </div>
 
-        <div class="p-3 grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
-          <div id="l1QuestionsContainer" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-          <div class="lg:col-span-5 bg-sky-50/80 border-2 border-sky-200 rounded-xl p-2.5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold uppercase tracking-wide text-sky-900">Answer Cards (Options)</span>
-              <span class="text-[11px] font-bold text-sky-700">Tap question, then tap card</span>
-            </div>
-            <div id="l1OptionsContainer" class="grid grid-cols-2 gap-2"></div>
-          </div>
+        <div class="p-3">
+          <div id="l3VehiclesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
       </section>
 
@@ -472,31 +473,31 @@ html_content = """<!DOCTYPE html>
 
   <!-- Pre-Game Trial Status Modal -->
   <div id="preGameTrialModal" class="modal-backdrop">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-sky-500 text-center space-y-3">
-      <div class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-900 text-xs font-extrabold">AMelur-LMS &bull; T2_NovW3_M514a (Level 4.1)</div>
-      <h3 id="preGameTitle" class="text-xl font-extrabold text-slate-900">Ready to Start Level 4.1?</h3>
-      <p id="preGameSubtitle" class="text-sm font-semibold text-slate-600">Checking student session and trial status...</p>
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-emerald-500 text-center space-y-3">
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">AMelur-LMS &bull; T2_NovW3_M514a (Level 4.3)</div>
+      <h3 id="preGameTitle" class="text-xl font-extrabold text-slate-900">Ready to Start Level 4.3?</h3>
+      <p id="preGameSubtitle" class="text-sm font-semibold text-slate-600">Answer all 6 vehicle capacity questions (100%) to unlock Level 4.4.</p>
       <div id="preGameTrialBox" class="bg-slate-50 rounded-xl p-3 border border-slate-200 text-xs text-left space-y-1 font-semibold text-slate-700"></div>
       <div class="pt-1 flex justify-center gap-2">
         <button type="button" id="startTrialBtn" onclick="beginGameSession()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow">
-          Start Level 4.1
+          Start Level 4.3
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Level 4.1 Completion / Result Modal -->
+  <!-- Level 4.3 Completion / Result Modal -->
   <div id="levelCompleteModal" class="modal-backdrop">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-emerald-500 text-center space-y-3">
-      <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">Level 4.1 Completed (100%)</div>
-      <h3 class="text-xl font-extrabold text-slate-900">Excellent Work!</h3>
-      <p id="levelCompleteSummary" class="text-sm font-semibold text-slate-600">You scored 4 / 4 (100%) in Level 4.1.</p>
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">Level 4.3 Completed (100%)</div>
+      <h3 class="text-xl font-extrabold text-slate-900">Great Job on Capacity!</h3>
+      <p id="levelCompleteSummary" class="text-sm font-semibold text-slate-600">You scored 6 / 6 (100%) in Level 4.3.</p>
       <div id="uploadStatusBanner" class="text-xs font-bold text-sky-700 bg-sky-50 border border-sky-200 rounded-lg p-2">
         Saving result &amp; screenshot to AMelur-LMS...
       </div>
       <div class="pt-1 flex flex-wrap justify-center gap-2">
         <button type="button" onclick="proceedToNextLevelPage()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm shadow">
-          Next: Level 4.2 &rarr;
+          Next: Level 4.4 &rarr;
         </button>
         <button type="button" onclick="location.reload()" class="px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-sm">
           Play Again
@@ -509,13 +510,13 @@ html_content = """<!DOCTYPE html>
 
   <script>
     /* ==========================================================================
-       CONFIGURATION & SESSION STATE (Standalone Part 1: Level 4.1)
+       CONFIGURATION & SESSION STATE (Standalone Part 3: Level 4.3)
        ========================================================================== */
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx5yBWfQ4h9LUHxvXVAr4jK2asylBXDdMekbj1KdtBy5txIAX5jdRy4n4GWcff6Zoal/exec";
     const GAME_CODE = "T2_NovW3_M514a";
-    const LEVEL_NUM = 1;
-    const LEVEL_CODE = "4.1";
-    const NEXT_LEVEL_FILE = "26-27_T2_S5_M514_L2.html";
+    const LEVEL_NUM = 3;
+    const LEVEL_CODE = "4.3";
+    const NEXT_LEVEL_FILE = "26-27_T2_S5_M514_L4.html";
     const SKIP_PASSWORD = "DURAI";
 
     const urlParams = new URLSearchParams(window.location.search);
@@ -530,34 +531,73 @@ html_content = """<!DOCTYPE html>
       zoom: 1.0,
       rulerOpen: false,
       activeQuestionIdx: 0,
-      selectedQuestionId: null,
-      matchedCount: 0,
+      correctCount: 0,
       attempts: 0,
       completed: false,
       audioRecordings: {}
     };
 
     /* ==========================================================================
-       RANDOMIZED QUESTION POOL FOR LEVEL 4.1 (Imitated from M05)
+       VEHICLE CAPACITY QUESTION POOL FOR LEVEL 4.3 (6 QUESTIONS)
        ========================================================================== */
-    const L1_QUESTION_POOL = [
-      { id: "q1", label: "Pencil Length", prompt: "7 cm 5 mm = ____ mm", answer: "75 mm", speech: "7 centimetres 5 millimetres equals how many millimetres?" },
-      { id: "q2", label: "Ribbon Length", prompt: "4 m 25 cm = ____ cm", answer: "425 cm", speech: "4 metres 25 centimetres equals how many centimetres?" },
-      { id: "q3", label: "Chalk Piece", prompt: "65 mm = ____ cm ____ mm", answer: "6 cm 5 mm", speech: "65 millimetres equals how many centimetres and millimetres?" },
-      { id: "q4", label: "Classroom Door", prompt: "210 cm = ____ m ____ cm", answer: "2 m 10 cm", speech: "210 centimetres equals how many metres and centimetres?" },
-      { id: "q5", label: "Notebook Width", prompt: "14 cm 8 mm = ____ mm", answer: "148 mm", speech: "14 centimetres 8 millimetres equals how many millimetres?" },
-      { id: "q6", label: "Cloth Roll", prompt: "6 m 5 cm = ____ cm", answer: "605 cm", speech: "6 metres 5 centimetres equals how many centimetres?" },
-      { id: "q7", label: "Crayon Stick", prompt: "92 mm = ____ cm ____ mm", answer: "9 cm 2 mm", speech: "92 millimetres equals how many centimetres and millimetres?" },
-      { id: "q8", label: "Skipping Rope", prompt: "345 cm = ____ m ____ cm", answer: "3 m 45 cm", speech: "345 centimetres equals how many metres and centimetres?" }
+    const L3_VEHICLE_POOL = [
+      {
+        id: "v1",
+        vehicle: "School Bus",
+        kind: "bus",
+        question: "Fuel tank holds 4 L 500 mL. In mL, that is:",
+        answer: "4500 mL",
+        choices: ["4500 mL", "4050 mL", "450 mL", "5400 mL"],
+        speech: "School bus fuel tank holds 4 litres 500 millilitres. What is that in millilitres?"
+      },
+      {
+        id: "v2",
+        vehicle: "Auto Rickshaw",
+        kind: "auto",
+        question: "Small fuel tank holds about:",
+        answer: "8 L",
+        choices: ["8 L", "800 L", "8 mL", "80 L"],
+        speech: "An auto rickshaw small fuel tank holds about how much?"
+      },
+      {
+        id: "v3",
+        vehicle: "Water Tanker",
+        kind: "tanker",
+        question: "3250 mL of water equals:",
+        answer: "3 L 250 mL",
+        choices: ["3 L 250 mL", "32 L 50 mL", "325 L", "3 L 25 mL"],
+        speech: "3250 millilitres of water equals how many litres and millilitres?"
+      },
+      {
+        id: "v4",
+        vehicle: "Scooter",
+        kind: "scooter",
+        question: "Petrol tank holds 6 L 200 mL. In mL:",
+        answer: "6200 mL",
+        choices: ["6200 mL", "6020 mL", "620 mL", "2600 mL"],
+        speech: "Scooter petrol tank holds 6 litres 200 millilitres. In millilitres that is?"
+      },
+      {
+        id: "v5",
+        vehicle: "Tractor",
+        kind: "tractor",
+        question: "15 L of oil is equal to:",
+        answer: "15000 mL",
+        choices: ["15000 mL", "1500 mL", "150 mL", "1050 mL"],
+        speech: "15 litres of oil is equal to how many millilitres?"
+      },
+      {
+        id: "v6",
+        vehicle: "Delivery Van",
+        kind: "van",
+        question: "9080 mL of coolant equals:",
+        answer: "9 L 80 mL",
+        choices: ["9 L 80 mL", "90 L 80 mL", "9 L 800 mL", "908 L"],
+        speech: "9080 millilitres of coolant equals how many litres and millilitres?"
+      }
     ];
 
-    const L1_DISTRACTORS = [
-      "705 mm", "4250 cm", "65 cm 0 mm", "21 m 0 cm", "1408 mm", "650 cm", "90 cm 2 mm", "34 m 5 cm"
-    ];
-
-    let activeL1Questions = [];
-    let activeL1Options = [];
-    let matchedMap = {};
+    let activeVehicles = [];
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -566,6 +606,58 @@ html_content = """<!DOCTYPE html>
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
+    }
+
+    function renderVehicleSvg(kind) {
+      if (kind === "bus") {
+        return `<svg viewBox="0 0 90 44" class="w-20 h-10 shrink-0">
+          <rect x="6" y="8" width="76" height="24" rx="5" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+          <rect x="14" y="12" width="14" height="9" rx="2" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="33" y="12" width="14" height="9" rx="2" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+          <rect x="52" y="12" width="14" height="9" rx="2" fill="#e0f2fe" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="22" cy="34" r="5.5" fill="#1e293b"/>
+          <circle cx="66" cy="34" r="5.5" fill="#1e293b"/>
+        </svg>`;
+      }
+      if (kind === "auto") {
+        return `<svg viewBox="0 0 90 44" class="w-20 h-10 shrink-0">
+          <path d="M12 28 L18 11 L56 11 L68 28 Z" fill="#16a34a" stroke="#0f172a" stroke-width="2"/>
+          <rect x="12" y="25" width="60" height="7" rx="3" fill="#facc15" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="24" cy="34" r="5.5" fill="#1e293b"/>
+          <circle cx="60" cy="34" r="5.5" fill="#1e293b"/>
+        </svg>`;
+      }
+      if (kind === "tanker") {
+        return `<svg viewBox="0 0 90 44" class="w-20 h-10 shrink-0">
+          <rect x="8" y="9" width="48" height="19" rx="8" fill="#0284c7" stroke="#0f172a" stroke-width="2"/>
+          <rect x="56" y="16" width="22" height="12" rx="2" fill="#f97316" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="22" cy="33" r="5.5" fill="#1e293b"/>
+          <circle cx="44" cy="33" r="5.5" fill="#1e293b"/>
+          <circle cx="68" cy="33" r="5.5" fill="#1e293b"/>
+        </svg>`;
+      }
+      if (kind === "scooter") {
+        return `<svg viewBox="0 0 90 44" class="w-20 h-10 shrink-0">
+          <path d="M22 27 L34 15 L52 15 L58 27 Z" fill="#ec4899" stroke="#0f172a" stroke-width="2"/>
+          <line x1="52" y1="15" x2="58" y2="8" stroke="#0f172a" stroke-width="2.5"/>
+          <circle cx="24" cy="33" r="6" fill="#1e293b"/>
+          <circle cx="64" cy="33" r="6" fill="#1e293b"/>
+        </svg>`;
+      }
+      if (kind === "tractor") {
+        return `<svg viewBox="0 0 90 44" class="w-20 h-10 shrink-0">
+          <rect x="40" y="14" width="28" height="14" rx="2" fill="#22c55e" stroke="#0f172a" stroke-width="2"/>
+          <rect x="26" y="9" width="16" height="19" rx="2" fill="#15803d" stroke="#0f172a" stroke-width="2"/>
+          <circle cx="26" cy="31" r="8.5" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="62" cy="33" r="5.5" fill="#1e293b"/>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 90 44" class="w-20 h-10 shrink-0">
+        <rect x="10" y="10" width="66" height="20" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+        <rect x="58" y="14" width="13" height="9" rx="2" fill="#fef9c3" stroke="#0f172a" stroke-width="1.5"/>
+        <circle cx="24" cy="33" r="5.5" fill="#1e293b"/>
+        <circle cx="62" cy="33" r="5.5" fill="#1e293b"/>
+      </svg>`;
     }
 
     /* ==========================================================================
@@ -599,7 +691,7 @@ html_content = """<!DOCTYPE html>
     }
 
     /* ==========================================================================
-       VIRTUAL RULER INITIALIZATION & AUTO-COLLAPSE ON 100%
+       VIRTUAL RULER & AUTO-COLLAPSE ON 100%
        ========================================================================== */
     function buildVirtualRuler() {
       const strip = document.getElementById("rulerStrip");
@@ -704,12 +796,12 @@ html_content = """<!DOCTYPE html>
     }
 
     function speakLevelPrompt() {
-      speakText("Level 4.1: Length and Unit Conversion. Convert centimetres to millimetres or metres to centimetres and tap the matching answer card.");
+      speakText("Level 4.3: Capacity and Vehicles. Choose the matching capacity in litres or millilitres for each vehicle.");
     }
 
     function speakActiveQuestion() {
-      const q = activeL1Questions[sessionState.activeQuestionIdx] || activeL1Questions[0];
-      if (q) speakText(`${q.label}: ${q.speech}`);
+      const v = activeVehicles[sessionState.activeQuestionIdx] || activeVehicles[0];
+      if (v) speakText(`${v.vehicle}: ${v.speech}`);
     }
 
     let recognition = null;
@@ -736,7 +828,11 @@ html_content = """<!DOCTYPE html>
       recognition.onresult = (event) => {
         const spoken = event.results[0][0].transcript.trim().toLowerCase();
         showToast(`Heard: "${spoken}"`);
-        matchSpokenAnswerToOption(spoken);
+        const v = activeVehicles[sessionState.activeQuestionIdx] || activeVehicles[0];
+        if (v && !v.solved) {
+          const match = v.choices.find(c => spoken.includes(c.toLowerCase()));
+          if (match) evaluateVehicleChoice(sessionState.activeQuestionIdx, match);
+        }
       };
       recognition.onend = () => {
         btn.classList.remove("listening");
@@ -749,14 +845,6 @@ html_content = """<!DOCTYPE html>
         recognition = null;
       };
       recognition.start();
-    }
-
-    function matchSpokenAnswerToOption(spoken) {
-      const cleanSpoken = spoken.replace(/\s+/g, "");
-      const optIdx = activeL1Options.findIndex(opt => cleanSpoken.includes(opt.value.toLowerCase().replace(/\s+/g, "")));
-      if (optIdx !== -1) {
-        handleOptionClick(optIdx);
-      }
     }
 
     let mediaRecorder = null;
@@ -779,7 +867,7 @@ html_content = """<!DOCTYPE html>
           const blob = new Blob(recChunks, { type: "audio/webm" });
           const reader = new FileReader();
           reader.onloadend = () => {
-            sessionState.audioRecordings[`L1_${activeRecScope}_${Date.now()}`] = reader.result;
+            sessionState.audioRecordings[`L3_${activeRecScope}_${Date.now()}`] = reader.result;
             btn.classList.remove("recording");
             btn.classList.add("saved");
             btn.textContent = "REC SAVED";
@@ -797,134 +885,107 @@ html_content = """<!DOCTYPE html>
     }
 
     /* ==========================================================================
-       LEVEL 4.1 GAMEPLAY & RENDERING (4 QUESTIONS)
+       LEVEL 4.3 GAMEPLAY & RENDERING (6 QUESTIONS)
        ========================================================================== */
-    function initLevel1() {
-      activeL1Questions = shuffleArray(L1_QUESTION_POOL).slice(0, 4);
-      matchedMap = {};
-      sessionState.matchedCount = 0;
-      sessionState.attempts = 0;
-      sessionState.completed = false;
-      sessionState.selectedQuestionId = activeL1Questions[0].id;
-      sessionState.activeQuestionIdx = 0;
-
-      const correctAnswers = activeL1Questions.map(q => q.answer);
-      const extraOptions = shuffleArray(L1_DISTRACTORS.filter(d => !correctAnswers.includes(d))).slice(0, 4);
-      activeL1Options = shuffleArray([...correctAnswers, ...extraOptions]).map((val, idx) => ({
-        id: "opt_" + idx,
-        value: val,
-        used: false
+    function initLevel3() {
+      activeVehicles = L3_VEHICLE_POOL.map((item, idx) => ({
+        ...item,
+        qNum: idx + 1,
+        shuffledChoices: shuffleArray(item.choices),
+        selectedVal: "",
+        solved: false,
+        wrongFlash: false
       }));
-
-      renderLevel1();
+      sessionState.correctCount = 0;
+      sessionState.attempts = 0;
+      sessionState.activeQuestionIdx = 0;
+      sessionState.completed = false;
+      renderLevel3();
     }
 
-    function renderLevel1() {
-      const qContainer = document.getElementById("l1QuestionsContainer");
-      const oContainer = document.getElementById("l1OptionsContainer");
-      qContainer.innerHTML = "";
-      oContainer.innerHTML = "";
+    function renderLevel3() {
+      const grid = document.getElementById("l3VehiclesGrid");
+      grid.innerHTML = "";
 
-      activeL1Questions.forEach((q, idx) => {
-        const isMatched = Boolean(matchedMap[q.id]);
-        const isSelected = sessionState.selectedQuestionId === q.id && !isMatched;
-
+      activeVehicles.forEach((v, idx) => {
         const card = document.createElement("div");
-        card.id = `qCard_${q.id}`;
-        card.className = `option-card rounded-xl border-2 p-3 flex flex-col justify-between gap-2 ${
-          isMatched ? "matched border-emerald-500" : isSelected ? "selected border-blue-600" : "bg-slate-50 border-slate-300"
-        }`;
-        card.onclick = () => {
-          if (isMatched) return;
-          sessionState.selectedQuestionId = q.id;
-          sessionState.activeQuestionIdx = idx;
-          renderLevel1();
-        };
+        card.className = `vehicle-card p-2.5 flex flex-col justify-between gap-2 ${v.solved ? "solved-card" : ""}`;
+        card.onclick = () => { sessionState.activeQuestionIdx = idx; };
+
+        const optionsHtml = [`<option value="">-- Choose --</option>`].concat(
+          v.shuffledChoices.map(c => `<option value="${c}" ${v.selectedVal === c ? "selected" : ""}>${c}</option>`)
+        ).join("");
 
         card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold uppercase tracking-wide px-2 py-0.5 rounded bg-sky-100 text-sky-900">Q${idx + 1} &bull; ${q.label}</span>
-            <span class="text-xs font-extrabold ${isMatched ? "text-emerald-700" : "text-slate-400"}">${isMatched ? "Matched" : "Select"}</span>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              ${renderVehicleSvg(v.kind)}
+              <div>
+                <div class="text-[11px] font-extrabold text-emerald-800 uppercase">Q${v.qNum} &bull; ${v.vehicle}</div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">${v.question}</div>
+              </div>
+            </div>
           </div>
-          <div class="text-base sm:text-lg font-extrabold text-slate-900 py-1">${q.prompt}</div>
-          <div class="rounded-lg px-2.5 py-1.5 text-center font-extrabold text-sm border ${
-            isMatched ? "bg-emerald-600 text-white border-emerald-700" : "bg-white text-slate-500 border-dashed border-slate-400"
-          }">
-            ${isMatched ? matchedMap[q.id] : "Tap matching card \u2192"}
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200">
+            <select class="game-select flex-1 ${v.solved ? "correct-sel" : v.wrongFlash ? "wrong-sel" : ""}"
+              ${v.solved ? "disabled" : ""}
+              onchange="evaluateVehicleChoice(${idx}, this.value)">
+              ${optionsHtml}
+            </select>
+            <span class="text-xs font-extrabold ${v.solved ? "text-emerald-700" : "text-slate-400"}">
+              ${v.solved ? "Correct" : "?"}
+            </span>
           </div>
         `;
-        qContainer.appendChild(card);
-      });
-
-      activeL1Options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.id = `optBtn_${idx}`;
-        btn.disabled = opt.used;
-        btn.className = `option-card rounded-xl border-2 px-3 py-3 font-extrabold text-sm sm:text-base text-center shadow-sm ${
-          opt.used
-            ? "matched opacity-40 cursor-not-allowed"
-            : "bg-white hover:bg-sky-100 border-sky-300 text-slate-900"
-        }`;
-        btn.textContent = opt.value;
-        btn.onclick = () => handleOptionClick(idx);
-        oContainer.appendChild(btn);
+        grid.appendChild(card);
       });
 
       updateProgressBadges();
     }
 
-    function handleOptionClick(optIdx) {
-      if (sessionState.completed) return;
-      const opt = activeL1Options[optIdx];
-      if (!opt || opt.used) return;
+    function evaluateVehicleChoice(idx, chosenVal) {
+      if (!chosenVal || sessionState.completed) return;
+      const v = activeVehicles[idx];
+      if (!v || v.solved) return;
 
-      let targetQ = activeL1Questions.find(q => q.id === sessionState.selectedQuestionId && !matchedMap[q.id]);
-      if (!targetQ) {
-        targetQ = activeL1Questions.find(q => !matchedMap[q.id]);
-        if (targetQ) sessionState.selectedQuestionId = targetQ.id;
-      }
-      if (!targetQ) return;
-
+      sessionState.activeQuestionIdx = idx;
       sessionState.attempts++;
+      v.selectedVal = chosenVal;
 
-      if (opt.value === targetQ.answer) {
+      if (chosenVal === v.answer) {
+        v.solved = true;
+        v.wrongFlash = false;
         playTone("good");
-        matchedMap[targetQ.id] = opt.value;
-        opt.used = true;
-        sessionState.matchedCount = Object.keys(matchedMap).length;
+        sessionState.correctCount = activeVehicles.filter(item => item.solved).length;
+        renderLevel3();
 
-        const nextUnmatchedIdx = activeL1Questions.findIndex(q => !matchedMap[q.id]);
-        if (nextUnmatchedIdx !== -1) {
-          sessionState.selectedQuestionId = activeL1Questions[nextUnmatchedIdx].id;
-          sessionState.activeQuestionIdx = nextUnmatchedIdx;
-        }
-        renderLevel1();
-
-        if (sessionState.matchedCount === activeL1Questions.length) {
-          onLevel1Completed();
+        if (sessionState.correctCount === activeVehicles.length) {
+          onLevel3Completed();
         }
       } else {
+        v.wrongFlash = true;
         playTone("bad");
-        const qEl = document.getElementById(`qCard_${targetQ.id}`);
-        const oEl = document.getElementById(`optBtn_${optIdx}`);
-        if (qEl) { qEl.classList.add("wrong-flash"); setTimeout(() => qEl.classList.remove("wrong-flash"), 350); }
-        if (oEl) { oEl.classList.add("wrong-flash"); setTimeout(() => oEl.classList.remove("wrong-flash"), 350); }
-        showToast("Try again! Check cm to mm or m to cm.");
+        renderLevel3();
+        setTimeout(() => {
+          v.wrongFlash = false;
+          renderLevel3();
+        }, 450);
+        showToast("Not quite! Remember 1 L = 1000 mL.");
       }
     }
 
     function updateProgressBadges() {
-      const total = activeL1Questions.length;
-      const done = sessionState.matchedCount;
-      document.getElementById("levelStatus-1").textContent = `${done} / ${total}`;
+      const total = activeVehicles.length;
+      const done = sessionState.correctCount;
+      document.getElementById("levelStatus-3").textContent = `${done} / ${total}`;
       document.getElementById("headerScoreBadge").textContent = `Score: ${done} / ${total}`;
     }
 
     /* ==========================================================================
        100% SCORE GATE, RULER AUTO-COLLAPSE, SCREENSHOT & GAS UPLOAD
        ========================================================================== */
-    async function onLevel1Completed() {
+    async function onLevel3Completed() {
       if (sessionState.completed) return;
       sessionState.completed = true;
       playTone("win");
@@ -934,13 +995,13 @@ html_content = """<!DOCTYPE html>
 
       const elapsedSec = Math.max(1, Math.round((Date.now() - sessionState.startTime) / 1000));
       document.getElementById("levelCompleteSummary").textContent =
-        `You scored 4 / 4 (100%) in Level 4.1 in ${elapsedSec}s!`;
+        `You scored 6 / 6 (100%) in Level 4.3 in ${elapsedSec}s!`;
       document.getElementById("levelCompleteModal").classList.add("active");
 
-      await captureAndSubmitLevel1(elapsedSec);
+      await captureAndSubmitLevel3(elapsedSec);
     }
 
-    async function captureAndSubmitLevel1(elapsedSec) {
+    async function captureAndSubmitLevel3(elapsedSec) {
       const banner = document.getElementById("uploadStatusBanner");
       let screenshotBase64 = "";
 
@@ -963,8 +1024,8 @@ html_content = """<!DOCTYPE html>
         memberName: sessionState.memberName,
         classStd: sessionState.classStd,
         trialNumber: sessionState.trialNumber,
-        score: 4,
-        maxScore: 4,
+        score: 6,
+        maxScore: 6,
         percentage: 100,
         attempts: sessionState.attempts,
         durationSec: elapsedSec,
@@ -980,21 +1041,23 @@ html_content = """<!DOCTYPE html>
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
-        banner.textContent = "Saved to AMelur-LMS successfully! Ready for Level 4.2.";
+        banner.textContent = "Saved to AMelur-LMS successfully! Ready for Level 4.4.";
       } catch (err) {
-        banner.textContent = "Completed locally (offline mode). Ready for Level 4.2.";
+        banner.textContent = "Completed locally (offline mode). Ready for Level 4.4.";
       }
     }
 
     function requestSkipLevel() {
-      const pwd = prompt("Enter teacher password to skip Level 4.1:");
+      const pwd = prompt("Enter teacher password to skip Level 4.3:");
       if (pwd === null) return;
       if (pwd.trim().toUpperCase() === SKIP_PASSWORD) {
-        activeL1Questions.forEach(q => { matchedMap[q.id] = q.answer; });
-        activeL1Options.forEach(o => { o.used = true; });
-        sessionState.matchedCount = activeL1Questions.length;
-        renderLevel1();
-        onLevel1Completed();
+        activeVehicles.forEach(v => {
+          v.selectedVal = v.answer;
+          v.solved = true;
+        });
+        sessionState.correctCount = activeVehicles.length;
+        renderLevel3();
+        onLevel3Completed();
       } else {
         showToast("Incorrect password.");
       }
@@ -1014,12 +1077,12 @@ html_content = """<!DOCTYPE html>
       document.getElementById("headerTrialBadge").textContent = `Trial: ${sessionState.trialNumber} / 3`;
 
       document.getElementById("preGameSubtitle").textContent =
-        `Welcome ${sessionState.studentName}! Complete all 4 length conversion items (100%) to unlock Level 4.2.`;
+        `Welcome ${sessionState.studentName}! Answer all 6 vehicle capacity questions (100%) to unlock Level 4.4.`;
 
       document.getElementById("preGameTrialBox").innerHTML = `
         <div><strong>Student:</strong> ${sessionState.studentName} (${sessionState.studentId})</div>
         <div><strong>EMIS ID:</strong> ${sessionState.emisId} &bull; <strong>Class:</strong> ${sessionState.classStd}</div>
-        <div><strong>Game &amp; Level:</strong> ${GAME_CODE} &mdash; Level 4.1 (4 Questions)</div>
+        <div><strong>Game &amp; Level:</strong> ${GAME_CODE} &mdash; Level 4.3 (6 Questions)</div>
         <div><strong>Allowed Trials:</strong> Up to 3 trials per day</div>
       `;
 
@@ -1035,15 +1098,9 @@ html_content = """<!DOCTYPE html>
     window.addEventListener("DOMContentLoaded", () => {
       buildVirtualRuler();
       setRulerByMm(0);
-      initLevel1();
+      initLevel3();
       initPreGameModal();
     });
   </script>
 </body>
 </html>
-"""
-
-with open("26-27_T2_S5_M514_L1.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Saved 26-27_T2_S5_M514_L1.html successfully.")
