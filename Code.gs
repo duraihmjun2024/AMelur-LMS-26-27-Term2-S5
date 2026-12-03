@@ -46,7 +46,7 @@ function jsonResponse(obj) {
 function normalizeGameKey(raw) {
   const up = String(raw || "").trim().toUpperCase();
   if (up.indexOf("M514") === 0 || up === "M05") return "M514";
-  if (up === "E529" || up === "E529") return "E529";
+  if (up === "E529" || up === "M529") return "M529";
   return up;
 }
 
@@ -261,7 +261,7 @@ function doPost(e) {
       .toUpperCase()
       .slice(0, 4);
     const studentName = String(data.studentName || data.name || "Student").trim();
-    const gameCode = String(data.gameCode || "E529").trim().toUpperCase();
+    const gameCode = String(data.gameCode || "M529").trim().toUpperCase();
     const dbStuId = String(data.dbStuId || data.longStuId || "").trim();
     const school = String(data.school || data.institution || "PUPS Anjalam Melur").trim();
     const whatsapp = String(data.whatsapp || "").trim();
