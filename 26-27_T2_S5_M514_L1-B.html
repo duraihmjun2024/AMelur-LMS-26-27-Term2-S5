@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
@@ -299,7 +300,7 @@
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-emerald-300 font-bold text-[10px]" id="scoreCounter" data-tip="Best score out of 8">Score: 0/8</span>
       <button id="checkBtn" onclick="checkAnswers()" data-tip="Submit answers (100% score required)" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">Submit</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" data-tip="Clear placed answer cards and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">Clear</button>
-      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotRecallModal()" data-tip="Recall previous submission screenshots" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
+      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotGalleryInNewTab()" data-tip="View saved screenshots for this user & game in a new tab" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
       <button id="day2Btn" onclick="startDay(2, true)" data-tip="Start Day 2 (after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
       <button id="day3Btn" onclick="startDay(3, true)" data-tip="Start Day 3 (after 1-day gap from Day 2 100%)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
       <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" data-tip="Skip to Level 2 (password required)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[10px] cursor-pointer">⏭</button>
@@ -337,13 +338,10 @@
   <div id="screenshotRecallModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border-2 border-sky-300 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Previous Submission Screenshots</h2>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Submission Screenshots</h2>
         <button type="button" onclick="closeScreenshotRecallModal()" data-tip="Close screenshot gallery" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
       </div>
       <div id="screenshotGalleryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
-      <div class="flex justify-end pt-1">
-        <a href="https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link" target="_blank" data-tip="Open Google Drive folder in new tab" class="text-xs font-extrabold text-indigo-700 underline">Open Google Drive Folder →</a>
-      </div>
     </div>
   </div>
 
@@ -351,7 +349,7 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-emerald-300 text-center space-y-4">
       <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl font-extrabold">★</div>
       <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
-      <p class="text-sm text-slate-600 font-medium">100% Score Submission &amp; Screenshot recorded for Day <span id="sumDayNum">1</span>/3.</p>
+      <p class="text-sm text-slate-600 font-medium">100% Score Submission &amp; Screenshot saved for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Student ID:</span> <span class="font-bold text-indigo-700" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
@@ -359,6 +357,7 @@
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button onclick="openScreenshotGalleryInNewTab()" data-tip="View saved screenshots in new tab" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Screenshots</button>
         <button onclick="playAgainFullGame()" data-tip="Replay current day" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
         <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
@@ -370,7 +369,8 @@
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxdF7sXMZF49vc1qLlLi9e_pPObvxOcSW34E4MAqOggayKe-yIS6gYCE5nxWhXqpuG2/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzoMPlQMhbj7rqPFfEQhiEmkAvv76HtB2FCsZyMlj3SzIQWY-gpcUtKPY0mFyWoCgxy/exec";
+    const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     let currentMedium = "EN";
     let currentZoom = 1;
@@ -388,8 +388,8 @@
     };
     const urlParams = new URLSearchParams(window.location.search);
     const lmsContext = {
-      gameCode: (urlParams.get("gameCode") || "T2_NovW3_M514a").trim(),
-      studentId: (urlParams.get("studentId") || "GUEST").trim().toUpperCase(),
+      gameCode: (urlParams.get("gameCode") || urlParams.get("game") || "M514").trim().toUpperCase(),
+      studentId: (urlParams.get("studentId") || urlParams.get("code") || "GUEST").trim().toUpperCase(),
       name: (urlParams.get("name") || "Student").trim(),
       school: (urlParams.get("school") || "PUPS Anjalam Melur").trim(),
       whatsapp: (urlParams.get("whatsapp") || "").trim()
@@ -725,40 +725,99 @@
     }
 
     function getScreenshotArchiveKey() {
-      return `shots_${LEVEL_TAG}_${lmsContext.studentId}`;
+      return `shots_${lmsContext.gameCode}_${lmsContext.studentId}`;
+    }
+
+    function loadSavedScreenshots() {
+      try {
+        const raw = localStorage.getItem(getScreenshotArchiveKey());
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
     }
 
     function storeLocalScreenshot(dataUrl, dayNum) {
       try {
-        const raw = localStorage.getItem(getScreenshotArchiveKey());
-        const list = raw ? JSON.parse(raw) : [];
+        const list = loadSavedScreenshots();
         list.unshift({
           id: `${Date.now()}`,
+          gameCode: lmsContext.gameCode,
+          levelTag: LEVEL_TAG,
+          studentId: lmsContext.studentId,
+          studentName: lmsContext.name,
           day: dayNum,
+          score: `${days[dayNum].correct}/${MAX_Q}`,
+          usedTime: formatSec(days[dayNum].seconds),
           savedAt: new Date().toLocaleString(),
           dataUrl
         });
-        localStorage.setItem(getScreenshotArchiveKey(), JSON.stringify(list.slice(0, 12)));
+        localStorage.setItem(getScreenshotArchiveKey(), JSON.stringify(list.slice(0, 24)));
       } catch (e) {}
+    }
+
+    function openScreenshotGalleryInNewTab(preOpenedWin = null) {
+      const items = loadSavedScreenshots();
+      const targetWin = preOpenedWin || window.open("", "_blank");
+      if (!targetWin) {
+        openScreenshotRecallModal();
+        return;
+      }
+
+      const safeTitle = `${lmsContext.gameCode} • ${lmsContext.studentId} (${lmsContext.name}) Screenshots`;
+      const cardsHtml = items.length
+        ? items.map((item, i) => `
+          <div style="background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;color:#0f172a;">
+              <span>#${i + 1} &bull; ${item.levelTag || LEVEL_TAG} &bull; Day ${item.day}/3</span>
+              <span style="color:#0369a1;">Score: ${item.score || "8/8"} &bull; ${item.usedTime || ""}</span>
+            </div>
+            <img src="${item.dataUrl}" alt="Finished game screen ${i + 1}" style="width:100%;height:auto;border-radius:10px;border:1px solid #94a3b8;display:block;" />
+            <div style="margin-top:6px;font-size:11px;color:#475569;font-weight:700;text-align:right;">Saved: ${item.savedAt}</div>
+          </div>
+        `).join("")
+        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded yet for ${lmsContext.studentId} (${lmsContext.gameCode}).</div>`;
+
+      targetWin.document.open();
+      targetWin.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${safeTitle}</title>
+</head>
+<body style="margin:0;padding:16px;font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#0f172a;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <div style="font-size:15px;font-weight:800;">Saved Game Screenshots &bull; ${lmsContext.gameCode}</div>
+        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Student: ${lmsContext.studentId} (${lmsContext.name}) &bull; Total Screenshots: ${items.length}</div>
+      </div>
+      <span style="background:#065f46;color:#d1fae5;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">Auto-Saved ✓</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px;">
+      ${cardsHtml}
+    </div>
+  </div>
+</body>
+</html>`);
+      targetWin.document.close();
     }
 
     function openScreenshotRecallModal() {
       const modal = document.getElementById("screenshotRecallModal");
       const listEl = document.getElementById("screenshotGalleryList");
       if (!modal || !listEl) return;
-      let items = [];
-      try {
-        const raw = localStorage.getItem(getScreenshotArchiveKey());
-        items = raw ? JSON.parse(raw) : [];
-      } catch (e) {}
+      const items = loadSavedScreenshots();
       if (!items.length) {
-        listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No local submission screenshots saved yet for ${LEVEL_TAG}.</div>`;
+        listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No local submission screenshots saved yet for ${lmsContext.gameCode}.</div>`;
       } else {
         listEl.innerHTML = items.map(item => `
           <div class="border border-slate-200 rounded-xl p-2 bg-slate-50 space-y-1.5">
             <img src="${item.dataUrl}" alt="Day ${item.day} submission screenshot" class="w-full h-36 object-cover rounded-lg border border-slate-300 bg-white" />
             <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
-              <span>Day ${item.day}/3</span>
+              <span>Day ${item.day}/3 (${item.levelTag || LEVEL_TAG})</span>
               <span>${item.savedAt}</span>
             </div>
           </div>
@@ -875,32 +934,6 @@
       } catch (e) {}
     }
 
-    function recallSavedState() {
-      try {
-        const key = `recall_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
-        const raw = localStorage.getItem(key);
-        if (!raw) { showBanner("No saved recall snapshot found for this Day yet.", "warning"); return; }
-        const data = JSON.parse(raw);
-        if (Array.isArray(data.rowIds) && data.rowIds.length === MAX_Q) {
-          const restoredRows = data.rowIds.map(id => LEVEL1_POOL.find(x => x.id === id)).filter(Boolean);
-          if (restoredRows.length === MAX_Q) currentRows = restoredRows;
-        }
-        if (Array.isArray(data.placedAnswers) && data.placedAnswers.length === MAX_Q) placedAnswers = [...data.placedAnswers];
-        if (Array.isArray(data.l1UnitAnswers) && data.l1UnitAnswers.length === MAX_Q) l1UnitAnswers = [...data.l1UnitAnswers];
-        levelCompleted = false;
-        selectedOptionId = null;
-        document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = false);
-        document.getElementById("checkBtn").classList.remove("hidden");
-        document.getElementById("clearBtn").classList.remove("hidden");
-        renderBoard();
-        updateHeader();
-        setStatusReadout(`Recalled Day ${currentDay}/3`);
-        showBanner(`Recalled saved state for Day ${currentDay}/3.`, "success");
-      } catch (e) {
-        showBanner("Could not recall saved state.", "error");
-      }
-    }
-
     function toggleSpeechToText(contextTag = "q1") {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { setStatusReadout("STT not supported"); return; }
@@ -920,48 +953,76 @@
       }
     }
 
-    async function captureFullScreenToDrive() {
+    function renderFallbackSummaryCanvas() {
+      const w = 980, h = 520;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f0f9ff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 20px Inter, sans-serif";
+      ctx.fillText(`${LEVEL_TAG} (${lmsContext.gameCode}) • Day ${currentDay}/3 • ${lmsContext.studentId} (${lmsContext.name})`, 24, 38);
+      ctx.font = "bold 14px Inter, sans-serif";
+      ctx.fillStyle = "#0369a1";
+      ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)} • ${new Date().toLocaleString()}`, 24, 64);
+
+      currentRows.forEach((r, idx) => {
+        const y = 104 + idx * 48;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(24, y - 22, w - 48, 38);
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.strokeRect(24, y - 22, w - 48, 38);
+        const ansObj = LEVEL1_POOL.find(x => x.id === placedAnswers[idx]);
+        const ansStr = ansObj
+          ? `${ansObj.whole ? ansObj.whole + " " : ""}${ansObj.num && ansObj.den ? ansObj.num + "/" + ansObj.den : ""} ${l1UnitAnswers[idx] || ""}`.trim()
+          : "";
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 15px Inter, sans-serif";
+        ctx.fillText(`Q${idx + 1}: ${r.cm} c.m.`, 40, y + 2);
+        ctx.fillStyle = "#15803d";
+        ctx.fillText(`Answer: ${ansStr} ✓`, 460, y + 2);
+      });
+      return canvas.toDataURL("image/png", 0.9);
+    }
+
+    async function captureFinishedGameScreenWithoutPrompt() {
+      let dataUrl = "";
       try {
-        let dataUrl = "";
-        if (navigator.mediaDevices?.getDisplayMedia) {
-          try {
-            const stream = await navigator.mediaDevices.getDisplayMedia({ video: { displaySurface: "monitor" }, audio: false });
-            const track = stream.getVideoTracks()[0];
-            const video = document.createElement("video");
-            video.srcObject = stream;
-            await video.play();
-            const canvas = document.createElement("canvas");
-            canvas.width = video.videoWidth || window.innerWidth;
-            canvas.height = video.videoHeight || window.innerHeight;
-            canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
-            dataUrl = canvas.toDataURL("image/png", 0.85);
-            track.stop();
-            stream.getTracks().forEach(t => t.stop());
-          } catch (e) {}
+        const targetEl = document.getElementById("captureRoot") || document.body;
+        if (typeof html2canvas === "function" && targetEl) {
+          const prevTransform = targetEl.style.transform;
+          targetEl.style.transform = "none";
+          const canvas = await html2canvas(targetEl, {
+            backgroundColor: "#ffffff",
+            scale: 1.5,
+            useCORS: true,
+            logging: false
+          });
+          targetEl.style.transform = prevTransform;
+          dataUrl = canvas.toDataURL("image/png", 0.9);
         }
-        if (!dataUrl) {
-          const w = window.innerWidth, h = window.innerHeight;
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#f0f9ff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "bold 20px Inter, sans-serif";
-          ctx.fillText(`${LEVEL_TAG} • Day ${currentDay}/3 • ${lmsContext.studentId} (${lmsContext.name})`, 24, 44);
-          ctx.font = "15px Inter, sans-serif";
-          ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)} • ${new Date().toISOString()}`, 24, 74);
-          dataUrl = canvas.toDataURL("image/png", 0.85);
-        }
-        storeLocalScreenshot(dataUrl, currentDay);
+      } catch (e) {}
+
+      if (!dataUrl) {
+        dataUrl = renderFallbackSummaryCanvas();
+      }
+
+      storeLocalScreenshot(dataUrl, currentDay);
+
+      try {
         const base64Png = dataUrl.split(",")[1] || "";
+        const fileName = `${lmsContext.gameCode}_${LEVEL_TAG}_D${currentDay}_${lmsContext.studentId}_${Date.now()}.png`;
         if (base64Png) {
-          await fetch(GOOGLE_SCRIPT_URL, {
+          fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
             body: new URLSearchParams({
               action: "saveScreenshot",
+              folderId: SCREENSHOT_DRIVE_FOLDER_ID,
+              fileName,
               gameCode: lmsContext.gameCode,
               studentId: lmsContext.studentId,
               name: lmsContext.name,
@@ -970,9 +1031,11 @@
               imageMime: "image/png",
               imageBase64: base64Png
             }).toString()
-          });
+          }).catch(() => {});
         }
       } catch (e) {}
+
+      return dataUrl;
     }
 
     function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
@@ -1156,7 +1219,6 @@
                 ▶ ${rec.label} <span class="text-slate-500 font-semibold">(${rec.savedAt})</span>
               </button>
             `).join("")}
-            <a href="${AUDIO_DRIVE_FOLDER_URL}" target="_blank" rel="noopener noreferrer" data-tip="Open Google Drive folder" class="recall-link-chip">↗ Drive</a>
           </div>
         ` : "";
 
@@ -1233,7 +1295,7 @@
       b.className = `mt-2 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border ${cls[type] || cls.warning}`;
       b.textContent = msg; b.classList.remove("hidden");
     }
-    function checkAnswers() {
+    async function checkAnswers() {
       if (levelCompleted) return;
       const dayCheck = checkDayEligibility(currentDay);
       if (!dayCheck.allowed) {
@@ -1264,6 +1326,12 @@
         return;
       }
 
+      // Open target tab synchronously inside the click gesture so browser never blocks or prompts
+      const galleryWin = window.open("", "_blank");
+      if (galleryWin) {
+        galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.studentId} (${lmsContext.gameCode})...</body></html>`);
+      }
+
       levelCompleted = true;
       document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = true);
       document.getElementById("checkBtn").classList.add("hidden");
@@ -1271,19 +1339,24 @@
       recordSnapshot(c, true);
       saveSubmissionRecord(currentDay, true);
       saveLocalRecallState();
-      syncSheet(true);
+
+      // Capture final screen with all questions & answers before showing modal, save automatically, and render gallery in new tab
+      await captureFinishedGameScreenWithoutPrompt();
+      openScreenshotGalleryInNewTab(galleryWin);
+      syncSheet(false);
+
       playSound("success");
       if (currentDay < 3) {
-        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved. Next day unlocks after a 1-day gap.`, "success");
-        autoAdvanceTimeout = setTimeout(openSummary, 1400);
+        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved & opened in new tab.`, "success");
+        autoAdvanceTimeout = setTimeout(openSummary, 900);
       } else {
-        showBanner(`${LEVEL_TAG} Day 3/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved. Complete!`, "success");
-        autoAdvanceTimeout = setTimeout(openSummary, 1300);
+        showBanner(`${LEVEL_TAG} Day 3/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved & opened in new tab.`, "success");
+        autoAdvanceTimeout = setTimeout(openSummary, 900);
       }
     }
     function recordSnapshot(c, done) { days[currentDay].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); days[currentDay].correct = c; if (done) days[currentDay].done = true; updateHeader(); }
     async function syncSheet(captureScreen = false) {
-      if (captureScreen) await captureFullScreenToDrive();
+      if (captureScreen) await captureFinishedGameScreenWithoutPrompt();
       if (lmsContext.studentId === "GUEST") {
         const el = document.getElementById("sumSyncStatus");
         if (el) el.textContent = "Saved Locally (Guest)";
@@ -1299,7 +1372,7 @@
           latestSlot.uploaded = true;
         } catch (e) {}
       }
-      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", folderId: SCREENSHOT_DRIVE_FOLDER_ID, gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
     }
     function openSummary() {
       document.getElementById("sumDayNum").textContent = String(currentDay);
@@ -1397,6 +1470,7 @@
         headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
         body: new URLSearchParams({
           action: "saveVoiceQA",
+          folderId: SCREENSHOT_DRIVE_FOLDER_ID,
           gameCode: lmsContext.gameCode,
           studentId: lmsContext.studentId,
           name: lmsContext.name,
