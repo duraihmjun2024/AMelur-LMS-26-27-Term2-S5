@@ -204,7 +204,6 @@
     }
     .audio-cycle-btn:active { transform: scale(0.95); }
     .audio-mode-record { background-color: #dc2626; }
-    .audio-mode-pause { background-color: #d97706; }
     .audio-mode-stop { background-color: #475569; }
     .audio-mode-play { background-color: #059669; }
     .audio-mode-save { background-color: #4f46e5; }
@@ -369,7 +368,7 @@
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzoMPlQMhbj7rqPFfEQhiEmkAvv76HtB2FCsZyMlj3SzIQWY-gpcUtKPY0mFyWoCgxy/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwwFpySd9tjE5zuR6LdR1rCPtihJI1jhTHsBIZwybcjAsQZiT7Y37cFq7MW-AN_3Wdh/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     let currentMedium = "EN";
@@ -417,8 +416,8 @@
       3: { correct: 0, seconds: 0, done: false }
     };
 
-    /* Per-Button Isolated Audio Cycle State Machine: record -> pause -> stop -> play -> save -> record */
-    const AUDIO_MODES = ["record", "pause", "stop", "play", "save"];
+    /* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
+    const AUDIO_MODES = ["record", "stop", "play", "save"];
     const audioSlots = {};
     let activeAudioSlotKey = null;
     let expandedRecallRowIdx = null;
@@ -525,7 +524,7 @@
     function cleanupSlotRecorder(slot) {
       if (!slot) return;
       stopSlotTimer(slot);
-      if (slot.mediaRecorder && (slot.mediaRecorder.state === "recording" || slot.mediaRecorder.state === "paused")) {
+      if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
         try { slot.mediaRecorder.stop(); } catch (e) {}
       }
       if (slot.stream) {
@@ -599,11 +598,9 @@
     function getAudioCycleMeta(mode, key) {
       switch (mode) {
         case "record":
-          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice (next: Pause)` };
-        case "pause":
-          return { icon: "❚❚", cls: "audio-mode-pause", tip: `[${key}] Recording — Tap to PAUSE (next: Stop)` };
+          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice (next: Stop)` };
         case "stop":
-          return { icon: "■", cls: "audio-mode-stop", tip: `[${key}] Paused — Tap to STOP recording (next: Play)` };
+          return { icon: "■", cls: "audio-mode-stop", tip: `[${key}] Recording — Tap to STOP recording (next: Play)` };
         case "play":
           return { icon: "▶", cls: "audio-mode-play", tip: `[${key}] Stopped — Tap to PLAY recording (next: Save)` };
         case "save":
@@ -622,9 +619,9 @@
     async function handleAudioCycleButton(contextTag = "q1") {
       if (activeAudioSlotKey && activeAudioSlotKey !== contextTag) {
         const prevSlot = getAudioSlot(activeAudioSlotKey);
-        if (prevSlot.mode === "pause" || prevSlot.mode === "stop") {
+        if (prevSlot.mode === "stop") {
           stopSlotTimer(prevSlot);
-          if (prevSlot.mediaRecorder && (prevSlot.mediaRecorder.state === "recording" || prevSlot.mediaRecorder.state === "paused")) {
+          if (prevSlot.mediaRecorder && prevSlot.mediaRecorder.state === "recording") {
             try { prevSlot.mediaRecorder.stop(); } catch (e) {}
           }
           prevSlot.mode = "play";
@@ -639,26 +636,15 @@
         stopSlotPreview(slot);
         const started = await startSlotRecording(contextTag);
         if (started) {
-          setSlotAudioMode(contextTag, "pause");
-          showUniversalTooltip(`[${contextTag}] Recording — tap again to Pause`, 2200);
+          setSlotAudioMode(contextTag, "stop");
+          showUniversalTooltip(`[${contextTag}] Recording — tap again to Stop`, 2200);
         }
-        return;
-      }
-
-      if (slot.mode === "pause") {
-        if (slot.mediaRecorder && slot.mediaRecorder.state === "recording" && typeof slot.mediaRecorder.pause === "function") {
-          try { slot.mediaRecorder.pause(); } catch (e) {}
-        }
-        stopSlotTimer(slot);
-        setStatusReadout(`[${contextTag}] Paused (${String(Math.floor(slot.seconds / 60)).padStart(2, "0")}:${String(slot.seconds % 60).padStart(2, "0")})`);
-        setSlotAudioMode(contextTag, "stop");
-        showUniversalTooltip(`[${contextTag}] Paused — tap to Stop`, 2200);
         return;
       }
 
       if (slot.mode === "stop") {
         stopSlotTimer(slot);
-        if (slot.mediaRecorder && (slot.mediaRecorder.state === "recording" || slot.mediaRecorder.state === "paused")) {
+        if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
           try { slot.mediaRecorder.stop(); } catch (e) {}
         }
         setStatusReadout(`[${contextTag}] Stopped — ready to Play`);
@@ -1326,7 +1312,6 @@
         return;
       }
 
-      // Open target tab synchronously inside the click gesture so browser never blocks or prompts
       const galleryWin = window.open("", "_blank");
       if (galleryWin) {
         galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.studentId} (${lmsContext.gameCode})...</body></html>`);
@@ -1340,7 +1325,6 @@
       saveSubmissionRecord(currentDay, true);
       saveLocalRecallState();
 
-      // Capture final screen with all questions & answers before showing modal, save automatically, and render gallery in new tab
       await captureFinishedGameScreenWithoutPrompt();
       openScreenshotGalleryInNewTab(galleryWin);
       syncSheet(false);
@@ -1464,6 +1448,7 @@
       }
       setStatusReadout(`Saving [${contextTag}]...`);
       const b64 = await blobToBase64(slot.blob);
+      const audioMime = slot.blob.type || "audio/webm";
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -1472,12 +1457,15 @@
           action: "saveVoiceQA",
           folderId: SCREENSHOT_DRIVE_FOLDER_ID,
           gameCode: lmsContext.gameCode,
+          shortCode: lmsContext.studentId,
           studentId: lmsContext.studentId,
+          studentName: lmsContext.name,
           name: lmsContext.name,
-          level: LEVEL_TAG,
+          level: String(LEVEL_TAG),
+          levelNumber: "1",
           dayId: `L1-D${currentDay}`,
           itemContext: contextTag,
-          audioMime: slot.blob.type || "audio/webm",
+          audioMime,
           audioBase64: b64
         }).toString()
       });
@@ -1492,3 +1480,6 @@
   </script>
 </body>
 </html>
+
+
+
