@@ -4,6 +4,7 @@ const TAB_USER_DATA = "UserData";
 const TAB_GAME_DATA = "GameData";
 const TAB_RECORDINGS = "RecordingsLinks";
 const TAB_SCREENSHOTS = "ScreenshotsLinks";
+const TAB_STT_LOGS = "STTLogs";
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const MIN_LEVELS_PER_GAME = 8;
 const TRIALS_PER_LEVEL = 3;
@@ -47,21 +48,31 @@ function sanitizeToken(raw, fallback) {
   return cleaned || String(fallback || "ID").toUpperCase();
 }
 
-function buildMediaDriveFilename(gameCode, shortCode, levelId, questionId, ddmmmyy, hhmmss, ext) {
+function normalizeMediaTag(mediaType, ext) {
+  const m = String(mediaType || "").trim().toUpperCase();
+  if (m === "ST" || m === "STT") return "ST";
+  if (m === "AU" || m === "AUDIO" || m === "SCR" || m === "SCREENSHOT") return "AU";
+  const cleanExt = String(ext || "").trim().toLowerCase().replace(/^\./, "");
+  if (cleanExt === "txt" || cleanExt === "stt") return "ST";
+  return "AU";
+}
+
+function buildMediaDriveFilename(gameCode, shortCode, levelId, questionId, ddmmmyy, hhmmss, ext, mediaType) {
   const gCode = sanitizeToken(gameCode, "M514").slice(0, 6);
   const sCode = sanitizeToken(shortCode, "0000").slice(0, 4);
   const lNum = parseLevelNumber(levelId, levelId);
   const lToken = "L" + String(lNum);
   const qRaw = String(questionId || "Q1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
   const qToken = qRaw ? (qRaw.charAt(0) === "Q" ? qRaw : "Q" + qRaw) : "Q1";
+  const cleanExt = String(ext || "png").trim().toLowerCase().replace(/^\./, "");
+  const mToken = normalizeMediaTag(mediaType, cleanExt);
   const dStr = String(ddmmmyy || getTodayDDMMMYY()).trim().toUpperCase();
   const tStr = formatCompactHHMMSS(hhmmss);
-  const cleanExt = String(ext || "png").trim().toLowerCase().replace(/^\./, "");
-  return `${gCode}_${sCode}_${lToken}_${qToken}_${dStr}-${tStr}.${cleanExt}`;
+  return `${gCode}_${sCode}_${lToken}_${qToken}_${mToken}_${dStr}-${tStr}.${cleanExt}`;
 }
 
-function buildStandardDriveFilename(gameCode, shortCode, ddmmmyy, hhmmss, ext, levelId, questionId) {
-  return buildMediaDriveFilename(gameCode, shortCode, levelId || 1, questionId || "Q1", ddmmmyy, hhmmss, ext);
+function buildStandardDriveFilename(gameCode, shortCode, ddmmmyy, hhmmss, ext, levelId, questionId, mediaType) {
+  return buildMediaDriveFilename(gameCode, shortCode, levelId || 1, questionId || "Q1", ddmmmyy, hhmmss, ext, mediaType);
 }
 
 function normalizeImagePayload(dataUrl, imageBase64, imageMime) {
@@ -116,6 +127,7 @@ function saveAudioPayloadToDrive(base64Raw, mimeTypeRaw, fileName, recSh, meta) 
       meta.gameCode,
       meta.levelNum,
       meta.recordingKey || "Q1",
+      meta.mediaType || "AU",
       savedRec.fileName,
       savedRec.viewUrl
     ]);
@@ -166,9 +178,6 @@ function parseTrialNumber(rawTrial, rawDay) {
   return 1;
 }
 
-
-
-
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -202,6 +211,7 @@ function doGet(e) {
         "GameCode",
         "Level",
         "Trial",
+        "MediaType",
         "FileName",
         "FileId",
         "ViewUrl",
@@ -217,6 +227,12 @@ function doGet(e) {
         if (filterGameCode && normalizeGameKey(rGame) !== normalizeGameKey(filterGameCode) && rGame !== filterGameCode) {
           continue;
         }
+        const hasMediaCol = r.length >= 12;
+        const mType = hasMediaCol ? String(r[7] || "AU").trim() : "AU";
+        const fName = hasMediaCol ? String(r[8] || "").trim() : String(r[7] || "").trim();
+        const fId = hasMediaCol ? String(r[9] || "").trim() : String(r[8] || "").trim();
+        const vUrl = hasMediaCol ? String(r[10] || "").trim() : String(r[9] || "").trim();
+        const pUrl = hasMediaCol ? String(r[11] || "").trim() : String(r[10] || "").trim();
         list.push({
           date: String(r[0] || "").trim(),
           time: String(r[1] || "").trim(),
@@ -225,10 +241,11 @@ function doGet(e) {
           gameCode: rGame,
           level: Number(r[5] || 1),
           trial: Number(r[6] || 1),
-          fileName: String(r[7] || "").trim(),
-          fileId: String(r[8] || "").trim(),
-          viewUrl: String(r[9] || "").trim(),
-          previewUrl: String(r[10] || "").trim()
+          mediaType: mType,
+          fileName: fName,
+          fileId: fId,
+          viewUrl: vUrl,
+          previewUrl: pUrl
         });
       }
       list.reverse();
@@ -398,6 +415,7 @@ function doPost(e) {
       "GameCode",
       "Level",
       "RecordingKey",
+      "MediaType",
       "FileName",
       "ViewUrl"
     ]);
@@ -409,10 +427,26 @@ function doPost(e) {
       "GameCode",
       "Level",
       "Trial",
+      "MediaType",
       "FileName",
       "FileId",
       "ViewUrl",
       "PreviewUrl"
+    ]);
+    const sttSh = getOrCreateSheet(ss, TAB_STT_LOGS, [
+      "Date",
+      "Time",
+      "ShortCode",
+      "StudentName",
+      "GameCode",
+      "Level",
+      "QuestionId",
+      "MediaType",
+      "Medium",
+      "Chance",
+      "WordsText",
+      "RawText",
+      "FileName"
     ]);
 
     const now = new Date();
@@ -471,6 +505,41 @@ function doPost(e) {
     const levelNum = parseLevelNumber(data.level || data.levelNumber, data.levelTag);
     const questionId = String(data.questionId || data.itemContext || "Q1").trim().toUpperCase();
     const trialNum = parseTrialNumber(data.trial || data.trialNumber, data.dayLabel || data.dayId);
+    const mediaType = normalizeMediaTag(data.mediaType, "");
+
+    if (action === "saveSTT") {
+      const sttFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, "txt", "ST");
+      const wordsText = String(data.sttWords || "").trim();
+      const rawText = String(data.sttRaw || wordsText).trim();
+      const mediumStr = String(data.medium || "EN").trim();
+      const chanceNum = Number(data.chance || 1);
+
+      sttSh.appendRow([
+        submittedDate,
+        submittedTime,
+        shortCode,
+        studentName,
+        gameCode,
+        levelNum,
+        questionId,
+        "ST",
+        mediumStr,
+        chanceNum,
+        wordsText,
+        rawText,
+        sttFileName
+      ]);
+
+      return jsonResponse({
+        ok: true,
+        action: "saveSTT",
+        mediaType: "ST",
+        fileName: sttFileName
+      });
+    }
+
     const audioMeta = {
       submittedDate: submittedDate,
       submittedTime: submittedTime,
@@ -478,14 +547,15 @@ function doPost(e) {
       studentName: studentName,
       gameCode: gameCode,
       levelNum: levelNum,
-      recordingKey: questionId
+      recordingKey: questionId,
+      mediaType: mediaType === "ST" ? "AU" : mediaType
     };
 
     if (action === "saveScreenshot") {
       const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
       const scrFileName =
         String(data.fileName || "").trim() ||
-        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt);
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt, "AU");
       const savedScreenshot = saveDataUrlToDriveFolder(
         data.screenshotDataUrl,
         scrFileName,
@@ -501,6 +571,7 @@ function doPost(e) {
           gameCode,
           levelNum,
           trialNum,
+          "AU",
           savedScreenshot.fileName,
           savedScreenshot.fileId,
           savedScreenshot.viewUrl,
@@ -510,6 +581,7 @@ function doPost(e) {
       return jsonResponse({
         ok: Boolean(savedScreenshot),
         action: "saveScreenshot",
+        mediaType: "AU",
         screenshot: savedScreenshot
       });
     }
@@ -522,7 +594,7 @@ function doPost(e) {
         .replace("x-wav", "wav");
       const recFileName =
         String(data.fileName || "").trim() ||
-        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime);
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime, "AU");
       const savedVoice = saveAudioPayloadToDrive(
         data.audioBase64,
         mimeStr,
@@ -533,6 +605,7 @@ function doPost(e) {
       return jsonResponse({
         ok: Boolean(savedVoice),
         action: "saveVoiceQA",
+        mediaType: "AU",
         recording: savedVoice
       });
     }
@@ -595,7 +668,7 @@ function doPost(e) {
       const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
       const scrFileName =
         String(data.fileName || "").trim() ||
-        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt);
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt, "AU");
       savedScreenshot = saveDataUrlToDriveFolder(
         data.screenshotDataUrl,
         scrFileName,
@@ -611,6 +684,7 @@ function doPost(e) {
           gameCode,
           levelNum,
           trialNum,
+          "AU",
           savedScreenshot.fileName,
           savedScreenshot.fileId,
           savedScreenshot.viewUrl,
@@ -631,7 +705,7 @@ function doPost(e) {
           : "webm";
         const baseSecs = Number(formatCompactHHMMSS(submittedTime, now));
         const offsetTime = String(baseSecs + idx).padStart(6, "0");
-        const recFileName = buildMediaDriveFilename(gameCode, shortCode, levelNum, k, submittedDate, offsetTime, recExt);
+        const recFileName = buildMediaDriveFilename(gameCode, shortCode, levelNum, k, submittedDate, offsetTime, recExt, "AU");
         const savedRec = saveDataUrlToDriveFolder(val, recFileName);
         if (savedRec) {
           savedRecordings.push(savedRec);
@@ -643,6 +717,7 @@ function doPost(e) {
             gameCode,
             levelNum,
             String(k || "Q1").toUpperCase(),
+            "AU",
             savedRec.fileName,
             savedRec.viewUrl
           ]);
@@ -658,7 +733,7 @@ function doPost(e) {
         .replace("x-wav", "wav");
       const recFileName =
         String(data.fileName || "").trim() ||
-        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime);
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime, "AU");
       const savedAudio = saveAudioPayloadToDrive(
         data.audioBase64,
         mimeStr,
@@ -685,3 +760,5 @@ function doPost(e) {
     });
   }
 }
+
+
