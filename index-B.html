@@ -1,1 +1,1098 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AMelur-LMS-26-27T2 • Term-2 Learning Portal (6 Games x 8+ Levels/Week)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap');
+
+    :root {
+      --bg-main: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --border-subtle: #334155;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .term2-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+    .term2-table th,
+    .term2-table td {
+      border: 1px solid #334155;
+      padding: 4px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .term2-table thead th {
+      background: #1e293b;
+      color: #38bdf8;
+      font-weight: 800;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .subj-cell {
+      background: #172033;
+      color: #e2e8f0;
+      font-weight: 700;
+      text-align: left !important;
+      padding-left: 8px !important;
+    }
+
+    .code-cell-ready {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45) !important;
+      transition: all 0.15s ease;
+    }
+    .code-cell-ready:hover {
+      background: rgba(16, 185, 129, 0.26);
+    }
+    .code-cell-selected {
+      background: rgba(56, 189, 248, 0.24) !important;
+      border: 2px solid #38bdf8 !important;
+      box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.35);
+    }
+    .code-cell-locked {
+      background: rgba(15, 23, 42, 0.55);
+      color: #64748b;
+    }
+    .game-chk {
+      width: 15px;
+      height: 15px;
+      accent-color: #10b981;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .stu-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 4px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #e2e8f0;
+      transition: all 0.14s ease;
+      cursor: pointer;
+      text-align: center;
+    }
+    .stu-btn:hover {
+      transform: translateY(-1px);
+      border-color: #38bdf8;
+      background: #0f2942;
+      color: #ffffff;
+    }
+    .stu-btn.boy {
+      border-left: 3px solid #38bdf8;
+    }
+    .stu-btn.girl {
+      border-left: 3px solid #f472b6;
+    }
+    .stu-btn.active-code {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      border-color: #7dd3fc !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+    }
+    .stu-btn.has-progress {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    .lms-input,
+    .lms-select {
+      width: 100%;
+      background: #0f172a;
+      border: 1.5px solid #334155;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .lms-input:focus,
+    .lms-select:focus {
+      border-color: #38bdf8;
+      background: #131f38;
+    }
+    .lms-input[readonly] {
+      background: #1e293b;
+      color: #7dd3fc;
+      border-color: #475569;
+      cursor: not-allowed;
+    }
+
+    .trial-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.72rem;
+    }
+    .trial-table th,
+    .trial-table td {
+      border: 1px solid #334155;
+      padding: 4px 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .trial-table th {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-weight: 800;
+    }
+    .trial-status-label-col {
+      background: #172033;
+      color: #e2e8f0;
+      font-weight: 800;
+      text-align: left !important;
+      padding-left: 8px !important;
+      position: sticky;
+      left: 0;
+      z-index: 5;
+    }
+
+    @media (orientation: portrait) {
+      #portraitHint {
+        display: flex;
+      }
+    }
+    @media (orientation: landscape) {
+      #portraitHint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="portraitHint" class="bg-sky-900/50 border-b border-sky-500/40 text-sky-200 text-xs font-bold px-3 py-1.5 items-center justify-center gap-2 text-center">
+    <span>Rotate to Landscape mode for full-screen classroom view</span>
+  </div>
+
+  <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 sm:px-5 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-600 flex items-center justify-center font-black text-white text-sm shadow">
+        T2
+      </div>
+      <div>
+        <h1 class="text-sm sm:text-base font-black tracking-tight text-white leading-tight">
+          PUPS, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
+        </h1>
+        <p class="text-[11px] text-slate-400 font-semibold">
+          6 Games x 8+ Levels/Week &bull; Active: M514 (8 Levels)
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button type="button" onclick="switchMainTab('portal')" id="tabPortalBtn"
+        class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow cursor-pointer">
+        1. Term-2 Games &amp; Login
+      </button>
+      <button type="button" onclick="switchMainTab('reports')" id="tabReportsBtn"
+        class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+        2. Game Reports &amp; Leaderboard
+      </button>
+      <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-sky-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
+        [ ]
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 p-2.5 sm:p-4 max-w-[1600px] w-full mx-auto space-y-3">
+
+    <!-- ==================== TAB 1: STEP 1 & STEP 2 ==================== -->
+    <section id="portalView" class="space-y-3">
+
+      <!-- Step 1: 6 Games x 8+ Levels Weekly Plan + Standard Tabs + Term-2 Game Codes -->
+      <div class="panel-box p-2.5 sm:p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black">
+              STEP 1
+            </span>
+            <h2 class="text-xs sm:text-sm font-extrabold text-white">
+              Weekly 6-Game Plan (Min. 8 Levels / Game) &amp; Term-2 Game Code Selector:
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300">
+              Selected Game: <span id="selectedGameLabel">M514 (8 Levels &bull; Std-5 Term-2 Maths &amp; Story)</span>
+            </div>
+
+            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="step1StdBar">
+              <button type="button" onclick="selectStandardTab(1)" data-s1-std="1" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
+              <button type="button" onclick="selectStandardTab(2)" data-s1-std="2" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
+              <button type="button" onclick="selectStandardTab(3)" data-s1-std="3" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-3</button>
+              <button type="button" onclick="selectStandardTab(4)" data-s1-std="4" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-4</button>
+              <button type="button" onclick="selectStandardTab(5)" data-s1-std="5" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white">Std-5</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Games x Minimum 8 Levels Per Week Strip -->
+        <div class="mb-3 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold text-emerald-400">
+              6 Weekly Games &times; Minimum 8 Levels Each (48 Weekly Levels &bull; 3 Trials/Level = 144 Trials)
+            </span>
+            <span class="text-[11px] font-mono text-slate-300">
+              Available Now: <strong class="text-emerald-300">M514 (L1–L8)</strong>
+            </span>
+          </div>
+          <div id="weeklySixGamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-sky-400">Weekly Games (Oct &amp; Nov)</span>
+              <span id="step1LeftStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-slate-700">
+              <table class="term2-table">
+                <thead>
+                  <tr>
+                    <th class="text-left">Subject</th>
+                    <th>Oct W1</th>
+                    <th>Oct W2</th>
+                    <th>Oct W3</th>
+                    <th>Nov W1</th>
+                    <th>Nov W2</th>
+                    <th>Nov W3</th>
+                  </tr>
+                </thead>
+                <tbody id="step1WeeklyBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-emerald-400">Monthly &amp; Dec Codes (Oct, Nov, Dec)</span>
+              <span id="step1RightStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
+            </div>
+            <div class="overflow-x-auto rounded-lg border border-slate-700">
+              <table class="term2-table">
+                <thead>
+                  <tr>
+                    <th class="text-left">Subject</th>
+                    <th>Oct Monthly</th>
+                    <th>Nov Monthly</th>
+                    <th>Dec</th>
+                  </tr>
+                </thead>
+                <tbody id="step1MonthlyTerm2Body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: 4-Character Short Codes -->
+      <div class="panel-box p-2.5 sm:p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-black">
+              STEP 2
+            </span>
+            <h2 class="text-xs sm:text-sm font-extrabold text-white">
+              Click your 4-character Short Student Code (15 Boys &amp; 15 Girls per Standard) to view Trial Status &amp; start the ticked game:
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="stdFilterBar">
+            <button type="button" onclick="selectStandardTab(1)" data-std="1" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
+            <button type="button" onclick="selectStandardTab(2)" data-std="2" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
+            <button type="button" onclick="selectStandardTab(3)" data-std="3" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-3</button>
+            <button type="button" onclick="selectStandardTab(4)" data-std="4" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-4</button>
+            <button type="button" onclick="selectStandardTab(5)" data-std="5" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-600 text-white">Std-5</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-sky-400">Boys Short Codes (01 to 15)</span>
+              <span class="text-[11px] text-slate-400 font-semibold">Format: Std + B + Serial (e.g., <span id="sampleBoyCode" class="text-sky-300 font-mono">5B15</span>)</span>
+            </div>
+            <div id="boysCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-pink-400">Girls Short Codes (01 to 15)</span>
+              <span class="text-[11px] text-slate-400 font-semibold">Format: Std + G + Serial (e.g., <span id="sampleGirlCode" class="text-pink-300 font-mono">5G15</span>)</span>
+            </div>
+            <div id="girlsCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Game Trial Status Matrix (8 Levels x 3 Trials = 24 Trials + upto L8-T3) -->
+      <div class="panel-box p-2.5 sm:p-3.5" id="preGameTrialStatusPanel">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-black">
+              TRIAL STATUS
+            </span>
+            <h2 class="text-xs sm:text-sm font-extrabold text-white">
+              Submission History Before Game Load — Code: <span id="preStatusShortCode" class="font-mono text-sky-300">5B15</span>
+              (<span id="preStatusGameCode" class="font-mono text-emerald-300">M514</span>)
+            </h2>
+          </div>
+          <span class="text-[11px] text-slate-400 font-semibold">
+            Date(DDMMMYY) &bull; Time(HH:MM:SS) &bull; UsedTime(hh:mm:ss) from L1-T1 to L8-T3 &amp; upto L8-T3
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded-lg border border-slate-700">
+          <table class="trial-table" id="preGameTrialStatusTable">
+            <thead id="preGameTrialStatusHead"></thead>
+            <tbody id="preGameTrialStatusBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: REPORTS & LEADERBOARD ==================== -->
+    <section id="reportsView" class="hidden space-y-3">
+      <div class="panel-box p-3 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-white">
+              Term-2 Game Reports &amp; Leaderboard (6 Games &times; 8+ Levels/Week)
+            </h2>
+            <p class="text-xs text-slate-400">
+              Live data from <span class="font-mono text-sky-300">GameData</span> &amp; <span class="font-mono text-emerald-300">UserData</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="reportGameFilter" onchange="renderReportsTab()" class="lms-select !w-auto text-xs">
+              <option value="ALL">All Listed Codes</option>
+              <option value="M514">M514 (8 Levels)</option>
+              <option value="E529">E529</option>
+            </select>
+            <button type="button" onclick="fetchDashboardFromServer(true)"
+              class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">
+              Refresh Sheet
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-3">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400 font-bold">Total Submissions</div>
+            <div id="repTotalSubmissions" class="text-lg font-black text-sky-400">0</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400 font-bold">Active Students</div>
+            <div id="repActiveStudents" class="text-lg font-black text-emerald-400">0</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400 font-bold">Weekly Target</div>
+            <div class="text-lg font-black text-amber-300">6 &times; 8+ Lvl</div>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400 font-bold">Average Accuracy</div>
+            <div id="repAvgScore" class="text-lg font-black text-purple-300">0%</div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-700">
+          <table class="term2-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Code</th>
+                <th>Student Name</th>
+                <th>Game</th>
+                <th>Level</th>
+                <th>Trial</th>
+                <th>Score</th>
+                <th>Used Time</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody">
+              <tr>
+                <td colspan="9" class="text-slate-400 py-4">Loading records...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== STUDENT LOGIN / LAUNCH MODAL ==================== -->
+  <div id="studentLoginModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-3">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div>
+          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Student Launch</span>
+          <h3 class="text-base font-black text-white">
+            Code <span id="modalShortCode" class="font-mono text-sky-400">5B15</span> &rarr;
+            <span id="modalGameCode" class="font-mono text-emerald-400">M514</span>
+          </h3>
+        </div>
+        <button type="button" onclick="closeLoginModal()" class="text-slate-400 hover:text-white font-black text-lg px-2 cursor-pointer">&times;</button>
+      </div>
+
+      <form id="studentLaunchForm" onsubmit="handleStudentLaunchSubmit(event)" class="space-y-2.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-300 mb-1">Student Name</label>
+          <input type="text" id="stuNameInput" required placeholder="Enter student name" class="lms-input" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Level (1 to 8)</label>
+            <select id="stuLevelSelect" onchange="syncModalTrialOptions()" class="lms-select">
+              <option value="1">Level 1</option>
+              <option value="2">Level 2</option>
+              <option value="3">Level 3</option>
+              <option value="4">Level 4</option>
+              <option value="5">Level 5</option>
+              <option value="6">Level 6</option>
+              <option value="7">Level 7</option>
+              <option value="8">Level 8</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">Trial / Day (1 to 3)</label>
+            <select id="stuTrialSelect" class="lms-select">
+              <option value="1">Day1 (Trial 1)</option>
+              <option value="2">Day2 (Trial 2)</option>
+              <option value="3">Day3 (Trial 3)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">School</label>
+            <input type="text" id="stuSchoolInput" value="PUPS Anjalam Melur" class="lms-input" readonly />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1">15-Digit Student ID (Optional)</label>
+            <input type="text" id="stuDbIdInput" maxlength="15" placeholder="Optional 15-char ID" class="lms-input" />
+          </div>
+        </div>
+
+        <div id="modalStatusMsg" class="text-xs font-bold text-amber-300 min-h-[18px]"></div>
+
+        <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+          <button type="button" onclick="closeLoginModal()"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="launchGameBtn"
+            class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow cursor-pointer">
+            Save &amp; Start Game &rarr;
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwsMawlmau81bqBqjq3Izn9KokthjRz-VFf-eLdOn5hPDrdWAOnEjYRxzmoViWo6Kv0/exec";
+    const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
+    const MIN_LEVELS_PER_GAME = 8;
+    const TRIALS_PER_LEVEL = 3;
+    const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+    const ALLOWED_CODES_SET = new Set([
+      "T510", "T511", "T512", "TMR4", "T513", "T514", "T515", "TMR5", "TQ52",
+      "E519", "E521", "E523", "EM5g", "E525", "E527", "E529", "EM5i", "EQ53",
+      "M510", "M511", "M512", "MMR4", "M513", "M514", "M515", "MMR5", "MQ52",
+      "S510", "S511", "S512", "SMR4", "S513", "S514", "S515", "SMR5", "SQ52",
+      "G510", "G511", "G512", "GMR4", "G513", "G514", "G515", "GMR5", "GQ52",
+      "E520", "E522", "E524", "EM5h", "E526", "E528", "E530", "EM5j", "EQ54"
+    ]);
+
+    const WEEKLY_SIX_GAMES = [
+      {
+        slot: "W1-G1",
+        code: "M514",
+        title: "Term-2 Maths & Story",
+        std: 5,
+        subject: "Mathematics",
+        levelsCount: 8,
+        active: true,
+        targetFile: "26-27_T2_S5_M514_L{lvl}.html"
+      },
+      {
+        slot: "W1-G2",
+        code: "E529",
+        title: "Passage & Word Craft",
+        std: 5,
+        subject: "English",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_E529_L{lvl}.html"
+      },
+      {
+        slot: "W1-G3",
+        code: "M515",
+        title: "Measurements & Fractions",
+        std: 5,
+        subject: "Mathematics",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_M515_L{lvl}.html"
+      },
+      {
+        slot: "W1-G4",
+        code: "E530",
+        title: "Reading & Grammar",
+        std: 5,
+        subject: "English",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_E530_L{lvl}.html"
+      },
+      {
+        slot: "W1-G5",
+        code: "S515",
+        title: "Science Activity",
+        std: 5,
+        subject: "Science",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_S515_L{lvl}.html"
+      },
+      {
+        slot: "W1-G6",
+        code: "T515",
+        title: "Tamil Activity",
+        std: 5,
+        subject: "Tamil",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_T515_L{lvl}.html"
+      }
+    ];
+
+    const ACTIVE_GAME_CODES = new Set(["M514"]);
+
+    const GAME_META = {
+      M514: { code: "M514", title: "Term-2 Maths & Story", std: 5, subject: "Mathematics", levels: 8 },
+      E529: { code: "E529", title: "Passage & Word Craft", std: 5, subject: "English", levels: 8 },
+      M515: { code: "M515", title: "Measurements & Fractions", std: 5, subject: "Mathematics", levels: 8 },
+      E530: { code: "E530", title: "Reading & Grammar", std: 5, subject: "English", levels: 8 },
+      S515: { code: "S515", title: "Science Activity", std: 5, subject: "Science", levels: 8 },
+      T515: { code: "T515", title: "Tamil Activity", std: 5, subject: "Tamil", levels: 8 }
+    };
+
+    const TERM2_PLAN = {
+      5: {
+        weekly: [
+          { subj: "Tamil", cells: ["T510", "T511", "T512", "T513", "T514", "T515"] },
+          { subj: "English-1", cells: ["E519", "E521", "E523", "E525", "E527", "E529"] },
+          { subj: "Maths", cells: ["M510", "M511", "M512", "M513", "M514*", "M515"] },
+          { subj: "Science", cells: ["S510", "S511", "S512", "S513", "S514", "S515"] },
+          { subj: "General", cells: ["G510", "G511", "G512", "G513", "G514", "G515"] },
+          { subj: "English-2", cells: ["E520", "E522", "E524", "E526", "E528", "E530"] }
+        ],
+        monthlyTerm2: [
+          { subj: "Tamil", cells: ["TMR4", "TMR5", "TQ52"] },
+          { subj: "English-1", cells: ["EM5g", "EM5i", "EQ53"] },
+          { subj: "Maths", cells: ["MMR4", "MMR5", "MQ52"] },
+          { subj: "Science", cells: ["SMR4", "SMR5", "SQ52"] },
+          { subj: "General", cells: ["GMR4", "GMR5", "GQ52"] },
+          { subj: "English-2", cells: ["EM5h", "EM5j", "EQ54"] }
+        ]
+      }
+    };
+
+    function buildDefaultStdPlan(std) {
+      return {
+        weekly: [
+          { subj: "Tamil", cells: [`T${std}10`, `T${std}11`, `T${std}12`, `T${std}13`, `T${std}14`, `T${std}15`] },
+          { subj: "English-1", cells: [`E${std}19`, `E${std}21`, `E${std}23`, `E${std}25`, `E${std}27`, `E${std}29`] },
+          { subj: "Maths", cells: [`M${std}10`, `M${std}11`, `M${std}12`, `M${std}13`, `M${std}14*`, `M${std}15`] },
+          { subj: "Science", cells: [`S${std}10`, `S${std}11`, `S${std}12`, `S${std}13`, `S${std}14`, `S${std}15`] },
+          { subj: "General", cells: [`G${std}10`, `G${std}11`, `G${std}12`, `G${std}13`, `G${std}14`, `G${std}15`] },
+          { subj: "English-2", cells: [`E${std}20`, `E${std}22`, `E${std}24`, `E${std}26`, `E${std}28`, `E${std}30`] }
+        ],
+        monthlyTerm2: [
+          { subj: "Tamil", cells: [`TM${std}R4`, `TM${std}R5`, `TQ${std}2`] },
+          { subj: "English-1", cells: [`EM${std}g`, `EM${std}i`, `EQ${std}3`] },
+          { subj: "Maths", cells: [`MM${std}R4`, `MM${std}R5`, `MQ${std}2`] },
+          { subj: "Science", cells: [`SM${std}R4`, `SM${std}R5`, `SQ${std}2`] },
+          { subj: "General", cells: [`GM${std}R4`, `GM${std}R5`, `GQ${std}2`] },
+          { subj: "English-2", cells: [`EM${std}h`, `EM${std}j`, `EQ${std}4`] }
+        ]
+      };
+    }
+
+    let state = {
+      currentStd: 5,
+      selectedGameCode: "M514",
+      selectedShortCode: "5B15",
+      records: [],
+      trialHistoryByStudent: {},
+      studentNames: {}
+    };
+
+    function getTodayDDMMMYY() {
+      const dt = new Date();
+      return (
+        String(dt.getDate()).padStart(2, "0") +
+        MONTHS[dt.getMonth()] +
+        String(dt.getFullYear()).slice(-2)
+      );
+    }
+
+    function normalizeGameKey(raw) {
+      const up = String(raw || "").trim().toUpperCase();
+      if (up.indexOf("M514") === 0 || up === "M05") return "M514";
+      return up;
+    }
+
+    function switchMainTab(tab) {
+      const isPortal = tab === "portal";
+      document.getElementById("portalView").classList.toggle("hidden", !isPortal);
+      document.getElementById("reportsView").classList.toggle("hidden", isPortal);
+
+      const pBtn = document.getElementById("tabPortalBtn");
+      const rBtn = document.getElementById("tabReportsBtn");
+      pBtn.className = isPortal
+        ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow cursor-pointer"
+        : "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer";
+      rBtn.className = !isPortal
+        ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow cursor-pointer"
+        : "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer";
+
+      if (!isPortal) renderReportsTab();
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function renderWeeklySixGamesStrip() {
+      const grid = document.getElementById("weeklySixGamesGrid");
+      if (!grid) return;
+      grid.innerHTML = WEEKLY_SIX_GAMES.map(g => {
+        const isSelected = state.selectedGameCode === g.code;
+        const badgeClass = g.active
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : "bg-slate-800 text-slate-400 border-slate-700";
+        const borderClass = isSelected
+          ? "border-sky-400 bg-sky-950/40 ring-1 ring-sky-400"
+          : g.active
+            ? "border-emerald-500/40 bg-slate-800/80 hover:border-emerald-400"
+            : "border-slate-800 bg-slate-900/60 opacity-80";
+        return `
+          <div onclick="${g.active ? `selectGameCode('${g.code}')` : ""}"
+            class="rounded-xl border p-2 transition ${borderClass} ${g.active ? "cursor-pointer" : "cursor-not-allowed"}">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="font-mono font-black text-xs text-white">${g.code}</span>
+              <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${badgeClass}">
+                ${g.active ? `${g.levelsCount} Levels` : "Planned"}
+              </span>
+            </div>
+            <div class="text-xs font-bold text-slate-200 truncate">${g.title}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">${g.slot} &bull; ${g.subject}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectGameCode(code) {
+      const clean = String(code || "").trim().toUpperCase();
+      if (!ACTIVE_GAME_CODES.has(clean)) return;
+      state.selectedGameCode = clean;
+      const meta = GAME_META[clean] || { code: clean, title: clean, std: 5, levels: MIN_LEVELS_PER_GAME };
+      document.getElementById("selectedGameLabel").textContent =
+        `${clean} (${meta.levels} Levels • Std-${meta.std} ${meta.title})`;
+      renderWeeklySixGamesStrip();
+      renderStep1Tables();
+      renderPreGameTrialStatusMatrix();
+    }
+
+    function selectStandardTab(std) {
+      state.currentStd = Number(std) || 5;
+      document.querySelectorAll(".s1-std-btn").forEach(btn => {
+        const active = Number(btn.dataset.s1Std) === state.currentStd;
+        btn.className = active
+          ? "s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white"
+          : "s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-800";
+      });
+      document.querySelectorAll(".std-tab-btn").forEach(btn => {
+        const active = Number(btn.dataset.std) === state.currentStd;
+        btn.className = active
+          ? "std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-600 text-white"
+          : "std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-800";
+      });
+      document.getElementById("step1LeftStdTag").textContent = `Std-${state.currentStd}`;
+      document.getElementById("step1RightStdTag").textContent = `Std-${state.currentStd}`;
+      document.getElementById("sampleBoyCode").textContent = `${state.currentStd}B15`;
+      document.getElementById("sampleGirlCode").textContent = `${state.currentStd}G15`;
+
+      renderStep1Tables();
+      renderShortCodeGrids();
+    }
+
+    function renderStep1Tables() {
+      const plan = TERM2_PLAN[state.currentStd] || buildDefaultStdPlan(state.currentStd);
+      const wBody = document.getElementById("step1WeeklyBody");
+      const mBody = document.getElementById("step1MonthlyTerm2Body");
+
+      wBody.innerHTML = plan.weekly.map(row => {
+        const tds = row.cells.map(rawCell => {
+          const code = rawCell.replace(/\([^)]*\)/g, "").replace(/\*$/g, "").trim();
+          const isAllowed = ALLOWED_CODES_SET.has(code);
+          const isActive = isAllowed && ACTIVE_GAME_CODES.has(code);
+          const isSel = state.selectedGameCode === code;
+          const cls = isSel
+            ? "code-cell-selected"
+            : isActive
+              ? "code-cell-ready"
+              : "code-cell-locked";
+          return `
+            <td class="${cls}">
+              <label class="inline-flex items-center gap-1 ${isActive ? "cursor-pointer" : "cursor-not-allowed"}">
+                <input type="checkbox" class="game-chk" ${isSel ? "checked" : ""} ${isActive ? "" : "disabled"}
+                  onchange="onGameCheckboxToggle('${code}', this.checked)" />
+                <span class="font-mono font-bold text-[11px]">${rawCell}</span>
+              </label>
+            </td>
+          `;
+        }).join("");
+        return `<tr><td class="subj-cell">${row.subj}</td>${tds}</tr>`;
+      }).join("");
+
+      mBody.innerHTML = plan.monthlyTerm2.map(row => {
+        const tds = row.cells.map(code => {
+          const isAllowed = ALLOWED_CODES_SET.has(code);
+          const isActive = isAllowed && ACTIVE_GAME_CODES.has(code);
+          const cls = isActive ? "code-cell-ready" : "code-cell-locked";
+          return `
+            <td class="${cls}"><span class="font-mono text-[11px]">${code}</span></td>
+          `;
+        }).join("");
+        return `<tr><td class="subj-cell">${row.subj}</td>${tds}</tr>`;
+      }).join("");
+    }
+
+    function onGameCheckboxToggle(code, checked) {
+      if (!ALLOWED_CODES_SET.has(code) || !ACTIVE_GAME_CODES.has(code)) return;
+      if (checked) {
+        selectGameCode(code);
+      } else {
+        selectGameCode("M514");
+      }
+    }
+
+    function renderShortCodeGrids() {
+      const boysEl = document.getElementById("boysCodeGrid");
+      const girlsEl = document.getElementById("girlsCodeGrid");
+      const prefix = String(state.currentStd);
+
+      const renderList = (genderChar) => {
+        const arr = [];
+        for (let i = 1; i <= 15; i++) {
+          const serial = String(i).padStart(2, "0");
+          const code = `${prefix}${genderChar}${serial}`;
+          const isActive = state.selectedShortCode === code;
+          const hasProg = Array.isArray(state.records) && state.records.some(r => r.shortCode === code);
+          const cls = [
+            "stu-btn",
+            genderChar === "B" ? "boy" : "girl",
+            isActive ? "active-code" : "",
+            !isActive && hasProg ? "has-progress" : ""
+          ].filter(Boolean).join(" ");
+          arr.push(`<button type="button" class="${cls}" onclick="onStudentCodeClick('${code}')">${code}</button>`);
+        }
+        return arr.join("");
+      };
+
+      boysEl.innerHTML = renderList("B");
+      girlsEl.innerHTML = renderList("G");
+    }
+
+    function onStudentCodeClick(code) {
+      state.selectedShortCode = String(code || "").trim().toUpperCase();
+      renderShortCodeGrids();
+      renderPreGameTrialStatusMatrix();
+      openLoginModal(state.selectedShortCode);
+    }
+
+    function renderPreGameTrialStatusMatrix() {
+      const shortCode = state.selectedShortCode || "5B15";
+      const gameCode = state.selectedGameCode || "M514";
+      const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
+      const maxLvl = Math.max(MIN_LEVELS_PER_GAME, Number(meta.levels || MIN_LEVELS_PER_GAME));
+
+      document.getElementById("preStatusShortCode").textContent = shortCode;
+      document.getElementById("preStatusGameCode").textContent = gameCode;
+
+      const headEl = document.getElementById("preGameTrialStatusHead");
+      const bodyEl = document.getElementById("preGameTrialStatusBody");
+
+      const cols = [];
+      for (let l = 1; l <= maxLvl; l++) {
+        for (let t = 1; t <= TRIALS_PER_LEVEL; t++) {
+          cols.push(`L${l}-T${t}`);
+        }
+      }
+      cols.push(`upto L${maxLvl}-T${TRIALS_PER_LEVEL}`);
+
+      headEl.innerHTML = `
+        <tr>
+          <th class="trial-status-label-col">Field</th>
+          ${cols.map(c => `<th>${c}</th>`).join("")}
+        </tr>
+      `;
+
+      const gNorm = normalizeGameKey(gameCode);
+      const stuHist = (state.trialHistoryByStudent[shortCode] && state.trialHistoryByStudent[shortCode][gNorm]) || {};
+      const matchingRecs = (state.records || []).filter(
+        r => r.shortCode === shortCode && normalizeGameKey(r.gameCode) === gNorm
+      );
+
+      const getCellInfo = (l, t) => {
+        const key = `L${l}-T${t}`;
+        const histArr = stuHist[key] || [];
+        const rec = matchingRecs.find(r => Number(r.level) === l && Number(r.trial) === t);
+        if (rec || histArr.length > 0) {
+          return {
+            done: true,
+            date: (rec && rec.date) || (histArr[0] && histArr[0].date) || "—",
+            time: (rec && rec.time) || (histArr[0] && histArr[0].time) || "—",
+            usedTime: (rec && rec.usedTime) || (histArr[0] && histArr[0].usedTime) || "00:00:00"
+          };
+        }
+        return { done: false, date: "—", time: "—", usedTime: "—" };
+      };
+
+      const totalCells = maxLvl * TRIALS_PER_LEVEL;
+      let doneCount = 0;
+      const statusCells = [];
+      const dateCells = [];
+      const timeCells = [];
+      const usedTimeCells = [];
+
+      for (let l = 1; l <= maxLvl; l++) {
+        for (let t = 1; t <= TRIALS_PER_LEVEL; t++) {
+          const info = getCellInfo(l, t);
+          if (info.done) doneCount++;
+          statusCells.push(`<td class="${info.done ? "text-emerald-300 font-bold" : "text-slate-500"}">${info.done ? "Done" : "Pending"}</td>`);
+          dateCells.push(`<td class="font-mono text-[11px]">${info.date}</td>`);
+          timeCells.push(`<td class="font-mono text-[11px]">${info.time}</td>`);
+          usedTimeCells.push(`<td class="font-mono text-[11px]">${info.usedTime}</td>`);
+        }
+      }
+
+      const summaryBadge = `<td class="font-mono font-extrabold text-sky-300">${doneCount}/${totalCells}</td>`;
+      bodyEl.innerHTML = `
+        <tr><td class="trial-status-label-col">Status</td>${statusCells.join("")}${summaryBadge}</tr>
+        <tr><td class="trial-status-label-col">Date</td>${dateCells.join("")}<td>—</td></tr>
+        <tr><td class="trial-status-label-col">Time</td>${timeCells.join("")}<td>—</td></tr>
+        <tr><td class="trial-status-label-col">UsedTime</td>${usedTimeCells.join("")}<td>—</td></tr>
+      `;
+    }
+
+    function syncModalTrialOptions() {
+      const lvl = Number(document.getElementById("stuLevelSelect").value || 1);
+      const trlSel = document.getElementById("stuTrialSelect");
+      trlSel.innerHTML = [1, 2, 3].map(t =>
+        `<option value="${t}">Day${t} (Trial ${t} of L${lvl})</option>`
+      ).join("");
+    }
+
+    function openLoginModal(code) {
+      state.selectedShortCode = code;
+      document.getElementById("modalShortCode").textContent = code;
+      document.getElementById("modalGameCode").textContent = state.selectedGameCode;
+      document.getElementById("stuNameInput").value = state.studentNames[code] || "";
+      document.getElementById("modalStatusMsg").textContent = "";
+      syncModalTrialOptions();
+
+      const modal = document.getElementById("studentLoginModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById("studentLoginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function handleStudentLaunchSubmit(ev) {
+      ev.preventDefault();
+      const shortCode = state.selectedShortCode;
+      const gameCode = state.selectedGameCode;
+      const studentName = document.getElementById("stuNameInput").value.trim() || shortCode;
+      const levelNum = Number(document.getElementById("stuLevelSelect").value || 1);
+      const trialNum = Number(document.getElementById("stuTrialSelect").value || 1);
+      const dbStuId = document.getElementById("stuDbIdInput").value.trim();
+      const statusEl = document.getElementById("modalStatusMsg");
+
+      state.studentNames[shortCode] = studentName;
+      statusEl.textContent = "Registering student & opening level...";
+
+      const formData = new URLSearchParams();
+      formData.append("action", "registerStudent");
+      formData.append("shortCode", shortCode);
+      formData.append("studentName", studentName);
+      formData.append("gameCode", gameCode);
+      formData.append("dbStuId", dbStuId);
+      formData.append("school", "PUPS Anjalam Melur");
+      formData.append("submittedDate", getTodayDDMMMYY());
+
+      try {
+        await fetch(GAS_WEBAPP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: formData.toString()
+        });
+      } catch (e) {
+        // Proceed to game launch even if offline/no-cors
+      }
+
+      const params = new URLSearchParams({
+        code: shortCode,
+        name: studentName,
+        game: gameCode,
+        level: String(levelNum),
+        trial: String(trialNum),
+        day: `Day${trialNum}`,
+        sheetId: SHEET_ID
+      });
+
+      const targetFile = `26-27_T2_S5_${gameCode}_L${levelNum}.html?${params.toString()}`;
+      window.location.href = targetFile;
+    }
+
+    async function fetchDashboardFromServer(showToast) {
+      try {
+        const res = await fetch(`${GAS_WEBAPP_URL}?action=getDashboard`);
+        const data = await res.json();
+        if (data && data.ok) {
+          state.records = Array.isArray(data.records) ? data.records : [];
+          state.trialHistoryByStudent = data.trialHistoryByStudent || {};
+          state.records.forEach(r => {
+            if (r.shortCode && r.studentName) {
+              state.studentNames[r.shortCode] = r.studentName;
+            }
+          });
+          renderShortCodeGrids();
+          renderPreGameTrialStatusMatrix();
+          renderReportsTab();
+          if (showToast) {
+            const tbody = document.getElementById("leaderboardTableBody");
+            if (tbody && state.records.length === 0) {
+              tbody.innerHTML = `<tr><td colspan="9" class="text-slate-400 py-4">Connected. No game records found yet.</td></tr>`;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Dashboard fetch note:", err);
+      }
+    }
+
+    function renderReportsTab() {
+      const filterGame = document.getElementById("reportGameFilter").value;
+      const list = (state.records || []).filter(r => {
+        if (filterGame === "ALL") return ALLOWED_CODES_SET.has(String(r.gameCode || "").trim().toUpperCase());
+        return normalizeGameKey(r.gameCode) === normalizeGameKey(filterGame);
+      });
+
+      const uniqueStudents = new Set(list.map(r => r.shortCode).filter(Boolean));
+      let pctSum = 0;
+      let pctCount = 0;
+      list.forEach(r => {
+        if (Number(r.maxScore) > 0) {
+          pctSum += (Number(r.rawScore || 0) / Number(r.maxScore)) * 100;
+          pctCount++;
+        }
+      });
+
+      document.getElementById("repTotalSubmissions").textContent = String(list.length);
+      document.getElementById("repActiveStudents").textContent = String(uniqueStudents.size);
+      document.getElementById("repAvgScore").textContent = pctCount > 0 ? `${Math.round(pctSum / pctCount)}%` : "0%";
+
+      const sorted = [...list].sort((a, b) => {
+        const pA = Number(a.maxScore) > 0 ? Number(a.rawScore || 0) / Number(a.maxScore) : 0;
+        const pB = Number(b.maxScore) > 0 ? Number(b.rawScore || 0) / Number(b.maxScore) : 0;
+        return pB - pA;
+      });
+
+      const tbody = document.getElementById("leaderboardTableBody");
+      if (sorted.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-slate-400 py-4">No submissions for this filter yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sorted.slice(0, 100).map((r, idx) => `
+        <tr>
+          <td class="font-bold text-amber-300">#${idx + 1}</td>
+          <td class="font-mono font-bold text-sky-300">${r.shortCode}</td>
+          <td class="text-left font-semibold">${r.studentName || "—"}</td>
+          <td class="font-mono font-bold text-emerald-300">${r.gameCode}</td>
+          <td>L${r.level}</td>
+          <td>${r.dayLabel || `Day${r.trial}`}</td>
+          <td class="font-mono">${r.score}</td>
+          <td class="font-mono">${r.usedTime || "—"}</td>
+          <td class="font-mono text-slate-400">${r.date || "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    (function initPortal() {
+      renderWeeklySixGamesStrip();
+      selectStandardTab(5);
+      renderPreGameTrialStatusMatrix();
+      fetchDashboardFromServer(false);
+    })();
+  </script>
+</body>
+</html>
