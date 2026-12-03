@@ -86,8 +86,8 @@
       height: 20px;
       display: flex;
       align-items: center;
-      width: 150px;
-      max-width: 170px;
+      width: 140px;
+      max-width: 160px;
     }
     .instruction-marquee-track {
       display: inline-block;
@@ -187,7 +187,7 @@
     .tts-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; }
     .mini-ctrl-btn {
       display: inline-flex; align-items: center; gap: 2px; border-radius: 6px;
-      padding: 1.5px 6px; font-size: 10.5px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      padding: 1.5px 5px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .mini-ctrl-btn:disabled, .tts-btn:disabled, .audio-cycle-btn:disabled {
       opacity: 0.35;
@@ -197,8 +197,8 @@
     }
     .audio-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center;
-      min-width: 24px; height: 22px; border-radius: 9999px;
-      padding: 0 6px; font-size: 10.5px; font-weight: 800; cursor: pointer;
+      min-width: 22px; height: 21px; border-radius: 9999px;
+      padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
       color: #ffffff; border: 1.5px solid rgba(15, 23, 42, 0.25);
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
@@ -234,7 +234,6 @@
     }
     .recall-link-chip:hover { background: #e0f2fe; }
 
-    /* Universal tooltip for touch, mouse, keyboard, and smartboards */
     [data-tip] { position: relative; }
     #universalTooltipToast {
       position: fixed;
@@ -272,10 +271,10 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <!-- Single Combined Floating Top Bar with Resized Icons & How-to-Play Marquee + TTS -->
+  <!-- Single Combined Floating Top Bar with Screenshot Timestamp -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
     <div class="flex items-center gap-1 shrink-0">
-      <a href="index.html" aria-label="Home" data-tip="Home: Go back to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
+      <a href="index_4.html" aria-label="Home" data-tip="Home: Go back to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
         <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out (-10%)" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
@@ -283,7 +282,7 @@
         <span id="zoomLabel" data-tip="Current page zoom level" class="font-mono font-bold text-sky-300 px-0.5">100%</span>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Main question prompt" class="text-[11px] font-extrabold text-sky-100 whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="topBarShotTimestamp" data-tip="Screenshot timestamp" class="bg-amber-950/90 border border-amber-400/60 text-amber-200 font-mono font-bold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">--/--/---- --:--:--</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
       </div>
@@ -307,8 +306,22 @@
   </div>
 
   <div id="captureRoot" class="w-full max-w-5xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
+    <!-- Top Row: Stu_ID (4 chars), Student Name & Question Prompt -->
+    <div id="gameStudentTopRow" class="bg-sky-50 border-b border-sky-200 px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 font-extrabold text-slate-900">
+        <span class="bg-indigo-700 text-white font-mono px-2 py-0.5 rounded text-[11px]" id="topRowStuId">5B15</span>
+        <span class="text-slate-900" id="topRowStuName">Student</span>
+      </div>
+      <div id="mainQuestionTitle" data-tip="Main question prompt" class="font-extrabold text-sky-950">Write the length of the ribbon in metres.</div>
+    </div>
+
     <main id="gameMain" class="p-2 sm:p-3 bg-white">
       <div id="virtualRulerContainer" class="mb-2.5"></div>
+
+
+
+
+
 
       <!-- Questions & Answers Table Directly on Page (No Outer Container) -->
       <div class="overflow-x-auto">
@@ -328,6 +341,16 @@
 
       <div id="feedbackBanner" class="mt-2 hidden rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm transition-all"></div>
     </main>
+  </div>
+
+  <!-- Centered Pop-Up Modal for Submission Errors & Limit Messages (#1) -->
+  <div id="centerAlertModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 z-[60]">
+    <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-rose-400 text-center space-y-3 animate-pop">
+      <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto text-2xl font-extrabold">!</div>
+      <h3 id="centerAlertTitle" class="text-base font-extrabold text-slate-900">Alert</h3>
+      <p id="centerAlertText" class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed"></p>
+      <button type="button" onclick="closeCenterAlert()" data-tip="Close alert pop-up" class="w-full py-2 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs cursor-pointer">OK</button>
+    </div>
   </div>
 
   <!-- Universal Floating Tooltip Readout for Touch, Smartboards, Mouse & Keyboard -->
@@ -365,14 +388,18 @@
 
   <script>
     const MAX_Q = 8;
+    const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsMawlmau81bqBqjq3Izn9KokthjRz-VFf-eLdOn5hPDrdWAOnEjYRxzmoViWo6Kv0/exec";
+    const MAX_CHANCES_PER_ITEM_LANG = 3;
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxipzEHMKZ2q4GGrnl1OfijtR6x4TXs5PujK2tIcBpOtqulTPdNICZoW20Lfg_KTs4d/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
     let currentMedium = "EN";
     let currentZoom = 1;
+    let lastScreenshotTimestamp = "--/--/---- --:--:--";
     const MEDIUM_TEXT = {
       EN: {
         title: "Write the length of the ribbon in metres.",
@@ -386,9 +413,11 @@
       }
     };
     const urlParams = new URLSearchParams(window.location.search);
+    const rawStuIdParam = (urlParams.get("studentId") || urlParams.get("code") || "5B15").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const stuId4 = (rawStuIdParam || "5B15").slice(0, 4).padEnd(4, "0");
     const lmsContext = {
       gameCode: (urlParams.get("gameCode") || urlParams.get("game") || "M514").trim().toUpperCase(),
-      studentId: (urlParams.get("studentId") || urlParams.get("code") || "GUEST").trim().toUpperCase(),
+      studentId: stuId4,
       name: (urlParams.get("name") || "Student").trim(),
       school: (urlParams.get("school") || "PUPS Anjalam Melur").trim(),
       whatsapp: (urlParams.get("whatsapp") || "").trim()
@@ -415,6 +444,148 @@
       2: { correct: 0, seconds: 0, done: false },
       3: { correct: 0, seconds: 0, done: false }
     };
+
+    /* Chance Counter per Question + Language + Feature (STT / REC) — Max 3 Chances (#6) */
+    const chanceCounts = {};
+    function getChanceKey(feature, contextTag, lang = currentMedium) {
+      return `${feature}_${lang}_${String(contextTag || "Q1").toUpperCase()}`;
+    }
+    function getUsedChances(feature, contextTag, lang = currentMedium) {
+      return Number(chanceCounts[getChanceKey(feature, contextTag, lang)] || 0);
+    }
+    function consumeChance(feature, contextTag, lang = currentMedium) {
+      const k = getChanceKey(feature, contextTag, lang);
+      const cur = Number(chanceCounts[k] || 0);
+      if (cur >= MAX_CHANCES_PER_ITEM_LANG) return false;
+      chanceCounts[k] = cur + 1;
+      return true;
+    }
+
+    /* Words-Only Number Converter for STT Output in Selected Language (#4) */
+    const EN_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+    const EN_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+    const EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+    const TA_ONES = ["பூஜ்ஜியம்", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது"];
+    const TA_TENS = ["", "பத்து", "இருபது", "முப்பது", "நாற்பது", "ஐம்பது", "அறுபது", "எழுபது", "எண்பது", "தொண்ணூறு"];
+
+    function numberToEnglishWords(n) {
+      const num = Math.floor(Math.abs(Number(n) || 0));
+      if (num < 10) return EN_ONES[num];
+      if (num < 20) return EN_TEENS[num - 10];
+      if (num < 100) {
+        const t = Math.floor(num / 10);
+        const o = num % 10;
+        return o ? `${EN_TENS[t]} ${EN_ONES[o]}` : EN_TENS[t];
+      }
+      if (num < 1000) {
+        const h = Math.floor(num / 100);
+        const rem = num % 100;
+        return rem ? `${EN_ONES[h]} hundred ${numberToEnglishWords(rem)}` : `${EN_ONES[h]} hundred`;
+      }
+      return String(num).split("").map(d => EN_ONES[Number(d) || 0]).join(" ");
+    }
+
+    function numberToTamilWords(n) {
+      const num = Math.floor(Math.abs(Number(n) || 0));
+      if (num < 10) return TA_ONES[num];
+      if (num < 100) {
+        const t = Math.floor(num / 10);
+        const o = num % 10;
+        return o ? `${TA_TENS[t]} ${TA_ONES[o]}` : TA_TENS[t];
+      }
+      if (num < 1000) {
+        const h = Math.floor(num / 100);
+        const rem = num % 100;
+        const hWord = h === 1 ? "நூறு" : `${TA_ONES[h]} நூறு`;
+        return rem ? `${hWord} ${numberToTamilWords(rem)}` : hWord;
+      }
+      return String(num).split("").map(d => TA_ONES[Number(d) || 0]).join(" ");
+    }
+
+    function convertDigitsToWords(rawText, lang = currentMedium) {
+      const src = String(rawText || "");
+      const converter = lang === "TA" ? numberToTamilWords : numberToEnglishWords;
+      return src
+        .replace(/(\d+(?:\.\d+)?)/g, (match) => {
+          if (match.includes(".")) {
+            const parts = match.split(".");
+            const dotWord = lang === "TA" ? "புள்ளி" : "point";
+            return `${converter(parts[0])} ${dotWord} ${parts[1].split("").map(d => converter(d)).join(" ")}`;
+          }
+          return converter(match);
+        })
+        .replace(/[0-9\u0BE6-\uBBEF]/g, (ch) => {
+          const mapTa = { "௦": 0, "௧": 1, "௨": 2, "௩": 3, "௪": 4, "௫": 5, "௬": 6, "௭": 7, "௮": 8, "௯": 9 };
+          if (Object.prototype.hasOwnProperty.call(mapTa, ch)) return converter(mapTa[ch]);
+          return converter(ch);
+        })
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    /* Filename Builder with Level ID & Question ID before Date & Time (#7, #8) */
+    function formatDriveDateDDMMMYY(d = new Date()) {
+      return `${String(d.getDate()).padStart(2, "0")}${MONTHS_SHORT[d.getMonth()]}${String(d.getFullYear()).slice(-2)}`;
+    }
+    function formatDriveTimeHHMMSS(d = new Date()) {
+      return `${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}${String(d.getSeconds()).padStart(2, "0")}`;
+    }
+    function buildMediaFileName(questionId, ext, now = new Date()) {
+      const gTok = String(lmsContext.gameCode || "M514").toUpperCase().replace(/[^A-Z0-9]/g, "") || "M514";
+      const sTok = String(lmsContext.studentId || "5B15").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
+      const lTok = `L${LEVEL_NUM}`;
+      const qClean = String(questionId || "Q1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const qTok = qClean ? (qClean.startsWith("Q") ? qClean : `Q${qClean}`) : "Q1";
+      const dTok = formatDriveDateDDMMMYY(now);
+      const tTok = formatDriveTimeHHMMSS(now);
+      const cleanExt = String(ext || "png").toLowerCase().replace(/^\./, "");
+      return `${gTok}_${sTok}_${lTok}_${qTok}_${dTok}-${tTok}.${cleanExt}`;
+    }
+
+    function showCenterAlert(title, message, isError = true) {
+      const modal = document.getElementById("centerAlertModal");
+      const card = document.getElementById("centerAlertCard");
+      const titleEl = document.getElementById("centerAlertTitle");
+      const textEl = document.getElementById("centerAlertText");
+      const iconEl = document.getElementById("centerAlertIcon");
+      if (!modal || !titleEl || !textEl) return;
+      titleEl.textContent = title || (isError ? "Submission Error" : "Limit Reached");
+      textEl.textContent = message || "";
+      if (iconEl) {
+        iconEl.textContent = isError ? "!" : "✓";
+        iconEl.className = isError
+          ? "w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto text-2xl font-extrabold"
+          : "w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto text-2xl font-extrabold";
+      }
+      if (card) {
+        card.className = isError
+          ? "bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-rose-400 text-center space-y-3 animate-pop"
+          : "bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-amber-400 text-center space-y-3 animate-pop";
+      }
+      modal.classList.remove("hidden");
+    }
+    function closeCenterAlert() {
+      document.getElementById("centerAlertModal")?.classList.add("hidden");
+    }
+
+    function updateTopBarTimestamp(now = new Date()) {
+      const stamp = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+      lastScreenshotTimestamp = stamp;
+      const el = document.getElementById("topBarShotTimestamp");
+      if (el) el.textContent = `Shot: ${stamp}`;
+      return stamp;
+    }
+
+    function syncStudentTopRow() {
+      const idEl = document.getElementById("topRowStuId");
+      const nameEl = document.getElementById("topRowStuName");
+      if (idEl) idEl.textContent = lmsContext.studentId;
+      if (nameEl) nameEl.textContent = lmsContext.name;
+    }
+
+
+
+
 
     /* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
     const AUDIO_MODES = ["record", "stop", "play", "save"];
@@ -555,7 +726,6 @@
       m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 4, stepSize: 250, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
     };
 
-    /* Universal Tooltip System for All Devices & Platforms (Mouse, Touch, Smartboard, Keyboard) */
     let tooltipHideTimer = null;
     let longPressTimer = null;
     function showUniversalTooltip(text, durationMs = 2400) {
@@ -633,12 +803,24 @@
       const slot = getAudioSlot(contextTag);
 
       if (slot.mode === "record") {
+        if (getUsedChances("REC", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) {
+          showCenterAlert(
+            "3-Chance Limit Reached",
+            `Only ${MAX_CHANCES_PER_ITEM_LANG} recording chances are allowed for ${contextTag.toUpperCase()} (${currentMedium}).`,
+            false
+          );
+          return;
+        }
+        if (!consumeChance("REC", contextTag, currentMedium)) return;
         stopSlotPreview(slot);
         const started = await startSlotRecording(contextTag);
         if (started) {
           setSlotAudioMode(contextTag, "stop");
           showUniversalTooltip(`[${contextTag}] Recording — tap again to Stop`, 2200);
+        } else {
+          chanceCounts[getChanceKey("REC", contextTag, currentMedium)] = Math.max(0, getUsedChances("REC", contextTag, currentMedium) - 1);
         }
+        renderBoard();
         return;
       }
 
@@ -647,9 +829,9 @@
         if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
           try { slot.mediaRecorder.stop(); } catch (e) {}
         }
-        setStatusReadout(`[${contextTag}] Stopped — ready to Play`);
+        setStatusReadout(`[${contextTag}] Stopped — ready to Play, Retry, or Upload`);
         setSlotAudioMode(contextTag, "play");
-        showUniversalTooltip(`[${contextTag}] Stopped — tap to Play`, 2200);
+        showUniversalTooltip(`[${contextTag}] Stopped — tap Play, Retry, or Upload`, 2200);
         return;
       }
 
@@ -666,7 +848,7 @@
         stopSlotPreview(slot);
         slot.previewAudio = new Audio(slot.url);
         slot.previewAudio.onended = () => {
-          setStatusReadout(`[${contextTag}] Played — ready to Save`);
+          setStatusReadout(`[${contextTag}] Played — ready to Save or Retry`);
         };
         slot.previewAudio.play().catch(() => {});
         setStatusReadout(`[${contextTag}] Playing...`);
@@ -685,6 +867,29 @@
         setSlotAudioMode(contextTag, "record");
         showUniversalTooltip(`[${contextTag}] Ready for next recording (Record)`, 2200);
       }
+    }
+
+    async function retryAudioRecording(contextTag = "q1") {
+      if (getUsedChances("REC", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) {
+        showCenterAlert(
+          "3-Chance Limit Reached",
+          `No retry chances left for ${contextTag.toUpperCase()} (${currentMedium}). Max ${MAX_CHANCES_PER_ITEM_LANG} chances allowed.`,
+          false
+        );
+        return;
+      }
+      if (!consumeChance("REC", contextTag, currentMedium)) return;
+      activeAudioSlotKey = contextTag;
+      const slot = getAudioSlot(contextTag);
+      stopSlotPreview(slot);
+      const started = await startSlotRecording(contextTag);
+      if (started) {
+        setSlotAudioMode(contextTag, "stop");
+        setStatusReadout(`[${contextTag}] Retrying recording...`);
+      } else {
+        chanceCounts[getChanceKey("REC", contextTag, currentMedium)] = Math.max(0, getUsedChances("REC", contextTag, currentMedium) - 1);
+      }
+      renderBoard();
     }
 
     function setStatusReadout(msg) {
@@ -724,7 +929,7 @@
       }
     }
 
-    function storeLocalScreenshot(dataUrl, dayNum) {
+    function storeLocalScreenshot(dataUrl, dayNum, shotStamp = "") {
       try {
         const list = loadSavedScreenshots();
         list.unshift({
@@ -736,7 +941,7 @@
           day: dayNum,
           score: `${days[dayNum].correct}/${MAX_Q}`,
           usedTime: formatSec(days[dayNum].seconds),
-          savedAt: new Date().toLocaleString(),
+          savedAt: shotStamp || new Date().toLocaleString(),
           dataUrl
         });
         localStorage.setItem(getScreenshotArchiveKey(), JSON.stringify(list.slice(0, 24)));
@@ -903,7 +1108,7 @@
       if (String(entered).trim() === SKIP_PASSWORD) {
         window.location.href = "26-27_T2_S5_M514_L2.html";
       } else {
-        showBanner("Incorrect password.", "error");
+        showCenterAlert("Invalid Password", "Incorrect password for skipping to Level 2.", true);
       }
     }
 
@@ -921,25 +1126,43 @@
     }
 
     function toggleSpeechToText(contextTag = "q1") {
+      if (getUsedChances("STT", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) {
+        showCenterAlert(
+          "3-Chance Limit Reached",
+          `Only ${MAX_CHANCES_PER_ITEM_LANG} STT chances are allowed for ${contextTag.toUpperCase()} (${currentMedium}).`,
+          false
+        );
+        return;
+      }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { setStatusReadout("STT not supported"); return; }
+      if (!SR) {
+        showCenterAlert("STT Unavailable", "Speech-to-Text is not supported in this browser.", true);
+        return;
+      }
+      if (!consumeChance("STT", contextTag, currentMedium)) return;
+      renderBoard();
       try {
         recognition = new SR();
         recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
         recognition.interimResults = false;
         setStatusReadout(`Listening (${contextTag})...`);
         recognition.onresult = (ev) => {
-          const transcript = ev.results?.[0]?.[0]?.transcript || "";
-          setStatusReadout(transcript ? `[${contextTag}] "${transcript}"` : "No speech heard");
+          const rawTranscript = ev.results?.[0]?.[0]?.transcript || "";
+          const wordsOnly = convertDigitsToWords(rawTranscript, currentMedium);
+          setStatusReadout(wordsOnly ? `[${contextTag}] "${wordsOnly}"` : "No speech heard");
         };
-        recognition.onerror = () => { setStatusReadout("STT error"); };
+        recognition.onerror = () => {
+          setStatusReadout(`[${contextTag}] STT error`);
+          showCenterAlert("STT Error", `Could not capture speech for ${contextTag.toUpperCase()}.`, true);
+        };
         recognition.start();
       } catch (e) {
         setStatusReadout("STT unavailable");
+        showCenterAlert("STT Error", "Speech-to-Text could not start.", true);
       }
     }
 
-    function renderFallbackSummaryCanvas() {
+    function renderFallbackSummaryCanvas(shotStamp = "") {
       const w = 980, h = 520;
       const canvas = document.createElement("canvas");
       canvas.width = w;
@@ -952,7 +1175,7 @@
       ctx.fillText(`${LEVEL_TAG} (${lmsContext.gameCode}) • Day ${currentDay}/3 • ${lmsContext.studentId} (${lmsContext.name})`, 24, 38);
       ctx.font = "bold 14px Inter, sans-serif";
       ctx.fillStyle = "#0369a1";
-      ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)} • ${new Date().toLocaleString()}`, 24, 64);
+      ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)} • Shot: ${shotStamp || lastScreenshotTimestamp}`, 24, 64);
 
       currentRows.forEach((r, idx) => {
         const y = 104 + idx * 48;
@@ -974,6 +1197,10 @@
     }
 
     async function captureFinishedGameScreenWithoutPrompt() {
+      const now = new Date();
+      const shotStamp = updateTopBarTimestamp(now);
+      syncStudentTopRow();
+
       let dataUrl = "";
       try {
         const targetEl = document.getElementById("captureRoot") || document.body;
@@ -992,14 +1219,14 @@
       } catch (e) {}
 
       if (!dataUrl) {
-        dataUrl = renderFallbackSummaryCanvas();
+        dataUrl = renderFallbackSummaryCanvas(shotStamp);
       }
 
-      storeLocalScreenshot(dataUrl, currentDay);
+      storeLocalScreenshot(dataUrl, currentDay, shotStamp);
 
       try {
         const base64Png = dataUrl.split(",")[1] || "";
-        const fileName = `${lmsContext.gameCode}_${LEVEL_TAG}_D${currentDay}_${lmsContext.studentId}_${Date.now()}.png`;
+        const fileName = buildMediaFileName("Q1", "png", now);
         if (base64Png) {
           fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
@@ -1010,9 +1237,13 @@
               folderId: SCREENSHOT_DRIVE_FOLDER_ID,
               fileName,
               gameCode: lmsContext.gameCode,
+              shortCode: lmsContext.studentId,
               studentId: lmsContext.studentId,
+              studentName: lmsContext.name,
               name: lmsContext.name,
-              level: LEVEL_TAG,
+              level: String(LEVEL_NUM),
+              levelTag: LEVEL_TAG,
+              questionId: "Q1",
               dayId: `L1-D${currentDay}`,
               imageMime: "image/png",
               imageBase64: base64Png
@@ -1077,6 +1308,7 @@
       applyMediumHeaders(); renderLengthScales(); renderBoard();
     }
     function applyMediumHeaders() {
+      syncStudentTopRow();
       const p = MEDIUM_TEXT[currentMedium];
       document.getElementById("mainQuestionTitle").textContent = p.title;
       document.getElementById("howToPlayScrollingTrack").textContent = p.howToPlay;
@@ -1154,6 +1386,7 @@
       document.getElementById("checkBtn").classList.remove("hidden");
       document.getElementById("clearBtn").classList.remove("hidden");
       document.getElementById("feedbackBanner").classList.add("hidden");
+      updateTopBarTimestamp(new Date());
       renderLengthScales(); applyMediumHeaders(); updateHeader(); startTimer(); renderBoard();
     }
     function startDay(dNum, savePrev) {
@@ -1161,7 +1394,7 @@
         const check = checkDayEligibility(dNum);
         if (!check.allowed) {
           playSound("error");
-          showBanner(check.reason, "warning");
+          showCenterAlert("Day Limit / Lock", check.reason, false);
           return;
         }
       }
@@ -1179,6 +1412,27 @@
       if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); saveLocalRecallState(); }
     }
 
+    function renderAudioControlsCell(tag, enabled) {
+      const slot = getAudioSlot(tag);
+      const meta = getAudioCycleMeta(slot.mode, tag);
+      const recUsed = getUsedChances("REC", tag, currentMedium);
+      const sttUsed = getUsedChances("STT", tag, currentMedium);
+      const sttLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - sttUsed);
+      const recLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - recUsed);
+      const disAttr = enabled ? "" : "disabled";
+      const sttDisAttr = (!enabled || sttLeft <= 0) ? "disabled" : "";
+      const recDisAttr = (!enabled || (slot.mode === "record" && recLeft <= 0)) ? "disabled" : "";
+      const retryDisAttr = (!enabled || recLeft <= 0) ? "disabled" : "";
+      const uploadDisAttr = (!enabled || !slot.blob) ? "disabled" : "";
+
+      return `
+        <button type="button" ${sttDisAttr} onclick="toggleSpeechToText('${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left): Speak answer for ${tag.toUpperCase()}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤${sttLeft}</button>
+        <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
+        <button type="button" ${retryDisAttr} onclick="retryAudioRecording('${tag}')" data-tip="Retry recording (${recLeft}/3 left)" class="mini-ctrl-btn bg-amber-600 hover:bg-amber-700 text-white">↻</button>
+        <button type="button" ${uploadDisAttr} onclick="uploadSlotRecordingNow('${tag}')" data-tip="Upload recording to Drive" class="mini-ctrl-btn bg-indigo-600 hover:bg-indigo-700 text-white">☁</button>
+      `;
+    }
+
     function renderBoard() {
       const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
       tbody.innerHTML = ""; optsC.innerHTML = "";
@@ -1192,8 +1446,6 @@
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
         const qKey = `q${qNum}`;
         const aKey = `a${qNum}`;
-        const qMeta = getAudioCycleMeta(getAudioSlot(qKey).mode, qKey);
-        const aMeta = getAudioCycleMeta(getAudioSlot(aKey).mode, aKey);
         const leftDisAttr = leftEnabled ? "" : "disabled";
         const rightDisAttr = rightEnabled ? "" : "disabled";
         const linksForRow = getQuestionRecordingLinks(qNum, currentMedium);
@@ -1212,30 +1464,28 @@
         tr.innerHTML = `
           <td>
             <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
-              <div class="flex-1 min-w-[140px]">
+              <div class="flex-1 min-w-[120px]">
                 <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;" data-tip="Ribbon length: ${row.cm} centimetres">
                   <span class="ribbon-label">${row.cm} c.m.</span>
                 </div>
               </div>
               <div class="flex flex-wrap items-center gap-1 shrink-0">
                 <button type="button" ${leftDisAttr} onclick="speakText('${row.cm} centimetres')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊</button>
-                <button type="button" ${leftDisAttr} onclick="toggleSpeechToText('${qKey}')" data-tip="EN STT: Speak answer for question ${qNum}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" ${leftDisAttr} onclick="handleAudioCycleButton('${qKey}')" data-tip="${qMeta.tip}" class="audio-cycle-btn ${qMeta.cls}">${qMeta.icon}</button>
+                ${renderAudioControlsCell(qKey, leftEnabled)}
                 <button type="button" ${leftDisAttr} onclick="toggleQuestionRecallLinks(${idx})" data-tip="EN Recall: Show saved recording links for Q${qNum}" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
             ${recallHtml}
           </td>
-          <td class="w-56 sm:w-64">
+          <td class="w-60 sm:w-72">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[114px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[106px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
                 ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
-              <div class="flex items-center gap-1">
+              <div class="flex flex-wrap items-center gap-1">
                 <button type="button" ${rightDisAttr} onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊</button>
-                <button type="button" ${rightDisAttr} onclick="toggleSpeechToText('${aKey}')" data-tip="TA STT: Voice-to-text for answer ${qNum}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤</button>
-                <button type="button" ${rightDisAttr} onclick="handleAudioCycleButton('${aKey}')" data-tip="${aMeta.tip}" class="audio-cycle-btn ${aMeta.cls}">${aMeta.icon}</button>
+                ${renderAudioControlsCell(aKey, rightEnabled)}
                 <button type="button" ${rightDisAttr} onclick="toggleQuestionRecallLinks(${idx})" data-tip="TA Recall: Show saved recording links for Q${qNum}" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
               </div>
             </div>
@@ -1286,12 +1536,12 @@
       const dayCheck = checkDayEligibility(currentDay);
       if (!dayCheck.allowed) {
         playSound("error");
-        showBanner(dayCheck.reason, "warning");
+        showCenterAlert("Submission Limit Reached", dayCheck.reason, false);
         return;
       }
       if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) {
         playSound("error");
-        showBanner(`Please place an answer card and select a unit (m.) in all ${MAX_Q} rows!`, "warning");
+        showCenterAlert("Submission Error", `Please place an answer card and select a unit in all ${MAX_Q} rows before submitting.`, true);
         return;
       }
       let c = 0;
@@ -1308,7 +1558,7 @@
 
       if (c < MAX_Q) {
         playSound("error");
-        showBanner(`Score: ${c}/${MAX_Q}. You can submit only after answering all ${MAX_Q} questions 100% correctly!`, "error");
+        showCenterAlert("Submission Error", `Score: ${c}/${MAX_Q}. Please answer all ${MAX_Q} questions 100% correctly to submit.`, true);
         return;
       }
 
@@ -1330,13 +1580,8 @@
       syncSheet(false);
 
       playSound("success");
-      if (currentDay < 3) {
-        showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved & opened in new tab.`, "success");
-        autoAdvanceTimeout = setTimeout(openSummary, 900);
-      } else {
-        showBanner(`${LEVEL_TAG} Day 3/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved & opened in new tab.`, "success");
-        autoAdvanceTimeout = setTimeout(openSummary, 900);
-      }
+      showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved & opened in new tab.`, "success");
+      autoAdvanceTimeout = setTimeout(openSummary, 900);
     }
     function recordSnapshot(c, done) { days[currentDay].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); days[currentDay].correct = c; if (done) days[currentDay].done = true; updateHeader(); }
     async function syncSheet(captureScreen = false) {
@@ -1347,16 +1592,18 @@
         return;
       }
       const d = days[currentDay], pct = Math.round((d.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
-      let audioB64 = "", audioMime = "";
+      let audioB64 = "", audioMime = "", audioFileName = "";
       const latestSlot = activeAudioSlotKey ? audioSlots[activeAudioSlotKey] : Object.values(audioSlots).find(s => s.blob && !s.uploaded);
       if (latestSlot && latestSlot.blob && !latestSlot.uploaded) {
         try {
           audioB64 = await blobToBase64(latestSlot.blob);
           audioMime = latestSlot.blob.type || "audio/webm;codecs=opus";
+          const ext = (audioMime.split("/")[1] || "webm").split(";")[0];
+          audioFileName = buildMediaFileName(activeAudioSlotKey || "Q1", ext, new Date());
           latestSlot.uploaded = true;
         } catch (e) {}
       }
-      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", folderId: SCREENSHOT_DRIVE_FOLDER_ID, gameCode: lmsContext.gameCode, studentId: lmsContext.studentId, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: LEVEL_TAG, dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", folderId: SCREENSHOT_DRIVE_FOLDER_ID, gameCode: lmsContext.gameCode, shortCode: lmsContext.studentId, studentId: lmsContext.studentId, studentName: lmsContext.name, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: String(LEVEL_NUM), levelTag: LEVEL_TAG, questionId: String(activeAudioSlotKey || "Q1").toUpperCase(), dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, fileName: audioFileName, audioBase64: audioB64, audioMime }).toString() }).catch(() => {});
     }
     function openSummary() {
       document.getElementById("sumDayNum").textContent = String(currentDay);
@@ -1369,7 +1616,7 @@
       const check = checkDayEligibility(currentDay);
       if (!check.allowed) {
         document.getElementById("completionModal").classList.add("hidden");
-        showBanner(check.reason, "warning");
+        showCenterAlert("Limit Reached", check.reason, false);
         return;
       }
       days = { 1: { correct: 0, seconds: 0, done: false }, 2: { correct: 0, seconds: 0, done: false }, 3: { correct: 0, seconds: 0, done: false } };
@@ -1382,6 +1629,7 @@
     async function startSlotRecording(contextTag = "q1") {
       if (!navigator.mediaDevices?.getUserMedia) {
         setStatusReadout("Mic not supported");
+        showCenterAlert("Microphone Unavailable", "Audio recording is not supported on this device.", true);
         return false;
       }
       const slot = getAudioSlot(contextTag);
@@ -1436,6 +1684,7 @@
         return true;
       } catch (err) {
         setStatusReadout(`Mic blocked [${contextTag}]`);
+        showCenterAlert("Microphone Blocked", `Please allow microphone permission for ${contextTag.toUpperCase()}.`, true);
         return false;
       }
     }
@@ -1444,11 +1693,14 @@
       const slot = getAudioSlot(contextTag);
       if (!slot.blob) {
         setStatusReadout(`[${contextTag}] No audio recording to save`);
+        showCenterAlert("Upload Error", `No audio recording available to upload for ${contextTag.toUpperCase()}.`, true);
         return;
       }
       setStatusReadout(`Saving [${contextTag}]...`);
       const b64 = await blobToBase64(slot.blob);
       const audioMime = slot.blob.type || "audio/webm";
+      const ext = (audioMime.split("/")[1] || "webm").split(";")[0];
+      const fileName = buildMediaFileName(contextTag, ext, new Date());
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -1461,16 +1713,19 @@
           studentId: lmsContext.studentId,
           studentName: lmsContext.name,
           name: lmsContext.name,
-          level: String(LEVEL_TAG),
-          levelNumber: "1",
+          level: String(LEVEL_NUM),
+          levelNumber: String(LEVEL_NUM),
+          levelTag: LEVEL_TAG,
+          questionId: String(contextTag || "Q1").toUpperCase(),
           dayId: `L1-D${currentDay}`,
           itemContext: contextTag,
+          fileName,
           audioMime,
           audioBase64: b64
         }).toString()
       });
       slot.uploaded = true;
-      setStatusReadout(`Saved [${contextTag}] to Drive ✓`);
+      setStatusReadout(`Saved [${contextTag}] (${fileName}) ✓`);
     }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -1480,3 +1735,7 @@
   </script>
 </body>
 </html>
+
+
+
+      
