@@ -82,18 +82,18 @@
       background: #fef9c3;
       border: 1px solid #eab308;
       border-radius: 6px;
-      padding: 1px 6px;
-      height: 20px;
+      padding: 1px 7px;
+      height: 22px;
       display: flex;
       align-items: center;
-      width: 120px;
-      max-width: 140px;
+      width: 136px;
+      max-width: 156px;
     }
     .instruction-marquee-track {
       display: inline-block;
       padding-left: 100%;
       animation: howToPlayScroll 18s linear infinite;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       color: #713f12;
       line-height: 1.15;
@@ -186,10 +186,22 @@
     }
     .tts-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; }
     .mini-ctrl-btn {
-      display: inline-flex; align-items: center; gap: 2px; border-radius: 6px;
-      padding: 1.5px 5px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
+      display: inline-flex; align-items: center; gap: 1px; border-radius: 6px;
+      padding: 1.5px 4px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
-    .mini-ctrl-btn:disabled, .tts-btn:disabled, .audio-cycle-btn:disabled {
+    .toggle-pill-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 6px; padding: 1.5px 4px; font-size: 10px; font-weight: 800;
+      cursor: pointer; vertical-align: middle; border: 1px solid rgba(15, 23, 42, 0.2);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .toggle-pill-btn.active-on {
+      background-color: #0284c7; color: #ffffff; box-shadow: 0 0 0 1.5px #bae6fd;
+    }
+    .toggle-pill-btn.active-off {
+      background-color: #e2e8f0; color: #334155;
+    }
+    .mini-ctrl-btn:disabled, .tts-btn:disabled, .audio-cycle-btn:disabled, .toggle-pill-btn:disabled {
       opacity: 0.35;
       cursor: not-allowed;
       pointer-events: none;
@@ -282,7 +294,7 @@
         <span id="zoomLabel" data-tip="Current page zoom level" class="font-mono font-bold text-sky-300 px-0.5">100%</span>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[12px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
       <span id="topBarStuIdentity" data-tip="Student ID & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
@@ -309,6 +321,7 @@
   <div id="captureRoot" class="w-full max-w-5xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
     <main id="gameMain" class="p-2 sm:p-3 bg-white">
       <div id="virtualRulerContainer" class="mb-2.5"></div>
+
 
 
 
@@ -384,7 +397,7 @@
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXi3jBtEf28Sv2pfTCgiqBabFlo_Lgyvp4yP4RoXZig738BSLC6a_yxM48Cziw0RtA/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMgymnLWmU7EUoURHFW9LoIdOWwx11-Jq33_4MKIDsdXE97Fi15SdMECdVRchNl2uu/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -437,6 +450,35 @@
 
     const chanceCounts = {};
     const savedSttRecords = [];
+    const sttUploadToggle = {};
+    const sttRecallToggle = {};
+    const audioRecallToggle = {};
+
+    function isSttUploadOn(tag) {
+      return Object.prototype.hasOwnProperty.call(sttUploadToggle, tag) ? Boolean(sttUploadToggle[tag]) : true;
+    }
+    function toggleSttUploadMode(tag) {
+      sttUploadToggle[tag] = !isSttUploadOn(tag);
+      setStatusReadout(`[${tag}] STT Upload ${isSttUploadOn(tag) ? "ON" : "OFF"}`);
+      renderBoard();
+    }
+    function isSttRecallOn(tag) {
+      return Boolean(sttRecallToggle[tag]);
+    }
+    function toggleSttRecallMode(tag) {
+      sttRecallToggle[tag] = !isSttRecallOn(tag);
+      setStatusReadout(`[${tag}] STT Recall ${isSttRecallOn(tag) ? "ON" : "OFF"}`);
+      renderBoard();
+    }
+    function isAudioRecallOn(tag) {
+      return Boolean(audioRecallToggle[tag]);
+    }
+    function toggleAudioRecallMode(tag, rowIdx) {
+      audioRecallToggle[tag] = !isAudioRecallOn(tag);
+      expandedRecallRowIdx = audioRecallToggle[tag] ? rowIdx : null;
+      renderBoard();
+    }
+
     function getChanceKey(feature, contextTag, lang = currentMedium) {
       return `${feature}_${lang}_${String(contextTag || "Q1").toUpperCase()}`;
     }
@@ -514,7 +556,7 @@
 
     function saveStudentSttToDrive(contextTag, wordsText, rawText, chanceNum) {
       const now = new Date();
-      const fileName = buildMediaFileName(contextTag, "txt", now);
+      const fileName = buildMediaFileName(contextTag, "txt", now, "ST");
       const entry = {
         contextTag: String(contextTag || "q1").toUpperCase(),
         medium: currentMedium,
@@ -528,6 +570,8 @@
       try {
         localStorage.setItem(`stt_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`, JSON.stringify(savedSttRecords.slice(-60)));
       } catch (e) {}
+
+      if (!isSttUploadOn(contextTag)) return;
 
       fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -544,6 +588,7 @@
           level: String(LEVEL_NUM),
           levelTag: LEVEL_TAG,
           questionId: String(contextTag || "Q1").toUpperCase(),
+          mediaType: "ST",
           dayId: `L1-D${currentDay}`,
           medium: currentMedium,
           chance: String(chanceNum),
@@ -560,16 +605,17 @@
     function formatDriveTimeHHMMSS(d = new Date()) {
       return `${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}${String(d.getSeconds()).padStart(2, "0")}`;
     }
-    function buildMediaFileName(questionId, ext, now = new Date()) {
+    function buildMediaFileName(questionId, ext, now = new Date(), mediaTag = "AU") {
       const gTok = String(lmsContext.gameCode || "M514").toUpperCase().replace(/[^A-Z0-9]/g, "") || "M514";
       const sTok = String(lmsContext.studentId || "5B15").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
       const lTok = `L${LEVEL_NUM}`;
       const qClean = String(questionId || "Q1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
       const qTok = qClean ? (qClean.startsWith("Q") ? qClean : `Q${qClean}`) : "Q1";
+      const mTok = String(mediaTag || "AU").toUpperCase() === "ST" ? "ST" : "AU";
       const dTok = formatDriveDateDDMMMYY(now);
       const tTok = formatDriveTimeHHMMSS(now);
       const cleanExt = String(ext || "png").toLowerCase().replace(/^\./, "");
-      return `${gTok}_${sTok}_${lTok}_${qTok}_${dTok}-${tTok}.${cleanExt}`;
+      return `${gTok}_${sTok}_${lTok}_${qTok}_${mTok}_${dTok}-${tTok}.${cleanExt}`;
     }
 
     function showCenterAlert(title, message, isError = true) {
@@ -606,8 +652,7 @@
 
 
 
-
-    /* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
+/* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
     const AUDIO_MODES = ["record", "stop", "play", "save"];
     const audioSlots = {};
     let activeAudioSlotKey = null;
@@ -654,9 +699,21 @@
       }];
     }
 
-    function toggleQuestionRecallLinks(rowIdx) {
-      expandedRecallRowIdx = expandedRecallRowIdx === rowIdx ? null : rowIdx;
-      renderBoard();
+    function getQuestionSttRecalls(qNum, mediumFilter = currentMedium) {
+      const tagUpper = `Q${qNum}`;
+      const list = savedSttRecords.filter(item =>
+        item.contextTag === tagUpper &&
+        (!mediumFilter || item.medium === mediumFilter)
+      );
+      if (list.length > 0) return list.slice().reverse();
+      return [{
+        contextTag: tagUpper,
+        medium: mediumFilter,
+        chance: 0,
+        wordsText: "No STT spoken yet",
+        fileName: buildMediaFileName(tagUpper, "txt", new Date(), "ST"),
+        savedAt: "—"
+      }];
     }
 
     function playRecalledRecording(entryId, qNum, fallbackUrl) {
@@ -737,13 +794,33 @@
       });
       activeAudioSlotKey = null;
       expandedRecallRowIdx = null;
+      Object.keys(sttRecallToggle).forEach(k => { sttRecallToggle[k] = false; });
+      Object.keys(audioRecallToggle).forEach(k => { audioRecallToggle[k] = false; });
+    }
+
+    function formatPointerFractionEquation(steps, cfg) {
+      const unitVal = Number(steps) || 0;
+      const whole = Math.floor(unitVal / cfg.subPerMain);
+      const rem = unitVal % cfg.subPerMain;
+      const fracMap = {
+        10: { 2.5: "¼", 5: "½", 7.5: "¾" },
+        100: { 25: "¼", 50: "½", 75: "¾" },
+        1000: { 250: "¼", 500: "½", 750: "¾" }
+      };
+      const fMap = fracMap[cfg.subPerMain] || {};
+      const remKey = Object.keys(fMap).find(k => Math.abs(Number(k) - rem) < 0.01);
+      const fracGlyph = remKey ? fMap[remKey] : (rem > 0 ? `${rem}/${cfg.subPerMain}` : "");
+      if (whole > 0 && fracGlyph) return `${whole} ${fracGlyph} ${cfg.mainUnit}`;
+      if (whole > 0) return `${whole} ${cfg.mainUnit}`;
+      if (fracGlyph) return `${fracGlyph} ${cfg.mainUnit}`;
+      return `0 ${cfg.mainUnit}`;
     }
 
     let activeRulerMode = "cm_m", rulerPointerSteps = 0;
     const RULER_MODES = {
-      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 12, stepSize: 2.5, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m.` },
-      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 4, stepSize: 25, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m.`; } },
-      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 4, stepSize: 250, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m.`; } }
+      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 12, stepSize: 2.5, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m. = ${formatPointerFractionEquation(s, RULER_MODES.mm_cm)}` },
+      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 4, stepSize: 25, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m. = ${formatPointerFractionEquation(cm, RULER_MODES.cm_m)}`; } },
+      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 4, stepSize: 250, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m. = ${formatPointerFractionEquation(m, RULER_MODES.m_km)}`; } }
     };
 
     let tooltipHideTimer = null;
@@ -1148,7 +1225,7 @@
           const rawTranscript = ev.results?.[0]?.[0]?.transcript || "";
           const wordsOnly = convertDigitsToWords(rawTranscript, currentMedium);
           saveStudentSttToDrive(contextTag, wordsOnly, rawTranscript, usedNow);
-          setStatusReadout(wordsOnly ? `[${contextTag}] "${wordsOnly}" (STT ${usedNow}/3 saved)` : "No speech heard");
+          setStatusReadout(wordsOnly ? `[${contextTag}] "${wordsOnly}" (STT ${usedNow}/3)` : "No speech heard");
         };
         recognition.onerror = () => {
           setStatusReadout(`[${contextTag}] STT error`);
@@ -1225,7 +1302,7 @@
 
       try {
         const base64Png = dataUrl.split(",")[1] || "";
-        const fileName = buildMediaFileName("Q1", "png", now);
+        const fileName = buildMediaFileName("Q1", "png", now, "AU");
         if (base64Png) {
           fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
@@ -1243,6 +1320,7 @@
               level: String(LEVEL_NUM),
               levelTag: LEVEL_TAG,
               questionId: "Q1",
+              mediaType: "AU",
               dayId: `L1-D${currentDay}`,
               imageMime: "image/png",
               imageBase64: base64Png
@@ -1297,7 +1375,7 @@
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -1410,7 +1488,7 @@
       if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); saveLocalRecallState(); }
     }
 
-    function renderAudioControlsCell(tag, enabled) {
+    function renderAudioControlsCell(tag, enabled, rowIdx) {
       const slot = getAudioSlot(tag);
       const meta = getAudioCycleMeta(slot.mode, tag);
       const recUsed = getUsedChances("REC", tag, currentMedium);
@@ -1419,10 +1497,17 @@
       const recLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - recUsed);
       const sttDisAttr = (!enabled || sttLeft <= 0) ? "disabled" : "";
       const recDisAttr = (!enabled || (slot.mode === "record" && recLeft <= 0)) ? "disabled" : "";
+      const disAttr = enabled ? "" : "disabled";
+      const upOn = isSttUploadOn(tag);
+      const sttRecOn = isSttRecallOn(tag);
+      const auRecOn = isAudioRecallOn(tag);
 
       return `
-        <button type="button" ${sttDisAttr} onclick="toggleSpeechToText('${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left): Speak answer for ${tag.toUpperCase()} (auto-saved)" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤${sttLeft}</button>
+        <button type="button" ${sttDisAttr} onclick="toggleSpeechToText('${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left): Speak answer for ${tag.toUpperCase()}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤${sttLeft}</button>
+        <button type="button" ${disAttr} onclick="toggleSttUploadMode('${tag}')" data-tip="STT Upload toggle (${upOn ? 'ON' : 'OFF'}): Auto-upload ${tag.toUpperCase()} STT to Drive" class="toggle-pill-btn ${upOn ? 'active-on' : 'active-off'}">☁</button>
+        <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
         <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
+        <button type="button" ${disAttr} onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
       `;
     }
 
@@ -1441,17 +1526,44 @@
         const aKey = `a${qNum}`;
         const leftDisAttr = leftEnabled ? "" : "disabled";
         const rightDisAttr = rightEnabled ? "" : "disabled";
-        const linksForRow = getQuestionRecordingLinks(qNum, currentMedium);
-        const recallHtml = expandedRecallRowIdx === idx ? `
-          <div class="recall-tray flex flex-wrap items-center gap-1.5">
-            <span class="font-extrabold text-cyan-900">Q${qNum} (${currentMedium}) Recordings:</span>
-            ${linksForRow.map(rec => `
-              <button type="button" onclick="playRecalledRecording('${rec.id}', ${qNum}, '${rec.url}')" data-tip="Play recording: ${rec.label}" class="recall-link-chip">
-                ▶ ${rec.label} <span class="text-slate-500 font-semibold">(${rec.savedAt})</span>
-              </button>
-            `).join("")}
-          </div>
-        ` : "";
+
+        const activeRecKey = leftEnabled
+          ? (isAudioRecallOn(qKey) ? qKey : "")
+          : (isAudioRecallOn(aKey) ? aKey : "");
+        const showAudioTray = Boolean(activeRecKey) && expandedRecallRowIdx === idx;
+        const linksForRow = activeRecKey ? getQuestionRecordingLinks(qNum, currentMedium) : [];
+
+        const activeSttKey = leftEnabled
+          ? (isSttRecallOn(qKey) ? qKey : "")
+          : (isSttRecallOn(aKey) ? aKey : "");
+        const sttItems = activeSttKey ? getQuestionSttRecalls(qNum, currentMedium) : [];
+
+        const trayParts = [];
+        if (showAudioTray) {
+          trayParts.push(`
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-cyan-900">${activeRecKey.toUpperCase()} (${currentMedium}) Audio:</span>
+              ${linksForRow.map(rec => `
+                <button type="button" onclick="playRecalledRecording('${rec.id}', ${qNum}, '${rec.url}')" data-tip="Play recording: ${rec.label}" class="recall-link-chip">
+                  ▶ ${rec.label} <span class="text-slate-500 font-semibold">(${rec.savedAt})</span>
+                </button>
+              `).join("")}
+            </div>
+          `);
+        }
+        if (activeSttKey) {
+          trayParts.push(`
+            <div class="flex flex-wrap items-center gap-1.5 ${showAudioTray ? 'mt-1' : ''}">
+              <span class="font-extrabold text-sky-900">${activeSttKey.toUpperCase()} (${currentMedium}) STT:</span>
+              ${sttItems.map(st => `
+                <span class="recall-link-chip" data-tip="Saved STT file: ${st.fileName}">
+                  🎤 "${st.wordsText}" <span class="text-slate-500 font-semibold">(${st.fileName} • ${st.savedAt})</span>
+                </span>
+              `).join("")}
+            </div>
+          `);
+        }
+        const recallHtml = trayParts.length ? `<div class="recall-tray">${trayParts.join("")}</div>` : "";
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
@@ -1464,8 +1576,7 @@
               </div>
               <div class="flex flex-wrap items-center gap-1 shrink-0">
                 <button type="button" ${leftDisAttr} onclick="speakText('${row.cm} centimetres')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊</button>
-                ${renderAudioControlsCell(qKey, leftEnabled)}
-                <button type="button" ${leftDisAttr} onclick="toggleQuestionRecallLinks(${idx})" data-tip="EN Recall: Show saved recording links for Q${qNum}" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                ${renderAudioControlsCell(qKey, leftEnabled, idx)}
               </div>
             </div>
             ${recallHtml}
@@ -1478,8 +1589,7 @@
               </div>
               <div class="flex flex-wrap items-center gap-1">
                 <button type="button" ${rightDisAttr} onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊</button>
-                ${renderAudioControlsCell(aKey, rightEnabled)}
-                <button type="button" ${rightDisAttr} onclick="toggleQuestionRecallLinks(${idx})" data-tip="TA Recall: Show saved recording links for Q${qNum}" class="mini-ctrl-btn bg-cyan-700 hover:bg-cyan-800 text-white">↺</button>
+                ${renderAudioControlsCell(aKey, rightEnabled, idx)}
               </div>
             </div>
           </td>
@@ -1592,11 +1702,11 @@
           audioB64 = await blobToBase64(latestSlot.blob);
           audioMime = latestSlot.blob.type || "audio/webm;codecs=opus";
           const ext = (audioMime.split("/")[1] || "webm").split(";")[0];
-          audioFileName = buildMediaFileName(activeAudioSlotKey || "Q1", ext, new Date());
+          audioFileName = buildMediaFileName(activeAudioSlotKey || "Q1", ext, new Date(), "AU");
           latestSlot.uploaded = true;
         } catch (e) {}
       }
-      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", folderId: SCREENSHOT_DRIVE_FOLDER_ID, gameCode: lmsContext.gameCode, shortCode: lmsContext.studentId, studentId: lmsContext.studentId, studentName: lmsContext.name, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: String(LEVEL_NUM), levelTag: LEVEL_TAG, questionId: String(activeAudioSlotKey || "Q1").toUpperCase(), dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, fileName: audioFileName, audioBase64: audioB64, audioMime, sttCount: String(savedSttRecords.length), sttRecordsJson: JSON.stringify(savedSttRecords.slice(-24)) }).toString() }).catch(() => {});
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", folderId: SCREENSHOT_DRIVE_FOLDER_ID, gameCode: lmsContext.gameCode, shortCode: lmsContext.studentId, studentId: lmsContext.studentId, studentName: lmsContext.name, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: String(LEVEL_NUM), levelTag: LEVEL_TAG, questionId: String(activeAudioSlotKey || "Q1").toUpperCase(), mediaType: "AU", dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, fileName: audioFileName, audioBase64: audioB64, audioMime, sttCount: String(savedSttRecords.length), sttRecordsJson: JSON.stringify(savedSttRecords.slice(-24)) }).toString() }).catch(() => {});
     }
     function openSummary() {
       document.getElementById("sumDayNum").textContent = String(currentDay);
@@ -1693,7 +1803,7 @@
       const b64 = await blobToBase64(slot.blob);
       const audioMime = slot.blob.type || "audio/webm";
       const ext = (audioMime.split("/")[1] || "webm").split(";")[0];
-      const fileName = buildMediaFileName(contextTag, ext, new Date());
+      const fileName = buildMediaFileName(contextTag, ext, new Date(), "AU");
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -1710,6 +1820,7 @@
           levelNumber: String(LEVEL_NUM),
           levelTag: LEVEL_TAG,
           questionId: String(contextTag || "Q1").toUpperCase(),
+          mediaType: "AU",
           dayId: `L1-D${currentDay}`,
           itemContext: contextTag,
           fileName,
@@ -1728,5 +1839,4 @@
   </script>
 </body>
 </html>
-
-      
+    
