@@ -211,7 +211,7 @@
           PUPS, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
         </h1>
         <p class="text-[11px] text-slate-400 font-semibold">
-          6 Games x 8+ Levels/Week &bull; Active: M529 (8 Levels) &amp; M514 (8 Levels)
+          6 Games x 8+ Levels/Week &bull; Active:  (8 Levels) &amp; M514 (8 Levels)
         </p>
       </div>
     </div>
@@ -271,7 +271,7 @@
               6 Weekly Games &times; Minimum 8 Levels Each (48 Weekly Levels &bull; 3 Trials/Level = 144 Trials)
             </span>
             <span class="text-[11px] font-mono text-slate-300">
-              Available Now: <strong class="text-sky-300">M529 (L1–L8)</strong> &amp; <strong class="text-emerald-300">M514 (L1–L8)</strong>
+              Available Now: <strong class="text-sky-300"> (L1–L8)</strong> &amp; <strong class="text-emerald-300">M514 (L1–L8)</strong>
             </span>
           </div>
           <div id="weeklySixGamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2"></div>
@@ -408,7 +408,7 @@
           <div class="flex items-center gap-2">
             <select id="reportGameFilter" onchange="renderReportsTab()" class="lms-select !w-auto text-xs">
               <option value="ALL">All Games</option>
-              <option value="M529">M529 (8 Levels)</option>
+              <option value=""> (8 Levels)</option>
               <option value="M514">M514 (8 Levels)</option>
             </select>
             <button type="button" onclick="fetchDashboardFromServer(true)"
@@ -546,13 +546,13 @@
     const WEEKLY_SIX_GAMES = [
       {
         slot: "W1-G1",
-        code: "M529",
+        code: "",
         title: "Passage & Word Craft",
         std: 5,
         subject: "English / Tamil",
         levelsCount: 8,
         active: true,
-        targetFile: "26-27_T2_S5_M529_L{lvl}.html"
+        targetFile: "26-27_T2_S5__L{lvl}.html"
       },
       {
         slot: "W1-G2",
@@ -611,7 +611,7 @@
     );
 
     const GAME_META = {
-      M529: { code: "M529", title: "Passage & Word Craft", std: 5, subject: "English / Tamil", levels: 8 },
+      : { code: "", title: "Passage & Word Craft", std: 5, subject: "English / Tamil", levels: 8 },
       M514: { code: "M514", title: "Term-2 Maths & Story", std: 5, subject: "Mathematics", levels: 8 },
       M530: { code: "M530", title: "Fractions & Measure", std: 5, subject: "Mathematics", levels: 8 },
       E531: { code: "E531", title: "Grammar & Reading", std: 5, subject: "English", levels: 8 },
@@ -624,7 +624,7 @@
         weekly: [
           { subj: "Tamil", cells: ["T501(8L)", "T502(8L)", "T503(8L)", "T504(8L)", "T505(8L)", "T533(8L)*"] },
           { subj: "English", cells: ["E501(8L)", "E502(8L)", "E503(8L)", "E504(8L)", "E505(8L)", "E531(8L)*"] },
-          { subj: "Maths", cells: ["M514(8L)*", "M529(8L)*", "M530(8L)*", "M504(8L)", "M505(8L)", "M506(8L)"] },
+          { subj: "Maths", cells: ["M514(8L)*", "(8L)*", "M530(8L)*", "M504(8L)", "M505(8L)", "M506(8L)"] },
           { subj: "Science", cells: ["S501(8L)", "S502(8L)", "S503(8L)", "S504(8L)", "S505(8L)", "S532(8L)*"] },
           { subj: "Social", cells: ["SS501(8L)", "SS502(8L)", "SS503(8L)", "SS504(8L)", "SS505(8L)", "SS506(8L)"] }
         ],
@@ -678,7 +678,7 @@
     function normalizeGameKey(raw) {
       const up = String(raw || "").trim().toUpperCase();
       if (up.indexOf("M514") === 0 || up === "M05") return "M514";
-      if (up === "E529" || up === "M529") return "M529";
+      if (up === "E529" || up === "") return "";
       return up;
     }
 
@@ -812,7 +812,7 @@
       if (checked) {
         selectGameCode(code);
       } else {
-        const fallback = state.selectedGameCode === code ? (code === "M514" ? "M529" : "M514") : state.selectedGameCode;
+        const fallback = state.selectedGameCode === code ? (code === "M514" ? "" : "M514") : state.selectedGameCode;
         selectGameCode(fallback);
       }
     }
