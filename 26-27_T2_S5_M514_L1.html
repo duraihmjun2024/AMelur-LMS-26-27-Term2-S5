@@ -83,17 +83,17 @@
       border: 1px solid #eab308;
       border-radius: 6px;
       padding: 1px 7px;
-      height: 23px;
+      height: 22px;
       display: flex;
       align-items: center;
-      width: 144px;
-      max-width: 164px;
+      width: 136px;
+      max-width: 156px;
     }
     .instruction-marquee-track {
       display: inline-block;
       padding-left: 100%;
       animation: howToPlayScroll 18s linear infinite;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: #713f12;
       line-height: 1.15;
@@ -283,10 +283,10 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <!-- Single Combined Floating Top Bar -->
+  <!-- Single Combined Floating Top Bar (Symbols + Tooltips, Question Instruction, Stu_ID & Name before Scrolling Text) -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
     <div class="flex items-center gap-1 shrink-0">
-      <a href="index_3.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
+      <a href="index_4.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
         <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out (-10%)" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
@@ -294,7 +294,7 @@
         <span id="zoomLabel" data-tip="Current page zoom level" class="font-mono font-bold text-sky-300 px-0.5">100%</span>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[13px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[12px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
       <span id="topBarStuIdentity" data-tip="Student ID & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
@@ -322,7 +322,11 @@
     <main id="gameMain" class="p-2 sm:p-3 bg-white">
       <div id="virtualRulerContainer" class="mb-2.5"></div>
 
-      <!-- Questions & Answers Table Directly on Page -->
+
+
+
+
+<!-- Questions & Answers Table Directly on Page (No Outer Container) -->
       <div class="overflow-x-auto">
         <table class="unified-table">
           <tbody id="questionsAnswersTableBody"></tbody>
@@ -352,7 +356,7 @@
     </div>
   </div>
 
-  <!-- Universal Floating Tooltip Readout -->
+  <!-- Universal Floating Tooltip Readout for Touch, Smartboards, Mouse & Keyboard -->
   <div id="universalTooltipToast" role="status" aria-live="polite"></div>
 
   <!-- Previous Submission Screenshots Recall Modal -->
@@ -380,7 +384,1460 @@
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
         <button onclick="openScreenshotGalleryInNewTab()" data-tip="View saved screenshots in new tab" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Screenshots</button>
         <button onclick="playAgainFullGame()" data-tip="Replay current day" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
-        <a href="index_3.html" data-tip="Return to Portal Home" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Portal Home →</a>
+        <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
     </div>
   </div>
+
+  <script>
+    const MAX_Q = 8;
+    const LEVEL_NUM = 1;
+    const LEVEL_TAG = "26-27_T2_S5_M514_L1";
+    const SKIP_PASSWORD = "DURAI";
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+    const MAX_CHANCES_PER_ITEM_LANG = 3;
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxipzEHMKZ2q4GGrnl1OfijtR6x4TXs5PujK2tIcBpOtqulTPdNICZoW20Lfg_KTs4d/exec";
+    const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
+    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
+    const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    let currentMedium = "EN";
+    let currentZoom = 1;
+    const MEDIUM_TEXT = {
+      EN: {
+        title: "Write the length of the ribbon in metres.",
+        hint: "100 c.m. = 1 m.",
+        howToPlay: "How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit."
+      },
+      TA: {
+        title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
+        hint: "100 செ.மீ. = 1 மீ.",
+        howToPlay: "விளையாடும் முறை: ஒவ்வொரு விடைப் பெட்டியிலும் பின்ன அட்டையை வைத்து, மீ. அலகைத் தேர்ந்தெடுத்து, 8 கேள்விகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்."
+      }
+    };
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawStuIdParam = (urlParams.get("studentId") || urlParams.get("code") || "5B15").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const stuId4 = (rawStuIdParam || "5B15").slice(0, 4).padEnd(4, "0");
+    const lmsContext = {
+      gameCode: (urlParams.get("gameCode") || urlParams.get("game") || "M514").trim().toUpperCase(),
+      studentId: stuId4,
+      name: (urlParams.get("name") || "Student").trim(),
+      school: (urlParams.get("school") || "PUPS Anjalam Melur").trim(),
+      whatsapp: (urlParams.get("whatsapp") || "").trim()
+    };
+    const LEVEL1_POOL = [
+      { id: "c25", cm: 25, whole: "", num: "1", den: "4" }, { id: "c50", cm: 50, whole: "", num: "1", den: "2" },
+      { id: "c75", cm: 75, whole: "", num: "3", den: "4" }, { id: "c100", cm: 100, whole: "1", num: "", den: "" },
+      { id: "c125", cm: 125, whole: "1", num: "1", den: "4" }, { id: "c150", cm: 150, whole: "1", num: "1", den: "2" },
+      { id: "c175", cm: 175, whole: "1", num: "3", den: "4" }, { id: "c200", cm: 200, whole: "2", num: "", den: "" },
+      { id: "c225", cm: 225, whole: "2", num: "1", den: "4" }, { id: "c250", cm: 250, whole: "2", num: "1", den: "2" },
+      { id: "c275", cm: 275, whole: "2", num: "3", den: "4" }, { id: "c300", cm: 300, whole: "3", num: "", den: "" }
+    ];
+    const ENGLISH_UNIT_OPTIONS = [
+      { value: "mm", label: "m.m." }, { value: "cm", label: "c.m." },
+      { value: "m", label: "m." }, { value: "km", label: "k.m." }
+    ];
+    let currentDay = 1, currentRows = [], optionTiles = [],
+      placedAnswers = Array(MAX_Q).fill(null), l1UnitAnswers = Array(MAX_Q).fill(""),
+      selectedOptionId = null, draggedOptionId = null, draggedFromSlotIndex = null,
+      levelCompleted = false, levelStartTime = Date.now(), timerInterval = null,
+      autoAdvanceTimeout = null, synth = null, recognition = null;
+    let days = {
+      1: { correct: 0, seconds: 0, done: false },
+      2: { correct: 0, seconds: 0, done: false },
+      3: { correct: 0, seconds: 0, done: false }
+    };
+
+    const chanceCounts = {};
+    const savedSttRecords = [];
+    const sttUploadToggle = {};
+    const sttRecallToggle = {};
+    const audioRecallToggle = {};
+
+    function isSttUploadOn(tag) {
+      return Object.prototype.hasOwnProperty.call(sttUploadToggle, tag) ? Boolean(sttUploadToggle[tag]) : true;
+    }
+    function toggleSttUploadMode(tag) {
+      sttUploadToggle[tag] = !isSttUploadOn(tag);
+      setStatusReadout(`[${tag}] STT Upload ${isSttUploadOn(tag) ? "ON" : "OFF"}`);
+      renderBoard();
+    }
+    function isSttRecallOn(tag) {
+      return Boolean(sttRecallToggle[tag]);
+    }
+    function toggleSttRecallMode(tag) {
+      sttRecallToggle[tag] = !isSttRecallOn(tag);
+      setStatusReadout(`[${tag}] STT Recall ${isSttRecallOn(tag) ? "ON" : "OFF"}`);
+      renderBoard();
+    }
+    function isAudioRecallOn(tag) {
+      return Boolean(audioRecallToggle[tag]);
+    }
+    function toggleAudioRecallMode(tag, rowIdx) {
+      audioRecallToggle[tag] = !isAudioRecallOn(tag);
+      expandedRecallRowIdx = audioRecallToggle[tag] ? rowIdx : null;
+      renderBoard();
+    }
+
+    function getChanceKey(feature, contextTag, lang = currentMedium) {
+      return `${feature}_${lang}_${String(contextTag || "Q1").toUpperCase()}`;
+    }
+    function getUsedChances(feature, contextTag, lang = currentMedium) {
+      return Number(chanceCounts[getChanceKey(feature, contextTag, lang)] || 0);
+    }
+    function consumeChance(feature, contextTag, lang = currentMedium) {
+      const k = getChanceKey(feature, contextTag, lang);
+      const cur = Number(chanceCounts[k] || 0);
+      if (cur >= MAX_CHANCES_PER_ITEM_LANG) return false;
+      chanceCounts[k] = cur + 1;
+      return true;
+    }
+
+    const EN_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+    const EN_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+    const EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+    const TA_ONES = ["பூஜ்ஜியம்", "ஒன்று", "இரண்டு", "மூன்று", "நான்கு", "ஐந்து", "ஆறு", "ஏழு", "எட்டு", "ஒன்பது"];
+    const TA_TENS = ["", "பத்து", "இருபது", "முப்பது", "நாற்பது", "ஐம்பது", "அறுபது", "எழுபது", "எண்பது", "தொண்ணூறு"];
+
+    function numberToEnglishWords(n) {
+      const num = Math.floor(Math.abs(Number(n) || 0));
+      if (num < 10) return EN_ONES[num];
+      if (num < 20) return EN_TEENS[num - 10];
+      if (num < 100) {
+        const t = Math.floor(num / 10);
+        const o = num % 10;
+        return o ? `${EN_TENS[t]} ${EN_ONES[o]}` : EN_TENS[t];
+      }
+      if (num < 1000) {
+        const h = Math.floor(num / 100);
+        const rem = num % 100;
+        return rem ? `${EN_ONES[h]} hundred ${numberToEnglishWords(rem)}` : `${EN_ONES[h]} hundred`;
+      }
+      return String(num).split("").map(d => EN_ONES[Number(d) || 0]).join(" ");
+    }
+
+    function numberToTamilWords(n) {
+      const num = Math.floor(Math.abs(Number(n) || 0));
+      if (num < 10) return TA_ONES[num];
+      if (num < 100) {
+        const t = Math.floor(num / 10);
+        const o = num % 10;
+        return o ? `${TA_TENS[t]} ${TA_ONES[o]}` : TA_TENS[t];
+      }
+      if (num < 1000) {
+        const h = Math.floor(num / 100);
+        const rem = num % 100;
+        const hWord = h === 1 ? "நூறு" : `${TA_ONES[h]} நூறு`;
+        return rem ? `${hWord} ${numberToTamilWords(rem)}` : hWord;
+      }
+      return String(num).split("").map(d => TA_ONES[Number(d) || 0]).join(" ");
+    }
+
+    function convertDigitsToWords(rawText, lang = currentMedium) {
+      const src = String(rawText || "");
+      const converter = lang === "TA" ? numberToTamilWords : numberToEnglishWords;
+      return src
+        .replace(/(\d+(?:\.\d+)?)/g, (match) => {
+          if (match.includes(".")) {
+            const parts = match.split(".");
+            const dotWord = lang === "TA" ? "புள்ளி" : "point";
+            return `${converter(parts[0])} ${dotWord} ${parts[1].split("").map(d => converter(d)).join(" ")}`;
+          }
+          return converter(match);
+        })
+        .replace(/[0-9\u0BE6-\uBBEF]/g, (ch) => {
+          const mapTa = { "௦": 0, "௧": 1, "௨": 2, "௩": 3, "௪": 4, "௫": 5, "௬": 6, "௭": 7, "௮": 8, "௯": 9 };
+          if (Object.prototype.hasOwnProperty.call(mapTa, ch)) return converter(mapTa[ch]);
+          return converter(ch);
+        })
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function saveStudentSttToDrive(contextTag, wordsText, rawText, chanceNum) {
+      const now = new Date();
+      const fileName = buildMediaFileName(contextTag, "txt", now, "ST");
+      const entry = {
+        contextTag: String(contextTag || "q1").toUpperCase(),
+        medium: currentMedium,
+        chance: chanceNum,
+        wordsText,
+        rawText,
+        fileName,
+        savedAt: now.toLocaleTimeString()
+      };
+      savedSttRecords.push(entry);
+      try {
+        localStorage.setItem(`stt_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`, JSON.stringify(savedSttRecords.slice(-60)));
+      } catch (e) {}
+
+      if (!isSttUploadOn(contextTag)) return;
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams({
+          action: "saveSTT",
+          folderId: SCREENSHOT_DRIVE_FOLDER_ID,
+          gameCode: lmsContext.gameCode,
+          shortCode: lmsContext.studentId,
+          studentId: lmsContext.studentId,
+          studentName: lmsContext.name,
+          name: lmsContext.name,
+          level: String(LEVEL_NUM),
+          levelTag: LEVEL_TAG,
+          questionId: String(contextTag || "Q1").toUpperCase(),
+          mediaType: "ST",
+          dayId: `L1-D${currentDay}`,
+          medium: currentMedium,
+          chance: String(chanceNum),
+          sttWords: wordsText,
+          sttRaw: rawText,
+          fileName
+        }).toString()
+      }).catch(() => {});
+    }
+
+    function formatDriveDateDDMMMYY(d = new Date()) {
+      return `${String(d.getDate()).padStart(2, "0")}${MONTHS_SHORT[d.getMonth()]}${String(d.getFullYear()).slice(-2)}`;
+    }
+    function formatDriveTimeHHMMSS(d = new Date()) {
+      return `${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}${String(d.getSeconds()).padStart(2, "0")}`;
+    }
+    function buildMediaFileName(questionId, ext, now = new Date(), mediaTag = "AU") {
+      const gTok = String(lmsContext.gameCode || "M514").toUpperCase().replace(/[^A-Z0-9]/g, "") || "M514";
+      const sTok = String(lmsContext.studentId || "5B15").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
+      const lTok = `L${LEVEL_NUM}`;
+      const qClean = String(questionId || "Q1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+      const qTok = qClean ? (qClean.startsWith("Q") ? qClean : `Q${qClean}`) : "Q1";
+      const mTok = String(mediaTag || "AU").toUpperCase() === "ST" ? "ST" : "AU";
+      const dTok = formatDriveDateDDMMMYY(now);
+      const tTok = formatDriveTimeHHMMSS(now);
+      const cleanExt = String(ext || "png").toLowerCase().replace(/^\./, "");
+      return `${gTok}_${sTok}_${lTok}_${qTok}_${mTok}_${dTok}-${tTok}.${cleanExt}`;
+    }
+
+    function showCenterAlert(title, message, isError = true) {
+      const modal = document.getElementById("centerAlertModal");
+      const card = document.getElementById("centerAlertCard");
+      const titleEl = document.getElementById("centerAlertTitle");
+      const textEl = document.getElementById("centerAlertText");
+      const iconEl = document.getElementById("centerAlertIcon");
+      if (!modal || !titleEl || !textEl) return;
+      titleEl.textContent = title || (isError ? "Submission Error" : "Limit Reached");
+      textEl.textContent = message || "";
+      if (iconEl) {
+        iconEl.textContent = isError ? "!" : "✓";
+        iconEl.className = isError
+          ? "w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto text-2xl font-extrabold"
+          : "w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center mx-auto text-2xl font-extrabold";
+      }
+      if (card) {
+        card.className = isError
+          ? "bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-rose-400 text-center space-y-3 animate-pop"
+          : "bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-amber-400 text-center space-y-3 animate-pop";
+      }
+      modal.classList.remove("hidden");
+    }
+    function closeCenterAlert() {
+      document.getElementById("centerAlertModal")?.classList.add("hidden");
+    }
+
+    function syncStudentTopRow() {
+      const idNameEl = document.getElementById("topBarStuIdentity");
+      if (idNameEl) idNameEl.textContent = `${lmsContext.studentId} • ${lmsContext.name}`;
+    }
+
+
+
+
+
+
+    /* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
+    const AUDIO_MODES = ["record", "stop", "play", "save"];
+    const audioSlots = {};
+    let activeAudioSlotKey = null;
+    let expandedRecallRowIdx = null;
+    let activeRecallAudio = null;
+
+    function getRecordingsArchiveKey() {
+      return `rec_links_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
+    }
+
+    function loadSavedRecordingLinks() {
+      try {
+        const raw = localStorage.getItem(getRecordingsArchiveKey());
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecordingLinkEntry(entry) {
+      try {
+        const list = loadSavedRecordingLinks();
+        list.unshift(entry);
+        localStorage.setItem(getRecordingsArchiveKey(), JSON.stringify(list.slice(0, 40)));
+      } catch (e) {}
+    }
+
+    function getQuestionRecordingLinks(qNum, mediumFilter = currentMedium) {
+      const list = loadSavedRecordingLinks();
+      const matching = list.filter(item =>
+        Number(item.qNum) === Number(qNum) &&
+        (!mediumFilter || item.medium === mediumFilter)
+      );
+      if (matching.length > 0) return matching;
+      return [{
+        id: `demo-q${qNum}-${mediumFilter}`,
+        qNum,
+        medium: mediumFilter,
+        label: `Q${qNum} (${mediumFilter}) Drive Recording`,
+        url: AUDIO_DRIVE_FOLDER_URL,
+        audioDataUrl: "",
+        savedAt: "Drive Folder Link"
+      }];
+    }
+
+    function getQuestionSttRecalls(qNum, mediumFilter = currentMedium) {
+      const tagUpper = `Q${qNum}`;
+      const list = savedSttRecords.filter(item =>
+        item.contextTag === tagUpper &&
+        (!mediumFilter || item.medium === mediumFilter)
+      );
+      if (list.length > 0) return list.slice().reverse();
+      return [{
+        contextTag: tagUpper,
+        medium: mediumFilter,
+        chance: 0,
+        wordsText: "No STT spoken yet",
+        fileName: buildMediaFileName(tagUpper, "txt", new Date(), "ST"),
+        savedAt: "—"
+      }];
+    }
+
+    function playRecalledRecording(entryId, qNum, fallbackUrl) {
+      const list = loadSavedRecordingLinks();
+      const found = list.find(x => x.id === entryId);
+      if (found && found.audioDataUrl) {
+        if (activeRecallAudio) {
+          try { activeRecallAudio.pause(); } catch (e) {}
+        }
+        activeRecallAudio = new Audio(found.audioDataUrl);
+        activeRecallAudio.play().catch(() => {});
+        setStatusReadout(`Playing Q${qNum} (${found.medium}) saved recording...`);
+        showUniversalTooltip(`Playing Q${qNum} (${found.medium}) recording`, 2200);
+        return;
+      }
+      if (fallbackUrl) {
+        window.open(fallbackUrl, "_blank", "noopener,noreferrer");
+        setStatusReadout(`Opened Q${qNum} recording link`);
+      }
+    }
+
+    function getAudioSlot(key) {
+      if (!audioSlots[key]) {
+        audioSlots[key] = {
+          mode: "record",
+          mediaRecorder: null,
+          stream: null,
+          chunks: [],
+          blob: null,
+          url: "",
+          previewAudio: null,
+          seconds: 0,
+          interval: null,
+          uploaded: false
+        };
+      }
+      return audioSlots[key];
+    }
+
+    function stopSlotTimer(slot) {
+      if (slot && slot.interval) {
+        clearInterval(slot.interval);
+        slot.interval = null;
+      }
+    }
+
+    function stopSlotPreview(slot) {
+      if (slot && slot.previewAudio) {
+        try {
+          slot.previewAudio.pause();
+          slot.previewAudio.currentTime = 0;
+        } catch (e) {}
+      }
+    }
+
+    function cleanupSlotRecorder(slot) {
+      if (!slot) return;
+      stopSlotTimer(slot);
+      if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
+        try { slot.mediaRecorder.stop(); } catch (e) {}
+      }
+      if (slot.stream) {
+        try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        slot.stream = null;
+      }
+      slot.mediaRecorder = null;
+    }
+
+    function resetAllAudioSlots() {
+      Object.keys(audioSlots).forEach((k) => {
+        const s = audioSlots[k];
+        cleanupSlotRecorder(s);
+        stopSlotPreview(s);
+        if (s.url) {
+          try { URL.revokeObjectURL(s.url); } catch (e) {}
+        }
+        delete audioSlots[k];
+      });
+      activeAudioSlotKey = null;
+      expandedRecallRowIdx = null;
+      Object.keys(sttRecallToggle).forEach(k => { sttRecallToggle[k] = false; });
+      Object.keys(audioRecallToggle).forEach(k => { audioRecallToggle[k] = false; });
+    }
+
+    function formatPointerFractionEquation(steps, cfg) {
+      const unitVal = Number(steps) || 0;
+      const whole = Math.floor(unitVal / cfg.subPerMain);
+      const rem = unitVal % cfg.subPerMain;
+      const fracMap = {
+        10: { 2.5: "¼", 5: "½", 7.5: "¾" },
+        100: { 25: "¼", 50: "½", 75: "¾" },
+        1000: { 250: "¼", 500: "½", 750: "¾" }
+      };
+      const fMap = fracMap[cfg.subPerMain] || {};
+      const remKey = Object.keys(fMap).find(k => Math.abs(Number(k) - rem) < 0.01);
+      const fracGlyph = remKey ? fMap[remKey] : (rem > 0 ? `${rem}/${cfg.subPerMain}` : "");
+      if (whole > 0 && fracGlyph) return `${whole} ${fracGlyph} ${cfg.mainUnit}`;
+      if (whole > 0) return `${whole} ${cfg.mainUnit}`;
+      if (fracGlyph) return `${fracGlyph} ${cfg.mainUnit}`;
+      return `0 ${cfg.mainUnit}`;
+    }
+
+    let activeRulerMode = "cm_m", rulerPointerSteps = 0;
+    const RULER_MODES = {
+      mm_cm: { label: "m.m. & c.m.", subUnit: "m.m.", mainUnit: "c.m.", subPerMain: 10, maxMain: 12, stepSize: 2.5, formatReadout: (s) => `${s} m.m. = ${Math.floor(s/10)} c.m. ${s%10} m.m. = ${formatPointerFractionEquation(s, RULER_MODES.mm_cm)}` },
+      cm_m: { label: "c.m. & m.", subUnit: "c.m.", mainUnit: "m.", subPerMain: 100, maxMain: 4, stepSize: 25, formatReadout: (s) => { const cm = s, m = Math.floor(cm / 100), r = cm % 100; return `${cm} c.m. = ${m} m. ${r} c.m. = ${formatPointerFractionEquation(cm, RULER_MODES.cm_m)}`; } },
+      m_km: { label: "m. & k.m.", subUnit: "m.", mainUnit: "k.m.", subPerMain: 1000, maxMain: 4, stepSize: 250, formatReadout: (s) => { const m = s, km = Math.floor(m / 1000), r = m % 1000; return `${m} m. = ${km} k.m. ${r} m. = ${formatPointerFractionEquation(m, RULER_MODES.m_km)}`; } }
+    };
+
+    let tooltipHideTimer = null;
+    let longPressTimer = null;
+    function showUniversalTooltip(text, durationMs = 2400) {
+      if (!text) return;
+      const toast = document.getElementById("universalTooltipToast");
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.add("visible");
+      if (tooltipHideTimer) clearTimeout(tooltipHideTimer);
+      tooltipHideTimer = setTimeout(() => {
+        toast.classList.remove("visible");
+      }, durationMs);
+    }
+    function initUniversalTooltips() {
+      document.addEventListener("mouseover", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (el) showUniversalTooltip(el.getAttribute("data-tip"), 2200);
+      }, { passive: true });
+      document.addEventListener("focusin", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (el) showUniversalTooltip(el.getAttribute("data-tip"), 2200);
+      }, { passive: true });
+      document.addEventListener("touchstart", (e) => {
+        const el = e.target.closest?.("[data-tip]");
+        if (!el) return;
+        const tip = el.getAttribute("data-tip");
+        if (longPressTimer) clearTimeout(longPressTimer);
+        longPressTimer = setTimeout(() => {
+          showUniversalTooltip(tip, 2800);
+        }, 420);
+      }, { passive: true });
+      document.addEventListener("touchend", () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+      }, { passive: true });
+      document.addEventListener("touchcancel", () => {
+        if (longPressTimer) { clearTimeout(longPressTimer); longPressTimer = null; }
+      }, { passive: true });
+    }
+
+    function getAudioCycleMeta(mode, key) {
+      switch (mode) {
+        case "record":
+          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice (next: Stop)` };
+        case "stop":
+          return { icon: "■", cls: "audio-mode-stop", tip: `[${key}] Recording — Tap to STOP recording (next: Play)` };
+        case "play":
+          return { icon: "▶", cls: "audio-mode-play", tip: `[${key}] Stopped — Tap to PLAY recording (next: Save)` };
+        case "save":
+          return { icon: "☁", cls: "audio-mode-save", tip: `[${key}] Tap to SAVE recording to Drive (next: Record)` };
+        default:
+          return { icon: "●", cls: "audio-mode-record", tip: `[${key}] Tap to RECORD voice` };
+      }
+    }
+
+    function setSlotAudioMode(key, nextMode) {
+      const slot = getAudioSlot(key);
+      slot.mode = AUDIO_MODES.includes(nextMode) ? nextMode : "record";
+      renderBoard();
+    }
+
+    async function handleAudioCycleButton(contextTag = "q1") {
+      if (activeAudioSlotKey && activeAudioSlotKey !== contextTag) {
+        const prevSlot = getAudioSlot(activeAudioSlotKey);
+        if (prevSlot.mode === "stop") {
+          stopSlotTimer(prevSlot);
+          if (prevSlot.mediaRecorder && prevSlot.mediaRecorder.state === "recording") {
+            try { prevSlot.mediaRecorder.stop(); } catch (e) {}
+          }
+          prevSlot.mode = "play";
+        }
+        stopSlotPreview(prevSlot);
+      }
+
+      activeAudioSlotKey = contextTag;
+      const slot = getAudioSlot(contextTag);
+
+      if (slot.mode === "record") {
+        if (getUsedChances("REC", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) {
+          showCenterAlert(
+            "3-Chance Limit Reached",
+            `Only ${MAX_CHANCES_PER_ITEM_LANG} recording chances are allowed for ${contextTag.toUpperCase()} (${currentMedium}).`,
+            false
+          );
+          return;
+        }
+        if (!consumeChance("REC", contextTag, currentMedium)) return;
+        stopSlotPreview(slot);
+        const started = await startSlotRecording(contextTag);
+        if (started) {
+          setSlotAudioMode(contextTag, "stop");
+          showUniversalTooltip(`[${contextTag}] Recording — tap again to Stop`, 2200);
+        } else {
+          chanceCounts[getChanceKey("REC", contextTag, currentMedium)] = Math.max(0, getUsedChances("REC", contextTag, currentMedium) - 1);
+        }
+        renderBoard();
+        return;
+      }
+
+      if (slot.mode === "stop") {
+        stopSlotTimer(slot);
+        if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
+          try { slot.mediaRecorder.stop(); } catch (e) {}
+        }
+        setStatusReadout(`[${contextTag}] Stopped — ready to Play`);
+        setSlotAudioMode(contextTag, "play");
+        showUniversalTooltip(`[${contextTag}] Stopped — tap Play`, 2200);
+        return;
+      }
+
+      if (slot.mode === "play") {
+        if (!slot.blob) {
+          setStatusReadout(`[${contextTag}] No recording yet`);
+          setSlotAudioMode(contextTag, "record");
+          showUniversalTooltip(`[${contextTag}] No recording found — tap to Record`, 2200);
+          return;
+        }
+        if (!slot.url) {
+          slot.url = URL.createObjectURL(slot.blob);
+        }
+        stopSlotPreview(slot);
+        slot.previewAudio = new Audio(slot.url);
+        slot.previewAudio.onended = () => {
+          setStatusReadout(`[${contextTag}] Played — ready to Save`);
+        };
+        slot.previewAudio.play().catch(() => {});
+        setStatusReadout(`[${contextTag}] Playing...`);
+        setSlotAudioMode(contextTag, "save");
+        showUniversalTooltip(`[${contextTag}] Playing — tap to Save to Drive`, 2200);
+        return;
+      }
+
+      if (slot.mode === "save") {
+        stopSlotPreview(slot);
+        if (slot.blob) {
+          await uploadSlotRecordingNow(contextTag);
+        } else {
+          setStatusReadout(`[${contextTag}] Nothing recorded to save`);
+        }
+        setSlotAudioMode(contextTag, "record");
+        showUniversalTooltip(`[${contextTag}] Ready for next recording (Record)`, 2200);
+      }
+    }
+
+    function setStatusReadout(msg) {
+      const el = document.getElementById("liveStatusReadout");
+      if (el) el.textContent = msg;
+    }
+
+    function adjustZoom(delta) {
+      currentZoom = Math.min(1.4, Math.max(0.7, Number((currentZoom + delta).toFixed(2))));
+      const root = document.getElementById("captureRoot");
+      if (root) root.style.transform = `scale(${currentZoom})`;
+      const lbl = document.getElementById("zoomLabel");
+      if (lbl) lbl.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function toggleFullScreenMode() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function getScreenshotArchiveKey() {
+      return `shots_${lmsContext.gameCode}_${lmsContext.studentId}`;
+    }
+
+    function loadSavedScreenshots() {
+      try {
+        const raw = localStorage.getItem(getScreenshotArchiveKey());
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function storeLocalScreenshot(dataUrl, dayNum, shotStamp = "") {
+      try {
+        const list = loadSavedScreenshots();
+        list.unshift({
+          id: `${Date.now()}`,
+          gameCode: lmsContext.gameCode,
+          levelTag: LEVEL_TAG,
+          studentId: lmsContext.studentId,
+          studentName: lmsContext.name,
+          day: dayNum,
+          score: `${days[dayNum].correct}/${MAX_Q}`,
+          usedTime: formatSec(days[dayNum].seconds),
+          savedAt: shotStamp || new Date().toLocaleString(),
+          dataUrl
+        });
+        localStorage.setItem(getScreenshotArchiveKey(), JSON.stringify(list.slice(0, 24)));
+      } catch (e) {}
+    }
+
+    function openScreenshotGalleryInNewTab(preOpenedWin = null) {
+      const items = loadSavedScreenshots();
+      const targetWin = preOpenedWin || window.open("", "_blank");
+      if (!targetWin) {
+        openScreenshotRecallModal();
+        return;
+      }
+
+      const safeTitle = `${lmsContext.gameCode} • ${lmsContext.studentId} (${lmsContext.name}) Screenshots`;
+      const cardsHtml = items.length
+        ? items.map((item, i) => `
+          <div style="background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;color:#0f172a;">
+              <span>#${i + 1} &bull; ${item.levelTag || LEVEL_TAG} &bull; Day ${item.day}/3</span>
+              <span style="color:#0369a1;">Score: ${item.score || "8/8"} &bull; ${item.usedTime || ""}</span>
+            </div>
+            <img src="${item.dataUrl}" alt="Finished game screen ${i + 1}" style="width:100%;height:auto;border-radius:10px;border:1px solid #94a3b8;display:block;" />
+            <div style="margin-top:6px;font-size:11px;color:#475569;font-weight:700;text-align:right;">Saved: ${item.savedAt}</div>
+          </div>
+        `).join("")
+        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded yet for ${lmsContext.studentId} (${lmsContext.gameCode}).</div>`;
+
+      targetWin.document.open();
+      targetWin.document.write(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${safeTitle}</title>
+</head>
+<body style="margin:0;padding:16px;font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#0f172a;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <div style="font-size:15px;font-weight:800;">Saved Game Screenshots &bull; ${lmsContext.gameCode}</div>
+        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Student: ${lmsContext.studentId} (${lmsContext.name}) &bull; Total Screenshots: ${items.length}</div>
+      </div>
+      <span style="background:#065f46;color:#d1fae5;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">Auto-Saved ✓</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px;">
+      ${cardsHtml}
+    </div>
+  </div>
+</body>
+</html>`);
+      targetWin.document.close();
+    }
+
+    function openScreenshotRecallModal() {
+      const modal = document.getElementById("screenshotRecallModal");
+      const listEl = document.getElementById("screenshotGalleryList");
+      if (!modal || !listEl) return;
+      const items = loadSavedScreenshots();
+      if (!items.length) {
+        listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No local submission screenshots saved yet for ${lmsContext.gameCode}.</div>`;
+      } else {
+        listEl.innerHTML = items.map(item => `
+          <div class="border border-slate-200 rounded-xl p-2 bg-slate-50 space-y-1.5">
+            <img src="${item.dataUrl}" alt="Day ${item.day} submission screenshot" class="w-full h-36 object-cover rounded-lg border border-slate-300 bg-white" />
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
+              <span>Day ${item.day}/3 (${item.levelTag || LEVEL_TAG})</span>
+              <span>${item.savedAt}</span>
+            </div>
+          </div>
+        `).join("");
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function closeScreenshotRecallModal() {
+      document.getElementById("screenshotRecallModal")?.classList.add("hidden");
+    }
+
+    function getDateKey(ts = Date.now()) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getSubmissionStorageKey() {
+      return `sub_${LEVEL_TAG}_${lmsContext.gameCode}_${lmsContext.studentId}`;
+    }
+
+    function loadSubmissionLog() {
+      try {
+        const raw = localStorage.getItem(getSubmissionStorageKey());
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          byDate: parsed.byDate && typeof parsed.byDate === "object" ? parsed.byDate : {},
+          byDay: parsed.byDay && typeof parsed.byDay === "object" ? parsed.byDay : {},
+          lastSubmissionTs: typeof parsed.lastSubmissionTs === "number" ? parsed.lastSubmissionTs : 0
+        };
+      } catch (e) {
+        return { byDate: {}, byDay: {}, lastSubmissionTs: 0 };
+      }
+    }
+
+    function saveSubmissionRecord(dayNum, isPerfect100) {
+      if (!isPerfect100) return;
+      const nowTs = Date.now();
+      const dateKey = getDateKey(nowTs);
+      const log = loadSubmissionLog();
+      log.byDate[dateKey] = { day: dayNum, ts: nowTs, score: 100 };
+      log.byDay[String(dayNum)] = { dateKey, ts: nowTs, score: 100 };
+      log.lastSubmissionTs = nowTs;
+      try {
+        localStorage.setItem(getSubmissionStorageKey(), JSON.stringify(log));
+      } catch (e) {}
+    }
+
+    function checkDayEligibility(targetDay, nowTs = Date.now()) {
+      const log = loadSubmissionLog();
+      const todayKey = getDateKey(nowTs);
+      const todaySub = log.byDate[todayKey];
+
+      if (todaySub && todaySub.score === 100) {
+        return {
+          allowed: false,
+          reason: `100% submission limit reached today (${todayKey}) for ${LEVEL_TAG}. Try tomorrow.`
+        };
+      }
+
+      if (targetDay > 1) {
+        const prevEntry = log.byDay[String(targetDay - 1)];
+        const referenceTs = prevEntry?.ts || log.lastSubmissionTs || 0;
+        if (!referenceTs) {
+          return {
+            allowed: false,
+            reason: `Complete Day ${targetDay - 1} with 100% first, then wait 1 day (24 hours) before Day ${targetDay}.`
+          };
+        }
+        const elapsedMs = nowTs - referenceTs;
+        const prevDateKey = prevEntry?.dateKey || getDateKey(referenceTs);
+        if (elapsedMs < ONE_DAY_MS || prevDateKey === todayKey) {
+          const remainingHours = Math.max(1, Math.ceil((ONE_DAY_MS - elapsedMs) / (60 * 60 * 1000)));
+          return {
+            allowed: false,
+            reason: `Day ${targetDay} unlocks after a 1-day gap from previous 100% submission (~${remainingHours} hr remaining).`
+          };
+        }
+      }
+
+      return { allowed: true, reason: "" };
+    }
+
+    function refreshDayButtonsUI() {
+      [2, 3].forEach((d) => {
+        const btn = document.getElementById(`day${d}Btn`);
+        if (!btn) return;
+        const status = checkDayEligibility(d);
+        btn.classList.toggle("opacity-75", !status.allowed);
+        btn.setAttribute("data-tip", status.allowed ? `Start Day ${d}` : status.reason);
+      });
+    }
+
+    function promptSkipLevel() {
+      const entered = prompt("Enter password to skip to Level 2:");
+      if (entered === null) return;
+      if (String(entered).trim() === SKIP_PASSWORD) {
+        window.location.href = "26-27_T2_S5_M514_L2.html";
+      } else {
+        showCenterAlert("Invalid Password", "Incorrect password for skipping to Level 2.", true);
+      }
+    }
+
+    function saveLocalRecallState() {
+      try {
+        const key = `recall_${LEVEL_TAG}_${lmsContext.studentId}_D${currentDay}`;
+        localStorage.setItem(key, JSON.stringify({
+          rowIds: currentRows.map(r => r.id),
+          placedAnswers,
+          l1UnitAnswers,
+          days,
+          currentDay
+        }));
+      } catch (e) {}
+    }
+
+    function toggleSpeechToText(contextTag = "q1") {
+      if (getUsedChances("STT", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) {
+        showCenterAlert(
+          "3-Chance Limit Reached",
+          `Only ${MAX_CHANCES_PER_ITEM_LANG} STT chances are allowed for ${contextTag.toUpperCase()} (${currentMedium}).`,
+          false
+        );
+        return;
+      }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showCenterAlert("STT Unavailable", "Speech-to-Text is not supported in this browser.", true);
+        return;
+      }
+      if (!consumeChance("STT", contextTag, currentMedium)) return;
+      const usedNow = getUsedChances("STT", contextTag, currentMedium);
+      renderBoard();
+      try {
+        recognition = new SR();
+        recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
+        recognition.interimResults = false;
+        setStatusReadout(`Listening (${contextTag} • STT ${usedNow}/3)...`);
+        recognition.onresult = (ev) => {
+          const rawTranscript = ev.results?.[0]?.[0]?.transcript || "";
+          const wordsOnly = convertDigitsToWords(rawTranscript, currentMedium);
+          saveStudentSttToDrive(contextTag, wordsOnly, rawTranscript, usedNow);
+          setStatusReadout(wordsOnly ? `[${contextTag}] "${wordsOnly}" (STT ${usedNow}/3)` : "No speech heard");
+        };
+        recognition.onerror = () => {
+          setStatusReadout(`[${contextTag}] STT error`);
+          showCenterAlert("STT Error", `Could not capture speech for ${contextTag.toUpperCase()}.`, true);
+        };
+        recognition.start();
+      } catch (e) {
+        setStatusReadout("STT unavailable");
+        showCenterAlert("STT Error", "Speech-to-Text could not start.", true);
+      }
+    }
+
+    function renderFallbackSummaryCanvas(shotStamp = "") {
+      const w = 980, h = 520;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#f0f9ff";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 20px Inter, sans-serif";
+      ctx.fillText(`${LEVEL_TAG} (${lmsContext.gameCode}) • Day ${currentDay}/3 • ${lmsContext.studentId} (${lmsContext.name})`, 24, 38);
+      ctx.font = "bold 14px Inter, sans-serif";
+      ctx.fillStyle = "#0369a1";
+      ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)}`, 24, 64);
+
+      currentRows.forEach((r, idx) => {
+        const y = 104 + idx * 48;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(24, y - 22, w - 48, 38);
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.strokeRect(24, y - 22, w - 48, 38);
+        const ansObj = LEVEL1_POOL.find(x => x.id === placedAnswers[idx]);
+        const ansStr = ansObj
+          ? `${ansObj.whole ? ansObj.whole + " " : ""}${ansObj.num && ansObj.den ? ansObj.num + "/" + ansObj.den : ""} ${l1UnitAnswers[idx] || ""}`.trim()
+          : "";
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 15px Inter, sans-serif";
+        ctx.fillText(`Q${idx + 1}: ${r.cm} c.m.`, 40, y + 2);
+        ctx.fillStyle = "#15803d";
+        ctx.fillText(`Answer: ${ansStr} ✓`, 460, y + 2);
+      });
+      return canvas.toDataURL("image/png", 0.9);
+    }
+
+    async function captureFinishedGameScreenWithoutPrompt() {
+      const now = new Date();
+      const shotStamp = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+      syncStudentTopRow();
+
+      let dataUrl = "";
+      try {
+        const targetEl = document.getElementById("captureRoot") || document.body;
+        if (typeof html2canvas === "function" && targetEl) {
+          const prevTransform = targetEl.style.transform;
+          targetEl.style.transform = "none";
+          const canvas = await html2canvas(targetEl, {
+            backgroundColor: "#ffffff",
+            scale: 1.5,
+            useCORS: true,
+            logging: false
+          });
+          targetEl.style.transform = prevTransform;
+          dataUrl = canvas.toDataURL("image/png", 0.9);
+        }
+      } catch (e) {}
+
+      if (!dataUrl) {
+        dataUrl = renderFallbackSummaryCanvas(shotStamp);
+      }
+
+      storeLocalScreenshot(dataUrl, currentDay, shotStamp);
+
+      try {
+        const base64Png = dataUrl.split(",")[1] || "";
+        const fileName = buildMediaFileName("Q1", "png", now, "AU");
+        if (base64Png) {
+          fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+            body: new URLSearchParams({
+              action: "saveScreenshot",
+              folderId: SCREENSHOT_DRIVE_FOLDER_ID,
+              fileName,
+              gameCode: lmsContext.gameCode,
+              shortCode: lmsContext.studentId,
+              studentId: lmsContext.studentId,
+              studentName: lmsContext.name,
+              name: lmsContext.name,
+              level: String(LEVEL_NUM),
+              levelTag: LEVEL_TAG,
+              questionId: "Q1",
+              mediaType: "AU",
+              dayId: `L1-D${currentDay}`,
+              imageMime: "image/png",
+              imageBase64: base64Png
+            }).toString()
+          }).catch(() => {});
+        }
+      } catch (e) {}
+
+      return dataUrl;
+    }
+
+    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
+    function updateRulerPointer(stepVal) {
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxVal = cfg.maxMain * cfg.subPerMain;
+      rulerPointerSteps = Math.max(0, Math.min(maxVal, Number(stepVal) || 0));
+      const pct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
+      const pEl = document.getElementById("rulerPointerLine");
+      const rEl = document.getElementById("rulerPointerReadout");
+      if (pEl) pEl.style.left = `calc(${pct}% - 1px)`;
+      if (rEl) rEl.textContent = cfg.formatReadout(rulerPointerSteps);
+    }
+    function handleRulerStripClick(ev) {
+      const el = document.getElementById("rulerStripCanvas");
+      if (!el) return;
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxVal = cfg.maxMain * cfg.subPerMain;
+      const rect = el.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
+      const snapped = Math.round((ratio * maxVal) / cfg.stepSize) * cfg.stepSize;
+      updateRulerPointer(snapped);
+    }
+    function renderLengthScales() {
+      const container = document.getElementById("virtualRulerContainer");
+      if (!container) return;
+      const cfg = RULER_MODES[activeRulerMode];
+      const maxVal = cfg.maxMain * cfg.subPerMain;
+      const hintText = MEDIUM_TEXT[currentMedium].hint;
+      let ticksHTML = "";
+      for (let m = 0; m <= cfg.maxMain; m++) {
+        const basePct = (m / cfg.maxMain) * 100;
+        const subVal = m * cfg.subPerMain;
+        ticksHTML += `<div class="ruler-major-tick" style="left:${basePct}%;"></div><div class="ruler-major-label" style="left:${basePct}%;">${m} ${cfg.mainUnit}</div><div class="ruler-sub-label" style="left:${basePct}%;">${subVal} ${cfg.subUnit}</div>`;
+        if (m < cfg.maxMain) {
+          const q1Pct = ((m + 0.25) / cfg.maxMain) * 100;
+          const halfPct = ((m + 0.5) / cfg.maxMain) * 100;
+          const q3Pct = ((m + 0.75) / cfg.maxMain) * 100;
+          ticksHTML += `<div class="ruler-quarter-tick" style="left:${q1Pct}%;"></div><div class="ruler-frac-label" style="left:${q1Pct}%;">¼</div>`;
+          ticksHTML += `<div class="ruler-half-tick" style="left:${halfPct}%;"></div><div class="ruler-frac-label" style="left:${halfPct}%;">½</div>`;
+          ticksHTML += `<div class="ruler-quarter-tick" style="left:${q3Pct}%;"></div><div class="ruler-frac-label" style="left:${q3Pct}%;">¾</div>`;
+        }
+      }
+      const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
+      const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+    }
+
+    function setMedium(m) {
+      currentMedium = m === "TA" ? "TA" : "EN";
+      document.getElementById("langEnBtn").className = currentMedium === "EN" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
+      document.getElementById("langTaBtn").className = currentMedium === "TA" ? "bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer" : "bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer";
+      applyMediumHeaders(); renderLengthScales(); renderBoard();
+    }
+    function applyMediumHeaders() {
+      syncStudentTopRow();
+      const p = MEDIUM_TEXT[currentMedium];
+      document.getElementById("mainQuestionTitle").textContent = p.title;
+      document.getElementById("howToPlayScrollingTrack").textContent = p.howToPlay;
+      const hintEl = document.getElementById("conversionHintBadge");
+      if (hintEl) hintEl.textContent = p.hint;
+    }
+    function speakText(txt) {
+      if (!("speechSynthesis" in window)) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
+    }
+    function speakHowToPlay() {
+      speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].howToPlay}`);
+    }
+    function speakPlacedAnswer(idx) {
+      const id = placedAnswers[idx];
+      const unit = l1UnitAnswers[idx] || "";
+      const item = id ? LEVEL1_POOL.find(x => x.id === id) : null;
+      if (!item) { speakText("No answer card placed yet"); return; }
+      const wholeTxt = item.whole ? `${item.whole} ` : "";
+      const fracTxt = item.num && item.den ? `${item.num} by ${item.den} ` : "";
+      speakText(`${wholeTxt}${fracTxt}${unit}`.trim());
+    }
+
+    function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function renderFractionHTML(item, unitLabel = "", compact = false) {
+      const sz = compact ? "text-xs" : "text-base sm:text-lg", fz = compact ? "text-[10.5px]" : "text-xs sm:text-sm";
+      let h = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sz}">`;
+      if (item.whole !== "" && item.whole !== 0 && item.whole !== "0") h += `<span>${item.whole}</span>`;
+      if (item.num && item.den) h += `<span class="frac ${fz}"><span class="frac-num">${item.num}</span><span class="frac-den">${item.den}</span></span>`;
+      if (unitLabel) h += `<span class="text-slate-800 font-bold ml-0.5">${unitLabel}</span>`;
+      return h + `</div>`;
+    }
+    function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
+      const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
+      return `<select ${disabledAttr} data-tip="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+    }
+    function playSound(t) {
+      try {
+        if (typeof Tone === "undefined") return;
+        if (!synth) { synth = new Tone.PolySynth(Tone.Synth).toDestination(); synth.volume.value = -10; }
+        const ctx = typeof Tone.getContext === "function" ? Tone.getContext() : Tone.context;
+        if (ctx && ctx.state !== "running") Tone.start();
+        if (t === "place") synth.triggerAttackRelease("C5", "16n");
+        else if (t === "remove") synth.triggerAttackRelease("A4", "16n");
+        else if (t === "success") synth.triggerAttackRelease(["C5", "E5", "G5", "C6"], "8n");
+        else if (t === "error") synth.triggerAttackRelease(["E4", "Eb4"], "8n");
+        else synth.triggerAttackRelease(["G4", "C5"], "16n");
+      } catch (e) {}
+    }
+    function formatSec(sec) { const s = Math.max(0, Math.floor(sec)); return `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+    function totalElapsed() { return days[1].seconds + days[2].seconds + days[3].seconds; }
+    function bestCorrect() { return Math.max(days[1].correct, days[2].correct, days[3].correct); }
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      levelStartTime = Date.now();
+      timerInterval = setInterval(() => { if (!levelCompleted) { days[currentDay].seconds = Math.floor((Date.now() - levelStartTime) / 1000); document.getElementById("timerDisplay").textContent = formatSec(totalElapsed()); } }, 1000);
+    }
+    function updateHeader() {
+      document.getElementById("dayBadge").textContent = `D${currentDay}/3`;
+      document.getElementById("scoreCounter").textContent = `🏆${bestCorrect()}/${MAX_Q}`;
+      refreshDayButtonsUI();
+    }
+
+    function setupDay(dNum) {
+      if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
+      resetAllAudioSlots();
+      currentDay = dNum; levelCompleted = false;
+      placedAnswers = Array(MAX_Q).fill(null);
+      l1UnitAnswers = Array(MAX_Q).fill("");
+      selectedOptionId = null;
+      const shuffledPool = shuffleArray(LEVEL1_POOL);
+      currentRows = shuffledPool.slice(0, MAX_Q);
+      const distractors = shuffledPool.slice(MAX_Q, MAX_Q + 4);
+      optionTiles = shuffleArray([...currentRows, ...distractors]);
+      document.getElementById("checkBtn").classList.remove("hidden");
+      document.getElementById("clearBtn").classList.remove("hidden");
+      document.getElementById("feedbackBanner").classList.add("hidden");
+      renderLengthScales(); applyMediumHeaders(); updateHeader(); startTimer(); renderBoard();
+    }
+    function startDay(dNum, savePrev) {
+      if (dNum > 1) {
+        const check = checkDayEligibility(dNum);
+        if (!check.allowed) {
+          playSound("error");
+          showCenterAlert("Day Limit / Lock", check.reason, false);
+          return;
+        }
+      }
+      if (savePrev && currentDay !== dNum && !levelCompleted) { recordSnapshot(0, false); syncSheet(false); }
+      playSound("reset"); setupDay(dNum);
+    }
+    function clearCurrentSlots() {
+      if (levelCompleted) return;
+      playSound("remove");
+      placedAnswers = Array(MAX_Q).fill(null);
+      l1UnitAnswers = Array(MAX_Q).fill("");
+      selectedOptionId = null; document.getElementById("feedbackBanner").classList.add("hidden"); renderBoard();
+    }
+    function updateL1Unit(i, v) {
+      if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); saveLocalRecallState(); }
+    }
+
+    function renderAudioControlsCell(tag, enabled, rowIdx) {
+      const slot = getAudioSlot(tag);
+      const meta = getAudioCycleMeta(slot.mode, tag);
+      const recUsed = getUsedChances("REC", tag, currentMedium);
+      const sttUsed = getUsedChances("STT", tag, currentMedium);
+      const sttLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - sttUsed);
+      const recLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - recUsed);
+      const sttDisAttr = (!enabled || sttLeft <= 0) ? "disabled" : "";
+      const recDisAttr = (!enabled || (slot.mode === "record" && recLeft <= 0)) ? "disabled" : "";
+      const disAttr = enabled ? "" : "disabled";
+      const upOn = isSttUploadOn(tag);
+      const sttRecOn = isSttRecallOn(tag);
+      const auRecOn = isAudioRecallOn(tag);
+
+      return `
+        <button type="button" ${sttDisAttr} onclick="toggleSpeechToText('${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left): Speak answer for ${tag.toUpperCase()}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤${sttLeft}</button>
+        <button type="button" ${disAttr} onclick="toggleSttUploadMode('${tag}')" data-tip="STT Upload toggle (${upOn ? 'ON' : 'OFF'}): Auto-upload ${tag.toUpperCase()} STT to Drive" class="toggle-pill-btn ${upOn ? 'active-on' : 'active-off'}">☁</button>
+        <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
+        <button type="button" ${disAttr} onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
+      `;
+    }
+
+    function renderBoard() {
+      const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
+      tbody.innerHTML = ""; optsC.innerHTML = "";
+      const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
+      const leftEnabled = currentMedium === "EN";
+      const rightEnabled = currentMedium === "TA";
+
+      currentRows.forEach((row, idx) => {
+        const qNum = idx + 1;
+        const widthPct = Math.max(25, Math.round((row.cm / maxCm) * 100));
+        const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
+        const qKey = `q${qNum}`;
+        const aKey = `a${qNum}`;
+        const leftDisAttr = leftEnabled ? "" : "disabled";
+        const rightDisAttr = rightEnabled ? "" : "disabled";
+
+        const activeRecKey = leftEnabled
+          ? (isAudioRecallOn(qKey) ? qKey : "")
+          : (isAudioRecallOn(aKey) ? aKey : "");
+        const showAudioTray = Boolean(activeRecKey) && expandedRecallRowIdx === idx;
+        const linksForRow = activeRecKey ? getQuestionRecordingLinks(qNum, currentMedium) : [];
+
+        const activeSttKey = leftEnabled
+          ? (isSttRecallOn(qKey) ? qKey : "")
+          : (isSttRecallOn(aKey) ? aKey : "");
+        const sttItems = activeSttKey ? getQuestionSttRecalls(qNum, currentMedium) : [];
+
+        const trayParts = [];
+        if (showAudioTray) {
+          trayParts.push(`
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-extrabold text-cyan-900">${activeRecKey.toUpperCase()} (${currentMedium}) Audio:</span>
+              ${linksForRow.map(rec => `
+                <button type="button" onclick="playRecalledRecording('${rec.id}', ${qNum}, '${rec.url}')" data-tip="Play recording: ${rec.label}" class="recall-link-chip">
+                  ▶ ${rec.label} <span class="text-slate-500 font-semibold">(${rec.savedAt})</span>
+                </button>
+              `).join("")}
+            </div>
+          `);
+        }
+        if (activeSttKey) {
+          trayParts.push(`
+            <div class="flex flex-wrap items-center gap-1.5 ${showAudioTray ? 'mt-1' : ''}">
+              <span class="font-extrabold text-sky-900">${activeSttKey.toUpperCase()} (${currentMedium}) STT:</span>
+              ${sttItems.map(st => `
+                <span class="recall-link-chip" data-tip="Saved STT file: ${st.fileName}">
+                  🎤 "${st.wordsText}" <span class="text-slate-500 font-semibold">(${st.fileName} • ${st.savedAt})</span>
+                </span>
+              `).join("")}
+            </div>
+          `);
+        }
+        const recallHtml = trayParts.length ? `<div class="recall-tray">${trayParts.join("")}</div>` : "";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+              <div class="flex-1 min-w-[120px]">
+                <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;" data-tip="Ribbon length: ${row.cm} centimetres">
+                  <span class="ribbon-label">${row.cm} c.m.</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1 shrink-0">
+                <button type="button" ${leftDisAttr} onclick="speakText('${row.cm} centimetres')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊</button>
+                ${renderAudioControlsCell(qKey, leftEnabled, idx)}
+              </div>
+            </div>
+            ${recallHtml}
+          </td>
+          <td class="w-60 sm:w-72">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[106px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+                ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
+                ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" ${rightDisAttr} onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊</button>
+                ${renderAudioControlsCell(aKey, rightEnabled, idx)}
+              </div>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      optionTiles.forEach((opt) => {
+        const used = placedAnswers.includes(opt.id), sel = selectedOptionId === opt.id;
+        const tile = document.createElement("div");
+        tile.draggable = !used && !levelCompleted;
+        tile.setAttribute("data-tip", used ? "Card already placed" : "Tap or drag fraction card to an answer box");
+        tile.className = `fraction-tile px-3 py-1.5 h-12 sm:h-13 flex items-center justify-center ${used ? "used" : ""} ${sel ? "selected" : ""}`;
+        tile.innerHTML = renderFractionHTML(opt, "", false);
+        if (!used && !levelCompleted) {
+          tile.onclick = () => { selectedOptionId = selectedOptionId === opt.id ? null : opt.id; playSound("place"); renderBoard(); };
+          tile.ondragstart = (e) => { draggedOptionId = opt.id; draggedFromSlotIndex = null; selectedOptionId = opt.id; e.dataTransfer?.setData("text/plain", opt.id); };
+          tile.ondragend = handleDragEnd;
+        }
+        optsC.appendChild(tile);
+      });
+    }
+    function handleSlotClick(idx) {
+      if (levelCompleted) return;
+      if (placedAnswers[idx] !== null) { placedAnswers[idx] = null; selectedOptionId = null; playSound("remove"); renderBoard(); saveLocalRecallState(); return; }
+      if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound("place"); renderBoard(); saveLocalRecallState(); }
+    }
+    function handlePlacedDragStart(e, id, fromIdx) { e.stopPropagation(); draggedOptionId = id; draggedFromSlotIndex = fromIdx; selectedOptionId = null; e.dataTransfer?.setData("text/plain", id); }
+    function handleDragEnd() { draggedOptionId = null; draggedFromSlotIndex = null; document.querySelectorAll(".answer-slot").forEach(el => el.classList.remove("drag-over")); }
+    function handleDragOver(e, idx) { e.preventDefault(); if (placedAnswers[idx] === null || draggedFromSlotIndex === idx) document.getElementById(`slot-${idx}`)?.classList.add("drag-over"); }
+    function handleDragLeave(idx) { document.getElementById(`slot-${idx}`)?.classList.remove("drag-over"); }
+    function handleDrop(e, idx) {
+      e.preventDefault(); document.getElementById(`slot-${idx}`)?.classList.remove("drag-over");
+      const id = draggedOptionId || e.dataTransfer?.getData("text/plain");
+      if (!id || draggedFromSlotIndex === idx || placedAnswers[idx] !== null) { handleDragEnd(); return; }
+      if (draggedFromSlotIndex !== null && placedAnswers[draggedFromSlotIndex] === id) placedAnswers[draggedFromSlotIndex] = null;
+      placedAnswers[idx] = id; selectedOptionId = null; handleDragEnd(); playSound("place"); renderBoard(); saveLocalRecallState();
+    }
+
+    function showBanner(msg, type) {
+      const b = document.getElementById("feedbackBanner");
+      const cls = { success: "bg-emerald-100 text-emerald-900 border-emerald-300", error: "bg-rose-100 text-rose-900 border-rose-300", warning: "bg-amber-100 text-amber-900 border-amber-300" };
+      b.className = `mt-2 rounded-xl px-3.5 py-2 text-center font-bold text-xs sm:text-sm border ${cls[type] || cls.warning}`;
+      b.textContent = msg; b.classList.remove("hidden");
+    }
+    async function checkAnswers() {
+      if (levelCompleted) return;
+      const dayCheck = checkDayEligibility(currentDay);
+      if (!dayCheck.allowed) {
+        playSound("error");
+        showCenterAlert("Submission Limit Reached", dayCheck.reason, false);
+        return;
+      }
+      if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) {
+        playSound("error");
+        showCenterAlert("Submission Error", `Please place an answer card and select a unit in all ${MAX_Q} rows before submitting.`, true);
+        return;
+      }
+      let c = 0;
+      currentRows.forEach((r, idx) => {
+        const el = document.getElementById(`slot-${idx}`);
+        el.classList.remove("correct", "incorrect");
+        if (placedAnswers[idx] === r.id && l1UnitAnswers[idx] === "m") {
+          c++;
+          el.classList.add("correct");
+        } else {
+          el.classList.add("incorrect");
+        }
+      });
+
+      if (c < MAX_Q) {
+        playSound("error");
+        showCenterAlert("Submission Error", `Score: ${c}/${MAX_Q}. Please answer all ${MAX_Q} questions 100% correctly to submit.`, true);
+        return;
+      }
+
+      const galleryWin = window.open("", "_blank");
+      if (galleryWin) {
+        galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.studentId} (${lmsContext.gameCode})...</body></html>`);
+      }
+
+      levelCompleted = true;
+      document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = true);
+      document.getElementById("checkBtn").classList.add("hidden");
+      document.getElementById("clearBtn").classList.add("hidden");
+      recordSnapshot(c, true);
+      saveSubmissionRecord(currentDay, true);
+      saveLocalRecallState();
+
+      await captureFinishedGameScreenWithoutPrompt();
+      openScreenshotGalleryInNewTab(galleryWin);
+      syncSheet(false);
+
+      playSound("success");
+      showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved & opened in new tab.`, "success");
+      autoAdvanceTimeout = setTimeout(openSummary, 900);
+    }
+    function recordSnapshot(c, done) { days[currentDay].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); days[currentDay].correct = c; if (done) days[currentDay].done = true; updateHeader(); }
+    async function syncSheet(captureScreen = false) {
+      if (captureScreen) await captureFinishedGameScreenWithoutPrompt();
+      if (lmsContext.studentId === "GUEST") {
+        const el = document.getElementById("sumSyncStatus");
+        if (el) el.textContent = "Saved Locally (Guest)";
+        return;
+      }
+      const d = days[currentDay], pct = Math.round((d.correct / MAX_Q) * 100), bPct = Math.round((bestCorrect() / MAX_Q) * 100);
+      let audioB64 = "", audioMime = "", audioFileName = "";
+      const latestSlot = activeAudioSlotKey ? audioSlots[activeAudioSlotKey] : Object.values(audioSlots).find(s => s.blob && !s.uploaded);
+      if (latestSlot && latestSlot.blob && !latestSlot.uploaded) {
+        try {
+          audioB64 = await blobToBase64(latestSlot.blob);
+          audioMime = latestSlot.blob.type || "audio/webm;codecs=opus";
+          const ext = (audioMime.split("/")[1] || "webm").split(";")[0];
+          audioFileName = buildMediaFileName(activeAudioSlotKey || "Q1", ext, new Date(), "AU");
+          latestSlot.uploaded = true;
+        } catch (e) {}
+      }
+      fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" }, body: new URLSearchParams({ action: "saveGameData", folderId: SCREENSHOT_DRIVE_FOLDER_ID, gameCode: lmsContext.gameCode, shortCode: lmsContext.studentId, studentId: lmsContext.studentId, studentName: lmsContext.name, name: lmsContext.name, school: lmsContext.school, whatsapp: lmsContext.whatsapp, level: String(LEVEL_NUM), levelTag: LEVEL_TAG, questionId: String(activeAudioSlotKey || "Q1").toUpperCase(), mediaType: "AU", dayId: `L1-D${currentDay}`, dayNumber: String(currentDay), medium: currentMedium, levelScore: `${d.correct}/${MAX_Q}-${pct}%`, usedTime: formatSec(d.seconds), levelTime: formatSec(d.seconds), totalUsedTime: formatSec(totalElapsed()), score: `${bestCorrect()}/${MAX_Q}-${bPct}%`, fileName: audioFileName, audioBase64: audioB64, audioMime, sttCount: String(savedSttRecords.length), sttRecordsJson: JSON.stringify(savedSttRecords.slice(-24)) }).toString() }).catch(() => {});
+    }
+    function openSummary() {
+      document.getElementById("sumDayNum").textContent = String(currentDay);
+      document.getElementById("sumStudentId").textContent = lmsContext.studentId;
+      document.getElementById("sumStudentName").textContent = lmsContext.name;
+      document.getElementById("sumL1").textContent = `${bestCorrect()}/${MAX_Q} (${formatSec(totalElapsed())}) [D1:${days[1].correct}/${MAX_Q}, D2:${days[2].correct}/${MAX_Q}, D3:${days[3].correct}/${MAX_Q}]`;
+      document.getElementById("completionModal").classList.remove("hidden");
+    }
+    function playAgainFullGame() {
+      const check = checkDayEligibility(currentDay);
+      if (!check.allowed) {
+        document.getElementById("completionModal").classList.add("hidden");
+        showCenterAlert("Limit Reached", check.reason, false);
+        return;
+      }
+      days = { 1: { correct: 0, seconds: 0, done: false }, 2: { correct: 0, seconds: 0, done: false }, 3: { correct: 0, seconds: 0, done: false } };
+      document.getElementById("completionModal").classList.add("hidden");
+      setupDay(currentDay);
+    }
+    function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
+    function blobToDataUrl(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "")); r.onerror = rej; r.readAsDataURL(b); }); }
+
+    async function startSlotRecording(contextTag = "q1") {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setStatusReadout("Mic not supported");
+        showCenterAlert("Microphone Unavailable", "Audio recording is not supported on this device.", true);
+        return false;
+      }
+      const slot = getAudioSlot(contextTag);
+      cleanupSlotRecorder(slot);
+      if (slot.url) {
+        try { URL.revokeObjectURL(slot.url); } catch (e) {}
+        slot.url = "";
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        slot.stream = stream;
+        slot.chunks = [];
+        slot.blob = null;
+        slot.uploaded = false;
+        const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 16000 });
+        slot.mediaRecorder = recorder;
+        recorder.ondataavailable = (e) => { if (e.data.size > 0) slot.chunks.push(e.data); };
+        recorder.onstop = async () => {
+          stopSlotTimer(slot);
+          if (slot.stream) {
+            try { slot.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+            slot.stream = null;
+          }
+          slot.blob = new Blob(slot.chunks, { type: recorder.mimeType || "audio/webm" });
+          slot.url = URL.createObjectURL(slot.blob);
+          const qNumMatch = contextTag.match(/(\d+)/);
+          const qNum = qNumMatch ? Number(qNumMatch[1]) : 1;
+          let audioDataUrl = "";
+          try { audioDataUrl = await blobToDataUrl(slot.blob); } catch (e) {}
+          saveRecordingLinkEntry({
+            id: `${Date.now()}-${contextTag}`,
+            qNum,
+            contextTag,
+            medium: currentMedium,
+            label: `Q${qNum} (${currentMedium}) • ${new Date().toLocaleTimeString()}`,
+            url: AUDIO_DRIVE_FOLDER_URL,
+            audioDataUrl,
+            savedAt: new Date().toLocaleTimeString()
+          });
+          setStatusReadout(`[${contextTag}] ${(slot.blob.size / 1024).toFixed(1)} KB ready`);
+          renderBoard();
+        };
+        recorder.start();
+        slot.seconds = 0;
+        setStatusReadout(`Recording [${contextTag}]...`);
+        slot.interval = setInterval(() => {
+          if (slot.mediaRecorder && slot.mediaRecorder.state === "recording") {
+            slot.seconds++;
+            setStatusReadout(`Rec [${contextTag}]: ${String(Math.floor(slot.seconds / 60)).padStart(2, "0")}:${String(slot.seconds % 60).padStart(2, "0")}`);
+          }
+        }, 1000);
+        return true;
+      } catch (err) {
+        setStatusReadout(`Mic blocked [${contextTag}]`);
+        showCenterAlert("Microphone Blocked", `Please allow microphone permission for ${contextTag.toUpperCase()}.`, true);
+        return false;
+      }
+    }
+
+    async function uploadSlotRecordingNow(contextTag = "q1") {
+      const slot = getAudioSlot(contextTag);
+      if (!slot.blob) {
+        setStatusReadout(`[${contextTag}] No audio recording to save`);
+        showCenterAlert("Upload Error", `No audio recording available to upload for ${contextTag.toUpperCase()}.`, true);
+        return;
+      }
+      setStatusReadout(`Saving [${contextTag}]...`);
+      const b64 = await blobToBase64(slot.blob);
+      const audioMime = slot.blob.type || "audio/webm";
+      const ext = (audioMime.split("/")[1] || "webm").split(";")[0];
+      const fileName = buildMediaFileName(contextTag, ext, new Date(), "AU");
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams({
+          action: "saveVoiceQA",
+          folderId: SCREENSHOT_DRIVE_FOLDER_ID,
+          gameCode: lmsContext.gameCode,
+          shortCode: lmsContext.studentId,
+          studentId: lmsContext.studentId,
+          studentName: lmsContext.name,
+          name: lmsContext.name,
+          level: String(LEVEL_NUM),
+          levelNumber: String(LEVEL_NUM),
+          levelTag: LEVEL_TAG,
+          questionId: String(contextTag || "Q1").toUpperCase(),
+          mediaType: "AU",
+          dayId: `L1-D${currentDay}`,
+          itemContext: contextTag,
+          fileName,
+          audioMime,
+          audioBase64: b64
+        }).toString()
+      });
+      slot.uploaded = true;
+      setStatusReadout(`Saved [${contextTag}] (${fileName}) ✓`);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initUniversalTooltips();
+      setupDay(1);
+    });
+  </script>
+</body>
+</html>
+      
