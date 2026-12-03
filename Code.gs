@@ -48,14 +48,28 @@ function buildStandardDriveFilename(gameCode, shortCode, ddmmmyy, hhmmss, ext) {
   return `${g4}-${s4}_${dStr}-${tStr}.${cleanExt}`;
 }
 
-function saveDataUrlToDriveFolder(dataUrl, fileName) {
-  const raw = String(dataUrl || "").trim();
-  if (!raw) return null;
-  const match = raw.match(/^data:([^;]+);base64,(.+)$/);
-  if (!match) return null;
-  const mimeType = match[1];
-  const bytes = Utilities.base64Decode(match[2]);
-  const blob = Utilities.newBlob(bytes, mimeType, fileName);
+function normalizeImagePayload(dataUrl, imageBase64, imageMime) {
+  const rawUrl = String(dataUrl || "").trim();
+  if (rawUrl) {
+    const match = rawUrl.match(/^data:([^;]+);base64,(.+)$/);
+    if (match) {
+      return { mimeType: match[1], base64: match[2] };
+    }
+  }
+  const rawB64 = String(imageBase64 || "").trim();
+  if (rawB64) {
+    const cleaned = rawB64.replace(/^data:[^;]+;base64,/, "");
+    const mime = String(imageMime || "image/png").trim() || "image/png";
+    return { mimeType: mime, base64: cleaned };
+  }
+  return null;
+}
+
+function saveDataUrlToDriveFolder(dataUrl, fileName, fallbackBase64, fallbackMime) {
+  const payload = normalizeImagePayload(dataUrl, fallbackBase64, fallbackMime);
+  if (!payload || !payload.base64) return null;
+  const bytes = Utilities.base64Decode(payload.base64);
+  const blob = Utilities.newBlob(bytes, payload.mimeType, fileName);
   const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
   const file = folder.createFile(blob);
   file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
@@ -67,6 +81,33 @@ function saveDataUrlToDriveFolder(dataUrl, fileName) {
     previewUrl: `https://drive.google.com/uc?export=view&id=${fileId}`
   };
 }
+
+function saveAudioPayloadToDrive(base64Raw, mimeTypeRaw, fileName, recSh, meta) {
+  const cleaned = String(base64Raw || "")
+    .replace(/^data:[^;]+;base64,/, "")
+    .replace(/\s+/g, "")
+    .trim();
+  if (!cleaned) return null;
+  const cleanMime = String(mimeTypeRaw || "audio/webm").split(";")[0].trim() || "audio/webm";
+  const dataUrl = "data:" + cleanMime + ";base64," + cleaned;
+  const savedRec = saveDataUrlToDriveFolder(dataUrl, fileName);
+  if (savedRec && recSh) {
+    recSh.appendRow([
+      meta.submittedDate,
+      meta.submittedTime,
+      meta.shortCode,
+      meta.studentName,
+      meta.gameCode,
+      meta.levelNum,
+      meta.recordingKey || "audio",
+      savedRec.fileName,
+      savedRec.viewUrl
+    ]);
+  }
+  return savedRec;
+}
+
+
 
 function getOrCreateSheet(ss, name, headers) {
   let sh = ss.getSheetByName(name);
@@ -366,12 +407,14 @@ function doPost(e) {
       .toUpperCase()
       .slice(0, 4);
     const studentName = String(data.studentName || data.name || "Student").trim();
-    const gameCode = String(data.gameCode || "M529").trim().toUpperCase().slice(0, 4);
+    const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 4);
     const dbStuId = String(data.dbStuId || data.longStuId || "").trim();
     const school = String(data.school || data.institution || "PUPS Anjalam Melur").trim();
     const whatsapp = String(data.whatsapp || "").trim();
 
-    if (String(data.action || "") === "registerStudent") {
+    const action = String(data.action || "").trim();
+
+    if (action === "registerStudent") {
       const uRows = userSh.getDataRange().getValues();
       let updatedRow = -1;
       for (let i = 1; i < uRows.length; i++) {
@@ -409,11 +452,80 @@ function doPost(e) {
     }
 
     const levelNum = parseLevelNumber(data.level || data.levelNumber, data.levelTag);
-    const trialNum = parseTrialNumber(data.trial || data.trialNumber, data.dayLabel);
+    const trialNum = parseTrialNumber(data.trial || data.trialNumber, data.dayLabel || data.dayId);
+    const audioMeta = {
+      submittedDate: submittedDate,
+      submittedTime: submittedTime,
+      shortCode: shortCode,
+      studentName: studentName,
+      gameCode: gameCode,
+      levelNum: levelNum,
+      recordingKey: String(data.itemContext || "q1").trim()
+    };
+
+    if (action === "saveScreenshot") {
+      const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
+      const scrFileName = String(data.fileName || "").trim() ||
+        buildStandardDriveFilename(gameCode, shortCode, submittedDate, submittedTime, scrExt);
+      const savedScreenshot = saveDataUrlToDriveFolder(
+        data.screenshotDataUrl,
+        scrFileName,
+        data.imageBase64,
+        data.imageMime
+      );
+      if (savedScreenshot) {
+        scrSh.appendRow([
+          submittedDate,
+          submittedTime,
+          shortCode,
+          studentName,
+          gameCode,
+          levelNum,
+          trialNum,
+          savedScreenshot.fileName,
+          savedScreenshot.fileId,
+          savedScreenshot.viewUrl,
+          savedScreenshot.previewUrl
+        ]);
+      }
+      return jsonResponse({
+        ok: Boolean(savedScreenshot),
+        action: "saveScreenshot",
+        screenshot: savedScreenshot
+      });
+    }
+
+    if (action === "saveVoiceQA") {
+      const mimeStr = String(data.audioMime || "audio/webm").trim();
+      const extFromMime = (mimeStr.split("/")[1] || "webm")
+        .split(";")[0]
+        .replace("mpeg", "mp3")
+        .replace("x-wav", "wav");
+      const recFileName = buildStandardDriveFilename(
+        gameCode,
+        shortCode,
+        submittedDate,
+        submittedTime,
+        extFromMime
+      );
+      const savedVoice = saveAudioPayloadToDrive(
+        data.audioBase64,
+        mimeStr,
+        recFileName,
+        recSh,
+        audioMeta
+      );
+      return jsonResponse({
+        ok: Boolean(savedVoice),
+        action: "saveVoiceQA",
+        recording: savedVoice
+      });
+    }
+
     const activityCode = String(data.activityCode || data.levelCode || `${levelNum}.1`).trim();
     const medium = String(data.medium || "EN").trim();
     const levelTag = String(data.levelTag || `Level${levelNum}-${gameCode}-${activityCode}`).trim();
-    const dayLabel = String(data.dayLabel || `Day${trialNum}`).trim();
+    const dayLabel = String(data.dayLabel || data.dayId || `Day${trialNum}`).trim();
     const score = Number(data.score || 0);
     const maxScore = Number(data.maxScore || 0);
     const elapsedSeconds = Number(data.elapsedSeconds || data.durationSec || 0);
@@ -424,6 +536,7 @@ function doPost(e) {
         ).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`
     ).trim();
 
+    let isDuplicateToday = false;
     const gRows = gameSh.getDataRange().getValues();
     for (let i = 1; i < gRows.length; i++) {
       const r = gRows[i];
@@ -434,40 +547,45 @@ function doPost(e) {
         parseTrialNumber(r[10], r[9]) === trialNum &&
         String(r[0] || "").trim().toUpperCase() === submittedDate
       ) {
-        return jsonResponse({
-          ok: true,
-          duplicateToday: true,
-          message: `L${levelNum}-T${trialNum} (${dayLabel}) for ${gameCode} is already submitted on ${submittedDate}. Retry tomorrow.`
-        });
+        isDuplicateToday = true;
+        break;
       }
     }
 
-    gameSh.appendRow([
-      submittedDate,
-      submittedTime,
-      shortCode,
-      studentName,
-      gameCode,
-      activityCode,
-      medium,
-      levelNum,
-      levelTag,
-      dayLabel,
-      trialNum,
-      score,
-      maxScore,
-      elapsedSeconds,
-      usedTime,
-      school,
-      whatsapp,
-      dbStuId
-    ]);
+    if (!isDuplicateToday) {
+      gameSh.appendRow([
+        submittedDate,
+        submittedTime,
+        shortCode,
+        studentName,
+        gameCode,
+        activityCode,
+        medium,
+        levelNum,
+        levelTag,
+        dayLabel,
+        trialNum,
+        score,
+        maxScore,
+        elapsedSeconds,
+        usedTime,
+        school,
+        whatsapp,
+        dbStuId
+      ]);
+    }
 
     let savedScreenshot = null;
-    if (data.screenshotDataUrl) {
+    if (data.screenshotDataUrl || data.imageBase64) {
       const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
-      const scrFileName = buildStandardDriveFilename(gameCode, shortCode, submittedDate, submittedTime, scrExt);
-      savedScreenshot = saveDataUrlToDriveFolder(data.screenshotDataUrl, scrFileName);
+      const scrFileName = String(data.fileName || "").trim() ||
+        buildStandardDriveFilename(gameCode, shortCode, submittedDate, submittedTime, scrExt);
+      savedScreenshot = saveDataUrlToDriveFolder(
+        data.screenshotDataUrl,
+        scrFileName,
+        data.imageBase64,
+        data.imageMime
+      );
       if (savedScreenshot) {
         scrSh.appendRow([
           submittedDate,
@@ -516,12 +634,37 @@ function doPost(e) {
       });
     }
 
+    if (data.audioBase64) {
+      const mimeStr = String(data.audioMime || "audio/webm").trim();
+      const extFromMime = (mimeStr.split("/")[1] || "webm")
+        .split(";")[0]
+        .replace("mpeg", "mp3")
+        .replace("x-wav", "wav");
+      const recFileName = buildStandardDriveFilename(
+        gameCode,
+        shortCode,
+        submittedDate,
+        submittedTime,
+        extFromMime
+      );
+      const savedAudio = saveAudioPayloadToDrive(
+        data.audioBase64,
+        mimeStr,
+        recFileName,
+        recSh,
+        audioMeta
+      );
+      if (savedAudio) savedRecordings.push(savedAudio);
+    }
+
     return jsonResponse({
       ok: true,
-      duplicateToday: false,
+      duplicateToday: isDuplicateToday,
       screenshot: savedScreenshot,
       recordingsCount: savedRecordings.length,
-      message: `Saved ${gameCode} L${levelNum}-T${trialNum} (${score}/${maxScore}) for ${shortCode}.`
+      message: isDuplicateToday
+        ? `L${levelNum}-T${trialNum} (${dayLabel}) for ${gameCode} already logged today; screenshot recorded.`
+        : `Saved ${gameCode} L${levelNum}-T${trialNum} (${score}/${maxScore}) for ${shortCode}.`
     });
   } catch (err) {
     return jsonResponse({
