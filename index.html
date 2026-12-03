@@ -587,7 +587,7 @@
       "E520", "E522", "E524", "EM5h", "E526", "E528", "E530", "EM5j", "EQ54"
     ]);
 
-    const WEEKLY_SIX_GAMES = [
+const WEEKLY_SIX_GAMES = [
       {
         slot: "W1-G1",
         code: "M514",
@@ -596,7 +596,7 @@
         subject: "Mathematics",
         levelsCount: 8,
         active: true,
-        targetFile: "26-27_T2_S5_M514_L1_4.html"
+        targetFile: "26-27_T2_S5_M514_L1_2.html"
       },
       {
         slot: "W1-G2",
@@ -650,6 +650,8 @@
       }
     ];
 
+
+  
     const ACTIVE_GAME_CODES = new Set(["M514"]);
 
     const GAME_META = {
@@ -1198,7 +1200,7 @@
       modal.classList.remove("flex");
     }
 
-    async function handleStudentLaunchSubmit(ev) {
+async function handleStudentLaunchSubmit(ev) {
       ev.preventDefault();
       const shortCode = state.selectedShortCode;
       const gameCode = state.selectedGameCode;
@@ -1217,6 +1219,16 @@
       const trialNum = Number(document.getElementById("stuTrialSelect").value || 1);
       const dbStuId = document.getElementById("stuDbIdInput").value.trim();
       const statusEl = document.getElementById("modalStatusMsg");
+
+      // Prevent 404 on levels/games not yet uploaded to GitHub Pages
+      if (!(gameCode === "M514" && levelNum === 1)) {
+        closeLoginModal();
+        showCenterPopup(
+          "Level Not Uploaded Yet",
+          `${gameCode} Level ${levelNum} is not uploaded yet. Please select M514 Level 1.`
+        );
+        return;
+      }
 
       state.studentNames[shortCode] = studentName;
       statusEl.textContent = "Registering student & opening level...";
@@ -1252,12 +1264,8 @@
         sheetId: SHEET_ID
       });
 
-      const targetFile = (gameCode === "M514" && levelNum === 1)
-        ? `26-27_T2_S5_M514_L1_4.html?${params.toString()}`
-        : `26-27_T2_S5_${gameCode}_L${levelNum}.html?${params.toString()}`;
-      window.location.href = targetFile;
+      window.location.href = `26-27_T2_S5_M514_L1_2.html?${params.toString()}`;
     }
-
     async function fetchDashboardFromServer(showToast) {
       try {
         const res = await fetch(`${GAS_WEBAPP_URL}?action=getDashboard`);
