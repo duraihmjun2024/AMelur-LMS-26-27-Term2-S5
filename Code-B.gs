@@ -39,13 +39,29 @@ function formatCompactHHMMSS(timeStr, d) {
   );
 }
 
-function buildStandardDriveFilename(gameCode, shortCode, ddmmmyy, hhmmss, ext) {
-  const g4 = String(gameCode || "GAME").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").padEnd(4, "X").slice(0, 4);
-  const s4 = String(shortCode || "0000").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").padEnd(4, "0").slice(0, 4);
+function sanitizeToken(raw, fallback) {
+  const cleaned = String(raw || "")
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+  return cleaned || String(fallback || "ID").toUpperCase();
+}
+
+function buildMediaDriveFilename(gameCode, shortCode, levelId, questionId, ddmmmyy, hhmmss, ext) {
+  const gCode = sanitizeToken(gameCode, "M514").slice(0, 6);
+  const sCode = sanitizeToken(shortCode, "0000").slice(0, 4);
+  const lNum = parseLevelNumber(levelId, levelId);
+  const lToken = "L" + String(lNum);
+  const qRaw = String(questionId || "Q1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  const qToken = qRaw ? (qRaw.charAt(0) === "Q" ? qRaw : "Q" + qRaw) : "Q1";
   const dStr = String(ddmmmyy || getTodayDDMMMYY()).trim().toUpperCase();
   const tStr = formatCompactHHMMSS(hhmmss);
   const cleanExt = String(ext || "png").trim().toLowerCase().replace(/^\./, "");
-  return `${g4}-${s4}_${dStr}-${tStr}.${cleanExt}`;
+  return `${gCode}_${sCode}_${lToken}_${qToken}_${dStr}-${tStr}.${cleanExt}`;
+}
+
+function buildStandardDriveFilename(gameCode, shortCode, ddmmmyy, hhmmss, ext, levelId, questionId) {
+  return buildMediaDriveFilename(gameCode, shortCode, levelId || 1, questionId || "Q1", ddmmmyy, hhmmss, ext);
 }
 
 function normalizeImagePayload(dataUrl, imageBase64, imageMime) {
@@ -99,15 +115,13 @@ function saveAudioPayloadToDrive(base64Raw, mimeTypeRaw, fileName, recSh, meta) 
       meta.studentName,
       meta.gameCode,
       meta.levelNum,
-      meta.recordingKey || "audio",
+      meta.recordingKey || "Q1",
       savedRec.fileName,
       savedRec.viewUrl
     ]);
   }
   return savedRec;
 }
-
-
 
 function getOrCreateSheet(ss, name, headers) {
   let sh = ss.getSheetByName(name);
@@ -152,6 +166,9 @@ function parseTrialNumber(rawTrial, rawDay) {
   return 1;
 }
 
+
+
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -172,7 +189,7 @@ function doGet(e) {
       .trim()
       .toUpperCase()
       .slice(0, 4);
-    const filterGameCode = String(p.gameCode || "").trim().toUpperCase().slice(0, 4);
+    const filterGameCode = String(p.gameCode || "").trim().toUpperCase().slice(0, 6);
 
     const ss = SpreadsheetApp.openById(SHEET_ID);
 
@@ -195,7 +212,7 @@ function doGet(e) {
       for (let i = 1; i < sRows.length; i++) {
         const r = sRows[i];
         const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
-        const rGame = String(r[4] || "").trim().toUpperCase().slice(0, 4);
+        const rGame = String(r[4] || "").trim().toUpperCase().slice(0, 6);
         if (filterShortCode && rCode !== filterShortCode) continue;
         if (filterGameCode && normalizeGameKey(rGame) !== normalizeGameKey(filterGameCode) && rGame !== filterGameCode) {
           continue;
@@ -407,7 +424,7 @@ function doPost(e) {
       .toUpperCase()
       .slice(0, 4);
     const studentName = String(data.studentName || data.name || "Student").trim();
-    const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 4);
+    const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 6);
     const dbStuId = String(data.dbStuId || data.longStuId || "").trim();
     const school = String(data.school || data.institution || "PUPS Anjalam Melur").trim();
     const whatsapp = String(data.whatsapp || "").trim();
@@ -452,6 +469,7 @@ function doPost(e) {
     }
 
     const levelNum = parseLevelNumber(data.level || data.levelNumber, data.levelTag);
+    const questionId = String(data.questionId || data.itemContext || "Q1").trim().toUpperCase();
     const trialNum = parseTrialNumber(data.trial || data.trialNumber, data.dayLabel || data.dayId);
     const audioMeta = {
       submittedDate: submittedDate,
@@ -460,13 +478,14 @@ function doPost(e) {
       studentName: studentName,
       gameCode: gameCode,
       levelNum: levelNum,
-      recordingKey: String(data.itemContext || "q1").trim()
+      recordingKey: questionId
     };
 
     if (action === "saveScreenshot") {
       const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
-      const scrFileName = String(data.fileName || "").trim() ||
-        buildStandardDriveFilename(gameCode, shortCode, submittedDate, submittedTime, scrExt);
+      const scrFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt);
       const savedScreenshot = saveDataUrlToDriveFolder(
         data.screenshotDataUrl,
         scrFileName,
@@ -501,13 +520,9 @@ function doPost(e) {
         .split(";")[0]
         .replace("mpeg", "mp3")
         .replace("x-wav", "wav");
-      const recFileName = buildStandardDriveFilename(
-        gameCode,
-        shortCode,
-        submittedDate,
-        submittedTime,
-        extFromMime
-      );
+      const recFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime);
       const savedVoice = saveAudioPayloadToDrive(
         data.audioBase64,
         mimeStr,
@@ -578,8 +593,9 @@ function doPost(e) {
     let savedScreenshot = null;
     if (data.screenshotDataUrl || data.imageBase64) {
       const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
-      const scrFileName = String(data.fileName || "").trim() ||
-        buildStandardDriveFilename(gameCode, shortCode, submittedDate, submittedTime, scrExt);
+      const scrFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt);
       savedScreenshot = saveDataUrlToDriveFolder(
         data.screenshotDataUrl,
         scrFileName,
@@ -615,7 +631,7 @@ function doPost(e) {
           : "webm";
         const baseSecs = Number(formatCompactHHMMSS(submittedTime, now));
         const offsetTime = String(baseSecs + idx).padStart(6, "0");
-        const recFileName = buildStandardDriveFilename(gameCode, shortCode, submittedDate, offsetTime, recExt);
+        const recFileName = buildMediaDriveFilename(gameCode, shortCode, levelNum, k, submittedDate, offsetTime, recExt);
         const savedRec = saveDataUrlToDriveFolder(val, recFileName);
         if (savedRec) {
           savedRecordings.push(savedRec);
@@ -626,7 +642,7 @@ function doPost(e) {
             studentName,
             gameCode,
             levelNum,
-            k,
+            String(k || "Q1").toUpperCase(),
             savedRec.fileName,
             savedRec.viewUrl
           ]);
@@ -640,13 +656,9 @@ function doPost(e) {
         .split(";")[0]
         .replace("mpeg", "mp3")
         .replace("x-wav", "wav");
-      const recFileName = buildStandardDriveFilename(
-        gameCode,
-        shortCode,
-        submittedDate,
-        submittedTime,
-        extFromMime
-      );
+      const recFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime);
       const savedAudio = saveAudioPayloadToDrive(
         data.audioBase64,
         mimeStr,
@@ -673,3 +685,5 @@ function doPost(e) {
     });
   }
 }
+
+
