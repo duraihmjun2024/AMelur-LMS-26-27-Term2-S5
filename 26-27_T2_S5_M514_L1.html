@@ -283,10 +283,10 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <!-- Single Combined Floating Top Bar (Symbols + Tooltips, Question Instruction, Stu_ID & Name before Scrolling Text) -->
+  <!-- Single Combined Floating Top Bar (Home link updated to index_3.html to avoid 404) -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
     <div class="flex items-center gap-1 shrink-0">
-      <a href="index_4.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
+      <a href="index_3.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
         <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out (-10%)" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
@@ -322,12 +322,7 @@
     <main id="gameMain" class="p-2 sm:p-3 bg-white">
       <div id="virtualRulerContainer" class="mb-2.5"></div>
 
-
-
-
-
-
-<!-- Questions & Answers Table Directly on Page (No Outer Container) -->
+      <!-- Questions & Answers Table Directly on Page -->
       <div class="overflow-x-auto">
         <table class="unified-table">
           <tbody id="questionsAnswersTableBody"></tbody>
@@ -357,7 +352,7 @@
     </div>
   </div>
 
-  <!-- Universal Floating Tooltip Readout for Touch, Smartboards, Mouse & Keyboard -->
+  <!-- Universal Floating Tooltip Readout -->
   <div id="universalTooltipToast" role="status" aria-live="polite"></div>
 
   <!-- Previous Submission Screenshots Recall Modal -->
@@ -385,10 +380,12 @@
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
         <button onclick="openScreenshotGalleryInNewTab()" data-tip="View saved screenshots in new tab" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Screenshots</button>
         <button onclick="playAgainFullGame()" data-tip="Replay current day" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
-        <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
+        <a href="index_3.html" data-tip="Return to Portal Home" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Portal Home →</a>
       </div>
     </div>
   </div>
+
+
 
   <script>
     const MAX_Q = 8;
@@ -397,7 +394,7 @@
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxMgymnLWmU7EUoURHFW9LoIdOWwx11-Jq33_4MKIDsdXE97Fi15SdMECdVRchNl2uu/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzXi3jBtEf28Sv2pfTCgiqBabFlo_Lgyvp4yP4RoXZig738BSLC6a_yxM48Cziw0RtA/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -649,10 +646,6 @@
       if (idNameEl) idNameEl.textContent = `${lmsContext.studentId} • ${lmsContext.name}`;
     }
 
-
-
-
-/* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
     const AUDIO_MODES = ["record", "stop", "play", "save"];
     const audioSlots = {};
     let activeAudioSlotKey = null;
@@ -1180,7 +1173,7 @@
       const entered = prompt("Enter password to skip to Level 2:");
       if (entered === null) return;
       if (String(entered).trim() === SKIP_PASSWORD) {
-        window.location.href = "26-27_T2_S5_M514_L2.html";
+        showCenterAlert("Level 2 Pending", "26-27_T2_S5_M514_L2.html has not been uploaded yet.", false);
       } else {
         showCenterAlert("Invalid Password", "Incorrect password for skipping to Level 2.", true);
       }
@@ -1331,6 +1324,10 @@
 
       return dataUrl;
     }
+
+
+
+
 
     function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
     function updateRulerPointer(stepVal) {
@@ -1839,4 +1836,6 @@
   </script>
 </body>
 </html>
-    
+
+
+  
