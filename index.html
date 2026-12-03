@@ -97,7 +97,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 800;
       font-size: 0.74rem;
-      padding: 5px 4px;
+      padding: 5px 5px;
       border-radius: 8px;
       border: 1px solid #334155;
       background: #1e293b;
@@ -106,6 +106,10 @@
       cursor: pointer;
       text-align: center;
       line-height: 1.2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
     .stu-btn:hover:not(.blocked-3ticks) {
       transform: translateY(-1px);
@@ -134,7 +138,17 @@
       background: rgba(127, 29, 29, 0.45) !important;
       border-color: #ef4444 !important;
       color: #fca5a5 !important;
-      opacity: 0.85;
+      opacity: 0.88;
+    }
+    .stu-sub-meta {
+      width: 100%;
+      margin-top: 3px;
+      padding-top: 2px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
+      font-size: 0.61rem;
+      font-weight: 700;
+      line-height: 1.22;
+      text-align: center;
     }
 
     .lms-input,
@@ -239,7 +253,8 @@
     </div>
   </header>
 
-  <main class="flex-1 p-2.5 sm:p-4 max-w-[1600px] w-full mx-auto space-y-3">
+
+<main class="flex-1 p-2.5 sm:p-4 max-w-[1600px] w-full mx-auto space-y-3">
 
     <!-- ==================== TAB 1: STEP 1 & STEP 2 ==================== -->
     <section id="portalView" class="space-y-3">
@@ -338,7 +353,7 @@
               STEP 2
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Click your 4-character Short Student Code (1 tick/day; 3 ticks = game locked for that student):
+              Click your 4-character Short Student Code (Date DDMMMYY, Time HH:MM:SS &amp; UsedTime hh:mm:ss shown below code; max 3 days):
             </h2>
           </div>
 
@@ -357,7 +372,7 @@
               <span class="text-xs font-extrabold text-sky-400">Boys Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + B + Serial (e.g., <span id="sampleBoyCode" class="text-sky-300 font-mono">5B15</span>)</span>
             </div>
-            <div id="boysCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
+            <div id="boysCodeGrid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-1.5"></div>
           </div>
 
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
@@ -365,7 +380,7 @@
               <span class="text-xs font-extrabold text-pink-400">Girls Short Codes (01 to 15)</span>
               <span class="text-[11px] text-slate-400 font-semibold">Format: Std + G + Serial (e.g., <span id="sampleGirlCode" class="text-pink-300 font-mono">5G15</span>)</span>
             </div>
-            <div id="girlsCodeGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-1.5"></div>
+            <div id="girlsCodeGrid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-5 gap-1.5"></div>
           </div>
         </div>
       </div>
@@ -481,11 +496,7 @@
     </div>
   </div>
 
-
-
-
-
-<!-- ==================== STUDENT LOGIN / LAUNCH MODAL ==================== -->
+  <!-- ==================== STUDENT LOGIN / LAUNCH MODAL ==================== -->
   <div id="studentLoginModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-3">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
@@ -556,6 +567,9 @@
     </div>
   </div>
 
+
+
+
   <script>
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxipzEHMKZ2q4GGrnl1OfijtR6x4TXs5PujK2tIcBpOtqulTPdNICZoW20Lfg_KTs4d/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
@@ -581,7 +595,7 @@
         subject: "Mathematics",
         levelsCount: 8,
         active: true,
-        targetFile: "26-27_T2_S5_M514_L{lvl}.html"
+        targetFile: "26-27_T2_S5_M514_L1_4.html"
       },
       {
         slot: "W1-G2",
@@ -722,13 +736,48 @@
       modal.classList.remove("flex");
     }
 
-    function getTodayDDMMMYY() {
-      const dt = new Date();
+    function formatDateDDMMMYY(input) {
+      if (!input) return "";
+      const dt = input instanceof Date ? input : new Date(input);
+      if (Number.isNaN(dt.getTime())) {
+        const raw = String(input).trim().toUpperCase();
+        return raw ? raw.slice(0, 7) : "";
+      }
       return (
         String(dt.getDate()).padStart(2, "0") +
         MONTHS[dt.getMonth()] +
         String(dt.getFullYear()).slice(-2)
       );
+    }
+
+    function formatTimeHHMMSS(input) {
+      if (!input) return "";
+      const dt = input instanceof Date ? input : new Date(input);
+      if (Number.isNaN(dt.getTime())) {
+        const m = String(input).match(/(\d{2}:\d{2}:\d{2})/);
+        return m ? m[1] : "";
+      }
+      return (
+        String(dt.getHours()).padStart(2, "0") + ":" +
+        String(dt.getMinutes()).padStart(2, "0") + ":" +
+        String(dt.getSeconds()).padStart(2, "0")
+      );
+    }
+
+    function formatUsedTimeHHMMSS(val) {
+      if (typeof val === "string" && /^\d{2}:\d{2}:\d{2}$/.test(val.trim())) {
+        return val.trim();
+      }
+      if (val === undefined || val === null || val === "") return "";
+      const totalSec = Math.max(0, Math.floor(Number(val) || 0));
+      const hh = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const ss = String(totalSec % 60).padStart(2, "0");
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    function getTodayDDMMMYY() {
+      return formatDateDDMMMYY(new Date());
     }
 
     function normalizeGameKey(raw) {
@@ -737,17 +786,43 @@
       return up;
     }
 
-    /* Requirement #2: Count unique submission days (max 3 ticks) per Student Code & Game */
-    function getStudentDailyTickCount(shortCode, gameCode) {
+    function getStudentLatestSubmissionTiming(shortCode, gameCode) {
       const sCode = String(shortCode || "").trim().toUpperCase();
       const gNorm = normalizeGameKey(gameCode);
       const uniqueDates = new Set();
+      let latestTs = 0;
+      let latestDateStr = "";
+      let latestTimeStr = "";
+      let latestUsedTime = "";
+
+      const considerEntry = (tsCandidate, dateCandidate, timeCandidate, usedCandidate) => {
+        const parsedTs = typeof tsCandidate === "number"
+          ? tsCandidate
+          : (tsCandidate ? Date.parse(String(tsCandidate)) : NaN);
+        const dStr = dateCandidate ? formatDateDDMMMYY(dateCandidate) : (!Number.isNaN(parsedTs) ? formatDateDDMMMYY(parsedTs) : "");
+        const tStr = timeCandidate
+          ? (String(timeCandidate).match(/\d{2}:\d{2}:\d{2}/)?.[0] || formatTimeHHMMSS(timeCandidate))
+          : (!Number.isNaN(parsedTs) ? formatTimeHHMMSS(parsedTs) : "");
+        const uStr = formatUsedTimeHHMMSS(usedCandidate);
+
+        if (dStr) uniqueDates.add(dStr.toUpperCase());
+
+        if (!Number.isNaN(parsedTs) && parsedTs >= latestTs) {
+          latestTs = parsedTs;
+          if (dStr) latestDateStr = dStr;
+          if (tStr) latestTimeStr = tStr;
+          if (uStr) latestUsedTime = uStr;
+        } else if (!latestDateStr && (dStr || tStr || uStr)) {
+          if (dStr) latestDateStr = dStr;
+          if (tStr) latestTimeStr = tStr;
+          if (uStr) latestUsedTime = uStr;
+        }
+      };
 
       (state.records || []).forEach(r => {
         if (String(r.shortCode || "").trim().toUpperCase() === sCode &&
-            normalizeGameKey(r.gameCode) === gNorm &&
-            r.date) {
-          uniqueDates.add(String(r.date).trim().toUpperCase());
+            normalizeGameKey(r.gameCode) === gNorm) {
+          considerEntry(r.ts || r.timestamp || r.submittedAt, r.date, r.time, r.usedTime);
         }
       });
 
@@ -755,7 +830,9 @@
       Object.values(stuHist).forEach(arr => {
         if (Array.isArray(arr)) {
           arr.forEach(item => {
-            if (item && item.date) uniqueDates.add(String(item.date).trim().toUpperCase());
+            if (item) {
+              considerEntry(item.ts || item.timestamp || item.submittedAt, item.date, item.time, item.usedTime);
+            }
           });
         }
       });
@@ -766,15 +843,49 @@
           if (k.startsWith("sub_") && k.endsWith(`_${gNorm}_${sCode}`)) {
             const parsed = JSON.parse(localStorage.getItem(k) || "{}");
             if (parsed && parsed.byDate) {
-              Object.keys(parsed.byDate).forEach(dk => {
+              Object.entries(parsed.byDate).forEach(([dk, val]) => {
                 if (dk) uniqueDates.add(String(dk).trim().toUpperCase());
+                const tsVal = typeof val === "object" && val ? val.ts : parsed.lastSubmissionTs;
+                considerEntry(tsVal, dk, tsVal, "");
+              });
+            }
+          }
+          if (k.startsWith("recall_") && k.includes(`_${gNorm}_`) && k.includes(`_${sCode}_`)) {
+            const rec = JSON.parse(localStorage.getItem(k) || "{}");
+            if (rec && rec.days) {
+              Object.values(rec.days).forEach(dObj => {
+                if (dObj && dObj.done) {
+                  considerEntry(parsedLastTs(sCode, gNorm), "", "", dObj.seconds || 0);
+                }
               });
             }
           }
         }
       } catch (e) {}
 
-      return Math.min(3, uniqueDates.size);
+      return {
+        tickCount: Math.min(3, uniqueDates.size),
+        date: latestDateStr,
+        time: latestTimeStr,
+        usedTime: latestUsedTime
+      };
+    }
+
+    function parsedLastTs(shortCode, gameNorm) {
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || "";
+          if (k.startsWith("sub_") && k.endsWith(`_${gameNorm}_${shortCode}`)) {
+            const parsed = JSON.parse(localStorage.getItem(k) || "{}");
+            if (parsed && typeof parsed.lastSubmissionTs === "number") return parsed.lastSubmissionTs;
+          }
+        }
+      } catch (e) {}
+      return 0;
+    }
+
+    function getStudentDailyTickCount(shortCode, gameCode) {
+      return getStudentLatestSubmissionTiming(shortCode, gameCode).tickCount;
     }
 
     function switchMainTab(tab) {
@@ -930,23 +1041,32 @@
           const serial = String(i).padStart(2, "0");
           const code = `${prefix}${genderChar}${serial}`;
           const isActive = state.selectedShortCode === code;
-          const tickCount = getStudentDailyTickCount(code, activeGame);
-          const ticksStr = tickCount > 0 ? "✓".repeat(tickCount) : "";
-          const isBlocked = tickCount >= 3;
-          const hasProg = tickCount > 0 || (Array.isArray(state.records) && state.records.some(r => r.shortCode === code));
+          const timing = getStudentLatestSubmissionTiming(code, activeGame);
+          const isBlocked = timing.tickCount >= 3;
+          const hasProg = timing.tickCount > 0 || Boolean(timing.date || timing.time || timing.usedTime);
           const cls = [
             "stu-btn",
             genderChar === "B" ? "boy" : "girl",
             isActive ? "active-code" : "",
             isBlocked ? "blocked-3ticks" : (!isActive && hasProg ? "has-progress" : "")
           ].filter(Boolean).join(" ");
+
+          const dDisp = timing.date || "--/--/--";
+          const tDisp = timing.time || "--:--:--";
+          const uDisp = timing.usedTime || "--:--:--";
+
           const titleAttr = isBlocked
-            ? `${code}: 3 daily submissions (✓✓✓) reached for ${activeGame}. Blocked.`
-            : `${code}: ${tickCount}/3 daily submissions for ${activeGame}`;
+            ? `${code}: 3 submission days reached for ${activeGame}. Blocked.`
+            : `${code}: Date ${dDisp} | Time ${tDisp} | Used ${uDisp}`;
+
           arr.push(
             `<button type="button" class="${cls}" title="${titleAttr}" onclick="onStudentCodeClick('${code}')">` +
               `<span>${code}</span>` +
-              `${ticksStr ? `<span class="block text-[10px] font-black ${isBlocked ? "text-rose-300" : "text-emerald-300"}">${ticksStr}</span>` : ""}` +
+              `<span class="stu-sub-meta">` +
+                `<span class="block text-amber-200">${dDisp}</span>` +
+                `<span class="block text-sky-200">${tDisp}</span>` +
+                `<span class="block text-emerald-200">${uDisp}</span>` +
+              `</span>` +
             `</button>`
           );
         }
@@ -966,8 +1086,8 @@
       const tickCount = getStudentDailyTickCount(cleanCode, state.selectedGameCode);
       if (tickCount >= 3) {
         showCenterPopup(
-          "Limit Reached (✓✓✓)",
-          `Student ${cleanCode} already has 3 daily submission ticks (✓✓✓) for ${state.selectedGameCode}. Playing this game is blocked.`
+          "Limit Reached (3 Days)",
+          `Student ${cleanCode} already has 3 daily submissions for ${state.selectedGameCode}. Playing this game is blocked.`
         );
         return;
       }
@@ -1085,8 +1205,8 @@
       if (tickCount >= 3) {
         closeLoginModal();
         showCenterPopup(
-          "Limit Reached (✓✓✓)",
-          `Student ${shortCode} already has 3 daily submission ticks (✓✓✓) for ${gameCode}. Playing this game is blocked.`
+          "Limit Reached (3 Days)",
+          `Student ${shortCode} already has 3 daily submissions for ${gameCode}. Playing this game is blocked.`
         );
         return;
       }
@@ -1120,15 +1240,20 @@
 
       const params = new URLSearchParams({
         code: shortCode,
+        studentId: shortCode,
         name: studentName,
         game: gameCode,
+        gameCode: gameCode,
         level: String(levelNum),
         trial: String(trialNum),
         day: `Day${trialNum}`,
+        school: "PUPS Anjalam Melur",
         sheetId: SHEET_ID
       });
 
-      const targetFile = `26-27_T2_S5_${gameCode}_L${levelNum}.html?${params.toString()}`;
+      const targetFile = (gameCode === "M514" && levelNum === 1)
+        ? `26-27_T2_S5_M514_L1_4.html?${params.toString()}`
+        : `26-27_T2_S5_${gameCode}_L${levelNum}.html?${params.toString()}`;
       window.location.href = targetFile;
     }
 
@@ -1216,3 +1341,6 @@
   </script>
 </body>
 </html>
+
+
+  
