@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AMelur-LMS-26-27T2 • Term-2 Learning Portal (6 Games x 8+ Levels/Week)</title>
+  <title>AMelur-LMS-26-27T2 • Term-2 Learning Portal</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0b1120" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -211,7 +211,7 @@
           PUPS, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
         </h1>
         <p class="text-[11px] text-slate-400 font-semibold">
-          6 Games x 8+ Levels/Week &bull; Active: M529 (8 Levels) &amp; M514 (8 Levels)
+          October, November &amp; Dec Game Codes &bull; Active: M514
         </p>
       </div>
     </div>
@@ -237,7 +237,7 @@
     <!-- ==================== TAB 1: STEP 1 & STEP 2 ==================== -->
     <section id="portalView" class="space-y-3">
 
-      <!-- Step 1: 6 Games x 8+ Levels Weekly Plan + Standard Tabs + Term-2 Game Codes -->
+      <!-- Step 1: Featured Game Codes + Standard Tabs + Term-2 Game Codes -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex flex-wrap items-center gap-2">
@@ -245,13 +245,13 @@
               STEP 1
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Weekly 6-Game Plan (Min. 8 Levels / Game) &amp; Term-2 Game Code Selector:
+              Featured Game Codes &amp; Term-2 Schedule Selector:
             </h2>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
             <div id="selectedGameBanner" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-sky-300">
-              Selected Game: <span id="selectedGameLabel">M514 (8 Levels &bull; Std-5 Maths)</span>
+              Selected Game: <span id="selectedGameLabel">M514 (Term-2 Maths &bull; Std-5)</span>
             </div>
 
             <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="step1StdBar">
@@ -264,14 +264,14 @@
           </div>
         </div>
 
-        <!-- 6 Games x Minimum 8 Levels Per Week Strip -->
+        <!-- Featured Game Codes Strip -->
         <div class="mb-3 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs font-extrabold text-emerald-400">
-              6 Weekly Games &times; Minimum 8 Levels Each (48 Weekly Levels &bull; 3 Trials/Level = 144 Trials)
+              Active &amp; Listed Game Codes (October, November &amp; Dec)
             </span>
             <span class="text-[11px] font-mono text-slate-300">
-              Available Now: <strong class="text-sky-300">M529 (L1–L8)</strong> &amp; <strong class="text-emerald-300">M514 (L1–L8)</strong>
+              Available Now: <strong class="text-emerald-300">M514</strong>
             </span>
           </div>
           <div id="weeklySixGamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2"></div>
@@ -280,7 +280,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-sky-400">Weekly Games (Oct W1–W3 &amp; Nov W1–W3)</span>
+              <span class="text-xs font-extrabold text-sky-400">October &amp; November Codes</span>
               <span id="step1LeftStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
             </div>
             <div class="overflow-x-auto rounded-lg border border-slate-700">
@@ -288,12 +288,14 @@
                 <thead>
                   <tr>
                     <th class="text-left">Subject</th>
-                    <th>Oct W1</th>
-                    <th>Oct W2</th>
-                    <th>Oct W3</th>
-                    <th>Nov W1</th>
-                    <th>Nov W2</th>
-                    <th>Nov W3</th>
+                    <th>Oct 1</th>
+                    <th>Oct 2</th>
+                    <th>Oct 3</th>
+                    <th>Oct Rev</th>
+                    <th>Nov 1</th>
+                    <th>Nov 2</th>
+                    <th>Nov 3</th>
+                    <th>Nov Rev</th>
                   </tr>
                 </thead>
                 <tbody id="step1WeeklyBody"></tbody>
@@ -303,7 +305,7 @@
 
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-extrabold text-emerald-400">Monthly &amp; Term-2 Tests (Oct, Nov, Dec)</span>
+              <span class="text-xs font-extrabold text-emerald-400">December Codes (Dec)</span>
               <span id="step1RightStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
             </div>
             <div class="overflow-x-auto rounded-lg border border-slate-700">
@@ -311,9 +313,7 @@
                 <thead>
                   <tr>
                     <th class="text-left">Subject</th>
-                    <th>Oct Monthly</th>
-                    <th>Nov Monthly</th>
-                    <th>Dec Term-2</th>
+                    <th>Dec</th>
                   </tr>
                 </thead>
                 <tbody id="step1MonthlyTerm2Body"></tbody>
@@ -363,7 +363,7 @@
         </div>
       </div>
 
-      <!-- Pre-Game Trial Status Matrix (8 Levels x 3 Trials = 24 Trials + upto L8-T3) -->
+      <!-- Pre-Game Trial Status Matrix -->
       <div class="panel-box p-2.5 sm:p-3.5" id="preGameTrialStatusPanel">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
@@ -390,16 +390,13 @@
 
     </section>
 
-
-
-
-<!-- ==================== TAB 2: REPORTS & LEADERBOARD ==================== -->
+    <!-- ==================== TAB 2: REPORTS & LEADERBOARD ==================== -->
     <section id="reportsView" class="hidden space-y-3">
       <div class="panel-box p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-sm sm:text-base font-black text-white">
-              Term-2 Game Reports &amp; Leaderboard (6 Games &times; 8+ Levels/Week)
+              Term-2 Game Reports &amp; Leaderboard
             </h2>
             <p class="text-xs text-slate-400">
               Live data from <span class="font-mono text-sky-300">GameData</span> &amp; <span class="font-mono text-emerald-300">UserData</span>
@@ -407,9 +404,60 @@
           </div>
           <div class="flex items-center gap-2">
             <select id="reportGameFilter" onchange="renderReportsTab()" class="lms-select !w-auto text-xs">
-              <option value="ALL">All Games</option>
-              <option value="M529">M529 (8 Levels)</option>
-              <option value="M514">M514 (8 Levels)</option>
+              <option value="ALL">All Listed Codes</option>
+              <option value="M514">M514 (Active)</option>
+              <option value="T510">T510</option>
+              <option value="T511">T511</option>
+              <option value="T512">T512</option>
+              <option value="TMR4">TMR4</option>
+              <option value="T513">T513</option>
+              <option value="T515">T515</option>
+              <option value="TMR5">TMR5</option>
+              <option value="TQ52">TQ52</option>
+              <option value="E519">E519</option>
+              <option value="E521">E521</option>
+              <option value="E523">E523</option>
+              <option value="EM5g">EM5g</option>
+              <option value="E525">E525</option>
+              <option value="E527">E527</option>
+              <option value="E529">E529</option>
+              <option value="EM5i">EM5i</option>
+              <option value="EQ53">EQ53</option>
+              <option value="M510">M510</option>
+              <option value="M511">M511</option>
+              <option value="M512">M512</option>
+              <option value="MMR4">MMR4</option>
+              <option value="M513">M513</option>
+              <option value="M515">M515</option>
+              <option value="MMR5">MMR5</option>
+              <option value="MQ52">MQ52</option>
+              <option value="S510">S510</option>
+              <option value="S511">S511</option>
+              <option value="S512">S512</option>
+              <option value="SMR4">SMR4</option>
+              <option value="S513">S513</option>
+              <option value="S514">S514</option>
+              <option value="S515">S515</option>
+              <option value="SMR5">SMR5</option>
+              <option value="SQ52">SQ52</option>
+              <option value="G510">G510</option>
+              <option value="G511">G511</option>
+              <option value="G512">G512</option>
+              <option value="GMR4">GMR4</option>
+              <option value="G513">G513</option>
+              <option value="G514">G514</option>
+              <option value="G515">G515</option>
+              <option value="GMR5">GMR5</option>
+              <option value="GQ52">GQ52</option>
+              <option value="E520">E520</option>
+              <option value="E522">E522</option>
+              <option value="E524">E524</option>
+              <option value="EM5h">EM5h</option>
+              <option value="E526">E526</option>
+              <option value="E528">E528</option>
+              <option value="E530">E530</option>
+              <option value="EM5j">EM5j</option>
+              <option value="EQ54">EQ54</option>
             </select>
             <button type="button" onclick="fetchDashboardFromServer(true)"
               class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 hover:bg-emerald-500 text-white cursor-pointer">
@@ -428,8 +476,8 @@
             <div id="repActiveStudents" class="text-lg font-black text-emerald-400">0</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
-            <div class="text-[11px] text-slate-400 font-bold">Weekly Target</div>
-            <div class="text-lg font-black text-amber-300">6 &times; 8+ Lvl</div>
+            <div class="text-[11px] text-slate-400 font-bold">Active Game</div>
+            <div class="text-lg font-black text-amber-300">M514</div>
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-2.5">
             <div class="text-[11px] text-slate-400 font-bold">Average Accuracy</div>
@@ -542,67 +590,67 @@
     const TRIALS_PER_LEVEL = 3;
     const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
-    // 6 Weekly Games x Minimum 8 Levels Per Game = 48 Levels (144 Trials)
+    // Only codes present in the image (M529 removed)
     const WEEKLY_SIX_GAMES = [
       {
-        slot: "W1-G1",
-        code: "M529",
-        title: "Passage & Word Craft",
-        std: 5,
-        subject: "English / Tamil",
-        levelsCount: 8,
-        active: true,
-        targetFile: "26-27_T2_S5_M529_L{lvl}.html"
-      },
-      {
-        slot: "W1-G2",
+        slot: "M514",
         code: "M514",
-        title: "Term-2 Maths & Story",
+        title: "Maths M514 (Active)",
         std: 5,
-        subject: "Mathematics",
+        subject: "Maths",
         levelsCount: 8,
         active: true,
         targetFile: "26-27_T2_S5_M514_L{lvl}.html"
       },
       {
-        slot: "W1-G3",
-        code: "M530",
-        title: "Fractions & Measure",
-        std: 5,
-        subject: "Mathematics",
-        levelsCount: 8,
-        active: false,
-        targetFile: "26-27_T2_S5_M530_L{lvl}.html"
-      },
-      {
-        slot: "W1-G4",
-        code: "E531",
-        title: "Grammar & Reading",
-        std: 5,
-        subject: "English",
-        levelsCount: 8,
-        active: false,
-        targetFile: "26-27_T2_S5_E531_L{lvl}.html"
-      },
-      {
-        slot: "W1-G5",
-        code: "S532",
-        title: "Matter & Habitats",
-        std: 5,
-        subject: "Science",
-        levelsCount: 8,
-        active: false,
-        targetFile: "26-27_T2_S5_S532_L{lvl}.html"
-      },
-      {
-        slot: "W1-G6",
-        code: "T533",
-        title: "Ilakkanam & Padal",
+        slot: "Oct / Nov",
+        code: "T510",
+        title: "Tamil T510",
         std: 5,
         subject: "Tamil",
         levelsCount: 8,
         active: false,
-        targetFile: "26-27_T2_S5_T533_L{lvl}.html"
+        targetFile: "26-27_T2_S5_T510_L{lvl}.html"
+      },
+      {
+        slot: "Oct / Nov",
+        code: "E519",
+        title: "English E519",
+        std: 5,
+        subject: "English",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_E519_L{lvl}.html"
+      },
+      {
+        slot: "Oct / Nov",
+        code: "S510",
+        title: "Science S510",
+        std: 5,
+        subject: "Science",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_S510_L{lvl}.html"
+      },
+      {
+        slot: "Oct / Nov",
+        code: "G510",
+        title: "General G510",
+        std: 5,
+        subject: "General",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_G510_L{lvl}.html"
+      },
+      {
+        slot: "Dec",
+        code: "MQ52",
+        title: "Maths MQ52",
+        std: 5,
+        subject: "Maths",
+        levelsCount: 8,
+        active: false,
+        targetFile: "26-27_T2_S5_MQ52_L{lvl}.html"
       }
     ];
 
@@ -611,50 +659,89 @@
     );
 
     const GAME_META = {
-      M529: { code: "M529", title: "Passage & Word Craft", std: 5, subject: "English / Tamil", levels: 8 },
-      M514: { code: "M514", title: "Term-2 Maths & Story", std: 5, subject: "Mathematics", levels: 8 },
-      M530: { code: "M530", title: "Fractions & Measure", std: 5, subject: "Mathematics", levels: 8 },
-      E531: { code: "E531", title: "Grammar & Reading", std: 5, subject: "English", levels: 8 },
-      S532: { code: "S532", title: "Matter & Habitats", std: 5, subject: "Science", levels: 8 },
-      T533: { code: "T533", title: "Ilakkanam & Padal", std: 5, subject: "Tamil", levels: 8 }
+      T510: { code: "T510", title: "Tamil T510", std: 5, subject: "Tamil", levels: 8 },
+      T511: { code: "T511", title: "Tamil T511", std: 5, subject: "Tamil", levels: 8 },
+      T512: { code: "T512", title: "Tamil T512", std: 5, subject: "Tamil", levels: 8 },
+      TMR4: { code: "TMR4", title: "Tamil TMR4", std: 5, subject: "Tamil", levels: 8 },
+      T513: { code: "T513", title: "Tamil T513", std: 5, subject: "Tamil", levels: 8 },
+      T514: { code: "T514", title: "Tamil T514", std: 5, subject: "Tamil", levels: 8 },
+      T515: { code: "T515", title: "Tamil T515", std: 5, subject: "Tamil", levels: 8 },
+      TMR5: { code: "TMR5", title: "Tamil TMR5", std: 5, subject: "Tamil", levels: 8 },
+      TQ52: { code: "TQ52", title: "Tamil TQ52", std: 5, subject: "Tamil", levels: 8 },
+
+      E519: { code: "E519", title: "English E519", std: 5, subject: "English", levels: 8 },
+      E521: { code: "E521", title: "English E521", std: 5, subject: "English", levels: 8 },
+      E523: { code: "E523", title: "English E523", std: 5, subject: "English", levels: 8 },
+      EM5g: { code: "EM5g", title: "English EM5g", std: 5, subject: "English", levels: 8 },
+      E525: { code: "E525", title: "English E525", std: 5, subject: "English", levels: 8 },
+      E527: { code: "E527", title: "English E527", std: 5, subject: "English", levels: 8 },
+      E529: { code: "E529", title: "English E529", std: 5, subject: "English", levels: 8 },
+      EM5i: { code: "EM5i", title: "English EM5i", std: 5, subject: "English", levels: 8 },
+      EQ53: { code: "EQ53", title: "English EQ53", std: 5, subject: "English", levels: 8 },
+      E520: { code: "E520", title: "English E520", std: 5, subject: "English", levels: 8 },
+      E522: { code: "E522", title: "English E522", std: 5, subject: "English", levels: 8 },
+      E524: { code: "E524", title: "English E524", std: 5, subject: "English", levels: 8 },
+      EM5h: { code: "EM5h", title: "English EM5h", std: 5, subject: "English", levels: 8 },
+      E526: { code: "E526", title: "English E526", std: 5, subject: "English", levels: 8 },
+      E528: { code: "E528", title: "English E528", std: 5, subject: "English", levels: 8 },
+      E530: { code: "E530", title: "English E530", std: 5, subject: "English", levels: 8 },
+      EM5j: { code: "EM5j", title: "English EM5j", std: 5, subject: "English", levels: 8 },
+      EQ54: { code: "EQ54", title: "English EQ54", std: 5, subject: "English", levels: 8 },
+
+      M510: { code: "M510", title: "Maths M510", std: 5, subject: "Maths", levels: 8 },
+      M511: { code: "M511", title: "Maths M511", std: 5, subject: "Maths", levels: 8 },
+      M512: { code: "M512", title: "Maths M512", std: 5, subject: "Maths", levels: 8 },
+      MMR4: { code: "MMR4", title: "Maths MMR4", std: 5, subject: "Maths", levels: 8 },
+      M513: { code: "M513", title: "Maths M513", std: 5, subject: "Maths", levels: 8 },
+      M514: { code: "M514", title: "Maths M514", std: 5, subject: "Maths", levels: 8 },
+      M515: { code: "M515", title: "Maths M515", std: 5, subject: "Maths", levels: 8 },
+      MMR5: { code: "MMR5", title: "Maths MMR5", std: 5, subject: "Maths", levels: 8 },
+      MQ52: { code: "MQ52", title: "Maths MQ52", std: 5, subject: "Maths", levels: 8 },
+
+      S510: { code: "S510", title: "Science S510", std: 5, subject: "Science", levels: 8 },
+      S511: { code: "S511", title: "Science S511", std: 5, subject: "Science", levels: 8 },
+      S512: { code: "S512", title: "Science S512", std: 5, subject: "Science", levels: 8 },
+      SMR4: { code: "SMR4", title: "Science SMR4", std: 5, subject: "Science", levels: 8 },
+      S513: { code: "S513", title: "Science S513", std: 5, subject: "Science", levels: 8 },
+      S514: { code: "S514", title: "Science S514", std: 5, subject: "Science", levels: 8 },
+      S515: { code: "S515", title: "Science S515", std: 5, subject: "Science", levels: 8 },
+      SMR5: { code: "SMR5", title: "Science SMR5", std: 5, subject: "Science", levels: 8 },
+      SQ52: { code: "SQ52", title: "Science SQ52", std: 5, subject: "Science", levels: 8 },
+
+      G510: { code: "G510", title: "General G510", std: 5, subject: "General", levels: 8 },
+      G511: { code: "G511", title: "General G511", std: 5, subject: "General", levels: 8 },
+      G512: { code: "G512", title: "General G512", std: 5, subject: "General", levels: 8 },
+      GMR4: { code: "GMR4", title: "General GMR4", std: 5, subject: "General", levels: 8 },
+      G513: { code: "G513", title: "General G513", std: 5, subject: "General", levels: 8 },
+      G514: { code: "G514", title: "General G514", std: 5, subject: "General", levels: 8 },
+      G515: { code: "G515", title: "General G515", std: 5, subject: "General", levels: 8 },
+      GMR5: { code: "GMR5", title: "General GMR5", std: 5, subject: "General", levels: 8 },
+      GQ52: { code: "GQ52", title: "General GQ52", std: 5, subject: "General", levels: 8 }
     };
 
     const TERM2_PLAN = {
       5: {
         weekly: [
-          { subj: "Tamil", cells: ["T501(8L)", "T502(8L)", "T503(8L)", "T504(8L)", "T505(8L)", "T533(8L)*"] },
-          { subj: "English", cells: ["E501(8L)", "E502(8L)", "E503(8L)", "E504(8L)", "E505(8L)", "E531(8L)*"] },
-          { subj: "Maths", cells: ["M514(8L)*", "M529(8L)*", "M530(8L)*", "M504(8L)", "M505(8L)", "M506(8L)"] },
-          { subj: "Science", cells: ["S501(8L)", "S502(8L)", "S503(8L)", "S504(8L)", "S505(8L)", "S532(8L)*"] },
-          { subj: "Social", cells: ["SS501(8L)", "SS502(8L)", "SS503(8L)", "SS504(8L)", "SS505(8L)", "SS506(8L)"] }
+          { subj: "Tamil", cells: ["T510", "T511", "T512", "TMR4", "T513", "T514", "T515", "TMR5"] },
+          { subj: "English", cells: ["E519", "E521", "E523", "EM5g", "E525", "E527", "E529", "EM5i"] },
+          { subj: "Maths", cells: ["M510", "M511", "M512", "MMR4", "M513", "M514*", "M515", "MMR5"] },
+          { subj: "Science", cells: ["S510", "S511", "S512", "SMR4", "S513", "S514", "S515", "SMR5"] },
+          { subj: "General", cells: ["G510", "G511", "G512", "GMR4", "G513", "G514", "G515", "GMR5"] },
+          { subj: "English-2", cells: ["E520", "E522", "E524", "EM5h", "E526", "E528", "E530", "EM5j"] }
         ],
         monthlyTerm2: [
-          { subj: "Tamil", cells: ["TM501", "TM502", "TT502"] },
-          { subj: "English", cells: ["EM501", "EM502", "ET502"] },
-          { subj: "Maths", cells: ["MM501", "MM502", "MT502"] },
-          { subj: "Science", cells: ["SM501", "SM502", "ST502"] },
-          { subj: "Social", cells: ["SSM501", "SSM502", "SST502"] }
+          { subj: "Tamil", cells: ["TQ52"] },
+          { subj: "English", cells: ["EQ53"] },
+          { subj: "Maths", cells: ["MQ52"] },
+          { subj: "Science", cells: ["SQ52"] },
+          { subj: "General", cells: ["GQ52"] },
+          { subj: "English-2", cells: ["EQ54"] }
         ]
       }
     };
 
-    function buildDefaultStdPlan(std) {
-      return {
-        weekly: [
-          { subj: "Tamil", cells: [`T${std}01(8L)`, `T${std}02(8L)`, `T${std}03(8L)`, `T${std}04(8L)`, `T${std}05(8L)`, `T${std}06(8L)`] },
-          { subj: "English", cells: [`E${std}01(8L)`, `E${std}02(8L)`, `E${std}03(8L)`, `E${std}04(8L)`, `E${std}05(8L)`, `E${std}06(8L)`] },
-          { subj: "Maths", cells: [`M${std}01(8L)`, `M${std}02(8L)`, `M${std}03(8L)`, `M${std}04(8L)`, `M${std}05(8L)`, `M${std}06(8L)`] },
-          { subj: "Science", cells: [`S${std}01(8L)`, `S${std}02(8L)`, `S${std}03(8L)`, `S${std}04(8L)`, `S${std}05(8L)`, `S${std}06(8L)`] },
-          { subj: "Social", cells: [`SS${std}01(8L)`, `SS${std}02(8L)`, `SS${std}03(8L)`, `SS${std}04(8L)`, `SS${std}05(8L)`, `SS${std}06(8L)`] }
-        ],
-        monthlyTerm2: [
-          { subj: "Tamil", cells: [`TM${std}01`, `TM${std}02`, `TT${std}02`] },
-          { subj: "English", cells: [`EM${std}01`, `EM${std}02`, `ET${std}02`] },
-          { subj: "Maths", cells: [`MM${std}01`, `MM${std}02`, `MT${std}02`] },
-          { subj: "Science", cells: [`SM${std}01`, `SM${std}02`, `ST${std}02`] },
-          { subj: "Social", cells: [`SSM${std}01`, `SSM${std}02`, `SST${std}02`] }
-        ]
-      };
+    function buildDefaultStdPlan() {
+      return TERM2_PLAN[5];
     }
 
     let state = {
@@ -678,7 +765,6 @@
     function normalizeGameKey(raw) {
       const up = String(raw || "").trim().toUpperCase();
       if (up.indexOf("M514") === 0 || up === "M05") return "M514";
-      if (up === "E529" || up === "M529") return "M529";
       return up;
     }
 
@@ -726,7 +812,7 @@
             <div class="flex items-center justify-between gap-1 mb-1">
               <span class="font-mono font-black text-xs text-white">${g.code}</span>
               <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${badgeClass}">
-                ${g.active ? `${g.levelsCount} Levels` : "Planned"}
+                ${g.active ? "Active" : "Listed"}
               </span>
             </div>
             <div class="text-xs font-bold text-slate-200 truncate">${g.title}</div>
@@ -737,12 +823,12 @@
     }
 
     function selectGameCode(code) {
-      const clean = String(code || "").trim().toUpperCase();
+      const clean = String(code || "").trim();
       if (!ACTIVE_GAME_CODES.has(clean)) return;
       state.selectedGameCode = clean;
       const meta = GAME_META[clean] || { code: clean, title: clean, std: 5, levels: MIN_LEVELS_PER_GAME };
       document.getElementById("selectedGameLabel").textContent =
-        `${clean} (${meta.levels} Levels • Std-${meta.std} ${meta.title})`;
+        `${clean} (${meta.title} • Std-${meta.std})`;
       renderWeeklySixGamesStrip();
       renderStep1Tables();
       renderPreGameTrialStatusMatrix();
@@ -772,7 +858,7 @@
     }
 
     function renderStep1Tables() {
-      const plan = TERM2_PLAN[state.currentStd] || buildDefaultStdPlan(state.currentStd);
+      const plan = TERM2_PLAN[state.currentStd] || buildDefaultStdPlan();
       const wBody = document.getElementById("step1WeeklyBody");
       const mBody = document.getElementById("step1MonthlyTerm2Body");
 
@@ -812,8 +898,7 @@
       if (checked) {
         selectGameCode(code);
       } else {
-        const fallback = state.selectedGameCode === code ? (code === "M514" ? "M529" : "M514") : state.selectedGameCode;
-        selectGameCode(fallback);
+        selectGameCode("M514");
       }
     }
 
@@ -982,9 +1067,7 @@
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: formData.toString()
         });
-      } catch (e) {
-        // Proceed to game launch even if offline/no-cors
-      }
+      } catch (e) {}
 
       const params = new URLSearchParams({
         code: shortCode,
@@ -1031,7 +1114,7 @@
       const filterGame = document.getElementById("reportGameFilter").value;
       const list = (state.records || []).filter(r => {
         if (filterGame === "ALL") return true;
-        return normalizeGameKey(r.gameCode) === normalizeGameKey(filterGame);
+        return normalizeGameKey(r.gameCode) === normalizeGameKey(filterGame) || r.gameCode === filterGame;
       });
 
       const uniqueStudents = new Set(list.map(r => r.shortCode).filter(Boolean));
@@ -1083,4 +1166,4 @@
     })();
   </script>
 </body>
-</html>    
+</html>
