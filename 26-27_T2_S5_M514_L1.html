@@ -83,17 +83,17 @@
       border: 1px solid #eab308;
       border-radius: 6px;
       padding: 1px 7px;
-      height: 22px;
+      height: 23px;
       display: flex;
       align-items: center;
-      width: 136px;
-      max-width: 156px;
+      width: 144px;
+      max-width: 164px;
     }
     .instruction-marquee-track {
       display: inline-block;
       padding-left: 100%;
       animation: howToPlayScroll 18s linear infinite;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 800;
       color: #713f12;
       line-height: 1.15;
@@ -185,10 +185,6 @@
       padding: 1px 4px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
     .tts-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; }
-    .mini-ctrl-btn {
-      display: inline-flex; align-items: center; gap: 1px; border-radius: 6px;
-      padding: 1.5px 4px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
-    }
     .toggle-pill-btn {
       display: inline-flex; align-items: center; justify-content: center;
       border-radius: 6px; padding: 1.5px 4px; font-size: 10px; font-weight: 800;
@@ -201,12 +197,22 @@
     .toggle-pill-btn.active-off {
       background-color: #e2e8f0; color: #334155;
     }
-    .mini-ctrl-btn:disabled, .tts-btn:disabled, .audio-cycle-btn:disabled, .toggle-pill-btn:disabled {
+    .tts-btn:disabled, .audio-cycle-btn:disabled, .stt-cycle-btn:disabled, .toggle-pill-btn:disabled {
       opacity: 0.35;
       cursor: not-allowed;
       pointer-events: none;
       filter: grayscale(0.75);
     }
+    .stt-cycle-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 21px; border-radius: 9999px;
+      padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
+      color: #ffffff; background-color: #0284c7;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+    .stt-cycle-btn:hover:not(:disabled) { background-color: #0369a1; }
+    .stt-cycle-btn:active { transform: scale(0.95); }
     .audio-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 22px; height: 21px; border-radius: 9999px;
@@ -283,7 +289,7 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <!-- Single Combined Floating Top Bar (Symbols + Tooltips, Question Instruction, Stu_ID & Name before Scrolling Text) -->
+  <!-- Single Combined Floating Top Bar -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
     <div class="flex items-center gap-1 shrink-0">
       <a href="index_4.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
@@ -294,7 +300,7 @@
         <span id="zoomLabel" data-tip="Current page zoom level" class="font-mono font-bold text-sky-300 px-0.5">100%</span>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[12px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[13px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
       <span id="topBarStuIdentity" data-tip="Student ID & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
@@ -322,11 +328,7 @@
     <main id="gameMain" class="p-2 sm:p-3 bg-white">
       <div id="virtualRulerContainer" class="mb-2.5"></div>
 
-
-
-
-
-<!-- Questions & Answers Table Directly on Page (No Outer Container) -->
+      <!-- Questions & Answers Table Directly on Page -->
       <div class="overflow-x-auto">
         <table class="unified-table">
           <tbody id="questionsAnswersTableBody"></tbody>
@@ -356,7 +358,7 @@
     </div>
   </div>
 
-  <!-- Universal Floating Tooltip Readout for Touch, Smartboards, Mouse & Keyboard -->
+  <!-- Universal Floating Tooltip Readout -->
   <div id="universalTooltipToast" role="status" aria-live="polite"></div>
 
   <!-- Previous Submission Screenshots Recall Modal -->
@@ -389,7 +391,9 @@
     </div>
   </div>
 
-  <script>
+
+
+<script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
@@ -648,10 +652,7 @@
       if (idNameEl) idNameEl.textContent = `${lmsContext.studentId} • ${lmsContext.name}`;
     }
 
-
-
-
-/* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
+    /* Per-Button Isolated Audio Cycle State Machine (No Pause): record -> stop -> play -> save -> record */
     const AUDIO_MODES = ["record", "stop", "play", "save"];
     const audioSlots = {};
     let activeAudioSlotKey = null;
@@ -1331,7 +1332,11 @@
       return dataUrl;
     }
 
-    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
+
+
+
+
+  function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
     function updateRulerPointer(stepVal) {
       const cfg = RULER_MODES[activeRulerMode];
       const maxVal = cfg.maxMain * cfg.subPerMain;
@@ -1502,7 +1507,7 @@
       const auRecOn = isAudioRecallOn(tag);
 
       return `
-        <button type="button" ${sttDisAttr} onclick="toggleSpeechToText('${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left): Speak answer for ${tag.toUpperCase()}" class="mini-ctrl-btn bg-sky-600 hover:bg-sky-700 text-white">🎤${sttLeft}</button>
+        <button type="button" ${sttDisAttr} onclick="toggleSpeechToText('${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left): Speak answer for ${tag.toUpperCase()}" class="stt-cycle-btn">🎤${sttLeft}</button>
         <button type="button" ${disAttr} onclick="toggleSttUploadMode('${tag}')" data-tip="STT Upload toggle (${upOn ? 'ON' : 'OFF'}): Auto-upload ${tag.toUpperCase()} STT to Drive" class="toggle-pill-btn ${upOn ? 'active-on' : 'active-off'}">☁</button>
         <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
         <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
@@ -1838,3 +1843,5 @@
   </script>
 </body>
 </html>
+
+  
