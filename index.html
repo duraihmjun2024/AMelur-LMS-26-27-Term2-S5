@@ -144,8 +144,8 @@
       border: 1.5px solid #334155;
       color: #f8fafc;
       border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.85rem;
+      padding: 6px 9px;
+      font-size: 0.8rem;
       font-weight: 600;
       outline: none;
       transition: border-color 0.15s;
@@ -330,24 +330,30 @@
         </div>
       </div>
 
-      <!-- Step 2: 4-Character Short Codes -->
+      <!-- Step 2: 4-Character Short Codes + Member Registration Trigger -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-black">
               STEP 2
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Click your 4-character Short Student Code (1 tick/day; 3 ticks = game locked for that student):
+              Click your 4-character Short Student Code or Member Login (1 tick/day; 3 ticks = locked):
             </h2>
           </div>
 
-          <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="stdFilterBar">
-            <button type="button" onclick="selectStandardTab(1)" data-std="1" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
-            <button type="button" onclick="selectStandardTab(2)" data-std="2" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
-            <button type="button" onclick="selectStandardTab(3)" data-std="3" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-3</button>
-            <button type="button" onclick="selectStandardTab(4)" data-std="4" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-4</button>
-            <button type="button" onclick="selectStandardTab(5)" data-std="5" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-600 text-white">Std-5</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openMemberLoginModal()"
+              class="px-3 py-1 rounded-lg text-xs font-black bg-amber-500 hover:bg-amber-400 text-slate-950 shadow cursor-pointer">
+              + Member Login (Std M)
+            </button>
+            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="stdFilterBar">
+              <button type="button" onclick="selectStandardTab(1)" data-std="1" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
+              <button type="button" onclick="selectStandardTab(2)" data-std="2" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
+              <button type="button" onclick="selectStandardTab(3)" data-std="3" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-3</button>
+              <button type="button" onclick="selectStandardTab(4)" data-std="4" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-4</button>
+              <button type="button" onclick="selectStandardTab(5)" data-std="5" class="std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-600 text-white">Std-5</button>
+            </div>
           </div>
         </div>
 
@@ -446,8 +452,8 @@
             <thead>
               <tr>
                 <th>Rank</th>
-                <th>Code</th>
-                <th>Student Name</th>
+                <th>Code / Stu_ID</th>
+                <th>Name</th>
                 <th>Game</th>
                 <th>Level</th>
                 <th>Trial</th>
@@ -481,33 +487,150 @@
     </div>
   </div>
 
-
-
-
-
-<!-- ==================== STUDENT LOGIN / LAUNCH MODAL ==================== -->
-  <div id="studentLoginModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-3">
-    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+  <!-- ==================== STUDENT / MEMBER LOGIN & 15-CHAR Stu_ID MODAL ==================== -->
+  <div id="studentLoginModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-2.5 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl space-y-3 my-auto max-h-[94vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
         <div>
-          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Student Launch</span>
-          <h3 class="text-base font-black text-white">
-            Code <span id="modalShortCode" class="font-mono text-sky-400">5B15</span> &rarr;
-            <span id="modalGameCode" class="font-mono text-emerald-400">M514</span>
+          <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Student / Member Launch</span>
+          <h3 class="text-sm sm:text-base font-black text-white">
+            Short Code <span id="modalShortCode" class="font-mono text-sky-400">5B15</span> &rarr;
+            Game <span id="modalGameCode" class="font-mono text-emerald-400">M514</span>
           </h3>
         </div>
         <button type="button" onclick="closeLoginModal()" class="text-slate-400 hover:text-white font-black text-lg px-2 cursor-pointer">&times;</button>
       </div>
 
       <form id="studentLaunchForm" onsubmit="handleStudentLaunchSubmit(event)" class="space-y-2.5">
-        <div>
-          <label class="block text-xs font-bold text-slate-300 mb-1">Student Name</label>
-          <input type="text" id="stuNameInput" required placeholder="Enter student name" class="lms-input" />
+        <!-- Row 1: Student Type Radio Buttons + Live Combined 15-Char Stu_ID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Student Type</label>
+            <div class="flex items-center gap-4 pt-1">
+              <label class="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-300 cursor-pointer">
+                <input type="radio" name="userTypeRadio" value="Student" checked onchange="onUserTypeChange()" class="accent-sky-400 w-4 h-4 cursor-pointer" />
+                <span>Student</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-300 cursor-pointer">
+                <input type="radio" name="userTypeRadio" value="Member" onchange="onUserTypeChange()" class="accent-amber-400 w-4 h-4 cursor-pointer" />
+                <span>Member</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-emerald-300 mb-1">
+              Combined Stu_ID (<span id="stuIdLenBadge">15</span>/15 Chars)
+            </label>
+            <input type="text" id="combinedStuIdInput" readonly maxlength="15"
+              class="lms-input font-mono font-black tracking-wider text-emerald-300 !bg-slate-900 !border-emerald-500/60" />
+          </div>
         </div>
 
+        <!-- Row 2: Student Std, Gender, Serial Number of Gender -->
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblStudentStd">Student Std</label>
+            <select id="stuStdInput" onchange="updateCombinedStuId()" class="lms-select">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5" selected>5</option>
+              <option value="M">M (Member)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Gender</label>
+            <select id="stuGenderInput" onchange="updateCombinedStuId()" class="lms-select">
+              <option value="B">B (Boy / Male)</option>
+              <option value="G">G (Girl / Female)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Serial Number of Gender</label>
+            <input type="text" id="stuGenderSerialInput" maxlength="2" pattern="[0-9]{1,2}" placeholder="01"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,2); updateCombinedStuId();" class="lms-input font-mono" />
+          </div>
+        </div>
+
+        <!-- Row 3: Student Name / First Name & Father Name / Last Name -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblFirstName">Student Name</label>
+            <input type="text" id="stuFirstNameInput" required placeholder="Enter Student Name"
+              oninput="updateCombinedStuId()" class="lms-input" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblLastName">Father Name</label>
+            <input type="text" id="stuLastNameInput" required placeholder="Enter Father Name"
+              oninput="updateCombinedStuId()" class="lms-input" />
+          </div>
+        </div>
+
+        <!-- Row 4: Hidden Fields (DOB DD/MM/YYYY, EMIS 10 digits, Cell 10 digits, Whatsapp with country code) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/60 border border-slate-800 rounded-xl p-2">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-slate-300">DOB (DD/MM/YYYY)</label>
+              <button type="button" onclick="toggleSensitiveField('stuDobInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
+            </div>
+            <input type="password" id="stuDobInput" required maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off"
+              oninput="formatDobInput(this); updateCombinedStuId();" class="lms-input font-mono" />
+          </div>
+
+          <div id="emisFieldWrap">
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-slate-300">EMIS (10 digits)</label>
+              <button type="button" onclick="toggleSensitiveField('stuEmisInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
+            </div>
+            <input type="password" id="stuEmisInput" maxlength="10" placeholder="10-digit EMIS" autocomplete="off"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10); updateCombinedStuId();" class="lms-input font-mono" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-slate-300">Cell (10 digits)</label>
+              <button type="button" onclick="toggleSensitiveField('stuCellInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
+            </div>
+            <input type="password" id="stuCellInput" maxlength="10" placeholder="10-digit Cell" autocomplete="off"
+              oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);" class="lms-input font-mono" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] font-bold text-slate-300">Whatsapp (+Code)</label>
+              <button type="button" onclick="toggleSensitiveField('stuWhatsappInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
+            </div>
+            <input type="password" id="stuWhatsappInput" maxlength="15" placeholder="+919876543210" autocomplete="off"
+              oninput="this.value=this.value.replace(/[^0-9+]/g,'').slice(0,15); updateCombinedStuId();" class="lms-input font-mono" />
+          </div>
+        </div>
+
+        <!-- Row 5: Institution, Place, State, Country -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Institution</label>
+            <input type="text" id="stuInstitutionInput" required value="PUPS Anjalam Melur" placeholder="Institution" class="lms-input" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Place</label>
+            <input type="text" id="stuPlaceInput" required value="Anjalam Melur" placeholder="Place" class="lms-input" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">State</label>
+            <input type="text" id="stuStateInput" required value="Tamil Nadu" placeholder="State" class="lms-input" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Country</label>
+            <input type="text" id="stuCountryInput" required value="India" placeholder="Country" class="lms-input" />
+          </div>
+        </div>
+
+        <!-- Row 6: Level & Trial / Day -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">Level (1 to 8)</label>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (1 to 8)</label>
             <select id="stuLevelSelect" onchange="syncModalTrialOptions()" class="lms-select">
               <option value="1">Level 1</option>
               <option value="2">Level 2</option>
@@ -520,7 +643,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">Trial / Day (1 to 3)</label>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Trial / Day (1 to 3)</label>
             <select id="stuTrialSelect" class="lms-select">
               <option value="1">Day1 (Trial 1)</option>
               <option value="2">Day2 (Trial 2)</option>
@@ -529,18 +652,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">School</label>
-            <input type="text" id="stuSchoolInput" value="PUPS Anjalam Melur" class="lms-input" readonly />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-300 mb-1">15-Digit Student ID (Optional)</label>
-            <input type="text" id="stuDbIdInput" maxlength="15" placeholder="Optional 15-char ID" class="lms-input" />
-          </div>
-        </div>
-
-        <div id="modalStatusMsg" class="text-xs font-bold text-amber-300 min-h-[18px]"></div>
+        <div id="modalStatusMsg" class="text-xs font-bold text-amber-300 min-h-[16px]"></div>
 
         <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
           <button type="button" onclick="closeLoginModal()"
@@ -737,7 +849,6 @@
       return up;
     }
 
-    /* Requirement #2: Count unique submission days (max 3 ticks) per Student Code & Game */
     function getStudentDailyTickCount(shortCode, gameCode) {
       const sCode = String(shortCode || "").trim().toUpperCase();
       const gNorm = normalizeGameKey(gameCode);
@@ -972,7 +1083,14 @@
         return;
       }
 
-      openLoginModal(cleanCode);
+      openLoginModal(cleanCode, "Student");
+    }
+
+    function openMemberLoginModal() {
+      const code = "MB01";
+      state.selectedShortCode = code;
+      renderPreGameTrialStatusMatrix();
+      openLoginModal(code, "Member");
     }
 
     function renderPreGameTrialStatusMatrix() {
@@ -1058,12 +1176,127 @@
       ).join("");
     }
 
-    function openLoginModal(code) {
+    function toggleSensitiveField(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      if (btn) btn.textContent = isHidden ? "Hide" : "Show";
+    }
+
+    function formatDobInput(inp) {
+      const digits = String(inp.value || "").replace(/[^0-9]/g, "").slice(0, 8);
+      if (digits.length <= 2) {
+        inp.value = digits;
+      } else if (digits.length <= 4) {
+        inp.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      } else {
+        inp.value = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      }
+    }
+
+    function getSelectedUserType() {
+      const checked = document.querySelector('input[name="userTypeRadio"]:checked');
+      return checked ? checked.value : "Student";
+    }
+
+    function onUserTypeChange() {
+      const userType = getSelectedUserType();
+      const isMember = userType === "Member";
+      const stdSel = document.getElementById("stuStdInput");
+      const firstLbl = document.getElementById("lblFirstName");
+      const lastLbl = document.getElementById("lblLastName");
+      const firstInp = document.getElementById("stuFirstNameInput");
+      const lastInp = document.getElementById("stuLastNameInput");
+      const emisWrap = document.getElementById("emisFieldWrap");
+      const emisInp = document.getElementById("stuEmisInput");
+      const waInp = document.getElementById("stuWhatsappInput");
+
+      if (isMember) {
+        stdSel.value = "M";
+        firstLbl.textContent = "First Name (Member)";
+        lastLbl.textContent = "Last Name (Member)";
+        firstInp.placeholder = "Enter First Name";
+        lastInp.placeholder = "Enter Last Name";
+        emisWrap.classList.add("opacity-50");
+        emisInp.required = false;
+        waInp.required = true;
+      } else {
+        if (stdSel.value === "M") stdSel.value = String(state.currentStd || 5);
+        firstLbl.textContent = "Student Name";
+        lastLbl.textContent = "Father Name";
+        firstInp.placeholder = "Enter Student Name";
+        lastInp.placeholder = "Enter Father Name";
+        emisWrap.classList.remove("opacity-50");
+        emisInp.required = true;
+        waInp.required = false;
+      }
+      updateCombinedStuId();
+    }
+
+    /* Combines 15-Character Stu_ID:
+       Std(1) + Gender(1) + First letters of First, Last Names(2) + Birth DD(2) + Birth MM(2)
+       + EMIS-Last5 (for Student) or Last 3 of Whatsapp padded to 5 chars (for Member) = 15 chars */
+    function updateCombinedStuId() {
+      const userType = getSelectedUserType();
+      const stdChar = (document.getElementById("stuStdInput").value || "5").trim().toUpperCase().slice(0, 1).padEnd(1, "5");
+      const genderChar = (document.getElementById("stuGenderInput").value || "B").trim().toUpperCase().slice(0, 1).padEnd(1, "B");
+      const fClean = (document.getElementById("stuFirstNameInput").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
+      const lClean = (document.getElementById("stuLastNameInput").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
+      const initials2 = (fClean.charAt(0) || "X") + (lClean.charAt(0) || "X");
+
+      const dobDigits = (document.getElementById("stuDobInput").value || "").replace(/[^0-9]/g, "");
+      const dd2 = (dobDigits.slice(0, 2) || "01").padStart(2, "0").slice(0, 2);
+      const mm2 = (dobDigits.slice(2, 4) || "01").padStart(2, "0").slice(0, 2);
+
+      const emisDigits = (document.getElementById("stuEmisInput").value || "").replace(/[^0-9]/g, "");
+      const waDigits = (document.getElementById("stuWhatsappInput").value || "").replace(/[^0-9]/g, "");
+
+      let tail5 = "00000";
+      if (userType === "Member") {
+        const waLast3 = (waDigits.slice(-3) || "000").padStart(3, "0");
+        const serial2 = (document.getElementById("stuGenderSerialInput").value || "01").replace(/[^0-9]/g, "").padStart(2, "0").slice(-2);
+        tail5 = `${serial2}${waLast3}`;
+      } else {
+        tail5 = (emisDigits.slice(-5) || "00000").padStart(5, "0");
+      }
+
+      const combined = `${stdChar}${genderChar}${initials2}${dd2}${mm2}${tail5}`.slice(0, 15).padEnd(15, "0");
+      const outEl = document.getElementById("combinedStuIdInput");
+      const lenEl = document.getElementById("stuIdLenBadge");
+      if (outEl) outEl.value = combined;
+      if (lenEl) lenEl.textContent = String(combined.length);
+      return combined;
+    }
+
+    function openLoginModal(code, defaultUserType = "Student") {
       state.selectedShortCode = code;
       document.getElementById("modalShortCode").textContent = code;
       document.getElementById("modalGameCode").textContent = state.selectedGameCode;
-      document.getElementById("stuNameInput").value = state.studentNames[code] || "";
+
+      const radio = document.querySelector(`input[name="userTypeRadio"][value="${defaultUserType}"]`);
+      if (radio) radio.checked = true;
+
+      const stdChar = code.charAt(0) || "5";
+      const genderChar = code.charAt(1) || "B";
+      const serialStr = code.slice(2, 4) || "01";
+
+      document.getElementById("stuStdInput").value = /[1-5M]/.test(stdChar) ? stdChar : "5";
+      document.getElementById("stuGenderInput").value = genderChar === "G" ? "G" : "B";
+      document.getElementById("stuGenderSerialInput").value = serialStr;
+      document.getElementById("stuFirstNameInput").value = state.studentNames[code] || "";
+      document.getElementById("stuLastNameInput").value = "";
+      document.getElementById("stuDobInput").value = "";
+      document.getElementById("stuEmisInput").value = "";
+      document.getElementById("stuCellInput").value = "";
+      document.getElementById("stuWhatsappInput").value = "";
+      document.getElementById("stuInstitutionInput").value = "PUPS Anjalam Melur";
+      document.getElementById("stuPlaceInput").value = "Anjalam Melur";
+      document.getElementById("stuStateInput").value = "Tamil Nadu";
+      document.getElementById("stuCountryInput").value = "India";
       document.getElementById("modalStatusMsg").textContent = "";
+
+      onUserTypeChange();
       syncModalTrialOptions();
 
       const modal = document.getElementById("studentLoginModal");
@@ -1091,22 +1324,52 @@
         return;
       }
 
-      const studentName = document.getElementById("stuNameInput").value.trim() || shortCode;
+      const userType = getSelectedUserType();
+      const stdVal = document.getElementById("stuStdInput").value.trim();
+      const genderVal = document.getElementById("stuGenderInput").value.trim();
+      const genderSerialVal = document.getElementById("stuGenderSerialInput").value.trim().padStart(2, "0");
+      const firstName = document.getElementById("stuFirstNameInput").value.trim() || shortCode;
+      const lastName = document.getElementById("stuLastNameInput").value.trim();
+      const dobVal = document.getElementById("stuDobInput").value.trim();
+      const emisVal = document.getElementById("stuEmisInput").value.trim();
+      const cellVal = document.getElementById("stuCellInput").value.trim();
+      const whatsappVal = document.getElementById("stuWhatsappInput").value.trim();
+      const institutionVal = document.getElementById("stuInstitutionInput").value.trim() || "PUPS Anjalam Melur";
+      const placeVal = document.getElementById("stuPlaceInput").value.trim() || "Anjalam Melur";
+      const stateVal = document.getElementById("stuStateInput").value.trim() || "Tamil Nadu";
+      const countryVal = document.getElementById("stuCountryInput").value.trim() || "India";
       const levelNum = Number(document.getElementById("stuLevelSelect").value || 1);
       const trialNum = Number(document.getElementById("stuTrialSelect").value || 1);
-      const dbStuId = document.getElementById("stuDbIdInput").value.trim();
-      const statusEl = document.getElementById("modalStatusMsg");
+      const stuId15 = updateCombinedStuId();
 
-      state.studentNames[shortCode] = studentName;
-      statusEl.textContent = "Registering student & opening level...";
+      const fullName = `${firstName} ${lastName}`.trim();
+      const statusEl = document.getElementById("modalStatusMsg");
+      state.studentNames[shortCode] = firstName;
+      statusEl.textContent = `Registering ${stuId15} & opening level...`;
 
       const formData = new URLSearchParams();
       formData.append("action", "registerStudent");
+      formData.append("userType", userType);
       formData.append("shortCode", shortCode);
-      formData.append("studentName", studentName);
+      formData.append("stuId", stuId15);
+      formData.append("dbStuId", stuId15);
+      formData.append("std", stdVal);
+      formData.append("gender", genderVal);
+      formData.append("genderSerial", genderSerialVal);
+      formData.append("studentName", fullName);
+      formData.append("firstName", firstName);
+      formData.append("lastName", lastName);
+      formData.append("fatherName", lastName);
+      formData.append("dob", dobVal);
+      formData.append("emisId", emisVal);
+      formData.append("cell", cellVal);
+      formData.append("whatsapp", whatsappVal);
+      formData.append("institution", institutionVal);
+      formData.append("school", institutionVal);
+      formData.append("place", placeVal);
+      formData.append("state", stateVal);
+      formData.append("country", countryVal);
       formData.append("gameCode", gameCode);
-      formData.append("dbStuId", dbStuId);
-      formData.append("school", "PUPS Anjalam Melur");
       formData.append("submittedDate", getTodayDDMMMYY());
 
       try {
@@ -1120,7 +1383,22 @@
 
       const params = new URLSearchParams({
         code: shortCode,
-        name: studentName,
+        stuId: stuId15,
+        userType: userType,
+        std: stdVal,
+        gender: genderVal,
+        genderSerial: genderSerialVal,
+        name: firstName,
+        firstName: firstName,
+        lastName: lastName,
+        dob: dobVal,
+        emis: emisVal,
+        cell: cellVal,
+        whatsapp: whatsappVal,
+        institution: institutionVal,
+        place: placeVal,
+        state: stateVal,
+        country: countryVal,
         game: gameCode,
         level: String(levelNum),
         trial: String(trialNum),
@@ -1195,7 +1473,7 @@
       tbody.innerHTML = sorted.slice(0, 100).map((r, idx) => `
         <tr>
           <td class="font-bold text-amber-300">#${idx + 1}</td>
-          <td class="font-mono font-bold text-sky-300">${r.shortCode}</td>
+          <td class="font-mono font-bold text-sky-300">${r.dbStuId || r.shortCode}</td>
           <td class="text-left font-semibold">${r.studentName || "—"}</td>
           <td class="font-mono font-bold text-emerald-300">${r.gameCode}</td>
           <td>L${r.level}</td>
