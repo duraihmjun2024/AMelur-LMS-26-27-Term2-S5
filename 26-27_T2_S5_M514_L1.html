@@ -4,16 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</title>
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap)" rel="stylesheet">
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js](https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js)"></script>
-  <script src="[https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js](https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js)"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
+    html, body {
+      color-scheme: light;
+    }
     body {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%) !important;
+      color: #0f172a !important;
       min-height: 100vh;
       user-select: none;
       -webkit-user-select: none;
@@ -21,9 +25,15 @@
     #captureRoot {
       transform-origin: top center;
       transition: transform 0.15s ease;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    #gameMain, .unified-table, .unified-table tbody, .unified-table tr, .unified-table td {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
     }
     .virtual-ruler-panel {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
       border: 2px solid #94a3b8;
       border-radius: 10px;
       padding: 5px 8px;
@@ -31,7 +41,7 @@
     }
     .ruler-scroll-viewport {
       overflow-x: auto;
-      background: #fffbeb;
+      background: #fffbeb !important;
       border: 1.5px solid #334155;
       border-radius: 6px;
       scrollbar-width: thin;
@@ -42,8 +52,8 @@
       height: 36px;
       width: 100%;
       min-width: 100%;
-      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
-      color: #0f172a;
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%) !important;
+      color: #0f172a !important;
       font-family: 'Inter', sans-serif;
     }
     .ruler-quarter-tick { position: absolute; top: 0; width: 1px; height: 6px; background: #64748b; }
@@ -72,30 +82,30 @@
       border-right: 5px solid transparent; border-top: 7px solid #dc2626;
     }
     .badge-l1 {
-      background: #ffffff; border: 1.5px solid #38bdf8;
-      border-radius: 7px 7px 7px 2px; color: #0369a1;
+      background: #ffffff !important; border: 1.5px solid #38bdf8;
+      border-radius: 7px 7px 7px 2px; color: #0369a1 !important;
       font-family: 'Inter', sans-serif; font-weight: 800;
     }
     .instruction-marquee-box {
       overflow: hidden;
       white-space: nowrap;
-      background: #fef9c3;
+      background: #fef9c3 !important;
       border: 1px solid #eab308;
       border-radius: 6px;
-      padding: 1px 7px;
-      height: 24px;
+      padding: 1px 6px;
+      height: 22px;
       display: flex;
       align-items: center;
-      width: 156px;
-      max-width: 176px;
+      width: 118px;
+      max-width: 132px;
     }
     .instruction-marquee-track {
       display: inline-block;
       padding-left: 100%;
       animation: howToPlayScroll 18s linear infinite;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
-      color: #713f12;
+      color: #713f12 !important;
       line-height: 1.15;
     }
     @keyframes howToPlayScroll {
@@ -104,7 +114,7 @@
     }
     .ribbon-bar {
       height: 20px;
-      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
+      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%) !important;
       border: 1.5px solid #156b54; border-radius: 5px;
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0, 0, 0, 0.12);
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
@@ -119,43 +129,46 @@
       pointer-events: none; border-radius: 4px 4px 0 0;
     }
     .ribbon-label {
-      color: #ffffff; font-weight: 800; font-size: 11px; line-height: 1;
+      color: #ffffff !important; font-weight: 800; font-size: 11px; line-height: 1;
       text-shadow: -1.5px -1.5px 0 #114b3c, 1.5px -1.5px 0 #114b3c, -1.5px 1.5px 0 #114b3c, 1.5px 1.5px 0 #114b3c, 0px 2px 3px rgba(0,0,0,0.45);
       letter-spacing: 0.02em; white-space: nowrap;
     }
     .answer-slot {
-      background-color: #ffffff; border: 2px solid #f472b6; border-radius: 9px;
+      background-color: #ffffff !important; border: 2px solid #f472b6; border-radius: 9px;
       box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.12); transition: all 0.2s ease;
+      width: 114px;
+      min-width: 114px;
+      flex: 0 0 auto;
     }
     .answer-slot.drag-over, .answer-slot.ready-target {
-      border-color: #ec4899; background-color: #fdf2f8; transform: scale(1.03);
+      border-color: #ec4899; background-color: #fdf2f8 !important; transform: scale(1.03);
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
     }
-    .answer-slot.locked-filled { border-color: #db2777; background-color: #fffafd; }
+    .answer-slot.locked-filled { border-color: #db2777; background-color: #fffafd !important; }
     .answer-slot.correct {
-      border-color: #16a34a; background-color: #f0fdf4;
+      border-color: #16a34a; background-color: #f0fdf4 !important;
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
     }
     .answer-slot.incorrect {
-      border-color: #dc2626; background-color: #fef2f2;
+      border-color: #dc2626; background-color: #fef2f2 !important;
       animation: shake 0.38s ease-in-out;
     }
     .dropped-card-chip {
-      background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 6px;
+      background: #eff6ff !important; border: 1.5px solid #3b82f6; border-radius: 6px;
       padding: 1px 6px; cursor: grab; box-shadow: 0 1px 2px rgba(37, 99, 235, 0.15);
     }
     .unit-select {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 800;
       text-align: center; border: 1.5px solid #cbd5e1; border-radius: 6px;
-      background-color: #fff1f2; color: #db2777; outline: none; cursor: pointer;
+      background-color: #fff1f2 !important; color: #db2777 !important; outline: none; cursor: pointer;
     }
     .option-bank {
-      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%) !important;
       border: 2px solid #fb923c; border-radius: 12px;
       box-shadow: inset 0 2px 6px rgba(251, 146, 60, 0.18);
     }
     .fraction-tile {
-      background: #ffffff; border: 2px solid #60a5fa; border-radius: 10px;
+      background: #ffffff !important; border: 2px solid #60a5fa; border-radius: 10px;
       box-shadow: 0 3px 6px rgba(37, 99, 235, 0.14); cursor: grab;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
       flex: 1 1 0;
@@ -167,7 +180,7 @@
       box-shadow: 0 6px 12px rgba(37, 99, 235, 0.22);
     }
     .fraction-tile.selected {
-      border-color: #2563eb; background-color: #eff6ff;
+      border-color: #2563eb; background-color: #eff6ff !important;
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); transform: scale(1.04);
     }
     .fraction-tile.used {
@@ -180,11 +193,11 @@
     .frac-num { padding: 0 4px 1.5px 4px; border-bottom: 2px solid #1e293b; }
     .frac-den { padding: 1.5px 4px 0 4px; }
     .tts-btn {
-      display: inline-flex; align-items: center; gap: 1px; background: #ffffff;
-      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 5px;
+      display: inline-flex; align-items: center; gap: 1px; background: #ffffff !important;
+      color: #0f172a !important; border: 1.5px solid #38bdf8; border-radius: 5px;
       padding: 1px 4px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
-    .tts-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; }
+    .tts-btn:hover:not(:disabled) { background: #e0f2fe !important; border-color: #0284c7; }
     .toggle-pill-btn {
       display: inline-flex; align-items: center; justify-content: center;
       border-radius: 6px; padding: 1.5px 4px; font-size: 10px; font-weight: 800;
@@ -192,10 +205,10 @@
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
     .toggle-pill-btn.active-on {
-      background-color: #0284c7; color: #ffffff; box-shadow: 0 0 0 1.5px #bae6fd;
+      background-color: #0284c7 !important; color: #ffffff !important; box-shadow: 0 0 0 1.5px #bae6fd;
     }
     .toggle-pill-btn.active-off {
-      background-color: #e2e8f0; color: #334155;
+      background-color: #e2e8f0 !important; color: #334155 !important;
     }
     .tts-btn:disabled, .audio-cycle-btn:disabled, .stt-cycle-btn:disabled, .toggle-pill-btn:disabled {
       opacity: 0.35;
@@ -207,7 +220,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
       min-width: 24px; height: 21px; border-radius: 9999px;
       padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
-      color: #ffffff; background-color: #0284c7;
+      color: #ffffff !important; background-color: #0284c7 !important;
       border: 1.5px solid rgba(15, 23, 42, 0.25);
       box-shadow: 0 0 0 1.5px #7dd3fc;
       transition: transform 0.12s ease, background-color 0.15s ease;
@@ -218,24 +231,24 @@
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 22px; height: 21px; border-radius: 9999px;
       padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
-      color: #ffffff; border: 1.5px solid rgba(15, 23, 42, 0.25);
+      color: #ffffff !important; border: 1.5px solid rgba(15, 23, 42, 0.25);
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
     .audio-cycle-btn:active { transform: scale(0.95); }
-    .audio-mode-record { background-color: #dc2626; }
-    .audio-mode-stop { background-color: #475569; }
-    .audio-mode-play { background-color: #059669; }
-    .audio-mode-save { background-color: #4f46e5; }
+    .audio-mode-record { background-color: #dc2626 !important; }
+    .audio-mode-stop { background-color: #475569 !important; }
+    .audio-mode-play { background-color: #059669 !important; }
+    .audio-mode-save { background-color: #4f46e5 !important; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .unified-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle; }
     .recall-tray {
       margin-top: 5px;
       padding: 5px 8px;
       border-radius: 8px;
-      background: #ecfeff;
+      background: #ecfeff !important;
       border: 1px solid #67e8f9;
       font-size: 11px;
-      color: #0f172a;
+      color: #0f172a !important;
     }
     .recall-link-chip {
       display: inline-flex;
@@ -243,15 +256,15 @@
       gap: 4px;
       padding: 2px 7px;
       border-radius: 9999px;
-      background: #ffffff;
+      background: #ffffff !important;
       border: 1px solid #0284c7;
-      color: #0369a1;
+      color: #0369a1 !important;
       font-weight: 700;
       font-size: 10.5px;
       cursor: pointer;
       text-decoration: none;
     }
-    .recall-link-chip:hover { background: #e0f2fe; }
+    .recall-link-chip:hover { background: #e0f2fe !important; }
 
     [data-tip] { position: relative; }
     #universalTooltipToast {
@@ -289,17 +302,17 @@
     .animate-pop { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
   </style>
 </head>
-<body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
+<body class="flex flex-col items-center justify-start p-1.5 sm:p-2">
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[10.5px]">
     <div class="flex items-center gap-1 shrink-0">
-      <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
+      <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[10.5px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
         <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[14px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[12px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
       <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
@@ -322,9 +335,9 @@
     </div>
   </div>
 
-  <div id="captureRoot" class="w-full max-w-5xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
-    <main id="gameMain" class="p-2 sm:p-3 bg-white">
-      <div id="virtualRulerContainer" class="mb-2.5"></div>
+  <div id="captureRoot" class="w-full max-w-6xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
+    <main id="gameMain" class="p-2 sm:p-2.5 bg-white">
+      <div id="virtualRulerContainer" class="mb-2"></div>
 
       <div class="overflow-x-auto">
         <table class="unified-table">
@@ -332,7 +345,7 @@
         </table>
       </div>
 
-      <div class="option-bank px-2.5 py-2 mt-2.5">
+      <div class="option-bank px-2.5 py-2 mt-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/80 uppercase tracking-wider mb-1.5 px-0.5">
           <span data-tip="Tap or drag fraction cards into answer slots">Answer Cards + Distractors</span>
           <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="normal-case font-semibold text-slate-700">Ready</span>
@@ -391,9 +404,9 @@
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "[https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec](https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec)";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-    const AUDIO_DRIVE_FOLDER_URL = "[https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link](https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link)";
+    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
     let currentMedium = "EN";
     let currentZoom = 1;
@@ -466,9 +479,6 @@
     const sttRecallToggle = {};
     const audioRecallToggle = {};
 
-    function isSttUploadOn() {
-      return true;
-    }
     function handleSttButtonAction(e, contextTag) {
       toggleSpeechToText(contextTag);
     }
@@ -1432,7 +1442,7 @@
     }
     function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
       const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
-      return `<select ${disabledAttr} data-tip="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+      return `<select ${disabledAttr} data-tip="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-[11px]"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
     }
     function playSound(t) {
       try {
@@ -1576,26 +1586,26 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
-            <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
-              <div class="flex-1 min-w-[120px]">
+            <div class="flex items-center justify-between gap-1.5 min-w-0">
+              <div class="flex-1 min-w-[110px]">
                 <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;" data-tip="Ribbon length: ${row.cm} centimetres">
                   <span class="ribbon-label">${row.cm} c.m.</span>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1 shrink-0">
+              <div class="flex items-center gap-1 shrink-0">
                 <button type="button" ${leftDisAttr} onclick="speakText('${row.cm} centimetres')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊</button>
                 ${renderAudioControlsCell(qKey, leftEnabled, idx)}
               </div>
             </div>
             ${recallHtml}
           </td>
-          <td class="w-60 sm:w-72">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[106px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+          <td class="w-64 sm:w-76">
+            <div class="flex items-center justify-between gap-1.5">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 h-8 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
                 ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
-              <div class="flex flex-wrap items-center gap-1">
+              <div class="flex items-center gap-1 shrink-0">
                 <button type="button" ${rightDisAttr} onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊</button>
                 ${renderAudioControlsCell(aKey, rightEnabled, idx)}
               </div>
