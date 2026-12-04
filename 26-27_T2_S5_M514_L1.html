@@ -83,17 +83,17 @@
       border: 1px solid #eab308;
       border-radius: 6px;
       padding: 1px 7px;
-      height: 23px;
+      height: 24px;
       display: flex;
       align-items: center;
-      width: 144px;
-      max-width: 164px;
+      width: 156px;
+      max-width: 176px;
     }
     .instruction-marquee-track {
       display: inline-block;
       padding-left: 100%;
       animation: howToPlayScroll 18s linear infinite;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
       color: #713f12;
       line-height: 1.15;
@@ -298,7 +298,6 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <!-- Single Combined Floating Top Bar (100% Zoom Text & Score Data Removed) -->
   <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
     <div class="flex items-center gap-1 shrink-0">
       <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
@@ -308,7 +307,7 @@
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[13px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[14px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
       <span id="topBarStuIdentity" data-tip="Stu_ID & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
@@ -335,14 +334,12 @@
     <main id="gameMain" class="p-2 sm:p-3 bg-white">
       <div id="virtualRulerContainer" class="mb-2.5"></div>
 
-      <!-- Questions & Answers Table Directly on Page -->
       <div class="overflow-x-auto">
         <table class="unified-table">
           <tbody id="questionsAnswersTableBody"></tbody>
         </table>
       </div>
 
-      <!-- Single-Row Answer Cards + Distractors Spread Evenly with Gap -->
       <div class="option-bank px-2.5 py-2 mt-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/80 uppercase tracking-wider mb-1.5 px-0.5">
           <span data-tip="Tap or drag fraction cards into answer slots">Answer Cards + Distractors</span>
@@ -355,7 +352,6 @@
     </main>
   </div>
 
-  <!-- Centered Pop-Up Modal for Submission Errors & Limit Messages -->
   <div id="centerAlertModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 z-[60]">
     <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-rose-400 text-center space-y-3 animate-pop">
       <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto text-2xl font-extrabold">!</div>
@@ -365,10 +361,8 @@
     </div>
   </div>
 
-  <!-- Universal Floating Tooltip Readout -->
   <div id="universalTooltipToast" role="status" aria-live="polite"></div>
 
-  <!-- Previous Submission Screenshots Recall Modal -->
   <div id="screenshotRecallModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border-2 border-sky-300 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
@@ -398,7 +392,12 @@
     </div>
   </div>
 
-  <script>
+
+
+
+
+
+<script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
@@ -1915,3 +1914,4 @@
   </script>
 </body>
 </html>
+  
