@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMelur-LMS-26-27_T2_S5_M514_L1-4.1 Fractions in Measurements</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Tamil:wght@500;600;700;800&display=swap)" rel="stylesheet">
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js](https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js)"></script>
+  <script src="[https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js](https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js)"></script>
   <style>
     body {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
@@ -204,24 +204,16 @@
       filter: grayscale(0.75);
     }
     .stt-cycle-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 1px;
       min-width: 24px; height: 21px; border-radius: 9999px;
       padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
       color: #ffffff; background-color: #0284c7;
       border: 1.5px solid rgba(15, 23, 42, 0.25);
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-    .stt-cycle-btn.stt-save-on {
       box-shadow: 0 0 0 1.5px #7dd3fc;
-    }
-    .stt-cycle-btn.stt-save-off {
-      background-color: #475569;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
     .stt-cycle-btn:hover:not(:disabled) { filter: brightness(1.08); }
     .stt-cycle-btn:active { transform: scale(0.95); }
-    .stt-cloud-tag {
-      font-size: 9px; line-height: 1; opacity: 0.95;
-    }
     .audio-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 22px; height: 21px; border-radius: 9999px;
@@ -308,7 +300,7 @@
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
       <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[14px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
-      <span id="topBarStuIdentity" data-tip="Stu_ID & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
+      <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
       </div>
@@ -379,7 +371,7 @@
       <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
       <p class="text-sm text-slate-600 font-medium">100% Score Submission &amp; Screenshot saved for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID (15):</span> <span class="font-bold text-indigo-700 font-mono" id="sumStudentId">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID (4):</span> <span class="font-bold text-indigo-700 font-mono" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">26-27_T2_S5_M514_L1:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
@@ -392,21 +384,16 @@
     </div>
   </div>
 
-
-
-
-
-
-<script>
+  <script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
+    const GOOGLE_SCRIPT_URL = "[https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec](https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec)";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-    const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
+    const AUDIO_DRIVE_FOLDER_URL = "[https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link](https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link)";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
     let currentMedium = "EN";
     let currentZoom = 1;
@@ -476,25 +463,13 @@
 
     const chanceCounts = {};
     const savedSttRecords = [];
-    const sttUploadToggle = {};
     const sttRecallToggle = {};
     const audioRecallToggle = {};
 
-    function isSttUploadOn(tag) {
-      return Object.prototype.hasOwnProperty.call(sttUploadToggle, tag) ? Boolean(sttUploadToggle[tag]) : true;
-    }
-    function toggleSttUploadMode(tag) {
-      sttUploadToggle[tag] = !isSttUploadOn(tag);
-      setStatusReadout(`[${tag}] STT Drive Save ${isSttUploadOn(tag) ? "ON" : "OFF"}`);
-      showUniversalTooltip(`[${tag}] STT Drive Save: ${isSttUploadOn(tag) ? "ON" : "OFF"}`, 2000);
-      renderBoard();
+    function isSttUploadOn() {
+      return true;
     }
     function handleSttButtonAction(e, contextTag) {
-      if (e && (e.shiftKey || e.altKey)) {
-        e.preventDefault();
-        toggleSttUploadMode(contextTag);
-        return;
-      }
       toggleSpeechToText(contextTag);
     }
     function isSttRecallOn(tag) {
@@ -607,8 +582,6 @@
         localStorage.setItem(`stt_${LEVEL_TAG}_${lmsContext.stuId15}_D${currentDay}`, JSON.stringify(savedSttRecords.slice(-60)));
       } catch (e) {}
 
-      if (!isSttUploadOn(contextTag)) return;
-
       fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -689,7 +662,7 @@
 
     function syncStudentTopRow() {
       const idNameEl = document.getElementById("topBarStuIdentity");
-      if (idNameEl) idNameEl.textContent = `${lmsContext.stuId15} • ${lmsContext.name}`;
+      if (idNameEl) idNameEl.textContent = `${lmsContext.shortCode} • ${lmsContext.name}`;
     }
 
     const AUDIO_MODES = ["record", "stop", "play", "save"];
@@ -1048,6 +1021,7 @@
           gameCode: lmsContext.gameCode,
           levelTag: LEVEL_TAG,
           studentId: lmsContext.stuId15,
+          shortCode: lmsContext.shortCode,
           studentName: lmsContext.name,
           day: dayNum,
           score: `${days[dayNum].correct}/${MAX_Q}`,
@@ -1067,7 +1041,7 @@
         return;
       }
 
-      const safeTitle = `${lmsContext.gameCode} • ${lmsContext.stuId15} (${lmsContext.name}) Screenshots`;
+      const safeTitle = `${lmsContext.gameCode} • ${lmsContext.shortCode} (${lmsContext.name}) Screenshots`;
       const cardsHtml = items.length
         ? items.map((item, i) => `
           <div style="background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
@@ -1079,7 +1053,7 @@
             <div style="margin-top:6px;font-size:11px;color:#475569;font-weight:700;text-align:right;">Saved: ${item.savedAt}</div>
           </div>
         `).join("")
-        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded yet for ${lmsContext.stuId15} (${lmsContext.gameCode}).</div>`;
+        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded yet for ${lmsContext.shortCode} (${lmsContext.gameCode}).</div>`;
 
       targetWin.document.open();
       targetWin.document.write(`<!DOCTYPE html>
@@ -1094,7 +1068,7 @@
     <div style="background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
       <div>
         <div style="font-size:15px;font-weight:800;">Saved Game Screenshots &bull; ${lmsContext.gameCode}</div>
-        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Stu_ID: ${lmsContext.stuId15} (${lmsContext.name}) &bull; Total Screenshots: ${items.length}</div>
+        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Stu_ID: ${lmsContext.shortCode} (${lmsContext.name}) &bull; Total Screenshots: ${items.length}</div>
       </div>
       <span style="background:#065f46;color:#d1fae5;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">Auto-Saved ✓</span>
     </div>
@@ -1285,7 +1259,7 @@
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 20px Inter, sans-serif";
-      ctx.fillText(`${LEVEL_TAG} (${lmsContext.gameCode}) • Day ${currentDay}/3 • ${lmsContext.stuId15} (${lmsContext.name})`, 24, 38);
+      ctx.fillText(`${LEVEL_TAG} (${lmsContext.gameCode}) • Day ${currentDay}/3 • ${lmsContext.shortCode} (${lmsContext.name})`, 24, 38);
       ctx.font = "bold 14px Inter, sans-serif";
       ctx.fillStyle = "#0369a1";
       ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)}`, 24, 64);
@@ -1413,7 +1387,7 @@
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[12px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -1534,12 +1508,11 @@
       const sttDisAttr = (!enabled || sttLeft <= 0) ? "disabled" : "";
       const recDisAttr = (!enabled || (slot.mode === "record" && recLeft <= 0)) ? "disabled" : "";
       const disAttr = enabled ? "" : "disabled";
-      const upOn = isSttUploadOn(tag);
       const sttRecOn = isSttRecallOn(tag);
       const auRecOn = isAudioRecallOn(tag);
 
       return `
-        <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" oncontextmenu="event.preventDefault(); toggleSttUploadMode('${tag}');" data-tip="${currentMedium} STT (${sttLeft}/3 left) • Drive Save: ${upOn ? 'ON' : 'OFF'} (Right-click/Shift+click to toggle Drive save)" class="stt-cycle-btn ${upOn ? 'stt-save-on' : 'stt-save-off'}">🎤${sttLeft}<span class="stt-cloud-tag">${upOn ? '☁' : '×'}</span></button>
+        <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left) • Auto-saved to Drive" class="stt-cycle-btn">🎤${sttLeft}</button>
         <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
         <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
         <button type="button" ${disAttr} onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
@@ -1702,7 +1675,7 @@
 
       const galleryWin = window.open("", "_blank");
       if (galleryWin) {
-        galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.stuId15} (${lmsContext.gameCode})...</body></html>`);
+        galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.shortCode} (${lmsContext.gameCode})...</body></html>`);
       }
 
       levelCompleted = true;
@@ -1784,7 +1757,7 @@
     }
     function openSummary() {
       document.getElementById("sumDayNum").textContent = String(currentDay);
-      document.getElementById("sumStudentId").textContent = lmsContext.stuId15;
+      document.getElementById("sumStudentId").textContent = lmsContext.shortCode;
       document.getElementById("sumStudentName").textContent = lmsContext.name;
       document.getElementById("sumL1").textContent = `${days[currentDay].correct}/${MAX_Q} (${formatSec(totalElapsed())}) [D1:${days[1].correct}/${MAX_Q}, D2:${days[2].correct}/${MAX_Q}, D3:${days[3].correct}/${MAX_Q}]`;
       document.getElementById("completionModal").classList.remove("hidden");
@@ -1914,4 +1887,3 @@
   </script>
 </body>
 </html>
-  
