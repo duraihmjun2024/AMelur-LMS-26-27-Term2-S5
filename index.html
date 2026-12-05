@@ -565,16 +565,16 @@
           </div>
         </div>
 
-        <!-- Row 3: Student Name / First Name & Father Name / Last Name -->
+        <!-- Row 3: Student Name / First Name & Father Name / Last Name (1st letter Capital by user) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblFirstName">Student Name (min 4 letters)</label>
-            <input type="text" id="stuFirstNameInput" required placeholder="Min 4 letters (numbers optional)" autocomplete="off"
+            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblFirstName">Student Name (min 4 letters, 1st letter CAPITAL)</label>
+            <input type="text" id="stuFirstNameInput" required placeholder="Min 4 letters, 1st letter CAPITAL (e.g., Arjun)" autocomplete="off"
               oninput="updateCombinedStuId()" class="lms-input" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblLastName">Father Name (min 4 letters)</label>
-            <input type="text" id="stuLastNameInput" required placeholder="Min 4 letters (numbers optional)" autocomplete="off"
+            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblLastName">Father Name (min 4 letters, 1st letter CAPITAL)</label>
+            <input type="text" id="stuLastNameInput" required placeholder="Min 4 letters, 1st letter CAPITAL (e.g., Kumar)" autocomplete="off"
               oninput="updateCombinedStuId()" class="lms-input" />
           </div>
         </div>
@@ -671,7 +671,7 @@
 
 
 
-<script>
+  <script>
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby8Ea9PU-v7kWrbHTS5-m7kOk1Uj8VYTAbYg2hT1UFqcdoAgRXX6NfoV600kU5qF7Jq/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
     const MIN_LEVELS_PER_GAME = 8;
@@ -1409,19 +1409,19 @@
 
       if (isMember) {
         stdSel.value = "M";
-        firstLbl.textContent = "First Name (min 4 letters)";
-        lastLbl.textContent = "Last Name (min 4 letters)";
-        firstInp.placeholder = "Min 4 letters (numbers optional)";
-        lastInp.placeholder = "Min 4 letters (numbers optional)";
+        firstLbl.textContent = "First Name (min 4 letters, 1st letter CAPITAL)";
+        lastLbl.textContent = "Last Name (min 4 letters, 1st letter CAPITAL)";
+        firstInp.placeholder = "Min 4 letters, 1st letter CAPITAL (e.g., Arjun)";
+        lastInp.placeholder = "Min 4 letters, 1st letter CAPITAL (e.g., Kumar)";
         emisWrap.classList.add("opacity-50");
         emisInp.required = false;
         waInp.required = true;
       } else {
         if (stdSel.value === "M") stdSel.value = String(state.currentStd || 5);
-        firstLbl.textContent = "Student Name (min 4 letters)";
-        lastLbl.textContent = "Father Name (min 4 letters)";
-        firstInp.placeholder = "Min 4 letters (numbers optional)";
-        lastInp.placeholder = "Min 4 letters (numbers optional)";
+        firstLbl.textContent = "Student Name (min 4 letters, 1st letter CAPITAL)";
+        lastLbl.textContent = "Father Name (min 4 letters, 1st letter CAPITAL)";
+        firstInp.placeholder = "Min 4 letters, 1st letter CAPITAL (e.g., Arjun)";
+        lastInp.placeholder = "Min 4 letters, 1st letter CAPITAL (e.g., Kumar)";
         emisWrap.classList.remove("opacity-50");
         emisInp.required = true;
         waInp.required = false;
@@ -1512,17 +1512,23 @@
 
     function isValidNameMin4(val) {
       const trimmed = String(val || "").trim();
-      if (!/^[A-Za-z0-9\s.'-]+$/.test(trimmed)) return false;
+      if (!/^[A-Z][A-Za-z0-9\s.'-]*$/.test(trimmed)) return false;
       const lettersOnly = trimmed.replace(/[^A-Za-z]/g, "");
       return lettersOnly.length >= 4;
     }
 
     function validateUserFormData(userType, stdVal, firstName, lastName, emisVal, cellVal, institutionVal, placeVal, stateVal, countryVal, pinVal) {
+      if (!/^[A-Z]/.test(String(firstName || "").trim())) {
+        return "First / Student Name must start with a CAPITAL letter (e.g., Arjun).";
+      }
       if (!isValidNameMin4(firstName)) {
-        return "First / Student Name must have at least 4 letters (numbers optional).";
+        return "First / Student Name must start with a CAPITAL letter and have at least 4 letters (numbers optional).";
+      }
+      if (!/^[A-Z]/.test(String(lastName || "").trim())) {
+        return "Last / Father Name must start with a CAPITAL letter (e.g., Kumar).";
       }
       if (!isValidNameMin4(lastName)) {
-        return "Last / Father Name must have at least 4 letters (numbers optional).";
+        return "Last / Father Name must start with a CAPITAL letter and have at least 4 letters (numbers optional).";
       }
       if (userType === "Student") {
         if (!/^\d{10}$/.test(emisVal)) {
@@ -1762,4 +1768,3 @@
   </script>
 </body>
 </html>
-  
