@@ -272,10 +272,10 @@
     .audio-mode-play { background-color: #059669 !important; }
     .audio-mode-save { background-color: #4f46e5 !important; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .unified-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle; }
+    .unified-table td { border: 1px solid #cbd5e1; padding: 3px 5px; text-align: left; vertical-align: middle; }
     .recall-tray {
-      margin-top: 5px;
-      padding: 5px 8px;
+      margin-top: 4px;
+      padding: 4px 7px;
       border-radius: 8px;
       background: #ecfeff !important;
       border: 1px solid #67e8f9;
@@ -362,7 +362,7 @@
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
       <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + Ruler/TTS/STT/Audio on all 8 rows required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear placed answer cards and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
-      <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal()" data-tip="View Reports & LeaderBoard and saved files (STT, Audio, Screenshots)" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">📊 Reports &amp; LeaderBoard</button>
+      <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal()" data-tip="View Reports & LeaderBoard in full screen" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">📊 Reports &amp; LeaderBoard</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (English Medium, after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
       <button id="day3Btn" onclick="startDay(3, true)" aria-label="Day 3" data-tip="Start Day 3 (English Medium, after 1-day gap from Day 2 100%)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
       <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" aria-label="Skip to Level 2" data-tip="Skip to Level 2 (password required)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[10px] cursor-pointer">⏭</button>
@@ -402,34 +402,34 @@
 
   <div id="universalTooltipToast" role="status" aria-live="polite"></div>
 
-  <!-- View Reports & LeaderBoard + Viewable File Lists (STTs, Audio Recordings, Screenshots) -->
-  <div id="reportsLeaderboardModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-5 shadow-2xl border-2 border-sky-300 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+  <!-- FULL SCREEN View Reports & LeaderBoard + Viewable File Lists -->
+  <div id="reportsLeaderboardModal" class="hidden fixed inset-0 w-screen h-screen bg-white z-50 overflow-y-auto p-3 sm:p-5">
+    <div class="max-w-7xl mx-auto space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-sky-200 pb-2.5 sticky top-0 bg-white z-10">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">26-27_T2_S5_M514_L1</span>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">View Reports &amp; LeaderBoard</h2>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">26-27_T2_S5_M514_L1 &bull; Full Screen View</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">View Reports &amp; LeaderBoard</h2>
         </div>
-        <button type="button" onclick="closeReportsAndLeaderboardModal()" data-tip="Close View Reports & LeaderBoard" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
+        <button type="button" onclick="closeReportsAndLeaderboardModal()" data-tip="Close Full-Screen Reports & LeaderBoard" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-xs cursor-pointer">✕ Back to Game</button>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2">
-          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Student Report</h3>
+        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50 space-y-1.5">
+          <h3 class="text-sm font-extrabold text-slate-900">Student Report</h3>
           <div id="studentReportSummary" class="text-xs text-slate-700 space-y-1 font-semibold"></div>
         </div>
 
-        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2">
-          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">LeaderBoard</h3>
-          <div class="overflow-x-auto max-h-44">
-            <table class="w-full text-left border-collapse text-[11px]">
+        <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50 space-y-2">
+          <h3 class="text-sm font-extrabold text-slate-900">LeaderBoard</h3>
+          <div class="overflow-x-auto max-h-56">
+            <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="border-b border-slate-300 text-slate-700 font-extrabold">
-                  <th class="py-1 pr-2">#</th>
-                  <th class="py-1 pr-2">ID</th>
-                  <th class="py-1 pr-2">Name</th>
-                  <th class="py-1 pr-2">Score</th>
-                  <th class="py-1">Time</th>
+                  <th class="py-1.5 pr-2">#</th>
+                  <th class="py-1.5 pr-2">ID</th>
+                  <th class="py-1.5 pr-2">Name</th>
+                  <th class="py-1.5 pr-2">Score</th>
+                  <th class="py-1.5">Time</th>
                 </tr>
               </thead>
               <tbody id="modalLeaderBoardBody">
@@ -440,20 +440,20 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="border border-sky-200 rounded-xl p-2.5 bg-sky-50/60 space-y-1.5">
-          <div class="font-extrabold text-sky-900">Saved STT Files (up to 3 / Q)</div>
-          <div id="viewableSttFilesList" class="space-y-1 max-h-40 overflow-y-auto text-[11px] text-slate-800"></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+        <div class="border border-sky-200 rounded-xl p-3 bg-sky-50/60 space-y-2">
+          <div class="font-extrabold text-sky-900 text-sm">Saved STT Files (up to 3 / Q)</div>
+          <div id="viewableSttFilesList" class="space-y-1.5 max-h-72 overflow-y-auto text-[11px] text-slate-800"></div>
         </div>
 
-        <div class="border border-emerald-200 rounded-xl p-2.5 bg-emerald-50/60 space-y-1.5">
-          <div class="font-extrabold text-emerald-900">Audio Recordings (up to 3 / Q)</div>
-          <div id="viewableAudioFilesList" class="space-y-1 max-h-40 overflow-y-auto text-[11px] text-slate-800"></div>
+        <div class="border border-emerald-200 rounded-xl p-3 bg-emerald-50/60 space-y-2">
+          <div class="font-extrabold text-emerald-900 text-sm">Audio Recordings (up to 3 / Q)</div>
+          <div id="viewableAudioFilesList" class="space-y-1.5 max-h-72 overflow-y-auto text-[11px] text-slate-800"></div>
         </div>
 
-        <div class="border border-cyan-200 rounded-xl p-2.5 bg-cyan-50/60 space-y-1.5">
-          <div class="font-extrabold text-cyan-900">Screenshots</div>
-          <div id="viewableScreenshotFilesList" class="space-y-1 max-h-40 overflow-y-auto text-[11px] text-slate-800"></div>
+        <div class="border border-cyan-200 rounded-xl p-3 bg-cyan-50/60 space-y-2">
+          <div class="font-extrabold text-cyan-900 text-sm">Screenshots</div>
+          <div id="viewableScreenshotFilesList" class="space-y-1.5 max-h-72 overflow-y-auto text-[11px] text-slate-800"></div>
         </div>
       </div>
     </div>
@@ -471,7 +471,7 @@
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-        <button onclick="openReportsAndLeaderboardModal()" data-tip="View Reports & LeaderBoard and saved files" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Reports &amp; LeaderBoard</button>
+        <button onclick="openReportsAndLeaderboardModal()" data-tip="View Reports & LeaderBoard in full screen" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Reports &amp; LeaderBoard</button>
         <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
     </div>
@@ -481,8 +481,7 @@
 
 
 
-
-  <script>
+<script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
@@ -650,7 +649,7 @@
     }
     function toggleSttRecallMode(tag) {
       sttRecallToggle[tag] = !isSttRecallOn(tag);
-      setStatusReadout(`[${tag}] STT Recall ${isSttRecallOn(tag) ? "ON" : "OFF"}`);
+      setStatusReadout(`[${tag.toUpperCase()}] STT Recall ${isSttRecallOn(tag) ? "ON" : "OFF"}`);
       renderBoard();
     }
     function isAudioRecallOn(tag) {
@@ -663,7 +662,7 @@
     }
 
     function getChanceKey(feature, contextTag, lang = currentMedium) {
-      return `${feature}_${lang}_${String(contextTag || "Q1").toUpperCase()}`;
+      return `${feature}_${lang}_${String(contextTag || "q1").toLowerCase()}`;
     }
     function getUsedChances(feature, contextTag, lang = currentMedium) {
       return Number(chanceCounts[getChanceKey(feature, contextTag, lang)] || 0);
@@ -764,21 +763,17 @@
       return btoa(bin);
     }
 
-    function updateSavedSttTextReadout() {
-      const textsList = savedSttRecords.map(r => `"${r.wordsText}"`).join(", ");
-      if (textsList) {
-        setStatusReadout(`STT (${savedSttRecords.length}): ${textsList}`);
-      }
-    }
-
     function saveStudentSttToDrive(contextTag, wordsText, rawText, chanceNum) {
       const now = new Date();
       const safeWordsText = sanitizeChildSafeSttText(wordsText);
       const safeRawText = sanitizeChildSafeSttText(rawText);
-      const qUpper = String(contextTag || "Q1").toUpperCase();
-      const fileName = buildMediaFileName(qUpper, "txt", now, "ST");
+      const tagLower = String(contextTag || "q1").toLowerCase();
+      const qNum = getQNumberFromTag(tagLower);
+      const qKey = `Q${qNum}`;
+      const fileName = buildMediaFileName(qKey, "txt", now, "ST");
       const entry = {
-        contextTag: qUpper,
+        slotTag: tagLower,
+        questionId: qKey,
         medium: currentMedium,
         chance: chanceNum,
         wordsText: safeWordsText,
@@ -788,10 +783,10 @@
         savedAt: now.toLocaleTimeString()
       };
       savedSttRecords.push(entry);
-      updateSavedSttTextReadout();
+      setStatusReadout(`[${qKey} • ${currentMedium}] STT: "${safeWordsText}"`);
       renderBoard();
 
-      const sttFileContent = `Stu_ID: ${lmsContext.stuId15}\nName: ${lmsContext.name}\nFather_Name: ${lmsContext.fatherName}\nGame: ${lmsContext.gameCode}\nLevel: ${LEVEL_TAG}\nQuestion: ${qUpper}\nMedium: ${currentMedium}\nChance: ${chanceNum}/3\nWords: ${safeWordsText}\nRaw: ${safeRawText}\nSavedAt: ${now.toISOString()}\n`;
+      const sttFileContent = `Stu_ID: ${lmsContext.stuId15}\nName: ${lmsContext.name}\nFather_Name: ${lmsContext.fatherName}\nGame: ${lmsContext.gameCode}\nLevel: ${LEVEL_TAG}\nQuestion: ${qKey}\nSlot: ${tagLower}\nMedium: ${currentMedium}\nChance: ${chanceNum}/3\nWords: ${safeWordsText}\nRaw: ${safeRawText}\nSavedAt: ${now.toISOString()}\n`;
       const sttBase64 = textToBase64Utf8(sttFileContent);
 
       fetch(GOOGLE_SCRIPT_URL, {
@@ -817,7 +812,7 @@
           pin: lmsContext.pin,
           level: String(LEVEL_NUM),
           levelTag: LEVEL_TAG,
-          questionId: qUpper,
+          questionId: qKey,
           mediaType: "ST",
           dayId: `L1-D${currentDay}`,
           medium: currentMedium,
@@ -924,19 +919,20 @@
       }];
     }
 
+    // Strict per-question isolation: only returns STT for the exact question qNum and mediumFilter
     function getQuestionSttRecalls(qNum, mediumFilter = currentMedium) {
-      const tagUpper = `Q${qNum}`;
+      const qKey = `Q${Number(qNum)}`;
       const sessionList = savedSttRecords.filter(item =>
-        item.contextTag === tagUpper &&
+        item.questionId === qKey &&
         (!mediumFilter || item.medium === mediumFilter)
       );
       const sheetList = sheetSttLogs
         .filter(item =>
-          String(item.questionId || "").toUpperCase() === tagUpper &&
+          String(item.questionId || "").toUpperCase() === qKey &&
           (!mediumFilter || String(item.medium || "").toUpperCase() === mediumFilter)
         )
         .map(item => ({
-          contextTag: tagUpper,
+          questionId: qKey,
           medium: item.medium || mediumFilter,
           chance: item.chance || 1,
           wordsText: sanitizeChildSafeSttText(item.wordsText),
@@ -946,9 +942,9 @@
         }));
 
       const combined = [...sessionList, ...sheetList].slice(0, 3);
-      if (combined.length > 0) return combined.reverse();
+      if (combined.length > 0) return combined.slice().reverse();
       return [{
-        contextTag: tagUpper,
+        questionId: qKey,
         medium: mediumFilter,
         chance: 0,
         wordsText: "No STT spoken yet",
@@ -1306,8 +1302,8 @@
       const sttListEl = document.getElementById("viewableSttFilesList");
       if (sttListEl) {
         const allStt = [
-          ...savedSttRecords.map((s, i) => ({
-            q: s.contextTag,
+          ...savedSttRecords.map(s => ({
+            q: s.questionId,
             med: s.medium,
             chance: s.chance,
             text: s.wordsText,
@@ -1342,7 +1338,7 @@
       const audListEl = document.getElementById("viewableAudioFilesList");
       if (audListEl) {
         const allAud = [
-          ...sessionRecordingLinks.map((a, i) => ({
+          ...sessionRecordingLinks.map(a => ({
             id: a.id,
             qNum: a.qNum,
             q: `Q${a.qNum}`,
@@ -1485,14 +1481,14 @@
         recognition = new SR();
         recognition.lang = currentMedium === "TA" ? "ta-IN" : "en-IN";
         recognition.interimResults = false;
-        setStatusReadout(`Listening (${contextTag} • STT ${usedNow}/3)...`);
+        setStatusReadout(`Listening (${contextTag.toUpperCase()} • STT ${usedNow}/3)...`);
         recognition.onresult = (ev) => {
           const rawTranscript = ev.results?.[0]?.[0]?.transcript || "";
           const wordsOnly = convertDigitsToWords(rawTranscript, currentMedium);
           saveStudentSttToDrive(contextTag, wordsOnly, rawTranscript, usedNow);
         };
         recognition.onerror = () => {
-          setStatusReadout(`[${contextTag}] STT error`);
+          setStatusReadout(`[${contextTag.toUpperCase()}] STT error`);
           showCenterAlert("STT Error", `Could not capture speech for ${contextTag.toUpperCase()}.`, true);
         };
         recognition.start();
@@ -1704,6 +1700,8 @@
       const hintEl = document.getElementById("conversionHintBadge");
       if (hintEl) hintEl.textContent = p.hint;
     }
+
+    // Imitates the exact same speech synthesis method for both English (en-IN) and Tamil (ta-IN)
     function speakText(txt, qNum = 0, explicitLang = null) {
       if (qNum >= 1 && qNum <= MAX_Q) {
         markTtsUsed(qNum);
@@ -1711,7 +1709,13 @@
       }
       if (!("speechSynthesis" in window)) return;
       const targetLang = explicitLang || (currentMedium === "TA" ? "ta-IN" : "en-IN");
-      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = targetLang; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.lang = targetLang;
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
     }
     function speakHowToPlay() {
       const langCode = currentMedium === "TA" ? "ta-IN" : "en-IN";
@@ -1835,9 +1839,9 @@
 
       return `
         <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left)" class="stt-cycle-btn">🎤${sttLeft}${sttTick}</button>
-        <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View ${tag.toUpperCase()} STT text &amp; files" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View Q${qNum} STT text only" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
         <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}${auTick}</button>
-        <button type="button" onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View Q${qNum} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
       `;
     }
 
@@ -1850,6 +1854,7 @@
 
       currentRows.forEach((row, idx) => {
         const qNum = idx + 1;
+        const qKeyStr = `Q${qNum}`;
         const widthPct = getLogicalRibbonWidthPercent(row.cm);
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
         const qKey = `q${qNum}`;
@@ -1862,22 +1867,22 @@
         const showAudioTray = Boolean(activeRecKey) && expandedRecallRowIdx === idx;
         const linksForRow = activeRecKey ? getQuestionRecordingLinks(qNum, currentMedium) : [];
 
-        const latestSttForRow = savedSttRecords
-          .filter(item => item.contextTag === qKey.toUpperCase() && item.medium === currentMedium)
+        // Strictly isolated to this question qKeyStr and currentMedium
+        const latestSttForThisQuestion = savedSttRecords
+          .filter(item => item.questionId === qKeyStr && item.medium === currentMedium)
           .slice(-1)[0];
-        const liveSttText = latestSttForRow ? sanitizeChildSafeSttText(latestSttForRow.wordsText) : "";
+        const liveSttText = latestSttForThisQuestion ? sanitizeChildSafeSttText(latestSttForThisQuestion.wordsText) : "";
 
         const activeSttKey = leftEnabled
           ? (isSttRecallOn(qKey) ? qKey : "")
           : (isSttRecallOn(aKey) ? aKey : "");
         const sttItems = activeSttKey ? getQuestionSttRecalls(qNum, currentMedium) : [];
-        const allSpokenSttTexts = savedSttRecords.map(s => `"${sanitizeChildSafeSttText(s.wordsText)}"`).join(", ");
 
         const trayParts = [];
         if (showAudioTray) {
           trayParts.push(`
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-extrabold text-cyan-900">${activeRecKey.toUpperCase()} (${currentMedium}) Audio (${linksForRow.length}):</span>
+              <span class="font-extrabold text-cyan-900">${qKeyStr} (${currentMedium}) Audio (${linksForRow.length}):</span>
               ${linksForRow.map(rec => `
                 <button type="button" onclick="playRecalledRecording('${rec.id}', ${qNum}, '${rec.url}')" data-tip="Play recording: ${rec.label}" class="recall-link-chip">
                   ▶ ${rec.label} <span class="text-slate-500 font-semibold">(${rec.savedAt})</span>
@@ -1889,13 +1894,12 @@
         if (activeSttKey) {
           trayParts.push(`
             <div class="flex flex-wrap items-center gap-1.5 ${showAudioTray ? 'mt-1' : ''}">
-              <span class="font-extrabold text-sky-900">${activeSttKey.toUpperCase()} (${currentMedium}) STT (${sttItems.length}):</span>
+              <span class="font-extrabold text-sky-900">${qKeyStr} (${currentMedium}) STT (${sttItems.length}):</span>
               ${sttItems.map(st => `
-                <span class="recall-link-chip" data-tip="Spoken STT text: ${sanitizeChildSafeSttText(st.wordsText)}">
+                <span class="recall-link-chip" data-tip="${qKeyStr} STT text: ${sanitizeChildSafeSttText(st.wordsText)}">
                   🎤 "${sanitizeChildSafeSttText(st.wordsText)}" ${st.fileName ? `<span class="font-mono text-[9.5px] text-slate-600">[${st.fileName}]</span>` : ""} <span class="text-slate-500 font-semibold">(${st.savedAt})</span>
                 </span>
               `).join("")}
-              ${allSpokenSttTexts ? `<span class="text-[10px] font-bold text-slate-700">All STT: ${allSpokenSttTexts}</span>` : ""}
             </div>
           `);
         }
@@ -1909,7 +1913,7 @@
         const rightMediaHtml = leftEnabled
           ? `<button type="button" onclick="speakText('${ttsSpeakArg}', ${qNum}, '${ttsLangArg}')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(qKey, true, idx, qNum)}`
           : (rightEnabled
-            ? `<button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(aKey, true, idx, qNum)}`
+            ? `<button type="button" onclick="speakText('${ttsSpeakArg}', ${qNum}, '${ttsLangArg}')" data-tip="TA TTS: Listen to question ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(aKey, true, idx, qNum)}`
             : "");
 
         const tr = document.createElement("tr");
@@ -1921,12 +1925,12 @@
                   <span class="ribbon-label">${row.cm} c.m.</span>
                 </div>
               </div>
-              ${liveSttText ? `<span class="text-[11px] font-extrabold text-sky-900 bg-sky-50 border border-sky-300 rounded-md px-2 py-0.5 shrink-0" data-tip="Spoken STT text">🎤 "${liveSttText}"</span>` : ""}
+              ${liveSttText ? `<span class="text-[11px] font-extrabold text-sky-900 bg-sky-50 border border-sky-300 rounded-md px-2 py-0.5 shrink-0" data-tip="${qKeyStr} STT text">🎤 "${liveSttText}"</span>` : ""}
             </div>
             ${recallHtml}
           </td>
-          <td class="w-80 sm:w-96">
-            <div class="flex items-center justify-between gap-0">
+          <td class="w-64 sm:w-72">
+            <div class="flex items-center justify-start gap-0.5">
               <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 h-8 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
                 ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
@@ -2235,6 +2239,4 @@
     });
   </script>
 </body>
-</html>
-
-  
+</html>  
