@@ -507,7 +507,7 @@
         <button type="button" onclick="closeLoginModal()" class="text-slate-400 hover:text-white font-black text-lg px-2 cursor-pointer">&times;</button>
       </div>
 
-      <form id="studentLaunchForm" onsubmit="handleStudentLaunchSubmit(event)" class="space-y-2.5">
+      <form id="studentLaunchForm" onsubmit="handleStudentLaunchSubmit(event)" autocomplete="off" class="space-y-2.5">
         <!-- Row 1: Student Type Radio Buttons + 4-Char ID Display Only -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
           <div>
@@ -555,7 +555,7 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Serial Number of Gender</label>
-            <input type="text" id="stuGenderSerialInput" maxlength="2" pattern="[0-9]{1,2}" placeholder="01"
+            <input type="text" id="stuGenderSerialInput" maxlength="2" pattern="[0-9]{1,2}" placeholder="01" autocomplete="off"
               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,2); updateCombinedStuId();" class="lms-input font-mono" />
           </div>
         </div>
@@ -564,66 +564,66 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblFirstName">Student Name</label>
-            <input type="text" id="stuFirstNameInput" required placeholder="Enter Student Name"
+            <input type="text" id="stuFirstNameInput" required placeholder="Enter Student Name" autocomplete="off"
               oninput="updateCombinedStuId()" class="lms-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblLastName">Father Name</label>
-            <input type="text" id="stuLastNameInput" required placeholder="Enter Father Name"
+            <input type="text" id="stuLastNameInput" required placeholder="Enter Father Name" autocomplete="off"
               oninput="updateCombinedStuId()" class="lms-input" />
           </div>
         </div>
 
-        <!-- Row 4: Hidden Masked Fields (No Show Buttons; '/' allowed in DOB; '+' allowed in Whatsapp) -->
+        <!-- Row 4: Hidden Masked Fields -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/60 border border-slate-800 rounded-xl p-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">DOB (DD/MM/YYYY)</label>
-            <input type="password" id="stuDobInput" required maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off"
+            <input type="password" id="stuDobInput" required maxlength="10" placeholder="DD/MM/YYYY" autocomplete="new-password"
               oninput="handleDobTyping(this); updateCombinedStuId();" class="lms-input font-mono" />
           </div>
 
           <div id="emisFieldWrap">
             <label class="block text-[11px] font-bold text-slate-300 mb-1">EMIS (10 digits)</label>
-            <input type="password" id="stuEmisInput" maxlength="10" placeholder="10-digit EMIS" autocomplete="off"
+            <input type="password" id="stuEmisInput" maxlength="10" placeholder="10-digit EMIS" autocomplete="new-password"
               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10); updateCombinedStuId();" class="lms-input font-mono" />
           </div>
 
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Cell (10 digits)</label>
-            <input type="password" id="stuCellInput" maxlength="10" placeholder="10-digit Cell" autocomplete="off"
+            <input type="password" id="stuCellInput" maxlength="10" placeholder="10-digit Cell" autocomplete="new-password"
               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);" class="lms-input font-mono" />
           </div>
 
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Whatsapp (+Code)</label>
-            <input type="password" id="stuWhatsappInput" maxlength="16" placeholder="+919876543210" autocomplete="off"
+            <input type="password" id="stuWhatsappInput" maxlength="16" placeholder="+919876543210" autocomplete="new-password"
               oninput="handleWhatsappTyping(this); updateCombinedStuId();" class="lms-input font-mono" />
           </div>
         </div>
 
-        <!-- Row 5: Institution, Place, State, Country (clears previous default text when typing first letter) -->
+        <!-- Row 5: Institution, Place, State, Country -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Institution</label>
-            <input type="text" id="stuInstitutionInput" required value="PUPS Anjalam Melur" data-prefilled="true"
+            <input type="text" id="stuInstitutionInput" required value="PUPS Anjalam Melur" data-prefilled="true" autocomplete="off"
               onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
               placeholder="Institution" class="lms-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Place</label>
-            <input type="text" id="stuPlaceInput" required value="Anjalam Melur" data-prefilled="true"
+            <input type="text" id="stuPlaceInput" required value="Anjalam Melur" data-prefilled="true" autocomplete="off"
               onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
               placeholder="Place" class="lms-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">State</label>
-            <input type="text" id="stuStateInput" required value="Tamil Nadu" data-prefilled="true"
+            <input type="text" id="stuStateInput" required value="Tamil Nadu" data-prefilled="true" autocomplete="off"
               onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
               placeholder="State" class="lms-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Country</label>
-            <input type="text" id="stuCountryInput" required value="India" data-prefilled="true"
+            <input type="text" id="stuCountryInput" required value="India" data-prefilled="true" autocomplete="off"
               onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
               placeholder="Country" class="lms-input" />
           </div>
@@ -657,7 +657,8 @@
     </div>
   </div>
 
-  <script>
+
+<script>
     const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
     const MIN_LEVELS_PER_GAME = 8;
@@ -789,6 +790,7 @@
       };
     }
 
+    // Live sheet data only — zero browser storage fallback
     let state = {
       currentStd: 5,
       selectedGameCode: "M514",
@@ -842,6 +844,7 @@
       return up;
     }
 
+    // Strictly checks live Sheet records / trialHistoryByStudent (no browser storage)
     function isTrialFinishedForUser(shortCode, gameCode, levelNum, trialNum) {
       const sCode = formatId4(shortCode);
       const gNorm = normalizeGameKey(gameCode);
@@ -852,22 +855,12 @@
       const stuHist = (state.trialHistoryByStudent[sCode] && state.trialHistoryByStudent[sCode][gNorm]) || {};
       if (Array.isArray(stuHist[ltKey]) && stuHist[ltKey].length > 0) return true;
 
-      const hasServerRec = (state.records || []).some(
+      return (state.records || []).some(
         r => formatId4(r.shortCode) === sCode &&
           normalizeGameKey(r.gameCode) === gNorm &&
           Number(r.level) === l &&
           Number(r.trial) === t
       );
-      if (hasServerRec) return true;
-
-      try {
-        const localKey = `sub_L${l}_${gNorm}_${sCode}`;
-        const parsed = JSON.parse(localStorage.getItem(localKey) || "{}");
-        if (parsed && Array.isArray(parsed.trialsDone) && parsed.trialsDone.includes(t)) return true;
-        if (parsed && parsed.byTrial && parsed.byTrial[t]) return true;
-      } catch (e) {}
-
-      return false;
     }
 
     function getLevelTrialProgress(shortCode, gameCode, levelNum) {
@@ -888,6 +881,7 @@
       };
     }
 
+    // Strictly counts distinct dates from live Sheet GameData rows only
     function getStudentDailyTickCount(shortCode, gameCode) {
       const sCode = formatId4(shortCode);
       const gNorm = normalizeGameKey(gameCode);
@@ -909,20 +903,6 @@
           });
         }
       });
-
-      try {
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i) || "";
-          if (k.startsWith("sub_") && k.endsWith(`_${gNorm}_${sCode}`)) {
-            const parsed = JSON.parse(localStorage.getItem(k) || "{}");
-            if (parsed && parsed.byDate) {
-              Object.keys(parsed.byDate).forEach(dk => {
-                if (dk) uniqueDates.add(String(dk).trim().toUpperCase());
-              });
-            }
-          }
-        }
-      } catch (e) {}
 
       return Math.min(3, uniqueDates.size);
     }
@@ -1539,11 +1519,12 @@
 
     async function fetchDashboardFromServer(showToast) {
       try {
-        const res = await fetch(`${GAS_WEBAPP_URL}?action=getDashboard`);
+        const res = await fetch(`${GAS_WEBAPP_URL}?action=getDashboard&_t=${Date.now()}`, { cache: "no-store" });
         const data = await res.json();
         if (data && data.ok) {
           state.records = Array.isArray(data.records) ? data.records : [];
           state.trialHistoryByStudent = data.trialHistoryByStudent || {};
+          state.studentNames = {};
           state.records.forEach(r => {
             const s4 = formatId4(r.shortCode);
             if (s4 && r.studentName) {
@@ -1556,7 +1537,7 @@
           if (showToast) {
             const tbody = document.getElementById("leaderboardTableBody");
             if (tbody && state.records.length === 0) {
-              tbody.innerHTML = `<tr><td colspan="9" class="text-slate-400 py-4">Connected. No game records found yet.</td></tr>`;
+              tbody.innerHTML = `<tr><td colspan="9" class="text-slate-400 py-4">Connected. No game records found in linked sheet.</td></tr>`;
             }
           }
         }
@@ -1594,7 +1575,7 @@
 
       const tbody = document.getElementById("leaderboardTableBody");
       if (sorted.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="9" class="text-slate-400 py-4">No submissions for this filter yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9" class="text-slate-400 py-4">No submissions in linked sheet for this filter.</td></tr>`;
         return;
       }
 
@@ -1622,3 +1603,5 @@
   </script>
 </body>
 </html>
+
+  
