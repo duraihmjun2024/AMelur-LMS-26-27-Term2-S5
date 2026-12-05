@@ -155,11 +155,17 @@
       border-color: #38bdf8;
       background: #131f38;
     }
-    .lms-input[readonly] {
+    .lms-input[readonly],
+    .lms-select:disabled {
       background: #1e293b;
       color: #7dd3fc;
       border-color: #475569;
       cursor: not-allowed;
+      opacity: 0.9;
+    }
+    .lms-select option:disabled {
+      color: #64748b;
+      background: #0f172a;
     }
 
     .trial-table {
@@ -384,7 +390,7 @@
               TRIAL STATUS
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
-              Submission History Before Game Load — Code: <span id="preStatusShortCode" class="font-mono text-sky-300">5B15</span>
+              Submission History Before Game Load — ID: <span id="preStatusShortCode" class="font-mono text-sky-300">5B15</span>
               (<span id="preStatusGameCode" class="font-mono text-emerald-300">M514</span>)
             </h2>
           </div>
@@ -452,7 +458,7 @@
             <thead>
               <tr>
                 <th>Rank</th>
-                <th>Code / Stu_ID</th>
+                <th>ID (4 Chars)</th>
                 <th>Name</th>
                 <th>Game</th>
                 <th>Level</th>
@@ -487,14 +493,14 @@
     </div>
   </div>
 
-  <!-- ==================== STUDENT / MEMBER LOGIN & 15-CHAR Stu_ID MODAL ==================== -->
+  <!-- ==================== STUDENT / MEMBER LOGIN MODAL ==================== -->
   <div id="studentLoginModal" class="fixed inset-0 bg-black/75 backdrop-blur-xs hidden items-center justify-center z-50 p-2.5 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl space-y-3 my-auto max-h-[94vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
         <div>
           <span class="text-[11px] font-black uppercase tracking-wider text-emerald-400">Student / Member Launch</span>
           <h3 class="text-sm sm:text-base font-black text-white">
-            Short Code <span id="modalShortCode" class="font-mono text-sky-400">5B15</span> &rarr;
+            ID <span id="modalShortCode" class="font-mono text-sky-400">5B15</span> &rarr;
             Game <span id="modalGameCode" class="font-mono text-emerald-400">M514</span>
           </h3>
         </div>
@@ -502,7 +508,7 @@
       </div>
 
       <form id="studentLaunchForm" onsubmit="handleStudentLaunchSubmit(event)" class="space-y-2.5">
-        <!-- Row 1: Student Type Radio Buttons + Live Combined 15-Char Stu_ID -->
+        <!-- Row 1: Student Type Radio Buttons + 4-Char ID Display Only -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-slate-950/80 border border-slate-800 rounded-xl p-2.5">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Student Type</label>
@@ -520,9 +526,9 @@
 
           <div>
             <label class="block text-[11px] font-bold text-emerald-300 mb-1">
-              Combined Stu_ID (<span id="stuIdLenBadge">15</span>/15 Chars)
+              Student / Member ID (4 Chars)
             </label>
-            <input type="text" id="combinedStuIdInput" readonly maxlength="15"
+            <input type="text" id="displayShortIdInput" readonly maxlength="4"
               class="lms-input font-mono font-black tracking-wider text-emerald-300 !bg-slate-900 !border-emerald-500/60" />
           </div>
         </div>
@@ -568,87 +574,70 @@
           </div>
         </div>
 
-        <!-- Row 4: Hidden Fields (DOB DD/MM/YYYY, EMIS 10 digits, Cell 10 digits, Whatsapp with country code) -->
+        <!-- Row 4: Hidden Masked Fields (No Show Buttons; '/' allowed in DOB; '+' allowed in Whatsapp) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/60 border border-slate-800 rounded-xl p-2">
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-[11px] font-bold text-slate-300">DOB (DD/MM/YYYY)</label>
-              <button type="button" onclick="toggleSensitiveField('stuDobInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
-            </div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">DOB (DD/MM/YYYY)</label>
             <input type="password" id="stuDobInput" required maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off"
-              oninput="formatDobInput(this); updateCombinedStuId();" class="lms-input font-mono" />
+              oninput="handleDobTyping(this); updateCombinedStuId();" class="lms-input font-mono" />
           </div>
 
           <div id="emisFieldWrap">
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-[11px] font-bold text-slate-300">EMIS (10 digits)</label>
-              <button type="button" onclick="toggleSensitiveField('stuEmisInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
-            </div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">EMIS (10 digits)</label>
             <input type="password" id="stuEmisInput" maxlength="10" placeholder="10-digit EMIS" autocomplete="off"
               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10); updateCombinedStuId();" class="lms-input font-mono" />
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-[11px] font-bold text-slate-300">Cell (10 digits)</label>
-              <button type="button" onclick="toggleSensitiveField('stuCellInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
-            </div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Cell (10 digits)</label>
             <input type="password" id="stuCellInput" maxlength="10" placeholder="10-digit Cell" autocomplete="off"
               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);" class="lms-input font-mono" />
           </div>
 
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-[11px] font-bold text-slate-300">Whatsapp (+Code)</label>
-              <button type="button" onclick="toggleSensitiveField('stuWhatsappInput', this)" class="text-[10px] text-sky-400 font-bold cursor-pointer">Show</button>
-            </div>
-            <input type="password" id="stuWhatsappInput" maxlength="15" placeholder="+919876543210" autocomplete="off"
-              oninput="this.value=this.value.replace(/[^0-9+]/g,'').slice(0,15); updateCombinedStuId();" class="lms-input font-mono" />
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Whatsapp (+Code)</label>
+            <input type="password" id="stuWhatsappInput" maxlength="16" placeholder="+919876543210" autocomplete="off"
+              oninput="handleWhatsappTyping(this); updateCombinedStuId();" class="lms-input font-mono" />
           </div>
         </div>
 
-        <!-- Row 5: Institution, Place, State, Country -->
+        <!-- Row 5: Institution, Place, State, Country (clears previous default text when typing first letter) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Institution</label>
-            <input type="text" id="stuInstitutionInput" required value="PUPS Anjalam Melur" placeholder="Institution" class="lms-input" />
+            <input type="text" id="stuInstitutionInput" required value="PUPS Anjalam Melur" data-prefilled="true"
+              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
+              placeholder="Institution" class="lms-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Place</label>
-            <input type="text" id="stuPlaceInput" required value="Anjalam Melur" placeholder="Place" class="lms-input" />
+            <input type="text" id="stuPlaceInput" required value="Anjalam Melur" data-prefilled="true"
+              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
+              placeholder="Place" class="lms-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">State</label>
-            <input type="text" id="stuStateInput" required value="Tamil Nadu" placeholder="State" class="lms-input" />
+            <input type="text" id="stuStateInput" required value="Tamil Nadu" data-prefilled="true"
+              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
+              placeholder="State" class="lms-input" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Country</label>
-            <input type="text" id="stuCountryInput" required value="India" placeholder="Country" class="lms-input" />
+            <input type="text" id="stuCountryInput" required value="India" data-prefilled="true"
+              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
+              placeholder="Country" class="lms-input" />
           </div>
         </div>
 
-        <!-- Row 6: Level & Trial / Day -->
+        <!-- Row 6: Finished Levels (dimmed), Choosable Levels, & Fixed Next Trial/Day -->
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (1 to 8)</label>
-            <select id="stuLevelSelect" onchange="syncModalTrialOptions()" class="lms-select">
-              <option value="1">Level 1</option>
-              <option value="2">Level 2</option>
-              <option value="3">Level 3</option>
-              <option value="4">Level 4</option>
-              <option value="5">Level 5</option>
-              <option value="6">Level 6</option>
-              <option value="7">Level 7</option>
-              <option value="8">Level 8</option>
-            </select>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (Finished dimmed)</label>
+            <select id="stuLevelSelect" onchange="syncModalTrialOptions()" class="lms-select"></select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1">Trial / Day (1 to 3)</label>
-            <select id="stuTrialSelect" class="lms-select">
-              <option value="1">Day1 (Trial 1)</option>
-              <option value="2">Day2 (Trial 2)</option>
-              <option value="3">Day3 (Trial 3)</option>
-            </select>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Trial / Day (Fixed next)</label>
+            <select id="stuTrialSelect" disabled class="lms-select"></select>
           </div>
         </div>
 
@@ -669,7 +658,7 @@
   </div>
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby1wchEj1do0mX9YO6WoMtEkt-Lz-PPs5LwE3FMSquUau8wbU5Bo-hYWAcHqS2xvL9t/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
     const MIN_LEVELS_PER_GAME = 8;
     const TRIALS_PER_LEVEL = 3;
@@ -809,6 +798,10 @@
       studentNames: {}
     };
 
+    function formatId4(rawId) {
+      return String(rawId || "").trim().toUpperCase().slice(0, 4);
+    }
+
     function showCenterPopup(title, message, isError = true) {
       const modal = document.getElementById("centerPopupModal");
       const titleEl = document.getElementById("centerPopupTitle");
@@ -849,13 +842,59 @@
       return up;
     }
 
+    function isTrialFinishedForUser(shortCode, gameCode, levelNum, trialNum) {
+      const sCode = formatId4(shortCode);
+      const gNorm = normalizeGameKey(gameCode);
+      const l = Number(levelNum);
+      const t = Number(trialNum);
+      const ltKey = `L${l}-T${t}`;
+
+      const stuHist = (state.trialHistoryByStudent[sCode] && state.trialHistoryByStudent[sCode][gNorm]) || {};
+      if (Array.isArray(stuHist[ltKey]) && stuHist[ltKey].length > 0) return true;
+
+      const hasServerRec = (state.records || []).some(
+        r => formatId4(r.shortCode) === sCode &&
+          normalizeGameKey(r.gameCode) === gNorm &&
+          Number(r.level) === l &&
+          Number(r.trial) === t
+      );
+      if (hasServerRec) return true;
+
+      try {
+        const localKey = `sub_L${l}_${gNorm}_${sCode}`;
+        const parsed = JSON.parse(localStorage.getItem(localKey) || "{}");
+        if (parsed && Array.isArray(parsed.trialsDone) && parsed.trialsDone.includes(t)) return true;
+        if (parsed && parsed.byTrial && parsed.byTrial[t]) return true;
+      } catch (e) {}
+
+      return false;
+    }
+
+    function getLevelTrialProgress(shortCode, gameCode, levelNum) {
+      const doneTrials = [];
+      const pendingTrials = [];
+      for (let t = 1; t <= TRIALS_PER_LEVEL; t++) {
+        if (isTrialFinishedForUser(shortCode, gameCode, levelNum, t)) {
+          doneTrials.push(t);
+        } else {
+          pendingTrials.push(t);
+        }
+      }
+      return {
+        doneTrials,
+        pendingTrials,
+        isLevelFinished: pendingTrials.length === 0,
+        nextTrial: pendingTrials.length > 0 ? pendingTrials[0] : null
+      };
+    }
+
     function getStudentDailyTickCount(shortCode, gameCode) {
-      const sCode = String(shortCode || "").trim().toUpperCase();
+      const sCode = formatId4(shortCode);
       const gNorm = normalizeGameKey(gameCode);
       const uniqueDates = new Set();
 
       (state.records || []).forEach(r => {
-        if (String(r.shortCode || "").trim().toUpperCase() === sCode &&
+        if (formatId4(r.shortCode) === sCode &&
             normalizeGameKey(r.gameCode) === gNorm &&
             r.date) {
           uniqueDates.add(String(r.date).trim().toUpperCase());
@@ -1044,7 +1083,7 @@
           const tickCount = getStudentDailyTickCount(code, activeGame);
           const ticksStr = tickCount > 0 ? "✓".repeat(tickCount) : "";
           const isBlocked = tickCount >= 3;
-          const hasProg = tickCount > 0 || (Array.isArray(state.records) && state.records.some(r => r.shortCode === code));
+          const hasProg = tickCount > 0 || (Array.isArray(state.records) && state.records.some(r => formatId4(r.shortCode) === code));
           const cls = [
             "stu-btn",
             genderChar === "B" ? "boy" : "girl",
@@ -1069,7 +1108,7 @@
     }
 
     function onStudentCodeClick(code) {
-      const cleanCode = String(code || "").trim().toUpperCase();
+      const cleanCode = formatId4(code);
       state.selectedShortCode = cleanCode;
       renderShortCodeGrids();
       renderPreGameTrialStatusMatrix();
@@ -1094,7 +1133,7 @@
     }
 
     function renderPreGameTrialStatusMatrix() {
-      const shortCode = state.selectedShortCode || "5B15";
+      const shortCode = formatId4(state.selectedShortCode || "5B15");
       const gameCode = state.selectedGameCode || "M514";
       const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
       const maxLvl = Math.max(MIN_LEVELS_PER_GAME, Number(meta.levels || MIN_LEVELS_PER_GAME));
@@ -1123,7 +1162,7 @@
       const gNorm = normalizeGameKey(gameCode);
       const stuHist = (state.trialHistoryByStudent[shortCode] && state.trialHistoryByStudent[shortCode][gNorm]) || {};
       const matchingRecs = (state.records || []).filter(
-        r => r.shortCode === shortCode && normalizeGameKey(r.gameCode) === gNorm
+        r => formatId4(r.shortCode) === shortCode && normalizeGameKey(r.gameCode) === gNorm
       );
 
       const getCellInfo = (l, t) => {
@@ -1168,30 +1207,104 @@
       `;
     }
 
+    function populateModalLevelOptions() {
+      const lvlSel = document.getElementById("stuLevelSelect");
+      const shortCode = formatId4(state.selectedShortCode);
+      const gameCode = state.selectedGameCode;
+      const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
+      const maxLvl = Math.max(MIN_LEVELS_PER_GAME, Number(meta.levels || MIN_LEVELS_PER_GAME));
+
+      let firstChoosable = null;
+      const optionsHtml = [];
+
+      for (let l = 1; l <= maxLvl; l++) {
+        const prog = getLevelTrialProgress(shortCode, gameCode, l);
+        if (prog.isLevelFinished) {
+          optionsHtml.push(
+            `<option value="${l}" disabled style="color:#64748b;">Level ${l} (Finished ✓✓✓)</option>`
+          );
+        } else {
+          if (firstChoosable === null) firstChoosable = l;
+          const doneTag = prog.doneTrials.length > 0 ? ` • Day${prog.doneTrials.join(",Day")} done` : "";
+          optionsHtml.push(
+            `<option value="${l}">Level ${l}${doneTag}</option>`
+          );
+        }
+      }
+
+      lvlSel.innerHTML = optionsHtml.join("");
+      if (firstChoosable !== null) {
+        lvlSel.value = String(firstChoosable);
+      }
+      syncModalTrialOptions();
+    }
+
     function syncModalTrialOptions() {
-      const lvl = Number(document.getElementById("stuLevelSelect").value || 1);
+      const lvlSel = document.getElementById("stuLevelSelect");
       const trlSel = document.getElementById("stuTrialSelect");
-      trlSel.innerHTML = [1, 2, 3].map(t =>
-        `<option value="${t}">Day${t} (Trial ${t} of L${lvl})</option>`
-      ).join("");
+      const lvl = Number(lvlSel.value || 1);
+      const shortCode = formatId4(state.selectedShortCode);
+      const gameCode = state.selectedGameCode;
+      const prog = getLevelTrialProgress(shortCode, gameCode, lvl);
+
+      if (prog.pendingTrials.length === 0) {
+        trlSel.innerHTML = `<option value="3" selected>All Days Finished (L${lvl})</option>`;
+        trlSel.disabled = true;
+        return;
+      }
+
+      const nextTrial = prog.nextTrial;
+      const remainingList = prog.pendingTrials.map(t => `Day${t}`).join(", ");
+      const finishedNote = prog.doneTrials.length > 0 ? ` (Day${prog.doneTrials.join(",Day")} finished)` : "";
+      trlSel.innerHTML = `<option value="${nextTrial}" selected>${remainingList}${finishedNote}</option>`;
+      trlSel.disabled = true;
     }
 
-    function toggleSensitiveField(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      if (!inp) return;
-      const isHidden = inp.type === "password";
-      inp.type = isHidden ? "text" : "password";
-      if (btn) btn.textContent = isHidden ? "Hide" : "Show";
-    }
-
-    function formatDobInput(inp) {
-      const digits = String(inp.value || "").replace(/[^0-9]/g, "").slice(0, 8);
-      if (digits.length <= 2) {
-        inp.value = digits;
-      } else if (digits.length <= 4) {
-        inp.value = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+    function handleDobTyping(inp) {
+      let val = String(inp.value || "").replace(/[^0-9/]/g, "");
+      if (val.includes("/")) {
+        const parts = val.split("/").slice(0, 3);
+        const dd = (parts[0] || "").slice(0, 2);
+        const mm = (parts[1] || "").slice(0, 2);
+        const yyyy = (parts[2] || "").slice(0, 4);
+        val = parts.length === 1 ? dd : parts.length === 2 ? `${dd}/${mm}` : `${dd}/${mm}/${yyyy}`;
       } else {
-        inp.value = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+        const digits = val.slice(0, 8);
+        if (digits.length <= 2) {
+          val = digits;
+        } else if (digits.length <= 4) {
+          val = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+        } else {
+          val = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+        }
+      }
+      inp.value = val.slice(0, 10);
+    }
+
+    function handleWhatsappTyping(inp) {
+      let val = String(inp.value || "").replace(/[^0-9+]/g, "");
+      if (val.indexOf("+") > 0) {
+        val = val.replace(/\+/g, "");
+      } else if (val.startsWith("+")) {
+        val = "+" + val.slice(1).replace(/\+/g, "");
+      }
+      inp.value = val.slice(0, 16);
+    }
+
+    function clearPrefilledOnFirstKey(ev, inp) {
+      if (inp.dataset.prefilled === "true") {
+        const isPrintable = ev.key && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey;
+        const isDeleteKey = ev.key === "Backspace" || ev.key === "Delete";
+        if (isPrintable || isDeleteKey) {
+          inp.value = "";
+          inp.dataset.prefilled = "false";
+        }
+      }
+    }
+
+    function clearPrefilledOnInput(inp) {
+      if (inp.dataset.prefilled === "true") {
+        inp.dataset.prefilled = "false";
       }
     }
 
@@ -1234,13 +1347,19 @@
       updateCombinedStuId();
     }
 
-    /* Combines 15-Character Stu_ID:
-       Std(1) + Gender(1) + First letters of First, Last Names(2) + Birth DD(2) + Birth MM(2)
-       + EMIS-Last5 (for Student) or Last 3 of Whatsapp padded to 5 chars (for Member) = 15 chars */
     function updateCombinedStuId() {
       const userType = getSelectedUserType();
       const stdChar = (document.getElementById("stuStdInput").value || "5").trim().toUpperCase().slice(0, 1).padEnd(1, "5");
       const genderChar = (document.getElementById("stuGenderInput").value || "B").trim().toUpperCase().slice(0, 1).padEnd(1, "B");
+      const serial2 = (document.getElementById("stuGenderSerialInput").value || "01").replace(/[^0-9]/g, "").padStart(2, "0").slice(-2);
+      const short4 = `${stdChar}${genderChar}${serial2}`;
+
+      state.selectedShortCode = short4;
+      const dispEl = document.getElementById("displayShortIdInput");
+      const modalCodeEl = document.getElementById("modalShortCode");
+      if (dispEl) dispEl.value = short4;
+      if (modalCodeEl) modalCodeEl.textContent = short4;
+
       const fClean = (document.getElementById("stuFirstNameInput").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
       const lClean = (document.getElementById("stuLastNameInput").value || "").trim().toUpperCase().replace(/[^A-Z]/g, "");
       const initials2 = (fClean.charAt(0) || "X") + (lClean.charAt(0) || "X");
@@ -1255,49 +1374,56 @@
       let tail5 = "00000";
       if (userType === "Member") {
         const waLast3 = (waDigits.slice(-3) || "000").padStart(3, "0");
-        const serial2 = (document.getElementById("stuGenderSerialInput").value || "01").replace(/[^0-9]/g, "").padStart(2, "0").slice(-2);
         tail5 = `${serial2}${waLast3}`;
       } else {
         tail5 = (emisDigits.slice(-5) || "00000").padStart(5, "0");
       }
 
-      const combined = `${stdChar}${genderChar}${initials2}${dd2}${mm2}${tail5}`.slice(0, 15).padEnd(15, "0");
-      const outEl = document.getElementById("combinedStuIdInput");
-      const lenEl = document.getElementById("stuIdLenBadge");
-      if (outEl) outEl.value = combined;
-      if (lenEl) lenEl.textContent = String(combined.length);
-      return combined;
+      return `${stdChar}${genderChar}${initials2}${dd2}${mm2}${tail5}`.slice(0, 15).padEnd(15, "0");
     }
 
     function openLoginModal(code, defaultUserType = "Student") {
-      state.selectedShortCode = code;
-      document.getElementById("modalShortCode").textContent = code;
+      const short4 = formatId4(code);
+      state.selectedShortCode = short4;
+      document.getElementById("modalShortCode").textContent = short4;
       document.getElementById("modalGameCode").textContent = state.selectedGameCode;
+      document.getElementById("displayShortIdInput").value = short4;
 
       const radio = document.querySelector(`input[name="userTypeRadio"][value="${defaultUserType}"]`);
       if (radio) radio.checked = true;
 
-      const stdChar = code.charAt(0) || "5";
-      const genderChar = code.charAt(1) || "B";
-      const serialStr = code.slice(2, 4) || "01";
+      const stdChar = short4.charAt(0) || "5";
+      const genderChar = short4.charAt(1) || "B";
+      const serialStr = short4.slice(2, 4) || "01";
 
       document.getElementById("stuStdInput").value = /[1-5M]/.test(stdChar) ? stdChar : "5";
       document.getElementById("stuGenderInput").value = genderChar === "G" ? "G" : "B";
       document.getElementById("stuGenderSerialInput").value = serialStr;
-      document.getElementById("stuFirstNameInput").value = state.studentNames[code] || "";
+      document.getElementById("stuFirstNameInput").value = state.studentNames[short4] || "";
       document.getElementById("stuLastNameInput").value = "";
       document.getElementById("stuDobInput").value = "";
       document.getElementById("stuEmisInput").value = "";
       document.getElementById("stuCellInput").value = "";
       document.getElementById("stuWhatsappInput").value = "";
-      document.getElementById("stuInstitutionInput").value = "PUPS Anjalam Melur";
-      document.getElementById("stuPlaceInput").value = "Anjalam Melur";
-      document.getElementById("stuStateInput").value = "Tamil Nadu";
-      document.getElementById("stuCountryInput").value = "India";
+
+      const instInp = document.getElementById("stuInstitutionInput");
+      const placeInp = document.getElementById("stuPlaceInput");
+      const stateInp = document.getElementById("stuStateInput");
+      const countryInp = document.getElementById("stuCountryInput");
+
+      instInp.value = "PUPS Anjalam Melur";
+      instInp.dataset.prefilled = "true";
+      placeInp.value = "Anjalam Melur";
+      placeInp.dataset.prefilled = "true";
+      stateInp.value = "Tamil Nadu";
+      stateInp.dataset.prefilled = "true";
+      countryInp.value = "India";
+      countryInp.dataset.prefilled = "true";
+
       document.getElementById("modalStatusMsg").textContent = "";
 
       onUserTypeChange();
-      syncModalTrialOptions();
+      populateModalLevelOptions();
 
       const modal = document.getElementById("studentLoginModal");
       modal.classList.remove("hidden");
@@ -1312,7 +1438,7 @@
 
     async function handleStudentLaunchSubmit(ev) {
       ev.preventDefault();
-      const shortCode = state.selectedShortCode;
+      const shortCode = formatId4(state.selectedShortCode);
       const gameCode = state.selectedGameCode;
       const tickCount = getStudentDailyTickCount(shortCode, gameCode);
       if (tickCount >= 3) {
@@ -1339,13 +1465,14 @@
       const stateVal = document.getElementById("stuStateInput").value.trim() || "Tamil Nadu";
       const countryVal = document.getElementById("stuCountryInput").value.trim() || "India";
       const levelNum = Number(document.getElementById("stuLevelSelect").value || 1);
-      const trialNum = Number(document.getElementById("stuTrialSelect").value || 1);
+      const prog = getLevelTrialProgress(shortCode, gameCode, levelNum);
+      const trialNum = prog.nextTrial || Number(document.getElementById("stuTrialSelect").value || 1);
       const stuId15 = updateCombinedStuId();
 
       const fullName = `${firstName} ${lastName}`.trim();
       const statusEl = document.getElementById("modalStatusMsg");
       state.studentNames[shortCode] = firstName;
-      statusEl.textContent = `Registering ${stuId15} & opening level...`;
+      statusEl.textContent = `Registering ${shortCode} & opening Level ${levelNum} Day${trialNum}...`;
 
       const formData = new URLSearchParams();
       formData.append("action", "registerStudent");
@@ -1418,8 +1545,9 @@
           state.records = Array.isArray(data.records) ? data.records : [];
           state.trialHistoryByStudent = data.trialHistoryByStudent || {};
           state.records.forEach(r => {
-            if (r.shortCode && r.studentName) {
-              state.studentNames[r.shortCode] = r.studentName;
+            const s4 = formatId4(r.shortCode);
+            if (s4 && r.studentName) {
+              state.studentNames[s4] = r.studentName;
             }
           });
           renderShortCodeGrids();
@@ -1444,7 +1572,7 @@
         return normalizeGameKey(r.gameCode) === normalizeGameKey(filterGame);
       });
 
-      const uniqueStudents = new Set(list.map(r => r.shortCode).filter(Boolean));
+      const uniqueStudents = new Set(list.map(r => formatId4(r.shortCode)).filter(Boolean));
       let pctSum = 0;
       let pctCount = 0;
       list.forEach(r => {
@@ -1473,7 +1601,7 @@
       tbody.innerHTML = sorted.slice(0, 100).map((r, idx) => `
         <tr>
           <td class="font-bold text-amber-300">#${idx + 1}</td>
-          <td class="font-mono font-bold text-sky-300">${r.dbStuId || r.shortCode}</td>
+          <td class="font-mono font-bold text-sky-300">${formatId4(r.shortCode || r.dbStuId)}</td>
           <td class="text-left font-semibold">${r.studentName || "—"}</td>
           <td class="font-mono font-bold text-emerald-300">${r.gameCode}</td>
           <td>L${r.level}</td>
