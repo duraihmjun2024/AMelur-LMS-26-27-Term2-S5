@@ -187,6 +187,23 @@ function saveDataUrlToDriveFolder(dataUrl, fileName, fallbackBase64, fallbackMim
   };
 }
 
+function saveTextFileToDriveFolder(textContent, fileName, folderId) {
+  const targetFolderId = String(folderId || DRIVE_FOLDER_ID).trim() || DRIVE_FOLDER_ID;
+  const folder = DriveApp.getFolderById(targetFolderId);
+  const blob = Utilities.newBlob(String(textContent || ""), "text/plain;charset=utf-8", fileName);
+  const file = folder.createFile(blob);
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (e) {}
+  const fileId = file.getId();
+  return {
+    fileId: fileId,
+    fileName: file.getName(),
+    viewUrl: file.getUrl(),
+    previewUrl: `https://drive.google.com/uc?export=view&id=${fileId}`
+  };
+}
+
 function saveAudioPayloadToDrive(base64Raw, mimeTypeRaw, fileName, recSh, meta, folderId) {
   const cleaned = String(base64Raw || "")
     .replace(/^data:[^;]+;base64,/, "")
@@ -208,7 +225,10 @@ function saveAudioPayloadToDrive(base64Raw, mimeTypeRaw, fileName, recSh, meta, 
       meta.recordingKey || "Q1",
       meta.mediaType || "AU",
       savedRec.fileName,
-      savedRec.viewUrl
+      savedRec.viewUrl,
+      savedRec.fileId,
+      meta.medium || "EN",
+      meta.chance || 1
     ]);
   }
   return savedRec;
@@ -257,6 +277,12 @@ function parseDayNumber(rawDayVal, rawLabel) {
   return 1;
 }
 
+
+
+
+
+
+
 function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
@@ -282,6 +308,7 @@ function doGet(e) {
       .toUpperCase()
       .slice(0, 15);
     const filterGameCode = String(p.gameCode || p.game || "").trim().toUpperCase().slice(0, 6);
+    const filterLevel = p.level ? parseLevelNumber(p.level, "") : 0;
 
     const ss = SpreadsheetApp.openById(SHEET_ID);
 
@@ -349,6 +376,133 @@ function doGet(e) {
         stuId: filterStuId,
         gameCode: filterGameCode,
         screenshots: list
+      });
+    }
+
+    if (action === "getRecordings") {
+      const recSh = getOrCreateSheet(ss, TAB_RECORDINGS, [
+        "Date",
+        "Time",
+        "ShortCode",
+        "Stu_ID",
+        "StudentName",
+        "GameCode",
+        "Level",
+        "RecordingKey",
+        "MediaType",
+        "FileName",
+        "ViewUrl",
+        "FileId",
+        "Medium",
+        "Chance"
+      ]);
+      const rRows = recSh.getDataRange().getValues();
+      const recordings = [];
+      for (let i = 1; i < rRows.length; i++) {
+        const r = rRows[i];
+        const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
+        const rStuId = String(r[3] || "").trim().toUpperCase();
+        const rGame = String(r[5] || "").trim().toUpperCase().slice(0, 6);
+        const rLvl = Number(r[6] || 1);
+
+        if (filterShortCode && rCode !== filterShortCode) continue;
+        if (filterStuId && rStuId !== filterStuId) continue;
+        if (filterGameCode && normalizeGameKey(rGame) !== normalizeGameKey(filterGameCode) && rGame !== filterGameCode) {
+          continue;
+        }
+        if (filterLevel > 0 && rLvl !== filterLevel) continue;
+
+        const qKey = String(r[7] || "Q1").trim().toUpperCase();
+        const fId = String(r[11] || "").trim();
+        const vUrl = String(r[10] || "").trim();
+
+        recordings.push({
+          date: formatShortDateCell(r[0], ""),
+          time: formatShortTimeCell(r[1]),
+          shortCode: rCode,
+          stuId: rStuId,
+          studentName: String(r[4] || "").trim(),
+          gameCode: rGame,
+          level: rLvl,
+          questionId: qKey,
+          mediaType: String(r[8] || "AU").trim(),
+          fileName: String(r[9] || "").trim(),
+          viewUrl: vUrl,
+          fileId: fId,
+          playUrl: fId ? `https://drive.google.com/uc?export=download&id=${fId}` : vUrl,
+          medium: String(r[12] || "EN").trim().toUpperCase(),
+          chance: Number(r[13] || 1)
+        });
+      }
+      recordings.reverse();
+      return jsonResponse({
+        ok: true,
+        shortCode: filterShortCode,
+        gameCode: filterGameCode,
+        recordings: recordings
+      });
+    }
+
+    if (action === "getSTTLogs") {
+      const sttSh = getOrCreateSheet(ss, TAB_STT_LOGS, [
+        "Date",
+        "Time",
+        "ShortCode",
+        "Stu_ID",
+        "StudentName",
+        "GameCode",
+        "Level",
+        "QuestionId",
+        "MediaType",
+        "Medium",
+        "Chance",
+        "WordsText",
+        "RawText",
+        "FileName",
+        "FileId",
+        "ViewUrl"
+      ]);
+      const stRows = sttSh.getDataRange().getValues();
+      const sttLogs = [];
+      for (let i = 1; i < stRows.length; i++) {
+        const r = stRows[i];
+        const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
+        const rStuId = String(r[3] || "").trim().toUpperCase();
+        const rGame = String(r[5] || "").trim().toUpperCase().slice(0, 6);
+        const rLvl = Number(r[6] || 1);
+
+        if (filterShortCode && rCode !== filterShortCode) continue;
+        if (filterStuId && rStuId !== filterStuId) continue;
+        if (filterGameCode && normalizeGameKey(rGame) !== normalizeGameKey(filterGameCode) && rGame !== filterGameCode) {
+          continue;
+        }
+        if (filterLevel > 0 && rLvl !== filterLevel) continue;
+
+        sttLogs.push({
+          date: formatShortDateCell(r[0], ""),
+          time: formatShortTimeCell(r[1]),
+          shortCode: rCode,
+          stuId: rStuId,
+          studentName: String(r[4] || "").trim(),
+          gameCode: rGame,
+          level: rLvl,
+          questionId: String(r[7] || "Q1").trim().toUpperCase(),
+          mediaType: String(r[8] || "ST").trim(),
+          medium: String(r[9] || "EN").trim().toUpperCase(),
+          chance: Number(r[10] || 1),
+          wordsText: String(r[11] || "").trim(),
+          rawText: String(r[12] || "").trim(),
+          fileName: String(r[13] || "").trim(),
+          fileId: String(r[14] || "").trim(),
+          viewUrl: String(r[15] || "").trim()
+        });
+      }
+      sttLogs.reverse();
+      return jsonResponse({
+        ok: true,
+        shortCode: filterShortCode,
+        gameCode: filterGameCode,
+        sttLogs: sttLogs
       });
     }
 
@@ -546,7 +700,10 @@ function doPost(e) {
       "RecordingKey",
       "MediaType",
       "FileName",
-      "ViewUrl"
+      "ViewUrl",
+      "FileId",
+      "Medium",
+      "Chance"
     ]);
     const scrSh = getOrCreateSheet(ss, TAB_SCREENSHOTS, [
       "Date",
@@ -577,7 +734,9 @@ function doPost(e) {
       "Chance",
       "WordsText",
       "RawText",
-      "FileName"
+      "FileName",
+      "FileId",
+      "ViewUrl"
     ]);
 
     const now = new Date();
@@ -669,8 +828,24 @@ function doPost(e) {
         buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, "txt", "ST");
       const wordsText = String(data.sttWords || "").trim();
       const rawText = String(data.sttRaw || wordsText).trim();
-      const mediumStr = String(data.medium || "EN").trim();
+      const mediumStr = String(data.medium || "EN").trim().toUpperCase();
       const chanceNum = Number(data.chance || 1);
+
+      const fileBody =
+        `Stu_ID: ${stuId15}\n` +
+        `ShortCode: ${shortCode}\n` +
+        `Name: ${studentName}\n` +
+        `Game: ${gameCode}\n` +
+        `Level: L${levelNum}\n` +
+        `Day: D${dayNum}\n` +
+        `Question: ${questionId}\n` +
+        `Medium: ${mediumStr}\n` +
+        `Chance: ${chanceNum}/3\n` +
+        `Words: ${wordsText}\n` +
+        `Raw: ${rawText}\n` +
+        `SavedAt: ${submittedDate} ${submittedTime}\n`;
+
+      const savedSttFile = saveTextFileToDriveFolder(fileBody, sttFileName, data.folderId);
 
       sttSh.appendRow([
         submittedDate,
@@ -686,7 +861,9 @@ function doPost(e) {
         chanceNum,
         wordsText,
         rawText,
-        sttFileName
+        savedSttFile ? savedSttFile.fileName : sttFileName,
+        savedSttFile ? savedSttFile.fileId : "",
+        savedSttFile ? savedSttFile.viewUrl : ""
       ]);
 
       return jsonResponse({
@@ -694,7 +871,9 @@ function doPost(e) {
         action: "saveSTT",
         mediaType: "ST",
         stuId: stuId15,
-        fileName: sttFileName
+        fileName: savedSttFile ? savedSttFile.fileName : sttFileName,
+        fileId: savedSttFile ? savedSttFile.fileId : "",
+        viewUrl: savedSttFile ? savedSttFile.viewUrl : ""
       });
     }
 
@@ -707,7 +886,9 @@ function doPost(e) {
       gameCode: gameCode,
       levelNum: levelNum,
       recordingKey: questionId,
-      mediaType: mediaType === "ST" ? "AU" : mediaType
+      mediaType: mediaType === "ST" ? "AU" : mediaType,
+      medium: String(data.medium || "EN").trim().toUpperCase(),
+      chance: Number(data.chance || 1)
     };
 
     if (action === "saveScreenshot") {
@@ -890,7 +1071,10 @@ function doPost(e) {
             String(k || "Q1").toUpperCase(),
             "AU",
             savedRec.fileName,
-            savedRec.viewUrl
+            savedRec.viewUrl,
+            savedRec.fileId,
+            medium,
+            1
           ]);
         }
       });
