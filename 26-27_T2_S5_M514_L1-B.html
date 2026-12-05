@@ -11,9 +11,13 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <style>
+    html, body {
+      color-scheme: light;
+    }
     body {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
-      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%) !important;
+      color: #0f172a !important;
       min-height: 100vh;
       user-select: none;
       -webkit-user-select: none;
@@ -21,9 +25,15 @@
     #captureRoot {
       transform-origin: top center;
       transition: transform 0.15s ease;
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+    }
+    #gameMain, .unified-table, .unified-table tbody, .unified-table tr, .unified-table td {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
     }
     .virtual-ruler-panel {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%) !important;
       border: 2px solid #94a3b8;
       border-radius: 10px;
       padding: 5px 8px;
@@ -31,7 +41,7 @@
     }
     .ruler-scroll-viewport {
       overflow-x: auto;
-      background: #fffbeb;
+      background: #fffbeb !important;
       border: 1.5px solid #334155;
       border-radius: 6px;
       scrollbar-width: thin;
@@ -42,8 +52,8 @@
       height: 36px;
       width: 100%;
       min-width: 100%;
-      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%);
-      color: #0f172a;
+      background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%, #fef9c3 100%) !important;
+      color: #0f172a !important;
       font-family: 'Inter', sans-serif;
     }
     .ruler-quarter-tick { position: absolute; top: 0; width: 1px; height: 6px; background: #64748b; }
@@ -72,22 +82,22 @@
       border-right: 5px solid transparent; border-top: 7px solid #dc2626;
     }
     .badge-l1 {
-      background: #ffffff; border: 1.5px solid #38bdf8;
-      border-radius: 7px 7px 7px 2px; color: #0369a1;
+      background: #ffffff !important; border: 1.5px solid #38bdf8;
+      border-radius: 7px 7px 7px 2px; color: #0369a1 !important;
       font-family: 'Inter', sans-serif; font-weight: 800;
     }
     .instruction-marquee-box {
       overflow: hidden;
       white-space: nowrap;
-      background: #fef9c3;
+      background: #fef9c3 !important;
       border: 1px solid #eab308;
       border-radius: 6px;
-      padding: 1px 7px;
-      height: 23px;
+      padding: 1px 6px;
+      height: 22px;
       display: flex;
       align-items: center;
-      width: 144px;
-      max-width: 164px;
+      width: 118px;
+      max-width: 132px;
     }
     .instruction-marquee-track {
       display: inline-block;
@@ -95,7 +105,7 @@
       animation: howToPlayScroll 18s linear infinite;
       font-size: 13px;
       font-weight: 800;
-      color: #713f12;
+      color: #713f12 !important;
       line-height: 1.15;
     }
     @keyframes howToPlayScroll {
@@ -104,7 +114,7 @@
     }
     .ribbon-bar {
       height: 20px;
-      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%);
+      background: linear-gradient(180deg, #22997a 0%, #2cb591 30%, #249e7e 80%, #187a60 100%) !important;
       border: 1.5px solid #156b54; border-radius: 5px;
       box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0, 0, 0, 0.12);
       transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
@@ -119,43 +129,46 @@
       pointer-events: none; border-radius: 4px 4px 0 0;
     }
     .ribbon-label {
-      color: #ffffff; font-weight: 800; font-size: 11px; line-height: 1;
+      color: #ffffff !important; font-weight: 800; font-size: 11px; line-height: 1;
       text-shadow: -1.5px -1.5px 0 #114b3c, 1.5px -1.5px 0 #114b3c, -1.5px 1.5px 0 #114b3c, 1.5px 1.5px 0 #114b3c, 0px 2px 3px rgba(0,0,0,0.45);
       letter-spacing: 0.02em; white-space: nowrap;
     }
     .answer-slot {
-      background-color: #ffffff; border: 2px solid #f472b6; border-radius: 9px;
+      background-color: #ffffff !important; border: 2px solid #f472b6; border-radius: 9px;
       box-shadow: inset 0 2px 4px rgba(244, 114, 182, 0.12); transition: all 0.2s ease;
+      width: 114px;
+      min-width: 114px;
+      flex: 0 0 auto;
     }
     .answer-slot.drag-over, .answer-slot.ready-target {
-      border-color: #ec4899; background-color: #fdf2f8; transform: scale(1.03);
+      border-color: #ec4899; background-color: #fdf2f8 !important; transform: scale(1.03);
       box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
     }
-    .answer-slot.locked-filled { border-color: #db2777; background-color: #fffafd; }
+    .answer-slot.locked-filled { border-color: #db2777; background-color: #fffafd !important; }
     .answer-slot.correct {
-      border-color: #16a34a; background-color: #f0fdf4;
+      border-color: #16a34a; background-color: #f0fdf4 !important;
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
     }
     .answer-slot.incorrect {
-      border-color: #dc2626; background-color: #fef2f2;
+      border-color: #dc2626; background-color: #fef2f2 !important;
       animation: shake 0.38s ease-in-out;
     }
     .dropped-card-chip {
-      background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 6px;
+      background: #eff6ff !important; border: 1.5px solid #3b82f6; border-radius: 6px;
       padding: 1px 6px; cursor: grab; box-shadow: 0 1px 2px rgba(37, 99, 235, 0.15);
     }
     .unit-select {
       font-family: 'Inter', 'Noto Sans Tamil', sans-serif; font-weight: 800;
       text-align: center; border: 1.5px solid #cbd5e1; border-radius: 6px;
-      background-color: #fff1f2; color: #db2777; outline: none; cursor: pointer;
+      background-color: #fff1f2 !important; color: #db2777 !important; outline: none; cursor: pointer;
     }
     .option-bank {
-      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%) !important;
       border: 2px solid #fb923c; border-radius: 12px;
       box-shadow: inset 0 2px 6px rgba(251, 146, 60, 0.18);
     }
     .fraction-tile {
-      background: #ffffff; border: 2px solid #60a5fa; border-radius: 10px;
+      background: #ffffff !important; border: 2px solid #60a5fa; border-radius: 10px;
       box-shadow: 0 3px 6px rgba(37, 99, 235, 0.14); cursor: grab;
       transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
       flex: 1 1 0;
@@ -167,7 +180,7 @@
       box-shadow: 0 6px 12px rgba(37, 99, 235, 0.22);
     }
     .fraction-tile.selected {
-      border-color: #2563eb; background-color: #eff6ff;
+      border-color: #2563eb; background-color: #eff6ff !important;
       box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); transform: scale(1.04);
     }
     .fraction-tile.used {
@@ -180,11 +193,11 @@
     .frac-num { padding: 0 4px 1.5px 4px; border-bottom: 2px solid #1e293b; }
     .frac-den { padding: 1.5px 4px 0 4px; }
     .tts-btn {
-      display: inline-flex; align-items: center; gap: 1px; background: #ffffff;
-      color: #0f172a; border: 1.5px solid #38bdf8; border-radius: 5px;
+      display: inline-flex; align-items: center; gap: 1px; background: #ffffff !important;
+      color: #0f172a !important; border: 1.5px solid #38bdf8; border-radius: 5px;
       padding: 1px 4px; font-size: 10px; font-weight: 800; cursor: pointer; vertical-align: middle;
     }
-    .tts-btn:hover:not(:disabled) { background: #e0f2fe; border-color: #0284c7; }
+    .tts-btn:hover:not(:disabled) { background: #e0f2fe !important; border-color: #0284c7; }
     .toggle-pill-btn {
       display: inline-flex; align-items: center; justify-content: center;
       border-radius: 6px; padding: 1.5px 4px; font-size: 10px; font-weight: 800;
@@ -192,10 +205,10 @@
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
     .toggle-pill-btn.active-on {
-      background-color: #0284c7; color: #ffffff; box-shadow: 0 0 0 1.5px #bae6fd;
+      background-color: #0284c7 !important; color: #ffffff !important; box-shadow: 0 0 0 1.5px #bae6fd;
     }
     .toggle-pill-btn.active-off {
-      background-color: #e2e8f0; color: #334155;
+      background-color: #e2e8f0 !important; color: #334155 !important;
     }
     .tts-btn:disabled, .audio-cycle-btn:disabled, .stt-cycle-btn:disabled, .toggle-pill-btn:disabled {
       opacity: 0.35;
@@ -204,46 +217,38 @@
       filter: grayscale(0.75);
     }
     .stt-cycle-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 1px;
       min-width: 24px; height: 21px; border-radius: 9999px;
       padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
-      color: #ffffff; background-color: #0284c7;
+      color: #ffffff !important; background-color: #0284c7 !important;
       border: 1.5px solid rgba(15, 23, 42, 0.25);
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-    .stt-cycle-btn.stt-save-on {
       box-shadow: 0 0 0 1.5px #7dd3fc;
-    }
-    .stt-cycle-btn.stt-save-off {
-      background-color: #475569;
+      transition: transform 0.12s ease, background-color 0.15s ease;
     }
     .stt-cycle-btn:hover:not(:disabled) { filter: brightness(1.08); }
     .stt-cycle-btn:active { transform: scale(0.95); }
-    .stt-cloud-tag {
-      font-size: 9px; line-height: 1; opacity: 0.95;
-    }
     .audio-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 22px; height: 21px; border-radius: 9999px;
       padding: 0 5px; font-size: 10px; font-weight: 800; cursor: pointer;
-      color: #ffffff; border: 1.5px solid rgba(15, 23, 42, 0.25);
+      color: #ffffff !important; border: 1.5px solid rgba(15, 23, 42, 0.25);
       transition: transform 0.12s ease, background-color 0.15s ease;
     }
     .audio-cycle-btn:active { transform: scale(0.95); }
-    .audio-mode-record { background-color: #dc2626; }
-    .audio-mode-stop { background-color: #475569; }
-    .audio-mode-play { background-color: #059669; }
-    .audio-mode-save { background-color: #4f46e5; }
+    .audio-mode-record { background-color: #dc2626 !important; }
+    .audio-mode-stop { background-color: #475569 !important; }
+    .audio-mode-play { background-color: #059669 !important; }
+    .audio-mode-save { background-color: #4f46e5 !important; }
     .unified-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .unified-table td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; vertical-align: middle; }
     .recall-tray {
       margin-top: 5px;
       padding: 5px 8px;
       border-radius: 8px;
-      background: #ecfeff;
+      background: #ecfeff !important;
       border: 1px solid #67e8f9;
       font-size: 11px;
-      color: #0f172a;
+      color: #0f172a !important;
     }
     .recall-link-chip {
       display: inline-flex;
@@ -251,15 +256,15 @@
       gap: 4px;
       padding: 2px 7px;
       border-radius: 9999px;
-      background: #ffffff;
+      background: #ffffff !important;
       border: 1px solid #0284c7;
-      color: #0369a1;
+      color: #0369a1 !important;
       font-weight: 700;
       font-size: 10.5px;
       cursor: pointer;
       text-decoration: none;
     }
-    .recall-link-chip:hover { background: #e0f2fe; }
+    .recall-link-chip:hover { background: #e0f2fe !important; }
 
     [data-tip] { position: relative; }
     #universalTooltipToast {
@@ -297,19 +302,18 @@
     .animate-pop { animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
   </style>
 </head>
-<body class="flex flex-col items-center justify-start p-1.5 sm:p-2.5">
-  <!-- Single Combined Floating Top Bar (100% Zoom Text & Score Data Removed) -->
-  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-5xl bg-slate-800/95 backdrop-blur text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[11px]">
+<body class="flex flex-col items-center justify-start p-1.5 sm:p-2">
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[10.5px]">
     <div class="flex items-center gap-1 shrink-0">
-      <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[11px]">🏠</a>
+      <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[10.5px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
         <button type="button" onclick="adjustZoom(-0.1)" data-tip="Zoom Out" aria-label="Zoom Out" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">-</button>
         <button type="button" onclick="toggleFullScreenMode()" data-tip="Toggle Full Screen" aria-label="Full Screen" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">[]</button>
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900/90 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[13px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
-      <span id="topBarStuIdentity" data-tip="Stu_ID & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[12px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
       <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
         <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
       </div>
@@ -331,19 +335,17 @@
     </div>
   </div>
 
-  <div id="captureRoot" class="w-full max-w-5xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
-    <main id="gameMain" class="p-2 sm:p-3 bg-white">
-      <div id="virtualRulerContainer" class="mb-2.5"></div>
+  <div id="captureRoot" class="w-full max-w-6xl bg-white rounded-b-2xl shadow-xl border-x border-b border-sky-200 overflow-hidden">
+    <main id="gameMain" class="p-2 sm:p-2.5 bg-white">
+      <div id="virtualRulerContainer" class="mb-2"></div>
 
-      <!-- Questions & Answers Table Directly on Page -->
       <div class="overflow-x-auto">
         <table class="unified-table">
           <tbody id="questionsAnswersTableBody"></tbody>
         </table>
       </div>
 
-      <!-- Single-Row Answer Cards + Distractors Spread Evenly with Gap -->
-      <div class="option-bank px-2.5 py-2 mt-2.5">
+      <div class="option-bank px-2.5 py-2 mt-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-orange-900/80 uppercase tracking-wider mb-1.5 px-0.5">
           <span data-tip="Tap or drag fraction cards into answer slots">Answer Cards + Distractors</span>
           <span id="liveStatusReadout" data-tip="Live voice, recording, and recall status" class="normal-case font-semibold text-slate-700">Ready</span>
@@ -355,7 +357,6 @@
     </main>
   </div>
 
-  <!-- Centered Pop-Up Modal for Submission Errors & Limit Messages -->
   <div id="centerAlertModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 z-[60]">
     <div id="centerAlertCard" class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border-2 border-rose-400 text-center space-y-3 animate-pop">
       <div id="centerAlertIcon" class="w-12 h-12 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center mx-auto text-2xl font-extrabold">!</div>
@@ -365,10 +366,8 @@
     </div>
   </div>
 
-  <!-- Universal Floating Tooltip Readout -->
   <div id="universalTooltipToast" role="status" aria-live="polite"></div>
 
-  <!-- Previous Submission Screenshots Recall Modal -->
   <div id="screenshotRecallModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border-2 border-sky-300 space-y-3 max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
@@ -385,7 +384,7 @@
       <h2 class="text-xl font-extrabold text-slate-900">26-27_T2_S5_M514_L1 Complete!</h2>
       <p class="text-sm text-slate-600 font-medium">100% Score Submission &amp; Screenshot saved for Day <span id="sumDayNum">1</span>/3.</p>
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
-        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID (15):</span> <span class="font-bold text-indigo-700 font-mono" id="sumStudentId">--</span></div>
+        <div class="flex justify-between"><span class="text-slate-500 font-semibold">Stu_ID (4):</span> <span class="font-bold text-indigo-700 font-mono" id="sumStudentId">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Name:</span> <span class="font-bold text-slate-800" id="sumStudentName">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">26-27_T2_S5_M514_L1:</span> <span class="font-bold text-blue-700" id="sumL1">--</span></div>
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
@@ -405,7 +404,7 @@
     const SKIP_PASSWORD = "DURAI";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby1wchEj1do0mX9YO6WoMtEkt-Lz-PPs5LwE3FMSquUau8wbU5Bo-hYWAcHqS2xvL9t/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -477,25 +476,10 @@
 
     const chanceCounts = {};
     const savedSttRecords = [];
-    const sttUploadToggle = {};
     const sttRecallToggle = {};
     const audioRecallToggle = {};
 
-    function isSttUploadOn(tag) {
-      return Object.prototype.hasOwnProperty.call(sttUploadToggle, tag) ? Boolean(sttUploadToggle[tag]) : true;
-    }
-    function toggleSttUploadMode(tag) {
-      sttUploadToggle[tag] = !isSttUploadOn(tag);
-      setStatusReadout(`[${tag}] STT Drive Save ${isSttUploadOn(tag) ? "ON" : "OFF"}`);
-      showUniversalTooltip(`[${tag}] STT Drive Save: ${isSttUploadOn(tag) ? "ON" : "OFF"}`, 2000);
-      renderBoard();
-    }
     function handleSttButtonAction(e, contextTag) {
-      if (e && (e.shiftKey || e.altKey)) {
-        e.preventDefault();
-        toggleSttUploadMode(contextTag);
-        return;
-      }
       toggleSpeechToText(contextTag);
     }
     function isSttRecallOn(tag) {
@@ -608,8 +592,6 @@
         localStorage.setItem(`stt_${LEVEL_TAG}_${lmsContext.stuId15}_D${currentDay}`, JSON.stringify(savedSttRecords.slice(-60)));
       } catch (e) {}
 
-      if (!isSttUploadOn(contextTag)) return;
-
       fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -690,7 +672,7 @@
 
     function syncStudentTopRow() {
       const idNameEl = document.getElementById("topBarStuIdentity");
-      if (idNameEl) idNameEl.textContent = `${lmsContext.stuId15} • ${lmsContext.name}`;
+      if (idNameEl) idNameEl.textContent = `${lmsContext.shortCode} • ${lmsContext.name}`;
     }
 
     const AUDIO_MODES = ["record", "stop", "play", "save"];
@@ -1049,6 +1031,7 @@
           gameCode: lmsContext.gameCode,
           levelTag: LEVEL_TAG,
           studentId: lmsContext.stuId15,
+          shortCode: lmsContext.shortCode,
           studentName: lmsContext.name,
           day: dayNum,
           score: `${days[dayNum].correct}/${MAX_Q}`,
@@ -1068,7 +1051,7 @@
         return;
       }
 
-      const safeTitle = `${lmsContext.gameCode} • ${lmsContext.stuId15} (${lmsContext.name}) Screenshots`;
+      const safeTitle = `${lmsContext.gameCode} • ${lmsContext.shortCode} (${lmsContext.name}) Screenshots`;
       const cardsHtml = items.length
         ? items.map((item, i) => `
           <div style="background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
@@ -1080,7 +1063,7 @@
             <div style="margin-top:6px;font-size:11px;color:#475569;font-weight:700;text-align:right;">Saved: ${item.savedAt}</div>
           </div>
         `).join("")
-        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded yet for ${lmsContext.stuId15} (${lmsContext.gameCode}).</div>`;
+        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded yet for ${lmsContext.shortCode} (${lmsContext.gameCode}).</div>`;
 
       targetWin.document.open();
       targetWin.document.write(`<!DOCTYPE html>
@@ -1095,7 +1078,7 @@
     <div style="background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
       <div>
         <div style="font-size:15px;font-weight:800;">Saved Game Screenshots &bull; ${lmsContext.gameCode}</div>
-        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Stu_ID: ${lmsContext.stuId15} (${lmsContext.name}) &bull; Total Screenshots: ${items.length}</div>
+        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Stu_ID: ${lmsContext.shortCode} (${lmsContext.name}) &bull; Total Screenshots: ${items.length}</div>
       </div>
       <span style="background:#065f46;color:#d1fae5;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">Auto-Saved ✓</span>
     </div>
@@ -1286,7 +1269,7 @@
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = "#0f172a";
       ctx.font = "bold 20px Inter, sans-serif";
-      ctx.fillText(`${LEVEL_TAG} (${lmsContext.gameCode}) • Day ${currentDay}/3 • ${lmsContext.stuId15} (${lmsContext.name})`, 24, 38);
+      ctx.fillText(`${LEVEL_TAG} (${lmsContext.gameCode}) • Day ${currentDay}/3 • ${lmsContext.shortCode} (${lmsContext.name})`, 24, 38);
       ctx.font = "bold 14px Inter, sans-serif";
       ctx.fillStyle = "#0369a1";
       ctx.fillText(`Score: ${days[currentDay].correct}/${MAX_Q} • Time: ${formatSec(days[currentDay].seconds)}`, 24, 64);
@@ -1414,7 +1397,7 @@
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[11px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[12px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -1459,7 +1442,7 @@
     }
     function renderUnitDropdownHTML(val, onChangeAttr, disabledAttr) {
       const opts = ENGLISH_UNIT_OPTIONS.map(o => `<option value="${o.value}" ${val === o.value ? "selected" : ""}>${o.label}</option>`).join("");
-      return `<select ${disabledAttr} data-tip="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-xs"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
+      return `<select ${disabledAttr} data-tip="Select measurement unit" onclick="event.stopPropagation()" onchange="${onChangeAttr}" class="unit-select px-1 py-0.5 text-[11px]"><option value="" ${!val ? "selected" : ""}>unit</option>${opts}</select>`;
     }
     function playSound(t) {
       try {
@@ -1535,12 +1518,11 @@
       const sttDisAttr = (!enabled || sttLeft <= 0) ? "disabled" : "";
       const recDisAttr = (!enabled || (slot.mode === "record" && recLeft <= 0)) ? "disabled" : "";
       const disAttr = enabled ? "" : "disabled";
-      const upOn = isSttUploadOn(tag);
       const sttRecOn = isSttRecallOn(tag);
       const auRecOn = isAudioRecallOn(tag);
 
       return `
-        <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" oncontextmenu="event.preventDefault(); toggleSttUploadMode('${tag}');" data-tip="${currentMedium} STT (${sttLeft}/3 left) • Drive Save: ${upOn ? 'ON' : 'OFF'} (Right-click/Shift+click to toggle Drive save)" class="stt-cycle-btn ${upOn ? 'stt-save-on' : 'stt-save-off'}">🎤${sttLeft}<span class="stt-cloud-tag">${upOn ? '☁' : '×'}</span></button>
+        <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left) • Auto-saved to Drive" class="stt-cycle-btn">🎤${sttLeft}</button>
         <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
         <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
         <button type="button" ${disAttr} onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
@@ -1604,26 +1586,26 @@
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
-            <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
-              <div class="flex-1 min-w-[120px]">
+            <div class="flex items-center justify-between gap-1.5 min-w-0">
+              <div class="flex-1 min-w-[110px]">
                 <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;" data-tip="Ribbon length: ${row.cm} centimetres">
                   <span class="ribbon-label">${row.cm} c.m.</span>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1 shrink-0">
+              <div class="flex items-center gap-1 shrink-0">
                 <button type="button" ${leftDisAttr} onclick="speakText('${row.cm} centimetres')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊</button>
                 ${renderAudioControlsCell(qKey, leftEnabled, idx)}
               </div>
             </div>
             ${recallHtml}
           </td>
-          <td class="w-60 sm:w-72">
-            <div class="flex flex-wrap items-center justify-between gap-1">
-              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 min-w-[106px] h-9 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
+          <td class="w-64 sm:w-76">
+            <div class="flex items-center justify-between gap-1.5">
+              <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 h-8 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
                 ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
-              <div class="flex flex-wrap items-center gap-1">
+              <div class="flex items-center gap-1 shrink-0">
                 <button type="button" ${rightDisAttr} onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊</button>
                 ${renderAudioControlsCell(aKey, rightEnabled, idx)}
               </div>
@@ -1703,7 +1685,7 @@
 
       const galleryWin = window.open("", "_blank");
       if (galleryWin) {
-        galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.stuId15} (${lmsContext.gameCode})...</body></html>`);
+        galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.shortCode} (${lmsContext.gameCode})...</body></html>`);
       }
 
       levelCompleted = true;
@@ -1785,7 +1767,7 @@
     }
     function openSummary() {
       document.getElementById("sumDayNum").textContent = String(currentDay);
-      document.getElementById("sumStudentId").textContent = lmsContext.stuId15;
+      document.getElementById("sumStudentId").textContent = lmsContext.shortCode;
       document.getElementById("sumStudentName").textContent = lmsContext.name;
       document.getElementById("sumL1").textContent = `${days[currentDay].correct}/${MAX_Q} (${formatSec(totalElapsed())}) [D1:${days[1].correct}/${MAX_Q}, D2:${days[2].correct}/${MAX_Q}, D3:${days[3].correct}/${MAX_Q}]`;
       document.getElementById("completionModal").classList.remove("hidden");
