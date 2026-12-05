@@ -344,27 +344,27 @@
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11.5px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11.5px] whitespace-nowrap">நாடாவின் நீளத்தை மீட்டரில் எழுதுக.</span>
       <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
     </div>
 
     <div class="instruction-marquee-box" data-tip="How to play scrolling instructions">
-      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Use the ruler, listen/speak/record on all 8 rows, place fraction cards + m. unit, and score 100% to submit.</div>
+      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">விளையாடும் முறை: அளவுகோலைப் பயன்படுத்தி, 8 கேள்விகளிலும் பேசி/பதிவு செய்து, பின்ன அட்டை + மீ. அலகை வைத்து, 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்.</div>
     </div>
 
     <div class="flex items-center gap-1 shrink-0">
       <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" data-tip="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊</button>
       <div class="inline-flex rounded overflow-hidden border border-slate-500 text-[10px] font-extrabold">
-        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
-        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
+        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">EN</button>
+        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time across days">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
       <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + Ruler/TTS/STT/Audio on all 8 rows required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear placed answer cards and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
-      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotGalleryInNewTab()" aria-label="Screenshots" data-tip="View saved screenshots from linked sheet in a new tab" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
-      <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
-      <button id="day3Btn" onclick="startDay(3, true)" aria-label="Day 3" data-tip="Start Day 3 (after 1-day gap from Day 2 100%)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
+      <button type="button" id="viewReportsLeaderboardBtn" onclick="openReportsAndLeaderboardModal()" data-tip="View Reports & LeaderBoard and saved files (STT, Audio, Screenshots)" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer whitespace-nowrap">📊 Reports &amp; LeaderBoard</button>
+      <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (English Medium, after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
+      <button id="day3Btn" onclick="startDay(3, true)" aria-label="Day 3" data-tip="Start Day 3 (English Medium, after 1-day gap from Day 2 100%)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
       <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" aria-label="Skip to Level 2" data-tip="Skip to Level 2 (password required)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[10px] cursor-pointer">⏭</button>
     </div>
   </div>
@@ -402,13 +402,60 @@
 
   <div id="universalTooltipToast" role="status" aria-live="polite"></div>
 
-  <div id="screenshotRecallModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 shadow-2xl border-2 border-sky-300 space-y-3 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Submission Screenshots</h2>
-        <button type="button" onclick="closeScreenshotRecallModal()" data-tip="Close screenshot gallery" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
+  <!-- View Reports & LeaderBoard + Viewable File Lists (STTs, Audio Recordings, Screenshots) -->
+  <div id="reportsLeaderboardModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-5 shadow-2xl border-2 border-sky-300 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">26-27_T2_S5_M514_L1</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">View Reports &amp; LeaderBoard</h2>
+        </div>
+        <button type="button" onclick="closeReportsAndLeaderboardModal()" data-tip="Close View Reports & LeaderBoard" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs cursor-pointer">✕ Close</button>
       </div>
-      <div id="screenshotGalleryList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">Student Report</h3>
+          <div id="studentReportSummary" class="text-xs text-slate-700 space-y-1 font-semibold"></div>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-900">LeaderBoard</h3>
+          <div class="overflow-x-auto max-h-44">
+            <table class="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-slate-700 font-extrabold">
+                  <th class="py-1 pr-2">#</th>
+                  <th class="py-1 pr-2">ID</th>
+                  <th class="py-1 pr-2">Name</th>
+                  <th class="py-1 pr-2">Score</th>
+                  <th class="py-1">Time</th>
+                </tr>
+              </thead>
+              <tbody id="modalLeaderBoardBody">
+                <tr><td colspan="5" class="py-2 text-slate-500">Loading leaderboard...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div class="border border-sky-200 rounded-xl p-2.5 bg-sky-50/60 space-y-1.5">
+          <div class="font-extrabold text-sky-900">Saved STT Files (up to 3 / Q)</div>
+          <div id="viewableSttFilesList" class="space-y-1 max-h-40 overflow-y-auto text-[11px] text-slate-800"></div>
+        </div>
+
+        <div class="border border-emerald-200 rounded-xl p-2.5 bg-emerald-50/60 space-y-1.5">
+          <div class="font-extrabold text-emerald-900">Audio Recordings (up to 3 / Q)</div>
+          <div id="viewableAudioFilesList" class="space-y-1 max-h-40 overflow-y-auto text-[11px] text-slate-800"></div>
+        </div>
+
+        <div class="border border-cyan-200 rounded-xl p-2.5 bg-cyan-50/60 space-y-1.5">
+          <div class="font-extrabold text-cyan-900">Screenshots</div>
+          <div id="viewableScreenshotFilesList" class="space-y-1 max-h-40 overflow-y-auto text-[11px] text-slate-800"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -424,7 +471,7 @@
         <div class="flex justify-between"><span class="text-slate-500 font-semibold">Screenshot / LMS:</span> <span class="font-bold text-emerald-600" id="sumSyncStatus">Saved ✓</span></div>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-        <button onclick="openScreenshotGalleryInNewTab()" data-tip="View saved screenshots in new tab" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Screenshots</button>
+        <button onclick="openReportsAndLeaderboardModal()" data-tip="View Reports & LeaderBoard and saved files" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Reports &amp; LeaderBoard</button>
         <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
     </div>
@@ -432,17 +479,34 @@
 
 
 
-<script>
+
+
+
+  <script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzaPMApaed3X-cI8BR9wgK4KIhEIOKuU_0v0QuDhu1gItFnXyA4fajayr8cERDcxp3h/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-    let currentMedium = "EN";
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawStuIdParam = (urlParams.get("stuId") || urlParams.get("studentId") || urlParams.get("code") || "5B1501010112345").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const fullStuId15 = (rawStuIdParam || "5B1501010112345").padEnd(15, "0").slice(0, 15);
+    const shortCode4 = (urlParams.get("code") || fullStuId15.slice(0, 4)).trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
+    const initialDayParam = Math.min(3, Math.max(1, Number(urlParams.get("day") || urlParams.get("trial") || 1) || 1));
+
+    function getMediumForDay(dayNum) {
+      const explicitMed = String(urlParams.get("medium") || "").trim().toUpperCase();
+      if (Number(dayNum) === 1) return "TA";
+      if (Number(dayNum) === 2 || Number(dayNum) === 3) return "EN";
+      return explicitMed === "TA" ? "TA" : "EN";
+    }
+
+    let currentMedium = getMediumForDay(initialDayParam);
     let currentZoom = 1;
     const MEDIUM_TEXT = {
       EN: {
@@ -456,12 +520,6 @@
         howToPlay: "விளையாடும் முறை: அளவுகோலைப் பயன்படுத்தி, 8 கேள்விகளிலும் பேசி/பதிவு செய்து, பின்ன அட்டை + மீ. அலகை வைத்து, 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்."
       }
     };
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const rawStuIdParam = (urlParams.get("stuId") || urlParams.get("studentId") || urlParams.get("code") || "5B1501010112345").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const fullStuId15 = (rawStuIdParam || "5B1501010112345").padEnd(15, "0").slice(0, 15);
-    const shortCode4 = (urlParams.get("code") || fullStuId15.slice(0, 4)).trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
-    const initialDayParam = Math.min(3, Math.max(1, Number(urlParams.get("day") || urlParams.get("trial") || 1) || 1));
 
     const userInputName = String(urlParams.get("name") || urlParams.get("studentName") || urlParams.get("firstName") || "Student").trim();
     const userInputFirstName = String(urlParams.get("firstName") || userInputName).trim();
@@ -526,6 +584,8 @@
     const sessionScreenshots = [];
     const sessionRecordingLinks = [];
     let sheetGameRecords = [];
+    let sheetSttLogs = [];
+    let sheetRecordings = [];
     const sttRecallToggle = {};
     const audioRecallToggle = {};
 
@@ -715,21 +775,23 @@
       const now = new Date();
       const safeWordsText = sanitizeChildSafeSttText(wordsText);
       const safeRawText = sanitizeChildSafeSttText(rawText);
-      const fileName = buildMediaFileName(contextTag, "txt", now, "ST");
+      const qUpper = String(contextTag || "Q1").toUpperCase();
+      const fileName = buildMediaFileName(qUpper, "txt", now, "ST");
       const entry = {
-        contextTag: String(contextTag || "q1").toUpperCase(),
+        contextTag: qUpper,
         medium: currentMedium,
         chance: chanceNum,
         wordsText: safeWordsText,
         rawText: safeRawText,
         fileName,
+        viewUrl: AUDIO_DRIVE_FOLDER_URL,
         savedAt: now.toLocaleTimeString()
       };
       savedSttRecords.push(entry);
       updateSavedSttTextReadout();
       renderBoard();
 
-      const sttFileContent = `Stu_ID: ${lmsContext.stuId15}\nName: ${lmsContext.name}\nFather_Name: ${lmsContext.fatherName}\nGame: ${lmsContext.gameCode}\nLevel: ${LEVEL_TAG}\nQuestion: ${String(contextTag || "Q1").toUpperCase()}\nMedium: ${currentMedium}\nChance: ${chanceNum}/3\nWords: ${safeWordsText}\nRaw: ${safeRawText}\nSavedAt: ${now.toISOString()}\n`;
+      const sttFileContent = `Stu_ID: ${lmsContext.stuId15}\nName: ${lmsContext.name}\nFather_Name: ${lmsContext.fatherName}\nGame: ${lmsContext.gameCode}\nLevel: ${LEVEL_TAG}\nQuestion: ${qUpper}\nMedium: ${currentMedium}\nChance: ${chanceNum}/3\nWords: ${safeWordsText}\nRaw: ${safeRawText}\nSavedAt: ${now.toISOString()}\n`;
       const sttBase64 = textToBase64Utf8(sttFileContent);
 
       fetch(GOOGLE_SCRIPT_URL, {
@@ -755,7 +817,7 @@
           pin: lmsContext.pin,
           level: String(LEVEL_NUM),
           levelTag: LEVEL_TAG,
-          questionId: String(contextTag || "Q1").toUpperCase(),
+          questionId: qUpper,
           mediaType: "ST",
           dayId: `L1-D${currentDay}`,
           medium: currentMedium,
@@ -827,15 +889,34 @@
     let activeRecallAudio = null;
 
     function getQuestionRecordingLinks(qNum, mediumFilter = currentMedium) {
-      const matching = sessionRecordingLinks.filter(item =>
+      const qUpper = `Q${qNum}`;
+      const sessionMatches = sessionRecordingLinks.filter(item =>
         Number(item.qNum) === Number(qNum) &&
         (!mediumFilter || item.medium === mediumFilter)
       );
-      if (matching.length > 0) return matching;
+      const sheetMatches = sheetRecordings
+        .filter(item =>
+          String(item.questionId || "").toUpperCase() === qUpper &&
+          (!mediumFilter || String(item.medium || "").toUpperCase() === mediumFilter)
+        )
+        .map((item, idx) => ({
+          id: `sheet-rec-${qNum}-${idx}-${item.fileName}`,
+          qNum,
+          medium: item.medium || mediumFilter,
+          fileName: item.fileName || `Q${qNum}_Audio_${idx + 1}.webm`,
+          label: item.fileName || `Q${qNum} (${item.medium || mediumFilter}) • ${item.time || ""}`,
+          url: item.viewUrl || AUDIO_DRIVE_FOLDER_URL,
+          audioDataUrl: "",
+          savedAt: `${item.date || ""} ${item.time || ""}`.trim() || "Drive"
+        }));
+
+      const merged = [...sessionMatches, ...sheetMatches].slice(0, 3);
+      if (merged.length > 0) return merged;
       return [{
         id: `drive-q${qNum}-${mediumFilter}`,
         qNum,
         medium: mediumFilter,
+        fileName: "",
         label: `Q${qNum} (${mediumFilter}) Drive Folder`,
         url: AUDIO_DRIVE_FOLDER_URL,
         audioDataUrl: "",
@@ -845,16 +926,34 @@
 
     function getQuestionSttRecalls(qNum, mediumFilter = currentMedium) {
       const tagUpper = `Q${qNum}`;
-      const list = savedSttRecords.filter(item =>
+      const sessionList = savedSttRecords.filter(item =>
         item.contextTag === tagUpper &&
         (!mediumFilter || item.medium === mediumFilter)
       );
-      if (list.length > 0) return list.slice().reverse();
+      const sheetList = sheetSttLogs
+        .filter(item =>
+          String(item.questionId || "").toUpperCase() === tagUpper &&
+          (!mediumFilter || String(item.medium || "").toUpperCase() === mediumFilter)
+        )
+        .map(item => ({
+          contextTag: tagUpper,
+          medium: item.medium || mediumFilter,
+          chance: item.chance || 1,
+          wordsText: sanitizeChildSafeSttText(item.wordsText),
+          fileName: item.fileName || "",
+          viewUrl: item.viewUrl || AUDIO_DRIVE_FOLDER_URL,
+          savedAt: `${item.date || ""} ${item.time || ""}`.trim() || "Drive"
+        }));
+
+      const combined = [...sessionList, ...sheetList].slice(0, 3);
+      if (combined.length > 0) return combined.reverse();
       return [{
         contextTag: tagUpper,
         medium: mediumFilter,
         chance: 0,
         wordsText: "No STT spoken yet",
+        fileName: "",
+        viewUrl: AUDIO_DRIVE_FOLDER_URL,
         savedAt: "—"
       }];
     }
@@ -873,7 +972,7 @@
       }
       if (fallbackUrl) {
         window.open(fallbackUrl, "_blank", "noopener,noreferrer");
-        setStatusReadout(`Opened Q${qNum} Drive folder`);
+        setStatusReadout(`Opened Q${qNum} recording in Drive`);
       }
     }
 
@@ -1133,14 +1232,23 @@
 
     async function fetchSheetGameRecords() {
       try {
-        const res = await fetch(
-          `${GOOGLE_SCRIPT_URL}?action=getDashboard&shortCode=${encodeURIComponent(lmsContext.shortCode)}&gameCode=${encodeURIComponent(lmsContext.gameCode)}&_t=${Date.now()}`,
-          { cache: "no-store" }
-        );
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.records)) {
-          sheetGameRecords = data.records.filter(r => Number(r.level) === LEVEL_NUM);
+        const [dashRes, sttRes, recRes] = await Promise.all([
+          fetch(`${GOOGLE_SCRIPT_URL}?action=getDashboard&gameCode=${encodeURIComponent(lmsContext.gameCode)}&_t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${GOOGLE_SCRIPT_URL}?action=getSTTLogs&shortCode=${encodeURIComponent(lmsContext.shortCode)}&gameCode=${encodeURIComponent(lmsContext.gameCode)}&level=${LEVEL_NUM}&_t=${Date.now()}`, { cache: "no-store" }),
+          fetch(`${GOOGLE_SCRIPT_URL}?action=getRecordings&shortCode=${encodeURIComponent(lmsContext.shortCode)}&gameCode=${encodeURIComponent(lmsContext.gameCode)}&level=${LEVEL_NUM}&_t=${Date.now()}`, { cache: "no-store" })
+        ]);
+        const dashData = await dashRes.json();
+        if (dashData && dashData.ok && Array.isArray(dashData.records)) {
+          sheetGameRecords = dashData.records.filter(r => Number(r.level) === LEVEL_NUM);
           refreshDayButtonsUI();
+        }
+        const sttData = await sttRes.json();
+        if (sttData && sttData.ok && Array.isArray(sttData.sttLogs)) {
+          sheetSttLogs = sttData.sttLogs;
+        }
+        const recData = await recRes.json();
+        if (recData && recData.ok && Array.isArray(recData.recordings)) {
+          sheetRecordings = recData.recordings;
         }
       } catch (e) {}
     }
@@ -1159,112 +1267,152 @@
       return [];
     }
 
-    async function openScreenshotGalleryInNewTab(preOpenedWin = null) {
-      const targetWin = preOpenedWin || window.open("", "_blank");
-      if (!targetWin) {
-        await openScreenshotRecallModal();
-        return;
-      }
-
-      const sheetItems = await fetchSheetScreenshots();
-      const combinedItems = [
-        ...sessionScreenshots.map(s => ({
-          levelTag: s.levelTag,
-          day: s.day,
-          score: s.score,
-          usedTime: s.usedTime,
-          savedAt: s.savedAt,
-          imgSrc: s.dataUrl,
-          viewUrl: ""
-        })),
-        ...sheetItems.map(s => ({
-          levelTag: `L${s.level || LEVEL_NUM}-D${s.trial || 1}`,
-          day: s.trial || 1,
-          score: "8/8",
-          usedTime: s.time || "",
-          savedAt: `${s.date || ""} ${s.time || ""}`.trim(),
-          imgSrc: s.previewUrl || "",
-          viewUrl: s.viewUrl || ""
-        }))
-      ];
-
-      const safeTitle = `${lmsContext.gameCode} • ${lmsContext.shortCode} (${lmsContext.name}) Screenshots`;
-      const cardsHtml = combinedItems.length
-        ? combinedItems.map((item, i) => `
-          <div style="background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;color:#0f172a;">
-              <span>#${i + 1} &bull; ${item.levelTag || LEVEL_TAG} &bull; Day ${item.day}/3</span>
-              <span style="color:#0369a1;">Score: ${item.score || "8/8"} &bull; ${item.usedTime || ""}</span>
-            </div>
-            ${item.imgSrc ? `<img src="${item.imgSrc}" alt="Finished game screen ${i + 1}" style="width:100%;height:auto;border-radius:10px;border:1px solid #94a3b8;display:block;" />` : ""}
-            <div style="margin-top:6px;font-size:11px;color:#475569;font-weight:700;display:flex;justify-content:space-between;">
-              <span>${item.viewUrl ? `<a href="${item.viewUrl}" target="_blank" rel="noopener">Open in Drive ↗</a>` : "Drive Synced"}</span>
-              <span>Saved: ${item.savedAt}</span>
-            </div>
-          </div>
-        `).join("")
-        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded in linked sheet yet for ${lmsContext.shortCode} (${lmsContext.gameCode}).</div>`;
-
-      targetWin.document.open();
-      targetWin.document.write(`<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${safeTitle}</title>
-</head>
-<body style="margin:0;padding:16px;font-family:Inter,system-ui,sans-serif;background:#f1f5f9;color:#0f172a;">
-  <div style="max-width:1100px;margin:0 auto;">
-    <div style="background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
-      <div>
-        <div style="font-size:15px;font-weight:800;">Saved Game Screenshots &bull; ${lmsContext.gameCode}</div>
-        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Stu_ID: ${lmsContext.shortCode} (${lmsContext.name}) &bull; Total Screenshots: ${combinedItems.length}</div>
-      </div>
-      <span style="background:#065f46;color:#d1fae5;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">Linked Sheet ✓</span>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px;">
-      ${cardsHtml}
-    </div>
-  </div>
-</body>
-</html>`);
-      targetWin.document.close();
-    }
-
-    async function openScreenshotRecallModal() {
-      const modal = document.getElementById("screenshotRecallModal");
-      const listEl = document.getElementById("screenshotGalleryList");
-      if (!modal || !listEl) return;
+    async function openReportsAndLeaderboardModal() {
+      const modal = document.getElementById("reportsLeaderboardModal");
+      if (!modal) return;
       modal.classList.remove("hidden");
-      listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">Loading screenshots from linked sheet...</div>`;
-      const sheetItems = await fetchSheetScreenshots();
-      const combined = [
-        ...sessionScreenshots.map(s => ({ day: s.day, levelTag: s.levelTag, savedAt: s.savedAt, imgSrc: s.dataUrl })),
-        ...sheetItems.map(s => ({ day: s.trial || 1, levelTag: `L${s.level || LEVEL_NUM}-D${s.trial || 1}`, savedAt: `${s.date || ""} ${s.time || ""}`.trim(), imgSrc: s.previewUrl || "" }))
-      ];
-      if (!combined.length) {
-        listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No submission screenshots found in linked sheet for ${lmsContext.gameCode}.</div>`;
-      } else {
-        listEl.innerHTML = combined.map(item => `
-          <div class="border border-slate-200 rounded-xl p-2 bg-slate-50 space-y-1.5">
-            ${item.imgSrc ? `<img src="${item.imgSrc}" alt="Day ${item.day} submission screenshot" class="w-full h-36 object-cover rounded-lg border border-slate-300 bg-white" />` : ""}
-            <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
-              <span>Day ${item.day}/3 (${item.levelTag || LEVEL_TAG})</span>
-              <span>${item.savedAt}</span>
+
+      await fetchSheetGameRecords();
+      const sheetShots = await fetchSheetScreenshots();
+
+      const reportEl = document.getElementById("studentReportSummary");
+      if (reportEl) {
+        reportEl.innerHTML = `
+          <div>Stu_ID: <span class="font-mono font-extrabold text-indigo-800">${lmsContext.shortCode}</span> (${lmsContext.stuId15})</div>
+          <div>Name: <span class="font-extrabold text-slate-900">${lmsContext.name}</span> &bull; Medium: <span class="font-extrabold text-teal-800">${currentMedium === "TA" ? "Tamil Medium" : "English Medium"}</span> (Day ${currentDay}/3)</div>
+          <div>Institution: <span class="text-slate-800">${lmsContext.institution}</span> (${lmsContext.place}, ${lmsContext.state}, ${lmsContext.country} - ${lmsContext.pin})</div>
+          <div>Score: <span class="font-extrabold text-emerald-700">${days[currentDay].correct}/${MAX_Q}</span> &bull; Time: <span class="font-mono font-extrabold text-sky-800">${formatSec(totalElapsed())}</span></div>
+        `;
+      }
+
+      const lbBody = document.getElementById("modalLeaderBoardBody");
+      if (lbBody) {
+        const sorted = [...sheetGameRecords].sort((a, b) => Number(b.rawScore || 0) - Number(a.rawScore || 0));
+        if (sorted.length) {
+          lbBody.innerHTML = sorted.slice(0, 15).map((r, i) => `
+            <tr class="border-b border-slate-200">
+              <td class="py-1 pr-2 font-extrabold text-amber-700">#${i + 1}</td>
+              <td class="py-1 pr-2 font-mono font-extrabold text-sky-800">${r.shortCode || ""}</td>
+              <td class="py-1 pr-2 font-bold text-slate-900">${r.studentName || ""}</td>
+              <td class="py-1 pr-2 font-mono font-bold text-emerald-700">${r.score || ""}</td>
+              <td class="py-1 font-mono text-slate-700">${r.usedTime || ""}</td>
+            </tr>
+          `).join("");
+        } else {
+          lbBody.innerHTML = `<tr><td colspan="5" class="py-2 text-slate-500">No submissions recorded yet.</td></tr>`;
+        }
+      }
+
+      const sttListEl = document.getElementById("viewableSttFilesList");
+      if (sttListEl) {
+        const allStt = [
+          ...savedSttRecords.map((s, i) => ({
+            q: s.contextTag,
+            med: s.medium,
+            chance: s.chance,
+            text: s.wordsText,
+            fileName: s.fileName,
+            url: s.viewUrl || AUDIO_DRIVE_FOLDER_URL,
+            at: s.savedAt
+          })),
+          ...sheetSttLogs.map(s => ({
+            q: s.questionId,
+            med: s.medium,
+            chance: s.chance,
+            text: s.wordsText,
+            fileName: s.fileName,
+            url: s.viewUrl || AUDIO_DRIVE_FOLDER_URL,
+            at: `${s.date || ""} ${s.time || ""}`.trim()
+          }))
+        ];
+        sttListEl.innerHTML = allStt.length
+          ? allStt.map(item => `
+            <div class="bg-white border border-sky-200 rounded-lg p-1.5 flex flex-col gap-0.5">
+              <div class="flex justify-between font-extrabold text-sky-900">
+                <span>${item.q} (${item.med} • #${item.chance || 1})</span>
+                <span class="text-slate-500 font-semibold">${item.at}</span>
+              </div>
+              <div class="font-bold text-slate-900">"${sanitizeChildSafeSttText(item.text)}"</div>
+              <a href="${item.url}" target="_blank" rel="noopener" class="text-[10px] font-mono text-sky-700 underline truncate">${item.fileName || "Open Drive"}</a>
             </div>
-          </div>
-        `).join("");
+          `).join("")
+          : `<div class="text-slate-500 py-2">No STT files saved yet.</div>`;
+      }
+
+      const audListEl = document.getElementById("viewableAudioFilesList");
+      if (audListEl) {
+        const allAud = [
+          ...sessionRecordingLinks.map((a, i) => ({
+            id: a.id,
+            qNum: a.qNum,
+            q: `Q${a.qNum}`,
+            med: a.medium,
+            fileName: a.fileName || a.label,
+            url: a.url || AUDIO_DRIVE_FOLDER_URL,
+            at: a.savedAt
+          })),
+          ...sheetRecordings.map((a, i) => ({
+            id: `sheet-aud-${i}`,
+            qNum: getQNumberFromTag(a.questionId),
+            q: a.questionId || "Q1",
+            med: a.medium,
+            fileName: a.fileName || "Audio Recording",
+            url: a.viewUrl || AUDIO_DRIVE_FOLDER_URL,
+            at: `${a.date || ""} ${a.time || ""}`.trim()
+          }))
+        ];
+        audListEl.innerHTML = allAud.length
+          ? allAud.map(item => `
+            <div class="bg-white border border-emerald-200 rounded-lg p-1.5 flex items-center justify-between gap-1.5">
+              <div class="min-w-0">
+                <div class="font-extrabold text-emerald-900">${item.q} (${item.med}) <span class="text-slate-500 font-semibold">${item.at}</span></div>
+                <div class="font-mono text-[10px] text-slate-700 truncate">${item.fileName}</div>
+              </div>
+              <button type="button" onclick="playRecalledRecording('${item.id}', ${item.qNum}, '${item.url}')" class="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[10px] shrink-0 cursor-pointer">▶ Play</button>
+            </div>
+          `).join("")
+          : `<div class="text-slate-500 py-2">No audio recordings saved yet.</div>`;
+      }
+
+      const shotListEl = document.getElementById("viewableScreenshotFilesList");
+      if (shotListEl) {
+        const allShots = [
+          ...sessionScreenshots.map(s => ({
+            day: s.day,
+            fileName: `${LEVEL_TAG}_Day${s.day}.png`,
+            url: AUDIO_DRIVE_FOLDER_URL,
+            at: s.savedAt
+          })),
+          ...sheetShots.map(s => ({
+            day: s.day || 1,
+            fileName: s.fileName || `Screenshot_D${s.day || 1}.png`,
+            url: s.viewUrl || AUDIO_DRIVE_FOLDER_URL,
+            at: `${s.date || ""} ${s.time || ""}`.trim()
+          }))
+        ];
+        shotListEl.innerHTML = allShots.length
+          ? allShots.map(item => `
+            <div class="bg-white border border-cyan-200 rounded-lg p-1.5 flex items-center justify-between gap-1.5">
+              <div class="min-w-0">
+                <div class="font-extrabold text-cyan-900">Day ${item.day}/3 <span class="text-slate-500 font-semibold">${item.at}</span></div>
+                <div class="font-mono text-[10px] text-slate-700 truncate">${item.fileName}</div>
+              </div>
+              <a href="${item.url}" target="_blank" rel="noopener" class="px-2 py-1 rounded bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-[10px] shrink-0">Open ↗</a>
+            </div>
+          `).join("")
+          : `<div class="text-slate-500 py-2">No screenshots saved yet.</div>`;
       }
     }
 
-    function closeScreenshotRecallModal() {
-      document.getElementById("screenshotRecallModal")?.classList.add("hidden");
+    function closeReportsAndLeaderboardModal() {
+      document.getElementById("reportsLeaderboardModal")?.classList.add("hidden");
     }
 
     function checkDayEligibility(targetDay) {
       const todayDDMMMYY = formatDriveDateDDMMMYY(new Date());
       const hasSubmittedToday = sheetGameRecords.some(
-        r => String(r.date || "").trim().toUpperCase() === todayDDMMMYY
+        r => String(r.shortCode || "").toUpperCase() === lmsContext.shortCode &&
+          String(r.date || "").trim().toUpperCase() === todayDDMMMYY
       );
       if (hasSubmittedToday) {
         return {
@@ -1274,7 +1422,10 @@
       }
 
       if (targetDay > 1) {
-        const prevRec = sheetGameRecords.find(r => Number(r.trial) === targetDay - 1);
+        const prevRec = sheetGameRecords.find(
+          r => String(r.shortCode || "").toUpperCase() === lmsContext.shortCode &&
+            Number(r.trial) === targetDay - 1
+        );
         if (!prevRec) {
           return {
             allowed: false,
@@ -1298,7 +1449,7 @@
         if (!btn) return;
         const status = checkDayEligibility(d);
         btn.classList.toggle("opacity-75", !status.allowed);
-        btn.setAttribute("data-tip", status.allowed ? `Start Day ${d}` : status.reason);
+        btn.setAttribute("data-tip", status.allowed ? `Start Day ${d} (English Medium)` : status.reason);
       });
     }
 
@@ -1631,6 +1782,7 @@
       resetAllAudioSlots();
       resetMandatoryUsageTicks();
       currentDay = dNum; levelCompleted = false;
+      setMedium(getMediumForDay(dNum));
       placedAnswers = Array(MAX_Q).fill(null);
       l1UnitAnswers = Array(MAX_Q).fill("");
       selectedOptionId = null;
@@ -1683,7 +1835,7 @@
 
       return `
         <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left)" class="stt-cycle-btn">🎤${sttLeft}${sttTick}</button>
-        <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View ${tag.toUpperCase()} STT text" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View ${tag.toUpperCase()} STT text &amp; files" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
         <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}${auTick}</button>
         <button type="button" onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
       `;
@@ -1725,7 +1877,7 @@
         if (showAudioTray) {
           trayParts.push(`
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-extrabold text-cyan-900">${activeRecKey.toUpperCase()} (${currentMedium}) Audio:</span>
+              <span class="font-extrabold text-cyan-900">${activeRecKey.toUpperCase()} (${currentMedium}) Audio (${linksForRow.length}):</span>
               ${linksForRow.map(rec => `
                 <button type="button" onclick="playRecalledRecording('${rec.id}', ${qNum}, '${rec.url}')" data-tip="Play recording: ${rec.label}" class="recall-link-chip">
                   ▶ ${rec.label} <span class="text-slate-500 font-semibold">(${rec.savedAt})</span>
@@ -1737,10 +1889,10 @@
         if (activeSttKey) {
           trayParts.push(`
             <div class="flex flex-wrap items-center gap-1.5 ${showAudioTray ? 'mt-1' : ''}">
-              <span class="font-extrabold text-sky-900">${activeSttKey.toUpperCase()} (${currentMedium}) STT Text:</span>
+              <span class="font-extrabold text-sky-900">${activeSttKey.toUpperCase()} (${currentMedium}) STT (${sttItems.length}):</span>
               ${sttItems.map(st => `
                 <span class="recall-link-chip" data-tip="Spoken STT text: ${sanitizeChildSafeSttText(st.wordsText)}">
-                  🎤 "${sanitizeChildSafeSttText(st.wordsText)}" <span class="text-slate-500 font-semibold">(${st.savedAt})</span>
+                  🎤 "${sanitizeChildSafeSttText(st.wordsText)}" ${st.fileName ? `<span class="font-mono text-[9.5px] text-slate-600">[${st.fileName}]</span>` : ""} <span class="text-slate-500 font-semibold">(${st.savedAt})</span>
                 </span>
               `).join("")}
               ${allSpokenSttTexts ? `<span class="text-[10px] font-bold text-slate-700">All STT: ${allSpokenSttTexts}</span>` : ""}
@@ -1866,11 +2018,6 @@
         return;
       }
 
-      const galleryWin = window.open("", "_blank");
-      if (galleryWin) {
-        galleryWin.document.write(`<!DOCTYPE html><html><body style="font-family:Inter,sans-serif;padding:24px;background:#f8fafc;color:#0f172a;font-weight:700;">Saving finished game screen for ${lmsContext.shortCode} (${lmsContext.gameCode})...</body></html>`);
-      }
-
       levelCompleted = true;
       document.querySelectorAll("#questionsAnswersTableBody select").forEach(s => s.disabled = true);
       document.getElementById("checkBtn").classList.add("hidden");
@@ -1880,18 +2027,21 @@
       sheetGameRecords.push({
         date: formatDriveDateDDMMMYY(new Date()),
         shortCode: lmsContext.shortCode,
+        studentName: lmsContext.name,
         gameCode: lmsContext.gameCode,
         level: LEVEL_NUM,
-        trial: currentDay
+        trial: currentDay,
+        rawScore: c,
+        score: `${c}/${MAX_Q}-100%`,
+        usedTime: formatSec(days[currentDay].seconds)
       });
 
       await captureFinishedGameScreenWithoutPrompt();
-      openScreenshotGalleryInNewTab(galleryWin);
       syncSheet(false);
 
       playSound("success");
-      showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})! Screenshot saved & opened in new tab.`, "success");
-      autoAdvanceTimeout = setTimeout(openSummary, 900);
+      showBanner(`${LEVEL_TAG} Day ${currentDay}/3 submitted with 100% (${c}/${MAX_Q})!`, "success");
+      autoAdvanceTimeout = setTimeout(openSummary, 700);
     }
     function recordSnapshot(c, done) { days[currentDay].seconds = Math.max(1, Math.floor((Date.now() - levelStartTime) / 1000)); days[currentDay].correct = c; if (done) days[currentDay].done = true; updateHeader(); }
     async function syncSheet(captureScreen = false) {
@@ -1997,6 +2147,9 @@
           slot.url = URL.createObjectURL(slot.blob);
           const qNumMatch = contextTag.match(/(\d+)/);
           const qNum = qNumMatch ? Number(qNumMatch[1]) : 1;
+          const now = new Date();
+          const ext = (slot.blob.type.split("/")[1] || "webm").split(";")[0];
+          const recFileName = buildMediaFileName(`Q${qNum}`, ext, now, "AU");
           let audioDataUrl = "";
           try { audioDataUrl = await blobToDataUrl(slot.blob); } catch (e) {}
           sessionRecordingLinks.unshift({
@@ -2004,10 +2157,11 @@
             qNum,
             contextTag,
             medium: currentMedium,
-            label: `Q${qNum} (${currentMedium}) • ${new Date().toLocaleTimeString()}`,
+            fileName: recFileName,
+            label: `${recFileName} (${currentMedium})`,
             url: AUDIO_DRIVE_FOLDER_URL,
             audioDataUrl,
-            savedAt: new Date().toLocaleTimeString()
+            savedAt: now.toLocaleTimeString()
           });
           setStatusReadout(`[${contextTag}] ${(slot.blob.size / 1024).toFixed(1)} KB ready`);
           renderBoard();
@@ -2040,6 +2194,7 @@
       const b64 = await blobToBase64(slot.blob);
       const audioMime = slot.blob.type || "audio/webm";
       const ext = (audioMime.split("/")[1] || "webm").split(";")[0];
+      const chanceNum = getUsedChances("REC", contextTag, currentMedium) || 1;
       const fileName = buildMediaFileName(contextTag, ext, new Date(), "AU");
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -2060,6 +2215,8 @@
           levelTag: LEVEL_TAG,
           questionId: String(contextTag || "Q1").toUpperCase(),
           mediaType: "AU",
+          medium: currentMedium,
+          chance: String(chanceNum),
           dayId: `L1-D${currentDay}`,
           itemContext: contextTag,
           fileName,
@@ -2079,4 +2236,5 @@
   </script>
 </body>
 </html>
+
   
