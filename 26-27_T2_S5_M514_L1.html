@@ -210,7 +210,6 @@
     .toggle-pill-btn.active-off {
       background-color: #e2e8f0 !important; color: #334155 !important;
     }
-    /* Collapse disabled language media buttons cleanly */
     .tts-btn:disabled, .audio-cycle-btn:disabled, .stt-cycle-btn:disabled, .toggle-pill-btn:disabled {
       width: 0 !important;
       min-width: 0 !important;
@@ -322,14 +321,14 @@
     </div>
 
     <div class="instruction-marquee-box" data-tip="How to play scrolling instructions">
-      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
+      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Use the ruler, listen/speak/record on all 8 rows, place fraction cards + m. unit, and score 100% to submit.</div>
     </div>
 
     <div class="flex items-center gap-1 shrink-0">
       <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" data-tip="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊</button>
       <div class="inline-flex rounded overflow-hidden border border-slate-500 text-[10px] font-extrabold">
-        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium: Enables left side buttons" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
-        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium: Enables right side buttons" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
+        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
+        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time across days">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
@@ -398,7 +397,6 @@
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
         <button onclick="openScreenshotGalleryInNewTab()" data-tip="View saved screenshots in new tab" class="flex-1 py-2.5 px-4 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm cursor-pointer">View Screenshots</button>
-        <button onclick="playAgainFullGame()" data-tip="Replay current day" class="flex-1 py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm cursor-pointer">Play Again</button>
         <a href="26-27_T2_S5_M514_L2.html" data-tip="Go to Level 2" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center">Next: Level 2 →</a>
       </div>
     </div>
@@ -406,13 +404,16 @@
 
 
 
-<script>
+
+
+
+  <script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby8Ea9PU-v7kWrbHTS5-m7kOk1Uj8VYTAbYg2hT1UFqcdoAgRXX6NfoV600kU5qF7Jq/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -458,7 +459,7 @@
       place: (urlParams.get("place") || "Anjalam Melur").trim(),
       state: (urlParams.get("state") || "Tamil Nadu").trim(),
       country: (urlParams.get("country") || "India").trim(),
-      pin: (urlParams.get("pin") || "621208").trim()
+      pin: (urlParams.get("pin") || "630561").trim()
     };
 
     const LEVEL1_POOL = [
@@ -484,7 +485,6 @@
       3: { correct: 0, seconds: 0, done: false }
     };
 
-    // In-memory current-session tracking + live Google Sheet records (zero browser storage)
     const chanceCounts = {};
     const savedSttRecords = [];
     const sessionScreenshots = [];
@@ -493,8 +493,8 @@
     const sttRecallToggle = {};
     const audioRecallToggle = {};
 
-    // Mandatory usage tracking before submission (Ruler + TTS + STT + Audio across all Q1..Q8)
     let rulerUsed = false;
+    let rulerQuestionTicksCount = 0;
     const ttsUsedByQ = {};
     const sttUsedByQ = {};
     const audioUsedByQ = {};
@@ -503,8 +503,11 @@
       const m = String(tag || "").match(/(\d+)/);
       return m ? Number(m[1]) : 1;
     }
-    function markRulerUsed() {
+    function markRulerUsed(addQuestionTick = false) {
       rulerUsed = true;
+      if (addQuestionTick && rulerQuestionTicksCount < MAX_Q) {
+        rulerQuestionTicksCount += 1;
+      }
     }
     function markTtsUsed(qNum) {
       const n = Number(qNum);
@@ -520,6 +523,7 @@
     }
     function resetMandatoryUsageTicks() {
       rulerUsed = false;
+      rulerQuestionTicksCount = 0;
       for (let i = 1; i <= MAX_Q; i++) {
         delete ttsUsedByQ[i];
         delete sttUsedByQ[i];
@@ -1373,22 +1377,21 @@
       return dataUrl;
     }
 
-    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { markRulerUsed(); activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
-    function updateRulerPointer(stepVal) {
-      markRulerUsed();
+    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { markRulerUsed(false); activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
+    function updateRulerPointer(stepVal, addQuestionTick = false) {
+      markRulerUsed(addQuestionTick);
       const cfg = RULER_MODES[activeRulerMode];
       const maxVal = cfg.maxMain * cfg.subPerMain;
       rulerPointerSteps = Math.max(0, Math.min(maxVal, Number(stepVal) || 0));
       const pct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const pEl = document.getElementById("rulerPointerLine");
       const rEl = document.getElementById("rulerPointerReadout");
+      const tEl = document.getElementById("rulerPointerTicksDisplay");
       if (pEl) pEl.style.left = `calc(${pct}% - 1px)`;
       if (rEl) rEl.textContent = cfg.formatReadout(rulerPointerSteps);
-      const tickEl = document.getElementById("rulerUsedTick");
-      if (tickEl) tickEl.textContent = "✓";
+      if (tEl) tEl.textContent = "✓".repeat(rulerQuestionTicksCount);
     }
     function handleRulerStripClick(ev) {
-      markRulerUsed();
       const el = document.getElementById("rulerStripCanvas");
       if (!el) return;
       const cfg = RULER_MODES[activeRulerMode];
@@ -1396,7 +1399,7 @@
       const rect = el.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / Math.max(1, rect.width)));
       const snapped = Math.round((ratio * maxVal) / cfg.stepSize) * cfg.stepSize;
-      updateRulerPointer(snapped);
+      updateRulerPointer(snapped, true);
     }
     function renderLengthScales() {
       const container = document.getElementById("virtualRulerContainer");
@@ -1420,8 +1423,8 @@
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      const rulerTickBadge = rulerUsed ? `<span id="rulerUsedTick" class="text-emerald-700 font-black ml-1">✓</span>` : `<span id="rulerUsedTick" class="text-rose-600 font-black ml-1"></span>`;
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector (must be used before submit)">Ruler${rulerTickBadge}:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[12px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      const pointerTicksStr = "✓".repeat(rulerQuestionTicksCount);
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector (must be used before submit)">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap ruler to add 1 question tick (up to 8)" class="bg-slate-800 border border-slate-700 text-white px-2.5 py-0.5 rounded-md text-[13px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span> <span id="rulerPointerTicksDisplay" class="text-emerald-300 ml-1">${pointerTicksStr}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -1615,30 +1618,25 @@
         }
         const recallHtml = trayParts.length ? `<div class="recall-tray">${trayParts.join("")}</div>` : "";
 
-        const leftMediaHtml = leftEnabled
+        const rightMediaHtml = leftEnabled
           ? `<button type="button" onclick="speakText('${row.cm} centimetres', ${qNum})" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(qKey, true, idx, qNum)}`
-          : "";
-
-        const rightMediaHtml = rightEnabled
-          ? `<button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(aKey, true, idx, qNum)}`
-          : "";
+          : (rightEnabled
+            ? `<button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(aKey, true, idx, qNum)}`
+            : "");
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
-            <div class="flex items-center justify-between gap-1.5 min-w-0">
+            <div class="flex items-center gap-1.5 min-w-0">
               <div class="flex-1 min-w-[110px]">
                 <div class="ribbon-bar flex items-center px-2.5" style="width:${widthPct}%;" data-tip="Ribbon length: ${row.cm} centimetres">
                   <span class="ribbon-label">${row.cm} c.m.</span>
                 </div>
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                ${leftMediaHtml}
-              </div>
             </div>
             ${recallHtml}
           </td>
-          <td class="w-64 sm:w-76">
+          <td class="w-80 sm:w-96">
             <div class="flex items-center justify-between gap-1.5">
               <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 h-8 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
                 ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
@@ -1826,17 +1824,6 @@
       document.getElementById("sumStudentName").textContent = lmsContext.name;
       document.getElementById("sumL1").textContent = `${days[currentDay].correct}/${MAX_Q} (${formatSec(totalElapsed())}) [D1:${days[1].correct}/${MAX_Q}, D2:${days[2].correct}/${MAX_Q}, D3:${days[3].correct}/${MAX_Q}]`;
       document.getElementById("completionModal").classList.remove("hidden");
-    }
-    function playAgainFullGame() {
-      const check = checkDayEligibility(currentDay);
-      if (!check.allowed) {
-        document.getElementById("completionModal").classList.add("hidden");
-        showCenterAlert("Limit Reached", check.reason, false);
-        return;
-      }
-      days = { 1: { correct: 0, seconds: 0, done: false }, 2: { correct: 0, seconds: 0, done: false }, 3: { correct: 0, seconds: 0, done: false } };
-      document.getElementById("completionModal").classList.add("hidden");
-      setupDay(currentDay);
     }
     function blobToBase64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "").split(",")[1] || ""); r.onerror = rej; r.readAsDataURL(b); }); }
     function blobToDataUrl(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onloadend = () => res(String(r.result || "")); r.onerror = rej; r.readAsDataURL(b); }); }
