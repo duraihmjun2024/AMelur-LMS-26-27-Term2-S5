@@ -1,398 +1,863 @@
-/**
- * AMelur-LMS-26-27T2 Google Apps Script Backend
- * Linked Spreadsheet ID: 1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g
- * Media & Screenshot Drive Folder ID: 1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp
- */
-
 const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
-const DEFAULT_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
-const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
+const TAB_USER_DATA = "UserData";
+const TAB_GAME_DATA = "GameData";
+const TAB_RECORDINGS = "RecordingsLinks";
+const TAB_SCREENSHOTS = "ScreenshotsLinks";
+const TAB_STT_LOGS = "STTLogs";
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+const MIN_LEVELS_PER_GAME = 8;
+const TRIALS_PER_LEVEL = 3;
 
-function getSs() {
-  return SpreadsheetApp.openById(SHEET_ID);
+function getTodayDDMMMYY(d) {
+  const dt = d || new Date();
+  return (
+    String(dt.getDate()).padStart(2, "0") +
+    MONTHS[dt.getMonth()] +
+    String(dt.getFullYear()).slice(-2)
+  );
+}
+
+function getNowTimeHHMMSS(d) {
+  const dt = d || new Date();
+  return (
+    String(dt.getHours()).padStart(2, "0") +
+    ":" +
+    String(dt.getMinutes()).padStart(2, "0") +
+    ":" +
+    String(dt.getSeconds()).padStart(2, "0")
+  );
+}
+
+function formatCompactHHMMSS(timeStr, d) {
+  const digits = String(timeStr || "").replace(/[^0-9]/g, "");
+  if (digits.length >= 6) return digits.slice(0, 6);
+  const dt = d || new Date();
+  return (
+    String(dt.getHours()).padStart(2, "0") +
+    String(dt.getMinutes()).padStart(2, "0") +
+    String(dt.getSeconds()).padStart(2, "0")
+  );
+}
+
+function sanitizeToken(raw, fallback) {
+  const cleaned = String(raw || "")
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "");
+  return cleaned || String(fallback || "ID").toUpperCase();
+}
+
+function normalizeStuId15(rawStuId, fallbackShortCode) {
+  const cleaned = sanitizeToken(rawStuId, "");
+  if (cleaned.length >= 15) return cleaned.slice(0, 15);
+  if (cleaned.length > 0) return cleaned.padEnd(15, "0");
+  const sc = sanitizeToken(fallbackShortCode, "5B15").slice(0, 4).padEnd(4, "0");
+  return sc.padEnd(15, "0");
+}
+
+function normalizeMediaTag(mediaType, ext) {
+  const m = String(mediaType || "").trim().toUpperCase();
+  if (m === "ST" || m === "STT") return "ST";
+  if (m === "AU" || m === "AUDIO" || m === "SCR" || m === "SCREENSHOT") return "AU";
+  const cleanExt = String(ext || "").trim().toLowerCase().replace(/^\./, "");
+  if (cleanExt === "txt" || cleanExt === "stt") return "ST";
+  return "AU";
+}
+
+function buildMediaDriveFilename(gameCode, shortCode, levelId, questionId, ddmmmyy, hhmmss, ext, mediaType) {
+  const gCode = sanitizeToken(gameCode, "M514").slice(0, 6);
+  const sCode = sanitizeToken(shortCode, "0000").slice(0, 4);
+  const lNum = parseLevelNumber(levelId, levelId);
+  const lToken = "L" + String(lNum);
+  const qRaw = String(questionId || "Q1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+  const qToken = qRaw ? (qRaw.charAt(0) === "Q" ? qRaw : "Q" + qRaw) : "Q1";
+  const cleanExt = String(ext || "png").trim().toLowerCase().replace(/^\./, "");
+  const mToken = normalizeMediaTag(mediaType, cleanExt);
+  const dStr = String(ddmmmyy || getTodayDDMMMYY()).trim().toUpperCase();
+  const tStr = formatCompactHHMMSS(hhmmss);
+  return `${gCode}_${sCode}_${lToken}_${qToken}_${mToken}_${dStr}-${tStr}.${cleanExt}`;
+}
+
+function buildStandardDriveFilename(gameCode, shortCode, ddmmmyy, hhmmss, ext, levelId, questionId, mediaType) {
+  return buildMediaDriveFilename(gameCode, shortCode, levelId || 1, questionId || "Q1", ddmmmyy, hhmmss, ext, mediaType);
+}
+
+function normalizeImagePayload(dataUrl, imageBase64, imageMime) {
+  const rawUrl = String(dataUrl || "").trim();
+  if (rawUrl) {
+    const match = rawUrl.match(/^data:([^;]+);base64,(.+)$/);
+    if (match) {
+      return { mimeType: match[1], base64: match[2] };
+    }
+  }
+  const rawB64 = String(imageBase64 || "").trim();
+  if (rawB64) {
+    const cleaned = rawB64.replace(/^data:[^;]+;base64,/, "");
+    const mime = String(imageMime || "image/png").trim() || "image/png";
+    return { mimeType: mime, base64: cleaned };
+  }
+  return null;
+}
+
+function saveDataUrlToDriveFolder(dataUrl, fileName, fallbackBase64, fallbackMime, folderId) {
+  const payload = normalizeImagePayload(dataUrl, fallbackBase64, fallbackMime);
+  if (!payload || !payload.base64) return null;
+  const bytes = Utilities.base64Decode(payload.base64);
+  const blob = Utilities.newBlob(bytes, payload.mimeType, fileName);
+  const targetFolderId = String(folderId || DRIVE_FOLDER_ID).trim() || DRIVE_FOLDER_ID;
+  const folder = DriveApp.getFolderById(targetFolderId);
+  const file = folder.createFile(blob);
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (e) {}
+  const fileId = file.getId();
+  return {
+    fileId: fileId,
+    fileName: file.getName(),
+    viewUrl: file.getUrl(),
+    previewUrl: `https://drive.google.com/uc?export=view&id=${fileId}`
+  };
+}
+
+function saveAudioPayloadToDrive(base64Raw, mimeTypeRaw, fileName, recSh, meta, folderId) {
+  const cleaned = String(base64Raw || "")
+    .replace(/^data:[^;]+;base64,/, "")
+    .replace(/\s+/g, "")
+    .trim();
+  if (!cleaned) return null;
+  const cleanMime = String(mimeTypeRaw || "audio/webm").split(";")[0].trim() || "audio/webm";
+  const dataUrl = "data:" + cleanMime + ";base64," + cleaned;
+  const savedRec = saveDataUrlToDriveFolder(dataUrl, fileName, null, null, folderId);
+  if (savedRec && recSh) {
+    recSh.appendRow([
+      meta.submittedDate,
+      meta.submittedTime,
+      meta.shortCode,
+      meta.stuId15,
+      meta.studentName,
+      meta.gameCode,
+      meta.levelNum,
+      meta.recordingKey || "Q1",
+      meta.mediaType || "AU",
+      savedRec.fileName,
+      savedRec.viewUrl
+    ]);
+  }
+  return savedRec;
 }
 
 function getOrCreateSheet(ss, name, headers) {
   let sh = ss.getSheetByName(name);
   if (!sh) {
     sh = ss.insertSheet(name);
-    if (headers && headers.length) {
-      sh.appendRow(headers);
-      sh.getRange(1, 1, 1, headers.length).setFontWeight("bold");
-    }
-  } else if (sh.getLastRow() === 0 && headers && headers.length) {
+  }
+  if (sh.getLastRow() === 0 && headers && headers.length > 0) {
     sh.appendRow(headers);
     sh.getRange(1, 1, 1, headers.length).setFontWeight("bold");
   }
   return sh;
 }
 
-function formatDateDDMMMYY(d) {
-  const dt = d || new Date();
-  const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
-  const dd = Utilities.formatDate(dt, tz, "dd");
-  const mmIdx = Number(Utilities.formatDate(dt, tz, "MM")) - 1;
-  const yy = Utilities.formatDate(dt, tz, "yy");
-  return dd + MONTHS_SHORT[Math.max(0, Math.min(11, mmIdx))] + yy;
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
 }
 
-function formatTimeHHMMSS(d) {
-  const dt = d || new Date();
-  const tz = Session.getScriptTimeZone() || "Asia/Kolkata";
-  return Utilities.formatDate(dt, tz, "HH:mm:ss");
-}
-
-function normalizeGameCode(raw) {
+function normalizeGameKey(raw) {
   const up = String(raw || "").trim().toUpperCase();
   if (up.indexOf("M514") === 0 || up === "M05") return "M514";
+  if (up === "E529" || up === "M529") return "M529";
   return up;
 }
 
-function formatShort4(raw) {
-  return String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4);
+function parseLevelNumber(rawLvl, rawTag) {
+  const n = Number(rawLvl);
+  if (!isNaN(n) && n >= 1) return Math.floor(n);
+  const m = String(rawTag || rawLvl || "").match(/L(?:evel)?\s*(\d+)/i);
+  if (m) return parseInt(m[1], 10);
+  return 1;
 }
 
-function jsonResponse(obj) {
-  return ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+function parseTrialNumber(rawTrial, rawDay) {
+  const n = Number(rawTrial);
+  if (!isNaN(n) && n >= 1 && n <= 3) return Math.floor(n);
+  const m = String(rawDay || rawTrial || "").match(/(?:Day|T)\s*(\d+)/i);
+  if (m) {
+    const t = parseInt(m[1], 10);
+    if (t >= 1 && t <= 3) return t;
+  }
+  return 1;
 }
 
 function doGet(e) {
   try {
-    const params = (e && e.parameter) || {};
-    const action = String(params.action || "getDashboard").trim();
-    const filterShort = formatShort4(params.shortCode || params.code || "");
-    const filterGame = normalizeGameCode(params.gameCode || params.game || "");
+    const p = (e && e.parameter) || {};
+    const action = String(p.action || "getDashboard").trim();
 
-    const ss = getSs();
-
-    if (action === "getScreenshots") {
-      const scSh = ss.getSheetByName("ScreenshotsLinks");
-      const screenshots = [];
-      if (scSh && scSh.getLastRow() > 1) {
-        const rows = scSh.getDataRange().getValues();
-        const hdr = rows[0].map(h => String(h).trim());
-        const idxOf = (col) => hdr.indexOf(col);
-        for (let i = rows.length - 1; i >= 1; i--) {
-          const r = rows[i];
-          const sCode = formatShort4(r[idxOf("ShortCode")] || r[idxOf("Stu_ID")]);
-          const gCode = normalizeGameCode(r[idxOf("GameCode")]);
-          if (filterShort && sCode !== filterShort) continue;
-          if (filterGame && gCode !== filterGame) continue;
-          const fileId = String(r[idxOf("FileId")] || "").trim();
-          const viewUrl = String(r[idxOf("DriveUrl")] || "").trim();
-          screenshots.push({
-            date: String(r[idxOf("Date")] || "").trim(),
-            time: String(r[idxOf("Time")] || "").trim(),
-            shortCode: sCode,
-            stuId: String(r[idxOf("Stu_ID")] || "").trim(),
-            studentName: String(r[idxOf("StudentName")] || "").trim(),
-            gameCode: gCode,
-            level: Number(r[idxOf("Level")] || 1),
-            trial: Number(r[idxOf("Trial")] || 1),
-            fileName: String(r[idxOf("FileName")] || "").trim(),
-            fileId: fileId,
-            viewUrl: viewUrl,
-            previewUrl: fileId ? ("https://drive.google.com/thumbnail?id=" + fileId + "&sz=w1000") : viewUrl
-          });
-        }
-      }
-      return jsonResponse({ ok: true, screenshots: screenshots });
+    if (action === "ping") {
+      return jsonResponse({
+        ok: true,
+        status: "online",
+        sheetId: SHEET_ID,
+        driveFolderId: DRIVE_FOLDER_ID,
+        minLevelsPerGame: MIN_LEVELS_PER_GAME,
+        trialsPerLevel: TRIALS_PER_LEVEL
+      });
     }
 
-    const gdSh = ss.getSheetByName("GameData");
+    const filterShortCode = String(p.shortCode || p.code || "")
+      .trim()
+      .toUpperCase()
+      .slice(0, 4);
+    const filterStuId = String(p.stuId || p.studentId || "")
+      .trim()
+      .toUpperCase()
+      .slice(0, 15);
+    const filterGameCode = String(p.gameCode || p.game || "").trim().toUpperCase().slice(0, 6);
+
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+
+    if (action === "getScreenshots") {
+      const scrSh = getOrCreateSheet(ss, TAB_SCREENSHOTS, [
+        "Date",
+        "Time",
+        "ShortCode",
+        "Stu_ID",
+        "StudentName",
+        "GameCode",
+        "Level",
+        "Trial",
+        "MediaType",
+        "FileName",
+        "FileId",
+        "ViewUrl",
+        "PreviewUrl"
+      ]);
+      const sRows = scrSh.getDataRange().getValues();
+      const list = [];
+      for (let i = 1; i < sRows.length; i++) {
+        const r = sRows[i];
+        const hasNewCols = r.length >= 13;
+        const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
+        const rStuId = hasNewCols ? String(r[3] || "").trim().toUpperCase() : rCode;
+        const rName = hasNewCols ? String(r[4] || "").trim() : String(r[3] || "").trim();
+        const rGame = hasNewCols ? String(r[5] || "").trim().toUpperCase().slice(0, 6) : String(r[4] || "").trim().toUpperCase().slice(0, 6);
+
+        if (filterShortCode && rCode !== filterShortCode) continue;
+        if (filterStuId && rStuId !== filterStuId) continue;
+        if (filterGameCode && normalizeGameKey(rGame) !== normalizeGameKey(filterGameCode) && rGame !== filterGameCode) {
+          continue;
+        }
+
+        const lvlVal = hasNewCols ? Number(r[6] || 1) : Number(r[5] || 1);
+        const trlVal = hasNewCols ? Number(r[7] || 1) : Number(r[6] || 1);
+        const mType = hasNewCols ? String(r[8] || "AU").trim() : (r.length >= 12 ? String(r[7] || "AU").trim() : "AU");
+        const fName = hasNewCols ? String(r[9] || "").trim() : (r.length >= 12 ? String(r[8] || "").trim() : String(r[7] || "").trim());
+        const fId = hasNewCols ? String(r[10] || "").trim() : (r.length >= 12 ? String(r[9] || "").trim() : String(r[8] || "").trim());
+        const vUrl = hasNewCols ? String(r[11] || "").trim() : (r.length >= 12 ? String(r[10] || "").trim() : String(r[9] || "").trim());
+        const pUrl = hasNewCols ? String(r[12] || "").trim() : (r.length >= 12 ? String(r[11] || "").trim() : String(r[10] || "").trim());
+
+        list.push({
+          date: String(r[0] || "").trim(),
+          time: String(r[1] || "").trim(),
+          shortCode: rCode,
+          stuId: rStuId,
+          studentName: rName,
+          gameCode: rGame,
+          level: lvlVal,
+          trial: trlVal,
+          mediaType: mType,
+          fileName: fName,
+          fileId: fId,
+          viewUrl: vUrl,
+          previewUrl: pUrl
+        });
+      }
+      list.reverse();
+      return jsonResponse({
+        ok: true,
+        shortCode: filterShortCode,
+        stuId: filterStuId,
+        gameCode: filterGameCode,
+        screenshots: list
+      });
+    }
+
+    const gameSh = getOrCreateSheet(ss, TAB_GAME_DATA, [
+      "Date",
+      "Time",
+      "ShortCode",
+      "StudentName",
+      "GameCode",
+      "ActivityCode",
+      "Medium",
+      "Level",
+      "LevelTag",
+      "DayLabel",
+      "Trial",
+      "Score",
+      "MaxScore",
+      "ElapsedSeconds",
+      "UsedTime",
+      "Institution",
+      "Whatsapp",
+      "Stu_ID",
+      "UserType",
+      "Std",
+      "Place",
+      "State",
+      "Country"
+    ]);
+
+    const rows = gameSh.getDataRange().getValues();
     const records = [];
     const trialHistoryByStudent = {};
 
-    if (gdSh && gdSh.getLastRow() > 1) {
-      const rows = gdSh.getDataRange().getValues();
-      const hdr = rows[0].map(h => String(h).trim());
-      const col = (name, fallbackIdx) => {
-        const idx = hdr.indexOf(name);
-        return idx >= 0 ? idx : fallbackIdx;
-      };
+    for (let i = 1; i < rows.length; i++) {
+      const r = rows[i];
+      const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
+      const rGameRaw = String(r[4] || "").trim().toUpperCase();
+      const rDbStuId = String(r[17] || "").trim().toUpperCase();
+      if (!rCode || rCode.length < 4) continue;
 
-      const iDate = col("Date", 0);
-      const iTime = col("Time", 1);
-      const iShort = col("ShortCode", 2);
-      const iStuId = col("Stu_ID", 3);
-      const iName = col("StudentName", 4);
-      const iGame = col("GameCode", 5);
-      const iLevel = col("Level", 6);
-      const iTrial = col("Trial", 7);
-      const iScore = col("Score", 8);
-      const iRaw = col("RawScore", 9);
-      const iMax = col("MaxScore", 10);
-      const iUsed = col("UsedTime", 11);
+      if (filterShortCode && rCode !== filterShortCode) continue;
+      if (filterStuId && rDbStuId !== filterStuId) continue;
+      if (filterGameCode && normalizeGameKey(rGameRaw) !== normalizeGameKey(filterGameCode) && rGameRaw !== filterGameCode) {
+        continue;
+      }
 
-      for (let i = 1; i < rows.length; i++) {
-        const r = rows[i];
-        const rawShort = String(r[iShort] || r[iStuId] || "").trim();
-        const sCode = formatShort4(rawShort);
-        const gCode = normalizeGameCode(r[iGame]);
-        if (!sCode || !gCode) continue;
-        if (filterShort && sCode !== filterShort) continue;
-        if (filterGame && gCode !== filterGame) continue;
+      const lvlNum = parseLevelNumber(r[7], r[8]);
+      const trlNum = parseTrialNumber(r[10], r[9]);
+      const dateStr = String(r[0] || "").trim().toUpperCase();
+      const timeStr = String(r[1] || "").trim();
+      const usedTimeStr = String(r[14] || "").trim();
+      const scoreVal = Number(r[11] || 0);
+      const maxScoreVal = Number(r[12] || 0);
+      const pct = maxScoreVal > 0 ? Math.round((scoreVal / maxScoreVal) * 100) : 0;
 
-        const lvl = Number(r[iLevel] || 1) || 1;
-        const trl = Number(r[iTrial] || 1) || 1;
-        const dateStr = String(r[iDate] || "").trim();
-        const timeStr = String(r[iTime] || "").trim();
-        const usedStr = String(r[iUsed] || "00:00:00").trim();
-        const rawScore = Number(r[iRaw] || 0) || 0;
-        const maxScore = Number(r[iMax] || 8) || 8;
-        const scoreDisp = String(r[iScore] || (rawScore + "/" + maxScore)).trim();
-        const stuName = String(r[iName] || "").trim();
-        const dbStuId = String(r[iStuId] || sCode).trim();
+      records.push({
+        date: dateStr,
+        time: timeStr,
+        shortCode: rCode,
+        studentName: String(r[3] || "").trim(),
+        gameCode: rGameRaw,
+        activityCode: String(r[5] || "").trim(),
+        medium: String(r[6] || "EN").trim(),
+        level: lvlNum,
+        levelTag: String(r[8] || "").trim(),
+        dayLabel: String(r[9] || `Day${trlNum}`).trim(),
+        trial: trlNum,
+        trialId: String(trlNum),
+        score: `${scoreVal}/${maxScoreVal}-${pct}%`,
+        rawScore: scoreVal,
+        maxScore: maxScoreVal,
+        elapsedSeconds: Number(r[13] || 0),
+        usedTime: usedTimeStr,
+        institution: String(r[15] || "").trim(),
+        school: String(r[15] || "").trim(),
+        whatsapp: String(r[16] || "").trim(),
+        dbStuId: rDbStuId,
+        stuId: rDbStuId,
+        userType: String(r[18] || "Student").trim(),
+        std: String(r[19] || "").trim(),
+        place: String(r[20] || "").trim(),
+        state: String(r[21] || "").trim(),
+        country: String(r[22] || "").trim()
+      });
 
-        records.push({
+      const gNorm = normalizeGameKey(rGameRaw);
+      const ltKey = `L${lvlNum}-T${trlNum}`;
+      if (!trialHistoryByStudent[rCode]) trialHistoryByStudent[rCode] = {};
+      if (!trialHistoryByStudent[rCode][gNorm]) trialHistoryByStudent[rCode][gNorm] = {};
+      if (!trialHistoryByStudent[rCode][gNorm][ltKey]) trialHistoryByStudent[rCode][gNorm][ltKey] = [];
+      if (trialHistoryByStudent[rCode][gNorm][ltKey].length < 3) {
+        trialHistoryByStudent[rCode][gNorm][ltKey].push({
+          subIndex: trialHistoryByStudent[rCode][gNorm][ltKey].length + 1,
           date: dateStr,
           time: timeStr,
-          shortCode: sCode,
-          dbStuId: dbStuId,
-          studentName: stuName,
-          gameCode: gCode,
-          level: lvl,
-          trial: trl,
-          dayLabel: "Day" + trl,
-          score: scoreDisp,
-          rawScore: rawScore,
-          maxScore: maxScore,
-          usedTime: usedStr
-        });
-
-        if (!trialHistoryByStudent[sCode]) trialHistoryByStudent[sCode] = {};
-        if (!trialHistoryByStudent[sCode][gCode]) trialHistoryByStudent[sCode][gCode] = {};
-        const ltKey = "L" + lvl + "-T" + trl;
-        if (!trialHistoryByStudent[sCode][gCode][ltKey]) trialHistoryByStudent[sCode][gCode][ltKey] = [];
-        trialHistoryByStudent[sCode][gCode][ltKey].push({
-          date: dateStr,
-          time: timeStr,
-          usedTime: usedStr,
-          score: scoreDisp
+          usedTime: usedTimeStr
         });
       }
     }
 
     return jsonResponse({
       ok: true,
+      minLevelsPerGame: MIN_LEVELS_PER_GAME,
+      trialsPerLevel: TRIALS_PER_LEVEL,
+      totalRecords: records.length,
       records: records,
       trialHistoryByStudent: trialHistoryByStudent
     });
   } catch (err) {
-    return jsonResponse({ ok: false, error: String(err) });
+    return jsonResponse({
+      ok: false,
+      error: err && err.message ? err.message : String(err),
+      records: [],
+      trialHistoryByStudent: {}
+    });
   }
-}
-
-function saveBase64FileToDrive(folderId, fileName, mimeType, base64Data) {
-  if (!base64Data) return { fileId: "", url: "" };
-  const targetFolderId = String(folderId || DEFAULT_FOLDER_ID).trim() || DEFAULT_FOLDER_ID;
-  const folder = DriveApp.getFolderById(targetFolderId);
-  const bytes = Utilities.base64Decode(base64Data);
-  const blob = Utilities.newBlob(bytes, mimeType || "application/octet-stream", fileName);
-  const file = folder.createFile(blob);
-  try {
-    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-  } catch (e) {}
-  return {
-    fileId: file.getId(),
-    url: file.getUrl()
-  };
 }
 
 function doPost(e) {
   try {
-    const p = (e && e.parameter) || {};
-    const action = String(p.action || "").trim();
-    const ss = getSs();
-    const now = new Date();
-    const dateStr = String(p.submittedDate || formatDateDDMMMYY(now)).trim();
-    const timeStr = formatTimeHHMMSS(now);
+    let data = {};
+    if (e && e.parameter && Object.keys(e.parameter).length > 0 && !(e.postData && e.postData.type === "application/json")) {
+      data = Object.assign({}, e.parameter);
+    }
+    if (e && e.postData && e.postData.contents) {
+      const raw = String(e.postData.contents).trim();
+      if (raw.charAt(0) === "{") {
+        data = Object.assign(data, JSON.parse(raw));
+      }
+    }
 
-    const shortCode = formatShort4(p.shortCode || p.code || p.stuId);
-    const stuId = String(p.stuId || p.dbStuId || p.studentId || shortCode).trim();
-    const studentName = String(p.studentName || p.name || "").trim();
-    const gameCode = normalizeGameCode(p.gameCode || p.game || "M514");
+    const ss = SpreadsheetApp.openById(SHEET_ID);
+    const userSh = getOrCreateSheet(ss, TAB_USER_DATA, [
+      "Date",
+      "Time",
+      "ShortCode",
+      "Stu_ID",
+      "UserType",
+      "Std",
+      "Gender",
+      "GenderSerial",
+      "FirstName",
+      "LastName",
+      "StudentName",
+      "DOB",
+      "EmisId",
+      "Cell",
+      "Whatsapp",
+      "Institution",
+      "Place",
+      "State",
+      "Country",
+      "GameCode"
+    ]);
+    const gameSh = getOrCreateSheet(ss, TAB_GAME_DATA, [
+      "Date",
+      "Time",
+      "ShortCode",
+      "StudentName",
+      "GameCode",
+      "ActivityCode",
+      "Medium",
+      "Level",
+      "LevelTag",
+      "DayLabel",
+      "Trial",
+      "Score",
+      "MaxScore",
+      "ElapsedSeconds",
+      "UsedTime",
+      "Institution",
+      "Whatsapp",
+      "Stu_ID",
+      "UserType",
+      "Std",
+      "Place",
+      "State",
+      "Country"
+    ]);
+    const recSh = getOrCreateSheet(ss, TAB_RECORDINGS, [
+      "Date",
+      "Time",
+      "ShortCode",
+      "Stu_ID",
+      "StudentName",
+      "GameCode",
+      "Level",
+      "RecordingKey",
+      "MediaType",
+      "FileName",
+      "ViewUrl"
+    ]);
+    const scrSh = getOrCreateSheet(ss, TAB_SCREENSHOTS, [
+      "Date",
+      "Time",
+      "ShortCode",
+      "Stu_ID",
+      "StudentName",
+      "GameCode",
+      "Level",
+      "Trial",
+      "MediaType",
+      "FileName",
+      "FileId",
+      "ViewUrl",
+      "PreviewUrl"
+    ]);
+    const sttSh = getOrCreateSheet(ss, TAB_STT_LOGS, [
+      "Date",
+      "Time",
+      "ShortCode",
+      "Stu_ID",
+      "StudentName",
+      "GameCode",
+      "Level",
+      "QuestionId",
+      "MediaType",
+      "Medium",
+      "Chance",
+      "WordsText",
+      "RawText",
+      "FileName"
+    ]);
+
+    const now = new Date();
+    const submittedDate = String(data.submittedDate || getTodayDDMMMYY(now)).trim().toUpperCase();
+    const submittedTime = String(data.submittedTime || getNowTimeHHMMSS(now)).trim();
+
+    const shortCode = String(data.shortCode || data.code || "5B15")
+      .trim()
+      .toUpperCase()
+      .slice(0, 4);
+    const stuId15 = normalizeStuId15(data.stuId || data.dbStuId || data.longStuId || data.studentId, shortCode);
+    const userType = String(data.userType || "Student").trim();
+    const stdVal = String(data.std || shortCode.charAt(0) || "5").trim().toUpperCase();
+    const genderVal = String(data.gender || shortCode.charAt(1) || "B").trim().toUpperCase();
+    const genderSerial = String(data.genderSerial || shortCode.slice(2, 4) || "01").trim();
+    const firstName = String(data.firstName || data.name || "Student").trim();
+    const lastName = String(data.lastName || data.fatherName || "").trim();
+    const studentName = String(data.studentName || `${firstName} ${lastName}`.trim() || "Student").trim();
+    const dobVal = String(data.dob || "").trim();
+    const emisId = String(data.emisId || data.emis || "").trim();
+    const cellVal = String(data.cell || "").trim();
+    const whatsapp = String(data.whatsapp || "").trim();
+    const institution = String(data.institution || data.school || "PUPS Anjalam Melur").trim();
+    const placeVal = String(data.place || "Anjalam Melur").trim();
+    const stateVal = String(data.state || "Tamil Nadu").trim();
+    const countryVal = String(data.country || "India").trim();
+    const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 6);
+
+    const action = String(data.action || "").trim();
 
     if (action === "registerStudent") {
-      const udSh = getOrCreateSheet(ss, "UserData", [
-        "Date", "Time", "UserType", "ShortCode", "Stu_ID", "Std", "Gender", "GenderSerial",
-        "StudentName", "FirstName", "LastName", "DOB", "EMIS", "Cell", "Whatsapp",
-        "Institution", "Place", "State", "Country", "GameCode"
-      ]);
-      udSh.appendRow([
-        dateStr,
-        timeStr,
-        String(p.userType || "Student").trim(),
+      const uRows = userSh.getDataRange().getValues();
+      let updatedRow = -1;
+      for (let i = 1; i < uRows.length; i++) {
+        const existingStuId = String(uRows[i][3] || "").trim().toUpperCase();
+        const existingShort = String(uRows[i][2] || "").trim().toUpperCase();
+        if ((stuId15 && existingStuId === stuId15) || (!existingStuId && existingShort === shortCode)) {
+          updatedRow = i + 1;
+          break;
+        }
+      }
+      const rowValues = [
+        submittedDate,
+        submittedTime,
         shortCode,
-        stuId,
-        String(p.std || "").trim(),
-        String(p.gender || "").trim(),
-        String(p.genderSerial || "").trim(),
+        stuId15,
+        userType,
+        stdVal,
+        genderVal,
+        genderSerial,
+        firstName,
+        lastName,
         studentName,
-        String(p.firstName || "").trim(),
-        String(p.lastName || p.fatherName || "").trim(),
-        String(p.dob || "").trim(),
-        String(p.emisId || p.emis || "").trim(),
-        String(p.cell || "").trim(),
-        String(p.whatsapp || "").trim(),
-        String(p.institution || p.school || "").trim(),
-        String(p.place || "").trim(),
-        String(p.state || "").trim(),
-        String(p.country || "").trim(),
+        dobVal,
+        emisId,
+        cellVal,
+        whatsapp,
+        institution,
+        placeVal,
+        stateVal,
+        countryVal,
         gameCode
-      ]);
-      return jsonResponse({ ok: true, action: action, shortCode: shortCode });
+      ];
+      if (updatedRow > 0) {
+        userSh.getRange(updatedRow, 1, 1, rowValues.length).setValues([rowValues]);
+      } else {
+        userSh.appendRow(rowValues);
+      }
+      return jsonResponse({
+        ok: true,
+        action: "registerStudent",
+        shortCode: shortCode,
+        stuId: stuId15,
+        userType: userType,
+        gameCode: gameCode
+      });
     }
 
-    if (action === "saveGameData") {
-      const gdSh = getOrCreateSheet(ss, "GameData", [
-        "Date", "Time", "ShortCode", "Stu_ID", "StudentName", "GameCode",
-        "Level", "Trial", "Score", "RawScore", "MaxScore", "UsedTime",
-        "Medium", "UserType", "Std", "Institution", "Place", "State", "Country", "AudioDriveUrl"
-      ]);
-      const lvl = Number(p.level || 1) || 1;
-      const trl = Number(p.trial || p.trialNumber || 1) || 1;
-      const rawScore = Number(p.score || 0) || 0;
-      const maxScore = Number(p.maxScore || 8) || 8;
-      const scoreLabel = rawScore + "/" + maxScore;
-      const usedTime = String(p.usedTime || "00:00:00").trim();
+    const levelNum = parseLevelNumber(data.level || data.levelNumber, data.levelTag);
+    const questionId = String(data.questionId || data.itemContext || "Q1").trim().toUpperCase();
+    const trialNum = parseTrialNumber(data.trial || data.trialNumber, data.dayLabel || data.dayId);
+    const mediaType = normalizeMediaTag(data.mediaType, "");
 
-      let audioDriveUrl = "";
-      if (p.audioBase64) {
-        const audioRes = saveBase64FileToDrive(
-          p.folderId,
-          String(p.fileName || (gameCode + "_" + shortCode + "_L" + lvl + "_AU.webm")).trim(),
-          String(p.audioMime || "audio/webm"),
-          p.audioBase64
-        );
-        audioDriveUrl = audioRes.url;
-      }
+    if (action === "saveSTT") {
+      const sttFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, "txt", "ST");
+      const wordsText = String(data.sttWords || "").trim();
+      const rawText = String(data.sttRaw || wordsText).trim();
+      const mediumStr = String(data.medium || "EN").trim();
+      const chanceNum = Number(data.chance || 1);
 
-      gdSh.appendRow([
-        dateStr,
-        timeStr,
+      sttSh.appendRow([
+        submittedDate,
+        submittedTime,
         shortCode,
-        stuId,
+        stuId15,
         studentName,
         gameCode,
-        lvl,
-        trl,
-        scoreLabel,
-        rawScore,
-        maxScore,
-        usedTime,
-        String(p.medium || "EN").trim(),
-        String(p.userType || "Student").trim(),
-        String(p.std || "").trim(),
-        String(p.institution || p.school || "").trim(),
-        String(p.place || "").trim(),
-        String(p.state || "").trim(),
-        String(p.country || "").trim(),
-        audioDriveUrl
+        levelNum,
+        questionId,
+        "ST",
+        mediumStr,
+        chanceNum,
+        wordsText,
+        rawText,
+        sttFileName
       ]);
-      return jsonResponse({ ok: true, action: action, shortCode: shortCode, level: lvl, trial: trl });
+
+      return jsonResponse({
+        ok: true,
+        action: "saveSTT",
+        mediaType: "ST",
+        stuId: stuId15,
+        fileName: sttFileName
+      });
     }
+
+    const audioMeta = {
+      submittedDate: submittedDate,
+      submittedTime: submittedTime,
+      shortCode: shortCode,
+      stuId15: stuId15,
+      studentName: studentName,
+      gameCode: gameCode,
+      levelNum: levelNum,
+      recordingKey: questionId,
+      mediaType: mediaType === "ST" ? "AU" : mediaType
+    };
 
     if (action === "saveScreenshot") {
-      const scSh = getOrCreateSheet(ss, "ScreenshotsLinks", [
-        "Date", "Time", "ShortCode", "Stu_ID", "StudentName", "GameCode",
-        "Level", "Trial", "QuestionId", "FileName", "FileId", "DriveUrl"
-      ]);
-      const fileName = String(p.fileName || (gameCode + "_" + shortCode + "_L1_Q1_AU.png")).trim();
-      const saved = saveBase64FileToDrive(
-        p.folderId,
-        fileName,
-        String(p.imageMime || "image/png"),
-        p.imageBase64
+      const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
+      const scrFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt, "AU");
+      const savedScreenshot = saveDataUrlToDriveFolder(
+        data.screenshotDataUrl,
+        scrFileName,
+        data.imageBase64,
+        data.imageMime,
+        data.folderId
       );
-      scSh.appendRow([
-        dateStr,
-        timeStr,
-        shortCode,
-        stuId,
-        studentName,
-        gameCode,
-        Number(p.level || 1) || 1,
-        Number(p.trial || 1) || 1,
-        String(p.questionId || "Q1").trim(),
-        fileName,
-        saved.fileId,
-        saved.url
-      ]);
-      return jsonResponse({ ok: true, action: action, fileId: saved.fileId, url: saved.url });
+      if (savedScreenshot) {
+        scrSh.appendRow([
+          submittedDate,
+          submittedTime,
+          shortCode,
+          stuId15,
+          studentName,
+          gameCode,
+          levelNum,
+          trialNum,
+          "AU",
+          savedScreenshot.fileName,
+          savedScreenshot.fileId,
+          savedScreenshot.viewUrl,
+          savedScreenshot.previewUrl
+        ]);
+      }
+      return jsonResponse({
+        ok: Boolean(savedScreenshot),
+        action: "saveScreenshot",
+        mediaType: "AU",
+        stuId: stuId15,
+        screenshot: savedScreenshot
+      });
     }
 
     if (action === "saveVoiceQA") {
-      const recSh = getOrCreateSheet(ss, "RecordingsLinks", [
-        "Date", "Time", "ShortCode", "Stu_ID", "StudentName", "GameCode",
-        "Level", "QuestionId", "DayId", "FileName", "FileId", "DriveUrl"
-      ]);
-      const fileName = String(p.fileName || (gameCode + "_" + shortCode + "_L1_Q1_AU.webm")).trim();
-      const saved = saveBase64FileToDrive(
-        p.folderId,
-        fileName,
-        String(p.audioMime || "audio/webm"),
-        p.audioBase64
+      const mimeStr = String(data.audioMime || "audio/webm").trim();
+      const extFromMime = (mimeStr.split("/")[1] || "webm")
+        .split(";")[0]
+        .replace("mpeg", "mp3")
+        .replace("x-wav", "wav");
+      const recFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime, "AU");
+      const savedVoice = saveAudioPayloadToDrive(
+        data.audioBase64,
+        mimeStr,
+        recFileName,
+        recSh,
+        audioMeta,
+        data.folderId
       );
-      recSh.appendRow([
-        dateStr,
-        timeStr,
-        shortCode,
-        stuId,
-        studentName,
-        gameCode,
-        Number(p.level || p.levelNumber || 1) || 1,
-        String(p.questionId || p.itemContext || "Q1").trim(),
-        String(p.dayId || "L1-D1").trim(),
-        fileName,
-        saved.fileId,
-        saved.url
-      ]);
-      return jsonResponse({ ok: true, action: action, fileId: saved.fileId, url: saved.url });
+      return jsonResponse({
+        ok: Boolean(savedVoice),
+        action: "saveVoiceQA",
+        mediaType: "AU",
+        stuId: stuId15,
+        recording: savedVoice
+      });
     }
 
-    if (action === "saveSTT") {
-      const sttSh = getOrCreateSheet(ss, "STTLogs", [
-        "Date", "Time", "ShortCode", "Stu_ID", "StudentName", "GameCode",
-        "Level", "QuestionId", "Medium", "Chance", "STTWords", "STTRaw", "FileName", "DriveUrl"
-      ]);
-      const fileName = String(p.fileName || (gameCode + "_" + shortCode + "_L1_Q1_ST.txt")).trim();
-      const sttWords = String(p.sttWords || "").trim();
-      const sttRaw = String(p.sttRaw || "").trim();
-      let driveUrl = "";
-      try {
-        const targetFolderId = String(p.folderId || DEFAULT_FOLDER_ID).trim() || DEFAULT_FOLDER_ID;
-        const folder = DriveApp.getFolderById(targetFolderId);
-        const txtContent = "ShortCode: " + shortCode + "\nStu_ID: " + stuId + "\nName: " + studentName +
-          "\nGame: " + gameCode + "\nQuestion: " + (p.questionId || "Q1") +
-          "\nMedium: " + (p.medium || "EN") + "\nWords: " + sttWords + "\nRaw: " + sttRaw;
-        const file = folder.createFile(fileName, txtContent, MimeType.PLAIN_TEXT);
-        driveUrl = file.getUrl();
-      } catch (e) {}
+    const activityCode = String(data.activityCode || data.levelCode || `${levelNum}.1`).trim();
+    const medium = String(data.medium || "EN").trim();
+    const levelTag = String(data.levelTag || `Level${levelNum}-${gameCode}-${activityCode}`).trim();
+    const dayLabel = String(data.dayLabel || data.dayId || `Day${trialNum}`).trim();
+    const score = Number(data.score || 0);
+    const maxScore = Number(data.maxScore || 0);
+    const elapsedSeconds = Number(data.elapsedSeconds || data.durationSec || 0);
+    const usedTime = String(
+      data.usedTime ||
+        `${String(Math.floor(elapsedSeconds / 3600)).padStart(2, "0")}:${String(
+          Math.floor((elapsedSeconds % 3600) / 60)
+        ).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`
+    ).trim();
 
-      sttSh.appendRow([
-        dateStr,
-        timeStr,
-        shortCode,
-        stuId,
-        studentName,
-        gameCode,
-        Number(p.level || 1) || 1,
-        String(p.questionId || "Q1").trim(),
-        String(p.medium || "EN").trim(),
-        Number(p.chance || 1) || 1,
-        sttWords,
-        sttRaw,
-        fileName,
-        driveUrl
-      ]);
-      return jsonResponse({ ok: true, action: action, url: driveUrl });
+    let isDuplicateToday = false;
+    const gRows = gameSh.getDataRange().getValues();
+    for (let i = 1; i < gRows.length; i++) {
+      const r = gRows[i];
+      const rowStuId = String(r[17] || "").trim().toUpperCase();
+      const rowShort = String(r[2] || "").trim().toUpperCase();
+      const sameUser = rowStuId ? rowStuId === stuId15 : rowShort === shortCode;
+      if (
+        sameUser &&
+        normalizeGameKey(r[4]) === normalizeGameKey(gameCode) &&
+        parseLevelNumber(r[7], r[8]) === levelNum &&
+        parseTrialNumber(r[10], r[9]) === trialNum &&
+        String(r[0] || "").trim().toUpperCase() === submittedDate
+      ) {
+        isDuplicateToday = true;
+        break;
+      }
     }
 
-    return jsonResponse({ ok: false, error: "Unknown action: " + action });
+    if (!isDuplicateToday) {
+      gameSh.appendRow([
+        submittedDate,
+        submittedTime,
+        shortCode,
+        studentName,
+        gameCode,
+        activityCode,
+        medium,
+        levelNum,
+        levelTag,
+        dayLabel,
+        trialNum,
+        score,
+        maxScore,
+        elapsedSeconds,
+        usedTime,
+        institution,
+        whatsapp,
+        stuId15,
+        userType,
+        stdVal,
+        placeVal,
+        stateVal,
+        countryVal
+      ]);
+    }
+
+    let savedScreenshot = null;
+    if (data.screenshotDataUrl || data.imageBase64) {
+      const scrExt = String(data.screenshotExt || "png").trim().toLowerCase().replace(/^\./, "");
+      const scrFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, scrExt, "AU");
+      savedScreenshot = saveDataUrlToDriveFolder(
+        data.screenshotDataUrl,
+        scrFileName,
+        data.imageBase64,
+        data.imageMime,
+        data.folderId
+      );
+      if (savedScreenshot) {
+        scrSh.appendRow([
+          submittedDate,
+          submittedTime,
+          shortCode,
+          stuId15,
+          studentName,
+          gameCode,
+          levelNum,
+          trialNum,
+          "AU",
+          savedScreenshot.fileName,
+          savedScreenshot.fileId,
+          savedScreenshot.viewUrl,
+          savedScreenshot.previewUrl
+        ]);
+      }
+    }
+
+    const savedRecordings = [];
+    if (data.recordings && typeof data.recordings === "object") {
+      const keys = Object.keys(data.recordings);
+      keys.forEach(function (k, idx) {
+        const val = String(data.recordings[k] || "").trim();
+        if (!val) return;
+        const mimeMatch = val.match(/^data:audio\/([a-z0-9.+-]+);base64,/i);
+        const recExt = mimeMatch
+          ? mimeMatch[1].replace("mpeg", "mp3").replace("x-wav", "wav").split(";")[0]
+          : "webm";
+        const baseSecs = Number(formatCompactHHMMSS(submittedTime, now));
+        const offsetTime = String(baseSecs + idx).padStart(6, "0");
+        const recFileName = buildMediaDriveFilename(gameCode, shortCode, levelNum, k, submittedDate, offsetTime, recExt, "AU");
+        const savedRec = saveDataUrlToDriveFolder(val, recFileName, null, null, data.folderId);
+        if (savedRec) {
+          savedRecordings.push(savedRec);
+          recSh.appendRow([
+            submittedDate,
+            submittedTime,
+            shortCode,
+            stuId15,
+            studentName,
+            gameCode,
+            levelNum,
+            String(k || "Q1").toUpperCase(),
+            "AU",
+            savedRec.fileName,
+            savedRec.viewUrl
+          ]);
+        }
+      });
+    }
+
+    if (data.audioBase64) {
+      const mimeStr = String(data.audioMime || "audio/webm").trim();
+      const extFromMime = (mimeStr.split("/")[1] || "webm")
+        .split(";")[0]
+        .replace("mpeg", "mp3")
+        .replace("x-wav", "wav");
+      const recFileName =
+        String(data.fileName || "").trim() ||
+        buildMediaDriveFilename(gameCode, shortCode, levelNum, questionId, submittedDate, submittedTime, extFromMime, "AU");
+      const savedAudio = saveAudioPayloadToDrive(
+        data.audioBase64,
+        mimeStr,
+        recFileName,
+        recSh,
+        audioMeta,
+        data.folderId
+      );
+      if (savedAudio) savedRecordings.push(savedAudio);
+    }
+
+    return jsonResponse({
+      ok: true,
+      duplicateToday: isDuplicateToday,
+      stuId: stuId15,
+      screenshot: savedScreenshot,
+      recordingsCount: savedRecordings.length,
+      message: isDuplicateToday
+        ? `L${levelNum}-T${trialNum} (${dayLabel}) for ${gameCode} already logged today; screenshot recorded.`
+        : `Saved ${gameCode} L${levelNum}-T${trialNum} (${score}/${maxScore}) for ${stuId15}.`
+    });
   } catch (err) {
-    return jsonResponse({ ok: false, error: String(err) });
+    return jsonResponse({
+      ok: false,
+      error: err && err.message ? err.message : String(err)
+    });
   }
 }
