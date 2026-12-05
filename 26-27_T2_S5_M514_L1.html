@@ -39,6 +39,11 @@
       padding: 5px 8px;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
     }
+    .pointer-narrow-readout {
+      font-family: 'Arial Narrow', 'Inter', sans-serif;
+      font-stretch: condensed;
+      letter-spacing: -0.01em;
+    }
     .ruler-q-chk-label {
       display: inline-flex;
       align-items: center;
@@ -428,9 +433,6 @@
 
 
 
-
-
-
   <script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
@@ -456,11 +458,22 @@
       }
     };
 
+    function capitalizeFirstLetter(str) {
+      const s = String(str || "").trim();
+      if (!s) return "";
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
     const urlParams = new URLSearchParams(window.location.search);
     const rawStuIdParam = (urlParams.get("stuId") || urlParams.get("studentId") || urlParams.get("code") || "5B1501010112345").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const fullStuId15 = (rawStuIdParam || "5B1501010112345").padEnd(15, "0").slice(0, 15);
     const shortCode4 = (urlParams.get("code") || fullStuId15.slice(0, 4)).trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
     const initialDayParam = Math.min(3, Math.max(1, Number(urlParams.get("day") || urlParams.get("trial") || 1) || 1));
+
+    const rawNameParam = urlParams.get("name") || urlParams.get("studentName") || urlParams.get("firstName") || "Student";
+    const cleanName = capitalizeFirstLetter(rawNameParam) || "Student";
+    const cleanFirstName = capitalizeFirstLetter(urlParams.get("firstName") || cleanName) || "Student";
+    const cleanLastName = capitalizeFirstLetter(urlParams.get("lastName") || urlParams.get("fatherName") || "");
 
     const lmsContext = {
       gameCode: (urlParams.get("gameCode") || urlParams.get("game") || "M514").trim().toUpperCase(),
@@ -469,21 +482,27 @@
       shortCode: shortCode4,
       userType: (urlParams.get("userType") || "Student").trim(),
       std: (urlParams.get("std") || fullStuId15.charAt(0) || "5").trim().toUpperCase(),
-      name: (urlParams.get("name") || "Student").trim(),
-      firstName: (urlParams.get("firstName") || urlParams.get("name") || "Student").trim(),
-      lastName: (urlParams.get("lastName") || urlParams.get("fatherName") || "").trim(),
+      name: cleanName,
+      firstName: cleanFirstName,
+      lastName: cleanLastName,
       gender: (urlParams.get("gender") || fullStuId15.charAt(1) || "B").trim().toUpperCase(),
       genderSerial: (urlParams.get("genderSerial") || "01").trim(),
       dob: (urlParams.get("dob") || "").trim(),
       emis: (urlParams.get("emis") || "").trim(),
       cell: (urlParams.get("cell") || "").trim(),
       whatsapp: (urlParams.get("whatsapp") || "").trim(),
-      institution: (urlParams.get("institution") || urlParams.get("school") || "Panchayat Union Primary School, Anjalam Melur").trim(),
-      school: (urlParams.get("institution") || urlParams.get("school") || "Panchayat Union Primary School, Anjalam Melur").trim(),
-      place: (urlParams.get("place") || "Anjalam Melur").trim(),
-      state: (urlParams.get("state") || "Tamil Nadu").trim(),
-      country: (urlParams.get("country") || "India").trim(),
-      pin: (urlParams.get("pin") || "630561").trim()
+      institution: urlParams.has("institution")
+        ? String(urlParams.get("institution") || "").trim()
+        : (urlParams.has("school") ? String(urlParams.get("school") || "").trim() : "Panchayat Union Primary School, Anjalam Melur"),
+      school: urlParams.has("institution")
+        ? String(urlParams.get("institution") || "").trim()
+        : (urlParams.has("school") ? String(urlParams.get("school") || "").trim() : "Panchayat Union Primary School, Anjalam Melur"),
+      place: urlParams.has("place") ? String(urlParams.get("place") || "").trim() : "Anjalam Melur",
+      state: urlParams.has("state") ? String(urlParams.get("state") || "").trim() : "Tamil Nadu",
+      country: urlParams.has("country") ? String(urlParams.get("country") || "").trim() : "India",
+      pin: urlParams.has("pin")
+        ? String(urlParams.get("pin") || "").trim()
+        : (urlParams.has("pinCode") ? String(urlParams.get("pinCode") || "").trim() : "630561")
     };
 
     const LEVEL1_POOL = [
@@ -675,6 +694,13 @@
       return btoa(bin);
     }
 
+    function updateSavedSttFilesReadout() {
+      const filesList = savedSttRecords.map(r => r.fileName).join(", ");
+      if (filesList) {
+        setStatusReadout(`STT Drive files (${savedSttRecords.length}): ${filesList}`);
+      }
+    }
+
     function saveStudentSttToDrive(contextTag, wordsText, rawText, chanceNum) {
       const now = new Date();
       const fileName = buildMediaFileName(contextTag, "txt", now, "ST");
@@ -688,6 +714,7 @@
         savedAt: now.toLocaleTimeString()
       };
       savedSttRecords.push(entry);
+      updateSavedSttFilesReadout();
 
       const sttFileContent = `Stu_ID: ${lmsContext.stuId15}\nName: ${lmsContext.name}\nGame: ${lmsContext.gameCode}\nLevel: ${LEVEL_TAG}\nQuestion: ${String(contextTag || "Q1").toUpperCase()}\nMedium: ${currentMedium}\nChance: ${chanceNum}/3\nWords: ${wordsText}\nRaw: ${rawText}\nSavedAt: ${now.toISOString()}\n`;
       const sttBase64 = textToBase64Utf8(sttFileContent);
@@ -814,7 +841,7 @@
         medium: mediumFilter,
         chance: 0,
         wordsText: "No STT spoken in this session",
-        fileName: buildMediaFileName(tagUpper, "txt", new Date(), "ST"),
+        fileName: savedSttRecords.length ? savedSttRecords.map(r => r.fileName).join(", ") : buildMediaFileName(tagUpper, "txt", new Date(), "ST"),
         savedAt: "—"
       }];
     }
@@ -1299,7 +1326,6 @@
           const rawTranscript = ev.results?.[0]?.[0]?.transcript || "";
           const wordsOnly = convertDigitsToWords(rawTranscript, currentMedium);
           saveStudentSttToDrive(contextTag, wordsOnly, rawTranscript, usedNow);
-          setStatusReadout(wordsOnly ? `[${contextTag}] "${wordsOnly}" (STT ${usedNow}/3)` : "No speech heard");
         };
         recognition.onerror = () => {
           setStatusReadout(`[${contextTag}] STT error`);
@@ -1497,7 +1523,7 @@
         const stateCls = isRight ? "verified-right" : (isSel ? "selected-q" : "");
         return `<label class="ruler-q-chk-label ${stateCls}" data-tip="Q${qNum} ruler check: click box then click ruler"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectRulerQuestionCheckbox(${qNum})" class="w-3 h-3 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
       }).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector (must be used before submit)">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div class="bg-slate-800 border border-slate-700 text-white px-2.5 py-0.5 rounded-md text-[13px] font-extrabold font-mono flex items-center gap-1 flex-wrap"><span>Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></span><span class="inline-flex items-center gap-1 ml-1">${checkboxesHTML}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector (must be used before submit)">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div class="bg-slate-800 border border-slate-700 text-white px-2.5 py-0.5 rounded-md text-[13px] font-extrabold pointer-narrow-readout flex items-center gap-1 flex-wrap"><span>Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></span><span class="inline-flex items-center gap-1 ml-1">${checkboxesHTML}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -1514,16 +1540,18 @@
       const hintEl = document.getElementById("conversionHintBadge");
       if (hintEl) hintEl.textContent = p.hint;
     }
-    function speakText(txt, qNum = 0) {
+    function speakText(txt, qNum = 0, explicitLang = null) {
       if (qNum >= 1 && qNum <= MAX_Q) {
         markTtsUsed(qNum);
         renderBoard();
       }
       if (!("speechSynthesis" in window)) return;
-      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
+      const targetLang = explicitLang || (currentMedium === "TA" ? "ta-IN" : "en-IN");
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = targetLang; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
     }
     function speakHowToPlay() {
-      speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].howToPlay}`, 0);
+      const langCode = currentMedium === "TA" ? "ta-IN" : "en-IN";
+      speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].howToPlay}`, 0, langCode);
     }
     function speakPlacedAnswer(idx) {
       markTtsUsed(idx + 1);
@@ -1531,13 +1559,23 @@
       const id = placedAnswers[idx];
       const unit = l1UnitAnswers[idx] || "";
       const item = id ? LEVEL1_POOL.find(x => x.id === id) : null;
-      if (!item) { speakText("No answer card placed yet", 0); return; }
+      const langCode = currentMedium === "TA" ? "ta-IN" : "en-IN";
+      if (!item) {
+        speakText(currentMedium === "TA" ? "இன்னும் விடை அட்டை வைக்கப்படவில்லை" : "No answer card placed yet", 0, langCode);
+        return;
+      }
       const wholeTxt = item.whole ? `${item.whole} ` : "";
       const fracTxt = item.num && item.den ? `${item.num} by ${item.den} ` : "";
-      speakText(`${wholeTxt}${fracTxt}${unit}`.trim(), 0);
+      speakText(`${wholeTxt}${fracTxt}${unit}`.trim(), 0, langCode);
     }
 
     function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    function getLogicalRibbonWidthPercent(cmVal) {
+      const cm = Math.max(25, Number(cmVal) || 25);
+      const maxAllowedCm = 300;
+      const ratioPct = (cm / maxAllowedCm) * 100;
+      return Math.min(100, Math.max(12, Math.round(ratioPct * 10) / 10));
+    }
     function renderFractionHTML(item, unitLabel = "", compact = false) {
       const sz = compact ? "text-xs" : "text-base sm:text-lg", fz = compact ? "text-[10.5px]" : "text-xs sm:text-sm";
       let h = `<div class="inline-flex items-center justify-center gap-1 text-slate-900 font-extrabold ${sz}">`;
@@ -1641,13 +1679,13 @@
     function renderBoard() {
       const tbody = document.getElementById("questionsAnswersTableBody"), optsC = document.getElementById("optionsContainer");
       tbody.innerHTML = ""; optsC.innerHTML = "";
-      const maxCm = Math.max(...currentRows.map(r => r.cm)), dis = levelCompleted ? "disabled" : "";
+      const dis = levelCompleted ? "disabled" : "";
       const leftEnabled = currentMedium === "EN";
       const rightEnabled = currentMedium === "TA";
 
       currentRows.forEach((row, idx) => {
         const qNum = idx + 1;
-        const widthPct = Math.max(25, Math.round((row.cm / maxCm) * 100));
+        const widthPct = getLogicalRibbonWidthPercent(row.cm);
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
         const qKey = `q${qNum}`;
         const aKey = `a${qNum}`;
@@ -1663,6 +1701,7 @@
           ? (isSttRecallOn(qKey) ? qKey : "")
           : (isSttRecallOn(aKey) ? aKey : "");
         const sttItems = activeSttKey ? getQuestionSttRecalls(qNum, currentMedium) : [];
+        const allDriveSttNames = savedSttRecords.map(s => s.fileName).join(", ");
 
         const trayParts = [];
         if (showAudioTray) {
@@ -1680,19 +1719,25 @@
         if (activeSttKey) {
           trayParts.push(`
             <div class="flex flex-wrap items-center gap-1.5 ${showAudioTray ? 'mt-1' : ''}">
-              <span class="font-extrabold text-sky-900">${activeSttKey.toUpperCase()} (${currentMedium}) STT:</span>
+              <span class="font-extrabold text-sky-900">${activeSttKey.toUpperCase()} (${currentMedium}) STT Drive Files:</span>
               ${sttItems.map(st => `
-                <span class="recall-link-chip" data-tip="Saved STT file: ${st.fileName}">
-                  🎤 "${st.wordsText}" <span class="text-slate-500 font-semibold">(${st.fileName} • ${st.savedAt})</span>
+                <span class="recall-link-chip" data-tip="Saved STT file in Drive: ${st.fileName}">
+                  🎤 "${st.wordsText}" <span class="text-slate-700 font-extrabold">[${st.fileName}]</span> <span class="text-slate-500 font-semibold">(${st.savedAt})</span>
                 </span>
               `).join("")}
+              ${allDriveSttNames ? `<span class="text-[10px] font-bold text-slate-700">All Drive STT: ${allDriveSttNames}</span>` : ""}
             </div>
           `);
         }
         const recallHtml = trayParts.length ? `<div class="recall-tray">${trayParts.join("")}</div>` : "";
 
+        const ttsSpeakArg = currentMedium === "TA"
+          ? `${row.cm} சென்டிமீட்டர்`
+          : `${row.cm} centimetres`;
+        const ttsLangArg = currentMedium === "TA" ? "ta-IN" : "en-IN";
+
         const rightMediaHtml = leftEnabled
-          ? `<button type="button" onclick="speakText('${row.cm} centimetres', ${qNum})" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(qKey, true, idx, qNum)}`
+          ? `<button type="button" onclick="speakText('${ttsSpeakArg}', ${qNum}, '${ttsLangArg}')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(qKey, true, idx, qNum)}`
           : (rightEnabled
             ? `<button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(aKey, true, idx, qNum)}`
             : "");
@@ -1710,12 +1755,12 @@
             ${recallHtml}
           </td>
           <td class="w-80 sm:w-96">
-            <div class="flex items-center justify-between gap-1.5">
+            <div class="flex items-center justify-between gap-0">
               <div id="slot-${idx}" onclick="handleSlotClick(${idx})" ondragover="handleDragOver(event,${idx})" ondragleave="handleDragLeave(${idx})" ondrop="handleDrop(event,${idx})" data-tip="Answer box ${qNum}: Tap or drop fraction card and select unit" class="answer-slot px-1.5 h-8 flex items-center justify-center gap-1 cursor-pointer ${pItem ? "locked-filled" : (selectedOptionId ? "ready-target" : "")}">
                 ${pItem ? `<div draggable="${!levelCompleted}" ondragstart="handlePlacedDragStart(event,'${pItem.id}',${idx})" ondragend="handleDragEnd()" data-tip="Placed card: Drag out or tap slot to remove" class="dropped-card-chip animate-pop">${renderFractionHTML(pItem, "", true)}</div>` : `<span class="text-pink-400 text-xs font-bold pointer-events-none">?</span>`}
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
-              <div class="flex items-center gap-1 shrink-0">
+              <div class="flex items-center gap-0.5 shrink-0">
                 ${rightMediaHtml}
               </div>
             </div>
@@ -2013,5 +2058,3 @@
   </script>
 </body>
 </html>
-
-  
