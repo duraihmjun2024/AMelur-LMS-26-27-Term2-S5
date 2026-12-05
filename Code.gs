@@ -48,6 +48,14 @@ function sanitizeToken(raw, fallback) {
   return cleaned || String(fallback || "ID").toUpperCase();
 }
 
+function normalizeStuId15(rawStuId, fallbackShortCode) {
+  const cleaned = sanitizeToken(rawStuId, "");
+  if (cleaned.length >= 15) return cleaned.slice(0, 15);
+  if (cleaned.length > 0) return cleaned.padEnd(15, "0");
+  const sc = sanitizeToken(fallbackShortCode, "5B15").slice(0, 4).padEnd(4, "0");
+  return sc.padEnd(15, "0");
+}
+
 function normalizeMediaTag(mediaType, ext) {
   const m = String(mediaType || "").trim().toUpperCase();
   if (m === "ST" || m === "STT") return "ST";
@@ -123,6 +131,7 @@ function saveAudioPayloadToDrive(base64Raw, mimeTypeRaw, fileName, recSh, meta) 
       meta.submittedDate,
       meta.submittedTime,
       meta.shortCode,
+      meta.stuId15,
       meta.studentName,
       meta.gameCode,
       meta.levelNum,
@@ -194,10 +203,14 @@ function doGet(e) {
       });
     }
 
-    const filterShortCode = String(p.shortCode || p.code || p.studentId || "")
+    const filterShortCode = String(p.shortCode || p.code || "")
       .trim()
       .toUpperCase()
       .slice(0, 4);
+    const filterStuId = String(p.stuId || p.studentId || "")
+      .trim()
+      .toUpperCase()
+      .slice(0, 15);
     const filterGameCode = String(p.gameCode || "").trim().toUpperCase().slice(0, 6);
 
     const ss = SpreadsheetApp.openById(SHEET_ID);
@@ -207,6 +220,7 @@ function doGet(e) {
         "Date",
         "Time",
         "ShortCode",
+        "Stu_ID",
         "StudentName",
         "GameCode",
         "Level",
@@ -221,26 +235,35 @@ function doGet(e) {
       const list = [];
       for (let i = 1; i < sRows.length; i++) {
         const r = sRows[i];
+        const hasNewCols = r.length >= 13;
         const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
-        const rGame = String(r[4] || "").trim().toUpperCase().slice(0, 6);
+        const rStuId = hasNewCols ? String(r[3] || "").trim().toUpperCase() : rCode;
+        const rName = hasNewCols ? String(r[4] || "").trim() : String(r[3] || "").trim();
+        const rGame = hasNewCols ? String(r[5] || "").trim().toUpperCase().slice(0, 6) : String(r[4] || "").trim().toUpperCase().slice(0, 6);
+
         if (filterShortCode && rCode !== filterShortCode) continue;
+        if (filterStuId && rStuId !== filterStuId) continue;
         if (filterGameCode && normalizeGameKey(rGame) !== normalizeGameKey(filterGameCode) && rGame !== filterGameCode) {
           continue;
         }
-        const hasMediaCol = r.length >= 12;
-        const mType = hasMediaCol ? String(r[7] || "AU").trim() : "AU";
-        const fName = hasMediaCol ? String(r[8] || "").trim() : String(r[7] || "").trim();
-        const fId = hasMediaCol ? String(r[9] || "").trim() : String(r[8] || "").trim();
-        const vUrl = hasMediaCol ? String(r[10] || "").trim() : String(r[9] || "").trim();
-        const pUrl = hasMediaCol ? String(r[11] || "").trim() : String(r[10] || "").trim();
+
+        const lvlVal = hasNewCols ? Number(r[6] || 1) : Number(r[5] || 1);
+        const trlVal = hasNewCols ? Number(r[7] || 1) : Number(r[6] || 1);
+        const mType = hasNewCols ? String(r[8] || "AU").trim() : (r.length >= 12 ? String(r[7] || "AU").trim() : "AU");
+        const fName = hasNewCols ? String(r[9] || "").trim() : (r.length >= 12 ? String(r[8] || "").trim() : String(r[7] || "").trim());
+        const fId = hasNewCols ? String(r[10] || "").trim() : (r.length >= 12 ? String(r[9] || "").trim() : String(r[8] || "").trim());
+        const vUrl = hasNewCols ? String(r[11] || "").trim() : (r.length >= 12 ? String(r[10] || "").trim() : String(r[9] || "").trim());
+        const pUrl = hasNewCols ? String(r[12] || "").trim() : (r.length >= 12 ? String(r[11] || "").trim() : String(r[10] || "").trim());
+
         list.push({
           date: String(r[0] || "").trim(),
           time: String(r[1] || "").trim(),
           shortCode: rCode,
-          studentName: String(r[3] || "").trim(),
+          stuId: rStuId,
+          studentName: rName,
           gameCode: rGame,
-          level: Number(r[5] || 1),
-          trial: Number(r[6] || 1),
+          level: lvlVal,
+          trial: trlVal,
           mediaType: mType,
           fileName: fName,
           fileId: fId,
@@ -252,6 +275,7 @@ function doGet(e) {
       return jsonResponse({
         ok: true,
         shortCode: filterShortCode,
+        stuId: filterStuId,
         gameCode: filterGameCode,
         screenshots: list
       });
@@ -273,9 +297,14 @@ function doGet(e) {
       "MaxScore",
       "ElapsedSeconds",
       "UsedTime",
-      "School",
+      "Institution",
       "Whatsapp",
-      "DbStuId"
+      "Stu_ID",
+      "UserType",
+      "Std",
+      "Place",
+      "State",
+      "Country"
     ]);
 
     const rows = gameSh.getDataRange().getValues();
@@ -286,9 +315,11 @@ function doGet(e) {
       const r = rows[i];
       const rCode = String(r[2] || "").trim().toUpperCase().slice(0, 4);
       const rGameRaw = String(r[4] || "").trim().toUpperCase();
+      const rDbStuId = String(r[17] || "").trim().toUpperCase();
       if (!rCode || rCode.length < 4) continue;
 
       if (filterShortCode && rCode !== filterShortCode) continue;
+      if (filterStuId && rDbStuId !== filterStuId) continue;
       if (filterGameCode && normalizeGameKey(rGameRaw) !== normalizeGameKey(filterGameCode) && rGameRaw !== filterGameCode) {
         continue;
       }
@@ -320,9 +351,16 @@ function doGet(e) {
         maxScore: maxScoreVal,
         elapsedSeconds: Number(r[13] || 0),
         usedTime: usedTimeStr,
+        institution: String(r[15] || "").trim(),
         school: String(r[15] || "").trim(),
         whatsapp: String(r[16] || "").trim(),
-        dbStuId: String(r[17] || "").trim()
+        dbStuId: rDbStuId,
+        stuId: rDbStuId,
+        userType: String(r[18] || "Student").trim(),
+        std: String(r[19] || "").trim(),
+        place: String(r[20] || "").trim(),
+        state: String(r[21] || "").trim(),
+        country: String(r[22] || "").trim()
       });
 
       const gNorm = normalizeGameKey(rGameRaw);
@@ -376,16 +414,23 @@ function doPost(e) {
       "Date",
       "Time",
       "ShortCode",
+      "Stu_ID",
+      "UserType",
+      "Std",
+      "Gender",
+      "GenderSerial",
+      "FirstName",
+      "LastName",
       "StudentName",
-      "DbStuId",
-      "School",
-      "Whatsapp",
-      "GameCode",
-      "FatherName",
+      "DOB",
       "EmisId",
       "Cell",
+      "Whatsapp",
+      "Institution",
       "Place",
-      "PinCode"
+      "State",
+      "Country",
+      "GameCode"
     ]);
     const gameSh = getOrCreateSheet(ss, TAB_GAME_DATA, [
       "Date",
@@ -403,14 +448,20 @@ function doPost(e) {
       "MaxScore",
       "ElapsedSeconds",
       "UsedTime",
-      "School",
+      "Institution",
       "Whatsapp",
-      "DbStuId"
+      "Stu_ID",
+      "UserType",
+      "Std",
+      "Place",
+      "State",
+      "Country"
     ]);
     const recSh = getOrCreateSheet(ss, TAB_RECORDINGS, [
       "Date",
       "Time",
       "ShortCode",
+      "Stu_ID",
       "StudentName",
       "GameCode",
       "Level",
@@ -423,6 +474,7 @@ function doPost(e) {
       "Date",
       "Time",
       "ShortCode",
+      "Stu_ID",
       "StudentName",
       "GameCode",
       "Level",
@@ -437,6 +489,7 @@ function doPost(e) {
       "Date",
       "Time",
       "ShortCode",
+      "Stu_ID",
       "StudentName",
       "GameCode",
       "Level",
@@ -453,15 +506,27 @@ function doPost(e) {
     const submittedDate = String(data.submittedDate || getTodayDDMMMYY(now)).trim().toUpperCase();
     const submittedTime = String(data.submittedTime || getNowTimeHHMMSS(now)).trim();
 
-    const shortCode = String(data.shortCode || data.code || data.studentId || "5B15")
+    const shortCode = String(data.shortCode || data.code || "5B15")
       .trim()
       .toUpperCase()
       .slice(0, 4);
-    const studentName = String(data.studentName || data.name || "Student").trim();
-    const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 6);
-    const dbStuId = String(data.dbStuId || data.longStuId || "").trim();
-    const school = String(data.school || data.institution || "PUPS Anjalam Melur").trim();
+    const stuId15 = normalizeStuId15(data.stuId || data.dbStuId || data.longStuId || data.studentId, shortCode);
+    const userType = String(data.userType || "Student").trim();
+    const stdVal = String(data.std || shortCode.charAt(0) || "5").trim().toUpperCase();
+    const genderVal = String(data.gender || shortCode.charAt(1) || "B").trim().toUpperCase();
+    const genderSerial = String(data.genderSerial || shortCode.slice(2, 4) || "01").trim();
+    const firstName = String(data.firstName || data.name || "Student").trim();
+    const lastName = String(data.lastName || data.fatherName || "").trim();
+    const studentName = String(data.studentName || `${firstName} ${lastName}`.trim() || "Student").trim();
+    const dobVal = String(data.dob || "").trim();
+    const emisId = String(data.emisId || data.emis || "").trim();
+    const cellVal = String(data.cell || "").trim();
     const whatsapp = String(data.whatsapp || "").trim();
+    const institution = String(data.institution || data.school || "PUPS Anjalam Melur").trim();
+    const placeVal = String(data.place || "Anjalam Melur").trim();
+    const stateVal = String(data.state || "Tamil Nadu").trim();
+    const countryVal = String(data.country || "India").trim();
+    const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 6);
 
     const action = String(data.action || "").trim();
 
@@ -469,7 +534,9 @@ function doPost(e) {
       const uRows = userSh.getDataRange().getValues();
       let updatedRow = -1;
       for (let i = 1; i < uRows.length; i++) {
-        if (String(uRows[i][2] || "").trim().toUpperCase() === shortCode) {
+        const existingStuId = String(uRows[i][3] || "").trim().toUpperCase();
+        const existingShort = String(uRows[i][2] || "").trim().toUpperCase();
+        if ((stuId15 && existingStuId === stuId15) || (!existingStuId && existingShort === shortCode)) {
           updatedRow = i + 1;
           break;
         }
@@ -478,16 +545,23 @@ function doPost(e) {
         submittedDate,
         submittedTime,
         shortCode,
+        stuId15,
+        userType,
+        stdVal,
+        genderVal,
+        genderSerial,
+        firstName,
+        lastName,
         studentName,
-        dbStuId,
-        school,
+        dobVal,
+        emisId,
+        cellVal,
         whatsapp,
-        gameCode,
-        String(data.fatherName || "").trim(),
-        String(data.emisId || "").trim(),
-        String(data.cell || "").trim(),
-        String(data.place || "").trim(),
-        String(data.pinCode || "").trim()
+        institution,
+        placeVal,
+        stateVal,
+        countryVal,
+        gameCode
       ];
       if (updatedRow > 0) {
         userSh.getRange(updatedRow, 1, 1, rowValues.length).setValues([rowValues]);
@@ -498,6 +572,8 @@ function doPost(e) {
         ok: true,
         action: "registerStudent",
         shortCode: shortCode,
+        stuId: stuId15,
+        userType: userType,
         gameCode: gameCode
       });
     }
@@ -520,6 +596,7 @@ function doPost(e) {
         submittedDate,
         submittedTime,
         shortCode,
+        stuId15,
         studentName,
         gameCode,
         levelNum,
@@ -536,6 +613,7 @@ function doPost(e) {
         ok: true,
         action: "saveSTT",
         mediaType: "ST",
+        stuId: stuId15,
         fileName: sttFileName
       });
     }
@@ -544,6 +622,7 @@ function doPost(e) {
       submittedDate: submittedDate,
       submittedTime: submittedTime,
       shortCode: shortCode,
+      stuId15: stuId15,
       studentName: studentName,
       gameCode: gameCode,
       levelNum: levelNum,
@@ -567,6 +646,7 @@ function doPost(e) {
           submittedDate,
           submittedTime,
           shortCode,
+          stuId15,
           studentName,
           gameCode,
           levelNum,
@@ -582,6 +662,7 @@ function doPost(e) {
         ok: Boolean(savedScreenshot),
         action: "saveScreenshot",
         mediaType: "AU",
+        stuId: stuId15,
         screenshot: savedScreenshot
       });
     }
@@ -606,6 +687,7 @@ function doPost(e) {
         ok: Boolean(savedVoice),
         action: "saveVoiceQA",
         mediaType: "AU",
+        stuId: stuId15,
         recording: savedVoice
       });
     }
@@ -628,8 +710,11 @@ function doPost(e) {
     const gRows = gameSh.getDataRange().getValues();
     for (let i = 1; i < gRows.length; i++) {
       const r = gRows[i];
+      const rowStuId = String(r[17] || "").trim().toUpperCase();
+      const rowShort = String(r[2] || "").trim().toUpperCase();
+      const sameUser = rowStuId ? rowStuId === stuId15 : rowShort === shortCode;
       if (
-        String(r[2] || "").trim().toUpperCase() === shortCode &&
+        sameUser &&
         normalizeGameKey(r[4]) === normalizeGameKey(gameCode) &&
         parseLevelNumber(r[7], r[8]) === levelNum &&
         parseTrialNumber(r[10], r[9]) === trialNum &&
@@ -657,9 +742,14 @@ function doPost(e) {
         maxScore,
         elapsedSeconds,
         usedTime,
-        school,
+        institution,
         whatsapp,
-        dbStuId
+        stuId15,
+        userType,
+        stdVal,
+        placeVal,
+        stateVal,
+        countryVal
       ]);
     }
 
@@ -680,6 +770,7 @@ function doPost(e) {
           submittedDate,
           submittedTime,
           shortCode,
+          stuId15,
           studentName,
           gameCode,
           levelNum,
@@ -713,6 +804,7 @@ function doPost(e) {
             submittedDate,
             submittedTime,
             shortCode,
+            stuId15,
             studentName,
             gameCode,
             levelNum,
@@ -747,11 +839,12 @@ function doPost(e) {
     return jsonResponse({
       ok: true,
       duplicateToday: isDuplicateToday,
+      stuId: stuId15,
       screenshot: savedScreenshot,
       recordingsCount: savedRecordings.length,
       message: isDuplicateToday
         ? `L${levelNum}-T${trialNum} (${dayLabel}) for ${gameCode} already logged today; screenshot recorded.`
-        : `Saved ${gameCode} L${levelNum}-T${trialNum} (${score}/${maxScore}) for ${shortCode}.`
+        : `Saved ${gameCode} L${levelNum}-T${trialNum} (${score}/${maxScore}) for ${stuId15}.`
     });
   } catch (err) {
     return jsonResponse({
@@ -760,5 +853,3 @@ function doPost(e) {
     });
   }
 }
-
-
