@@ -328,7 +328,7 @@
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
       <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear placed answer cards and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
-      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotGalleryInNewTab()" aria-label="Screenshots" data-tip="View saved screenshots for this user & game in a new tab" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
+      <button type="button" id="screenshotRecallBtn" onclick="openScreenshotGalleryInNewTab()" aria-label="Screenshots" data-tip="View saved screenshots from linked sheet in a new tab" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
       <button id="day3Btn" onclick="startDay(3, true)" aria-label="Day 3" data-tip="Start Day 3 (after 1-day gap from Day 2 100%)" class="px-1.5 py-0.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-[10px] cursor-pointer">D3</button>
       <button type="button" id="skipLevelBtn" onclick="promptSkipLevel()" aria-label="Skip to Level 2" data-tip="Skip to Level 2 (password required)" class="bg-amber-600 hover:bg-amber-500 text-white font-extrabold px-1.5 py-0.5 rounded text-[10px] cursor-pointer">⏭</button>
@@ -397,7 +397,8 @@
     </div>
   </div>
 
-  <script>
+
+<script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
@@ -427,6 +428,7 @@
     const rawStuIdParam = (urlParams.get("stuId") || urlParams.get("studentId") || urlParams.get("code") || "5B1501010112345").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const fullStuId15 = (rawStuIdParam || "5B1501010112345").padEnd(15, "0").slice(0, 15);
     const shortCode4 = (urlParams.get("code") || fullStuId15.slice(0, 4)).trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
+    const initialTrialParam = Math.min(3, Math.max(1, Number(urlParams.get("trial") || 1) || 1));
 
     const lmsContext = {
       gameCode: (urlParams.get("gameCode") || urlParams.get("game") || "M514").trim().toUpperCase(),
@@ -463,7 +465,7 @@
       { value: "mm", label: "m.m." }, { value: "cm", label: "c.m." },
       { value: "m", label: "m." }, { value: "km", label: "k.m." }
     ];
-    let currentDay = 1, currentRows = [], optionTiles = [],
+    let currentDay = initialTrialParam, currentRows = [], optionTiles = [],
       placedAnswers = Array(MAX_Q).fill(null), l1UnitAnswers = Array(MAX_Q).fill(""),
       selectedOptionId = null, draggedOptionId = null, draggedFromSlotIndex = null,
       levelCompleted = false, levelStartTime = Date.now(), timerInterval = null,
@@ -474,8 +476,12 @@
       3: { correct: 0, seconds: 0, done: false }
     };
 
+    // In-memory current-session tracking + live Google Sheet records (zero browser storage)
     const chanceCounts = {};
     const savedSttRecords = [];
+    const sessionScreenshots = [];
+    const sessionRecordingLinks = [];
+    let sheetGameRecords = [];
     const sttRecallToggle = {};
     const audioRecallToggle = {};
 
@@ -588,9 +594,6 @@
         savedAt: now.toLocaleTimeString()
       };
       savedSttRecords.push(entry);
-      try {
-        localStorage.setItem(`stt_${LEVEL_TAG}_${lmsContext.stuId15}_D${currentDay}`, JSON.stringify(savedSttRecords.slice(-60)));
-      } catch (e) {}
 
       fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -681,43 +684,20 @@
     let expandedRecallRowIdx = null;
     let activeRecallAudio = null;
 
-    function getRecordingsArchiveKey() {
-      return `rec_links_${LEVEL_TAG}_${lmsContext.stuId15}_D${currentDay}`;
-    }
-
-    function loadSavedRecordingLinks() {
-      try {
-        const raw = localStorage.getItem(getRecordingsArchiveKey());
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveRecordingLinkEntry(entry) {
-      try {
-        const list = loadSavedRecordingLinks();
-        list.unshift(entry);
-        localStorage.setItem(getRecordingsArchiveKey(), JSON.stringify(list.slice(0, 40)));
-      } catch (e) {}
-    }
-
     function getQuestionRecordingLinks(qNum, mediumFilter = currentMedium) {
-      const list = loadSavedRecordingLinks();
-      const matching = list.filter(item =>
+      const matching = sessionRecordingLinks.filter(item =>
         Number(item.qNum) === Number(qNum) &&
         (!mediumFilter || item.medium === mediumFilter)
       );
       if (matching.length > 0) return matching;
       return [{
-        id: `demo-q${qNum}-${mediumFilter}`,
+        id: `drive-q${qNum}-${mediumFilter}`,
         qNum,
         medium: mediumFilter,
-        label: `Q${qNum} (${mediumFilter}) Drive Recording`,
+        label: `Q${qNum} (${mediumFilter}) Drive Folder`,
         url: AUDIO_DRIVE_FOLDER_URL,
         audioDataUrl: "",
-        savedAt: "Drive Folder Link"
+        savedAt: "Google Drive"
       }];
     }
 
@@ -732,28 +712,27 @@
         contextTag: tagUpper,
         medium: mediumFilter,
         chance: 0,
-        wordsText: "No STT spoken yet",
+        wordsText: "No STT spoken in this session",
         fileName: buildMediaFileName(tagUpper, "txt", new Date(), "ST"),
         savedAt: "—"
       }];
     }
 
     function playRecalledRecording(entryId, qNum, fallbackUrl) {
-      const list = loadSavedRecordingLinks();
-      const found = list.find(x => x.id === entryId);
+      const found = sessionRecordingLinks.find(x => x.id === entryId);
       if (found && found.audioDataUrl) {
         if (activeRecallAudio) {
           try { activeRecallAudio.pause(); } catch (e) {}
         }
         activeRecallAudio = new Audio(found.audioDataUrl);
         activeRecallAudio.play().catch(() => {});
-        setStatusReadout(`Playing Q${qNum} (${found.medium}) saved recording...`);
+        setStatusReadout(`Playing Q${qNum} (${found.medium}) session recording...`);
         showUniversalTooltip(`Playing Q${qNum} (${found.medium}) recording`, 2200);
         return;
       }
       if (fallbackUrl) {
         window.open(fallbackUrl, "_blank", "noopener,noreferrer");
-        setStatusReadout(`Opened Q${qNum} recording link`);
+        setStatusReadout(`Opened Q${qNum} Drive folder`);
       }
     }
 
@@ -1009,61 +988,79 @@
       } catch (e) {}
     }
 
-    function getScreenshotArchiveKey() {
-      return `shots_${lmsContext.gameCode}_${lmsContext.stuId15}`;
-    }
-
-    function loadSavedScreenshots() {
+    async function fetchSheetGameRecords() {
       try {
-        const raw = localStorage.getItem(getScreenshotArchiveKey());
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function storeLocalScreenshot(dataUrl, dayNum, shotStamp = "") {
-      try {
-        const list = loadSavedScreenshots();
-        list.unshift({
-          id: `${Date.now()}`,
-          gameCode: lmsContext.gameCode,
-          levelTag: LEVEL_TAG,
-          studentId: lmsContext.stuId15,
-          shortCode: lmsContext.shortCode,
-          studentName: lmsContext.name,
-          day: dayNum,
-          score: `${days[dayNum].correct}/${MAX_Q}`,
-          usedTime: formatSec(days[dayNum].seconds),
-          savedAt: shotStamp || new Date().toLocaleString(),
-          dataUrl
-        });
-        localStorage.setItem(getScreenshotArchiveKey(), JSON.stringify(list.slice(0, 24)));
+        const res = await fetch(
+          `${GOOGLE_SCRIPT_URL}?action=getDashboard&shortCode=${encodeURIComponent(lmsContext.shortCode)}&gameCode=${encodeURIComponent(lmsContext.gameCode)}&_t=${Date.now()}`,
+          { cache: "no-store" }
+        );
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.records)) {
+          sheetGameRecords = data.records.filter(r => Number(r.level) === LEVEL_NUM);
+          refreshDayButtonsUI();
+        }
       } catch (e) {}
     }
 
-    function openScreenshotGalleryInNewTab(preOpenedWin = null) {
-      const items = loadSavedScreenshots();
+    async function fetchSheetScreenshots() {
+      try {
+        const res = await fetch(
+          `${GOOGLE_SCRIPT_URL}?action=getScreenshots&shortCode=${encodeURIComponent(lmsContext.shortCode)}&gameCode=${encodeURIComponent(lmsContext.gameCode)}&_t=${Date.now()}`,
+          { cache: "no-store" }
+        );
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.screenshots)) {
+          return data.screenshots;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    async function openScreenshotGalleryInNewTab(preOpenedWin = null) {
       const targetWin = preOpenedWin || window.open("", "_blank");
       if (!targetWin) {
-        openScreenshotRecallModal();
+        await openScreenshotRecallModal();
         return;
       }
 
+      const sheetItems = await fetchSheetScreenshots();
+      const combinedItems = [
+        ...sessionScreenshots.map(s => ({
+          levelTag: s.levelTag,
+          day: s.day,
+          score: s.score,
+          usedTime: s.usedTime,
+          savedAt: s.savedAt,
+          imgSrc: s.dataUrl,
+          viewUrl: ""
+        })),
+        ...sheetItems.map(s => ({
+          levelTag: `L${s.level || LEVEL_NUM}-T${s.trial || 1}`,
+          day: s.trial || 1,
+          score: "8/8",
+          usedTime: s.time || "",
+          savedAt: `${s.date || ""} ${s.time || ""}`.trim(),
+          imgSrc: s.previewUrl || "",
+          viewUrl: s.viewUrl || ""
+        }))
+      ];
+
       const safeTitle = `${lmsContext.gameCode} • ${lmsContext.shortCode} (${lmsContext.name}) Screenshots`;
-      const cardsHtml = items.length
-        ? items.map((item, i) => `
+      const cardsHtml = combinedItems.length
+        ? combinedItems.map((item, i) => `
           <div style="background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;padding:12px;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:800;color:#0f172a;">
               <span>#${i + 1} &bull; ${item.levelTag || LEVEL_TAG} &bull; Day ${item.day}/3</span>
               <span style="color:#0369a1;">Score: ${item.score || "8/8"} &bull; ${item.usedTime || ""}</span>
             </div>
-            <img src="${item.dataUrl}" alt="Finished game screen ${i + 1}" style="width:100%;height:auto;border-radius:10px;border:1px solid #94a3b8;display:block;" />
-            <div style="margin-top:6px;font-size:11px;color:#475569;font-weight:700;text-align:right;">Saved: ${item.savedAt}</div>
+            ${item.imgSrc ? `<img src="${item.imgSrc}" alt="Finished game screen ${i + 1}" style="width:100%;height:auto;border-radius:10px;border:1px solid #94a3b8;display:block;" />` : ""}
+            <div style="margin-top:6px;font-size:11px;color:#475569;font-weight:700;display:flex;justify-content:space-between;">
+              <span>${item.viewUrl ? `<a href="${item.viewUrl}" target="_blank" rel="noopener">Open in Drive ↗</a>` : "Drive Synced"}</span>
+              <span>Saved: ${item.savedAt}</span>
+            </div>
           </div>
         `).join("")
-        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded yet for ${lmsContext.shortCode} (${lmsContext.gameCode}).</div>`;
+        : `<div style="padding:24px;text-align:center;color:#475569;font-weight:700;">No screenshots recorded in linked sheet yet for ${lmsContext.shortCode} (${lmsContext.gameCode}).</div>`;
 
       targetWin.document.open();
       targetWin.document.write(`<!DOCTYPE html>
@@ -1078,9 +1075,9 @@
     <div style="background:#0f172a;color:#f8fafc;padding:12px 16px;border-radius:12px;margin-bottom:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
       <div>
         <div style="font-size:15px;font-weight:800;">Saved Game Screenshots &bull; ${lmsContext.gameCode}</div>
-        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Stu_ID: ${lmsContext.shortCode} (${lmsContext.name}) &bull; Total Screenshots: ${items.length}</div>
+        <div style="font-size:12px;color:#7dd3fc;font-weight:700;">Stu_ID: ${lmsContext.shortCode} (${lmsContext.name}) &bull; Total Screenshots: ${combinedItems.length}</div>
       </div>
-      <span style="background:#065f46;color:#d1fae5;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">Auto-Saved ✓</span>
+      <span style="background:#065f46;color:#d1fae5;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;">Linked Sheet ✓</span>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:14px;">
       ${cardsHtml}
@@ -1091,17 +1088,23 @@
       targetWin.document.close();
     }
 
-    function openScreenshotRecallModal() {
+    async function openScreenshotRecallModal() {
       const modal = document.getElementById("screenshotRecallModal");
       const listEl = document.getElementById("screenshotGalleryList");
       if (!modal || !listEl) return;
-      const items = loadSavedScreenshots();
-      if (!items.length) {
-        listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No local submission screenshots saved yet for ${lmsContext.gameCode}.</div>`;
+      modal.classList.remove("hidden");
+      listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">Loading screenshots from linked sheet...</div>`;
+      const sheetItems = await fetchSheetScreenshots();
+      const combined = [
+        ...sessionScreenshots.map(s => ({ day: s.day, levelTag: s.levelTag, savedAt: s.savedAt, imgSrc: s.dataUrl })),
+        ...sheetItems.map(s => ({ day: s.trial || 1, levelTag: `L${s.level || LEVEL_NUM}-T${s.trial || 1}`, savedAt: `${s.date || ""} ${s.time || ""}`.trim(), imgSrc: s.previewUrl || "" }))
+      ];
+      if (!combined.length) {
+        listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No submission screenshots found in linked sheet for ${lmsContext.gameCode}.</div>`;
       } else {
-        listEl.innerHTML = items.map(item => `
+        listEl.innerHTML = combined.map(item => `
           <div class="border border-slate-200 rounded-xl p-2 bg-slate-50 space-y-1.5">
-            <img src="${item.dataUrl}" alt="Day ${item.day} submission screenshot" class="w-full h-36 object-cover rounded-lg border border-slate-300 bg-white" />
+            ${item.imgSrc ? `<img src="${item.imgSrc}" alt="Day ${item.day} submission screenshot" class="w-full h-36 object-cover rounded-lg border border-slate-300 bg-white" />` : ""}
             <div class="flex items-center justify-between text-[11px] font-bold text-slate-700">
               <span>Day ${item.day}/3 (${item.levelTag || LEVEL_TAG})</span>
               <span>${item.savedAt}</span>
@@ -1109,77 +1112,37 @@
           </div>
         `).join("");
       }
-      modal.classList.remove("hidden");
     }
 
     function closeScreenshotRecallModal() {
       document.getElementById("screenshotRecallModal")?.classList.add("hidden");
     }
 
-    function getDateKey(ts = Date.now()) {
-      const d = new Date(ts);
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function getSubmissionStorageKey() {
-      return `sub_${LEVEL_TAG}_${lmsContext.gameCode}_${lmsContext.stuId15}`;
-    }
-
-    function loadSubmissionLog() {
-      try {
-        const raw = localStorage.getItem(getSubmissionStorageKey());
-        const parsed = raw ? JSON.parse(raw) : {};
-        return {
-          byDate: parsed.byDate && typeof parsed.byDate === "object" ? parsed.byDate : {},
-          byDay: parsed.byDay && typeof parsed.byDay === "object" ? parsed.byDay : {},
-          lastSubmissionTs: typeof parsed.lastSubmissionTs === "number" ? parsed.lastSubmissionTs : 0
-        };
-      } catch (e) {
-        return { byDate: {}, byDay: {}, lastSubmissionTs: 0 };
-      }
-    }
-
-    function saveSubmissionRecord(dayNum, isPerfect100) {
-      if (!isPerfect100) return;
-      const nowTs = Date.now();
-      const dateKey = getDateKey(nowTs);
-      const log = loadSubmissionLog();
-      log.byDate[dateKey] = { day: dayNum, ts: nowTs, score: 100 };
-      log.byDay[String(dayNum)] = { dateKey, ts: nowTs, score: 100 };
-      log.lastSubmissionTs = nowTs;
-      try {
-        localStorage.setItem(getSubmissionStorageKey(), JSON.stringify(log));
-      } catch (e) {}
-    }
-
-    function checkDayEligibility(targetDay, nowTs = Date.now()) {
-      const log = loadSubmissionLog();
-      const todayKey = getDateKey(nowTs);
-      const todaySub = log.byDate[todayKey];
-
-      if (todaySub && todaySub.score === 100) {
+    // Strictly checks live Google Sheet GameData records (no browser storage)
+    function checkDayEligibility(targetDay) {
+      const todayDDMMMYY = formatDriveDateDDMMMYY(new Date());
+      const hasSubmittedToday = sheetGameRecords.some(
+        r => String(r.date || "").trim().toUpperCase() === todayDDMMMYY
+      );
+      if (hasSubmittedToday) {
         return {
           allowed: false,
-          reason: `100% submission limit reached today (${todayKey}) for ${LEVEL_TAG}. Try tomorrow.`
+          reason: `100% submission limit reached today (${todayDDMMMYY}) for ${LEVEL_TAG} in linked sheet. Try tomorrow.`
         };
       }
 
       if (targetDay > 1) {
-        const prevEntry = log.byDay[String(targetDay - 1)];
-        const referenceTs = prevEntry?.ts || log.lastSubmissionTs || 0;
-        if (!referenceTs) {
+        const prevRec = sheetGameRecords.find(r => Number(r.trial) === targetDay - 1);
+        if (!prevRec) {
           return {
             allowed: false,
-            reason: `Complete Day ${targetDay - 1} with 100% first, then wait 1 day (24 hours) before Day ${targetDay}.`
+            reason: `Complete Day ${targetDay - 1} with 100% in linked sheet first, then wait 1 day before Day ${targetDay}.`
           };
         }
-        const elapsedMs = nowTs - referenceTs;
-        const prevDateKey = prevEntry?.dateKey || getDateKey(referenceTs);
-        if (elapsedMs < ONE_DAY_MS || prevDateKey === todayKey) {
-          const remainingHours = Math.max(1, Math.ceil((ONE_DAY_MS - elapsedMs) / (60 * 60 * 1000)));
+        if (String(prevRec.date || "").trim().toUpperCase() === todayDDMMMYY) {
           return {
             allowed: false,
-            reason: `Day ${targetDay} unlocks after a 1-day gap from previous 100% submission (~${remainingHours} hr remaining).`
+            reason: `Day ${targetDay} unlocks after a 1-day gap from Day ${targetDay - 1} (${prevRec.date}).`
           };
         }
       }
@@ -1201,23 +1164,10 @@
       const entered = prompt("Enter password to skip to Level 2:");
       if (entered === null) return;
       if (String(entered).trim() === SKIP_PASSWORD) {
-        window.location.href = "26-27_T2_S5_M514_L2.html";
+        window.location.href = `26-27_T2_S5_${lmsContext.gameCode}_L2.html${window.location.search}`;
       } else {
         showCenterAlert("Invalid Password", "Incorrect password for skipping to Level 2.", true);
       }
-    }
-
-    function saveLocalRecallState() {
-      try {
-        const key = `recall_${LEVEL_TAG}_${lmsContext.stuId15}_D${currentDay}`;
-        localStorage.setItem(key, JSON.stringify({
-          rowIds: currentRows.map(r => r.id),
-          placedAnswers,
-          l1UnitAnswers,
-          days,
-          currentDay
-        }));
-      } catch (e) {}
     }
 
     function toggleSpeechToText(contextTag = "q1") {
@@ -1259,7 +1209,7 @@
       }
     }
 
-    function renderFallbackSummaryCanvas(shotStamp = "") {
+    function renderFallbackSummaryCanvas() {
       const w = 980, h = 520;
       const canvas = document.createElement("canvas");
       canvas.width = w;
@@ -1316,10 +1266,17 @@
       } catch (e) {}
 
       if (!dataUrl) {
-        dataUrl = renderFallbackSummaryCanvas(shotStamp);
+        dataUrl = renderFallbackSummaryCanvas();
       }
 
-      storeLocalScreenshot(dataUrl, currentDay, shotStamp);
+      sessionScreenshots.unshift({
+        levelTag: LEVEL_TAG,
+        day: currentDay,
+        score: `${days[currentDay].correct}/${MAX_Q}`,
+        usedTime: formatSec(days[currentDay].seconds),
+        savedAt: shotStamp,
+        dataUrl
+      });
 
       try {
         const base64Png = dataUrl.split(",")[1] || "";
@@ -1341,6 +1298,7 @@
               name: lmsContext.name,
               level: String(LEVEL_NUM),
               levelTag: LEVEL_TAG,
+              trial: String(currentDay),
               questionId: "Q1",
               mediaType: "AU",
               dayId: `L1-D${currentDay}`,
@@ -1505,7 +1463,7 @@
       selectedOptionId = null; document.getElementById("feedbackBanner").classList.add("hidden"); renderBoard();
     }
     function updateL1Unit(i, v) {
-      if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); saveLocalRecallState(); }
+      if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); }
     }
 
     function renderAudioControlsCell(tag, enabled, rowIdx) {
@@ -1523,9 +1481,9 @@
 
       return `
         <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left) • Auto-saved to Drive" class="stt-cycle-btn">🎤${sttLeft}</button>
-        <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View session ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
         <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
-        <button type="button" ${disAttr} onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View saved ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" ${disAttr} onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View session ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
       `;
     }
 
@@ -1631,8 +1589,8 @@
     }
     function handleSlotClick(idx) {
       if (levelCompleted) return;
-      if (placedAnswers[idx] !== null) { placedAnswers[idx] = null; selectedOptionId = null; playSound("remove"); renderBoard(); saveLocalRecallState(); return; }
-      if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound("place"); renderBoard(); saveLocalRecallState(); }
+      if (placedAnswers[idx] !== null) { placedAnswers[idx] = null; selectedOptionId = null; playSound("remove"); renderBoard(); return; }
+      if (selectedOptionId) { placedAnswers[idx] = selectedOptionId; selectedOptionId = null; playSound("place"); renderBoard(); }
     }
     function handlePlacedDragStart(e, id, fromIdx) { e.stopPropagation(); draggedOptionId = id; draggedFromSlotIndex = fromIdx; selectedOptionId = null; e.dataTransfer?.setData("text/plain", id); }
     function handleDragEnd() { draggedOptionId = null; draggedFromSlotIndex = null; document.querySelectorAll(".answer-slot").forEach(el => el.classList.remove("drag-over")); }
@@ -1643,7 +1601,7 @@
       const id = draggedOptionId || e.dataTransfer?.getData("text/plain");
       if (!id || draggedFromSlotIndex === idx || placedAnswers[idx] !== null) { handleDragEnd(); return; }
       if (draggedFromSlotIndex !== null && placedAnswers[draggedFromSlotIndex] === id) placedAnswers[draggedFromSlotIndex] = null;
-      placedAnswers[idx] = id; selectedOptionId = null; handleDragEnd(); playSound("place"); renderBoard(); saveLocalRecallState();
+      placedAnswers[idx] = id; selectedOptionId = null; handleDragEnd(); playSound("place"); renderBoard();
     }
 
     function showBanner(msg, type) {
@@ -1693,8 +1651,14 @@
       document.getElementById("checkBtn").classList.add("hidden");
       document.getElementById("clearBtn").classList.add("hidden");
       recordSnapshot(c, true);
-      saveSubmissionRecord(currentDay, true);
-      saveLocalRecallState();
+
+      sheetGameRecords.push({
+        date: formatDriveDateDDMMMYY(new Date()),
+        shortCode: lmsContext.shortCode,
+        gameCode: lmsContext.gameCode,
+        level: LEVEL_NUM,
+        trial: currentDay
+      });
 
       await captureFinishedGameScreenWithoutPrompt();
       openScreenshotGalleryInNewTab(galleryWin);
@@ -1709,10 +1673,10 @@
       if (captureScreen) await captureFinishedGameScreenWithoutPrompt();
       if (lmsContext.stuId15 === "GUEST") {
         const el = document.getElementById("sumSyncStatus");
-        if (el) el.textContent = "Saved Locally (Guest)";
+        if (el) el.textContent = "Guest Mode";
         return;
       }
-      const d = days[currentDay], pct = Math.round((d.correct / MAX_Q) * 100);
+      const d = days[currentDay];
       let audioB64 = "", audioMime = "", audioFileName = "";
       const latestSlot = activeAudioSlotKey ? audioSlots[activeAudioSlotKey] : Object.values(audioSlots).find(s => s.blob && !s.uploaded);
       if (latestSlot && latestSlot.blob && !latestSlot.uploaded) {
@@ -1745,23 +1709,23 @@
           state: lmsContext.state,
           country: lmsContext.country,
           whatsapp: lmsContext.whatsapp,
+          activityCode: "4.1",
           level: String(LEVEL_NUM),
           levelTag: LEVEL_TAG,
           questionId: String(activeAudioSlotKey || "Q1").toUpperCase(),
           mediaType: "AU",
-          dayId: `L1-D${currentDay}`,
-          dayNumber: String(currentDay),
+          dayId: `Day${currentDay}`,
+          dayLabel: `Day${currentDay}`,
+          trial: String(currentDay),
+          trialNumber: String(currentDay),
           medium: currentMedium,
-          levelScore: `${d.correct}/${MAX_Q}-${pct}%`,
+          score: String(d.correct),
+          maxScore: String(MAX_Q),
+          elapsedSeconds: String(d.seconds),
           usedTime: formatSec(d.seconds),
-          levelTime: formatSec(d.seconds),
-          totalUsedTime: formatSec(totalElapsed()),
-          score: `${d.correct}/${MAX_Q}-${pct}%`,
           fileName: audioFileName,
           audioBase64: audioB64,
-          audioMime,
-          sttCount: String(savedSttRecords.length),
-          sttRecordsJson: JSON.stringify(savedSttRecords.slice(-24))
+          audioMime
         }).toString()
       }).catch(() => {});
     }
@@ -1819,7 +1783,7 @@
           const qNum = qNumMatch ? Number(qNumMatch[1]) : 1;
           let audioDataUrl = "";
           try { audioDataUrl = await blobToDataUrl(slot.blob); } catch (e) {}
-          saveRecordingLinkEntry({
+          sessionRecordingLinks.unshift({
             id: `${Date.now()}-${contextTag}`,
             qNum,
             contextTag,
@@ -1892,8 +1856,11 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initUniversalTooltips();
-      setupDay(1);
+      setupDay(initialTrialParam);
+      fetchSheetGameRecords();
     });
   </script>
 </body>
 </html>
+
+  
