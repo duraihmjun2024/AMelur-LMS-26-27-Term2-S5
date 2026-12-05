@@ -7,7 +7,7 @@ const TAB_SCREENSHOTS = "ScreenshotsLinks";
 const TAB_STT_LOGS = "STTLogs";
 const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 const MIN_LEVELS_PER_GAME = 8;
-const TRIALS_PER_LEVEL = 3;
+const DAYS_PER_LEVEL = 3;
 
 function getTodayDDMMMYY(d) {
   const dt = d || new Date();
@@ -27,6 +27,77 @@ function getNowTimeHHMMSS(d) {
     ":" +
     String(dt.getSeconds()).padStart(2, "0")
   );
+}
+
+function formatShortDateCell(val, fallbackDate) {
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return (
+      String(val.getDate()).padStart(2, "0") +
+      MONTHS[val.getMonth()] +
+      String(val.getFullYear()).slice(-2)
+    );
+  }
+  const s = String(val || "").trim();
+  if (/^\d{2}[A-Z]{3}\d{2}$/i.test(s)) return s.toUpperCase();
+  if (s) {
+    const dt = new Date(s);
+    if (!isNaN(dt.getTime())) {
+      return (
+        String(dt.getDate()).padStart(2, "0") +
+        MONTHS[dt.getMonth()] +
+        String(dt.getFullYear()).slice(-2)
+      );
+    }
+    return s.slice(0, 9);
+  }
+  return fallbackDate || getTodayDDMMMYY();
+}
+
+function formatShortTimeCell(val) {
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return (
+      String(val.getHours()).padStart(2, "0") +
+      ":" +
+      String(val.getMinutes()).padStart(2, "0") +
+      ":" +
+      String(val.getSeconds()).padStart(2, "0")
+    );
+  }
+  const s = String(val || "").trim();
+  const m = s.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+  if (m) {
+    return `${String(m[1]).padStart(2, "0")}:${m[2]}:${m[3]}`;
+  }
+  return s.slice(0, 8);
+}
+
+function formatShortUsedTimeCell(val, elapsedSec) {
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    return (
+      String(val.getHours()).padStart(2, "0") +
+      ":" +
+      String(val.getMinutes()).padStart(2, "0") +
+      ":" +
+      String(val.getSeconds()).padStart(2, "0")
+    );
+  }
+  const s = String(val || "").trim();
+  const m = s.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+  if (m) {
+    return `${String(m[1]).padStart(2, "0")}:${m[2]}:${m[3]}`;
+  }
+  const sec = Number(elapsedSec);
+  if (!isNaN(sec) && sec >= 0) {
+    const wholeSec = Math.floor(sec);
+    return (
+      String(Math.floor(wholeSec / 3600)).padStart(2, "0") +
+      ":" +
+      String(Math.floor((wholeSec % 3600) / 60)).padStart(2, "0") +
+      ":" +
+      String(wholeSec % 60).padStart(2, "0")
+    );
+  }
+  return s.slice(0, 8);
 }
 
 function formatCompactHHMMSS(timeStr, d) {
@@ -77,10 +148,6 @@ function buildMediaDriveFilename(gameCode, shortCode, levelId, questionId, ddmmm
   const dStr = String(ddmmmyy || getTodayDDMMMYY()).trim().toUpperCase();
   const tStr = formatCompactHHMMSS(hhmmss);
   return `${gCode}_${sCode}_${lToken}_${qToken}_${mToken}_${dStr}-${tStr}.${cleanExt}`;
-}
-
-function buildStandardDriveFilename(gameCode, shortCode, ddmmmyy, hhmmss, ext, levelId, questionId, mediaType) {
-  return buildMediaDriveFilename(gameCode, shortCode, levelId || 1, questionId || "Q1", ddmmmyy, hhmmss, ext, mediaType);
 }
 
 function normalizeImagePayload(dataUrl, imageBase64, imageMime) {
@@ -168,7 +235,6 @@ function jsonResponse(obj) {
 function normalizeGameKey(raw) {
   const up = String(raw || "").trim().toUpperCase();
   if (up.indexOf("M514") === 0 || up === "M05") return "M514";
-  if (up === "E529" || up === "M529") return "M529";
   return up;
 }
 
@@ -180,13 +246,13 @@ function parseLevelNumber(rawLvl, rawTag) {
   return 1;
 }
 
-function parseTrialNumber(rawTrial, rawDay) {
-  const n = Number(rawTrial);
+function parseDayNumber(rawDayVal, rawLabel) {
+  const n = Number(rawDayVal);
   if (!isNaN(n) && n >= 1 && n <= 3) return Math.floor(n);
-  const m = String(rawDay || rawTrial || "").match(/(?:Day|T)\s*(\d+)/i);
+  const m = String(rawLabel || rawDayVal || "").match(/(?:Day|D|T)\s*(\d+)/i);
   if (m) {
-    const t = parseInt(m[1], 10);
-    if (t >= 1 && t <= 3) return t;
+    const d = parseInt(m[1], 10);
+    if (d >= 1 && d <= 3) return d;
   }
   return 1;
 }
@@ -203,7 +269,7 @@ function doGet(e) {
         sheetId: SHEET_ID,
         driveFolderId: DRIVE_FOLDER_ID,
         minLevelsPerGame: MIN_LEVELS_PER_GAME,
-        trialsPerLevel: TRIALS_PER_LEVEL
+        daysPerLevel: DAYS_PER_LEVEL
       });
     }
 
@@ -228,7 +294,7 @@ function doGet(e) {
         "StudentName",
         "GameCode",
         "Level",
-        "Trial",
+        "Day",
         "MediaType",
         "FileName",
         "FileId",
@@ -252,22 +318,23 @@ function doGet(e) {
         }
 
         const lvlVal = hasNewCols ? Number(r[6] || 1) : Number(r[5] || 1);
-        const trlVal = hasNewCols ? Number(r[7] || 1) : Number(r[6] || 1);
-        const mType = hasNewCols ? String(r[8] || "AU").trim() : (r.length >= 12 ? String(r[7] || "AU").trim() : "AU");
-        const fName = hasNewCols ? String(r[9] || "").trim() : (r.length >= 12 ? String(r[8] || "").trim() : String(r[7] || "").trim());
-        const fId = hasNewCols ? String(r[10] || "").trim() : (r.length >= 12 ? String(r[9] || "").trim() : String(r[8] || "").trim());
-        const vUrl = hasNewCols ? String(r[11] || "").trim() : (r.length >= 12 ? String(r[10] || "").trim() : String(r[9] || "").trim());
-        const pUrl = hasNewCols ? String(r[12] || "").trim() : (r.length >= 12 ? String(r[11] || "").trim() : String(r[10] || "").trim());
+        const dayVal = hasNewCols ? Number(r[7] || 1) : Number(r[6] || 1);
+        const mType = hasNewCols ? String(r[8] || "AU").trim() : "AU";
+        const fName = hasNewCols ? String(r[9] || "").trim() : String(r[7] || "").trim();
+        const fId = hasNewCols ? String(r[10] || "").trim() : String(r[8] || "").trim();
+        const vUrl = hasNewCols ? String(r[11] || "").trim() : String(r[9] || "").trim();
+        const pUrl = hasNewCols ? String(r[12] || "").trim() : String(r[10] || "").trim();
 
         list.push({
-          date: String(r[0] || "").trim(),
-          time: String(r[1] || "").trim(),
+          date: formatShortDateCell(r[0], ""),
+          time: formatShortTimeCell(r[1]),
           shortCode: rCode,
           stuId: rStuId,
           studentName: rName,
           gameCode: rGame,
           level: lvlVal,
-          trial: trlVal,
+          day: dayVal,
+          trial: dayVal,
           mediaType: mType,
           fileName: fName,
           fileId: fId,
@@ -296,7 +363,7 @@ function doGet(e) {
       "Level",
       "LevelTag",
       "DayLabel",
-      "Trial",
+      "Day",
       "Score",
       "MaxScore",
       "ElapsedSeconds",
@@ -308,12 +375,13 @@ function doGet(e) {
       "Std",
       "Place",
       "State",
-      "Country"
+      "Country",
+      "PinCode"
     ]);
 
     const rows = gameSh.getDataRange().getValues();
     const records = [];
-    const trialHistoryByStudent = {};
+    const dayHistoryByStudent = {};
 
     for (let i = 1; i < rows.length; i++) {
       const r = rows[i];
@@ -329,10 +397,11 @@ function doGet(e) {
       }
 
       const lvlNum = parseLevelNumber(r[7], r[8]);
-      const trlNum = parseTrialNumber(r[10], r[9]);
-      const dateStr = String(r[0] || "").trim().toUpperCase();
-      const timeStr = String(r[1] || "").trim();
-      const usedTimeStr = String(r[14] || "").trim();
+      const dayNum = parseDayNumber(r[10], r[9]);
+      const elapsedSec = Number(r[13] || 0);
+      const dateStr = formatShortDateCell(r[0], "");
+      const timeStr = formatShortTimeCell(r[1]);
+      const usedTimeStr = formatShortUsedTimeCell(r[14], elapsedSec);
       const scoreVal = Number(r[11] || 0);
       const maxScoreVal = Number(r[12] || 0);
       const pct = maxScoreVal > 0 ? Math.round((scoreVal / maxScoreVal) * 100) : 0;
@@ -347,13 +416,13 @@ function doGet(e) {
         medium: String(r[6] || "EN").trim(),
         level: lvlNum,
         levelTag: String(r[8] || "").trim(),
-        dayLabel: String(r[9] || `Day${trlNum}`).trim(),
-        trial: trlNum,
-        trialId: String(trlNum),
+        dayLabel: String(r[9] || `Day${dayNum}`).trim(),
+        day: dayNum,
+        trial: dayNum,
         score: `${scoreVal}/${maxScoreVal}-${pct}%`,
         rawScore: scoreVal,
         maxScore: maxScoreVal,
-        elapsedSeconds: Number(r[13] || 0),
+        elapsedSeconds: elapsedSec,
         usedTime: usedTimeStr,
         institution: String(r[15] || "").trim(),
         school: String(r[15] || "").trim(),
@@ -364,17 +433,18 @@ function doGet(e) {
         std: String(r[19] || "").trim(),
         place: String(r[20] || "").trim(),
         state: String(r[21] || "").trim(),
-        country: String(r[22] || "").trim()
+        country: String(r[22] || "").trim(),
+        pinCode: String(r[23] || "").trim()
       });
 
       const gNorm = normalizeGameKey(rGameRaw);
-      const ltKey = `L${lvlNum}-T${trlNum}`;
-      if (!trialHistoryByStudent[rCode]) trialHistoryByStudent[rCode] = {};
-      if (!trialHistoryByStudent[rCode][gNorm]) trialHistoryByStudent[rCode][gNorm] = {};
-      if (!trialHistoryByStudent[rCode][gNorm][ltKey]) trialHistoryByStudent[rCode][gNorm][ltKey] = [];
-      if (trialHistoryByStudent[rCode][gNorm][ltKey].length < 3) {
-        trialHistoryByStudent[rCode][gNorm][ltKey].push({
-          subIndex: trialHistoryByStudent[rCode][gNorm][ltKey].length + 1,
+      const ldKey = `L${lvlNum}-D${dayNum}`;
+      if (!dayHistoryByStudent[rCode]) dayHistoryByStudent[rCode] = {};
+      if (!dayHistoryByStudent[rCode][gNorm]) dayHistoryByStudent[rCode][gNorm] = {};
+      if (!dayHistoryByStudent[rCode][gNorm][ldKey]) dayHistoryByStudent[rCode][gNorm][ldKey] = [];
+      if (dayHistoryByStudent[rCode][gNorm][ldKey].length < 3) {
+        dayHistoryByStudent[rCode][gNorm][ldKey].push({
+          subIndex: dayHistoryByStudent[rCode][gNorm][ldKey].length + 1,
           date: dateStr,
           time: timeStr,
           usedTime: usedTimeStr
@@ -385,16 +455,18 @@ function doGet(e) {
     return jsonResponse({
       ok: true,
       minLevelsPerGame: MIN_LEVELS_PER_GAME,
-      trialsPerLevel: TRIALS_PER_LEVEL,
+      daysPerLevel: DAYS_PER_LEVEL,
       totalRecords: records.length,
       records: records,
-      trialHistoryByStudent: trialHistoryByStudent
+      dayHistoryByStudent: dayHistoryByStudent,
+      trialHistoryByStudent: dayHistoryByStudent
     });
   } catch (err) {
     return jsonResponse({
       ok: false,
       error: err && err.message ? err.message : String(err),
       records: [],
+      dayHistoryByStudent: {},
       trialHistoryByStudent: {}
     });
   }
@@ -434,6 +506,7 @@ function doPost(e) {
       "Place",
       "State",
       "Country",
+      "PinCode",
       "GameCode"
     ]);
     const gameSh = getOrCreateSheet(ss, TAB_GAME_DATA, [
@@ -447,7 +520,7 @@ function doPost(e) {
       "Level",
       "LevelTag",
       "DayLabel",
-      "Trial",
+      "Day",
       "Score",
       "MaxScore",
       "ElapsedSeconds",
@@ -459,7 +532,8 @@ function doPost(e) {
       "Std",
       "Place",
       "State",
-      "Country"
+      "Country",
+      "PinCode"
     ]);
     const recSh = getOrCreateSheet(ss, TAB_RECORDINGS, [
       "Date",
@@ -482,7 +556,7 @@ function doPost(e) {
       "StudentName",
       "GameCode",
       "Level",
-      "Trial",
+      "Day",
       "MediaType",
       "FileName",
       "FileId",
@@ -507,8 +581,8 @@ function doPost(e) {
     ]);
 
     const now = new Date();
-    const submittedDate = String(data.submittedDate || getTodayDDMMMYY(now)).trim().toUpperCase();
-    const submittedTime = String(data.submittedTime || getNowTimeHHMMSS(now)).trim();
+    const submittedDate = formatShortDateCell(data.submittedDate, getTodayDDMMMYY(now));
+    const submittedTime = formatShortTimeCell(data.submittedTime) || getNowTimeHHMMSS(now);
 
     const shortCode = String(data.shortCode || data.code || "5B15")
       .trim()
@@ -526,10 +600,11 @@ function doPost(e) {
     const emisId = String(data.emisId || data.emis || "").trim();
     const cellVal = String(data.cell || "").trim();
     const whatsapp = String(data.whatsapp || "").trim();
-    const institution = String(data.institution || data.school || "PUPS Anjalam Melur").trim();
+    const institution = String(data.institution || data.school || "Panchayat Union Primary School, Anjalam Melur").trim();
     const placeVal = String(data.place || "Anjalam Melur").trim();
     const stateVal = String(data.state || "Tamil Nadu").trim();
     const countryVal = String(data.country || "India").trim();
+    const pinCodeVal = String(data.pinCode || data.pin || "621208").trim();
     const gameCode = String(data.gameCode || "M514").trim().toUpperCase().slice(0, 6);
 
     const action = String(data.action || "").trim();
@@ -565,6 +640,7 @@ function doPost(e) {
         placeVal,
         stateVal,
         countryVal,
+        pinCodeVal,
         gameCode
       ];
       if (updatedRow > 0) {
@@ -584,7 +660,7 @@ function doPost(e) {
 
     const levelNum = parseLevelNumber(data.level || data.levelNumber, data.levelTag);
     const questionId = String(data.questionId || data.itemContext || "Q1").trim().toUpperCase();
-    const trialNum = parseTrialNumber(data.trial || data.trialNumber, data.dayLabel || data.dayId);
+    const dayNum = parseDayNumber(data.day || data.trial || data.trialNumber, data.dayLabel || data.dayId);
     const mediaType = normalizeMediaTag(data.mediaType, "");
 
     if (action === "saveSTT") {
@@ -655,7 +731,7 @@ function doPost(e) {
           studentName,
           gameCode,
           levelNum,
-          trialNum,
+          dayNum,
           "AU",
           savedScreenshot.fileName,
           savedScreenshot.fileId,
@@ -701,16 +777,11 @@ function doPost(e) {
     const activityCode = String(data.activityCode || data.levelCode || `${levelNum}.1`).trim();
     const medium = String(data.medium || "EN").trim();
     const levelTag = String(data.levelTag || `Level${levelNum}-${gameCode}-${activityCode}`).trim();
-    const dayLabel = String(data.dayLabel || data.dayId || `Day${trialNum}`).trim();
+    const dayLabel = String(data.dayLabel || data.dayId || `Day${dayNum}`).trim();
     const score = Number(data.score || 0);
     const maxScore = Number(data.maxScore || 0);
     const elapsedSeconds = Number(data.elapsedSeconds || data.durationSec || 0);
-    const usedTime = String(
-      data.usedTime ||
-        `${String(Math.floor(elapsedSeconds / 3600)).padStart(2, "0")}:${String(
-          Math.floor((elapsedSeconds % 3600) / 60)
-        ).padStart(2, "0")}:${String(elapsedSeconds % 60).padStart(2, "0")}`
-    ).trim();
+    const usedTime = formatShortUsedTimeCell(data.usedTime, elapsedSeconds);
 
     let isDuplicateToday = false;
     const gRows = gameSh.getDataRange().getValues();
@@ -723,8 +794,8 @@ function doPost(e) {
         sameUser &&
         normalizeGameKey(r[4]) === normalizeGameKey(gameCode) &&
         parseLevelNumber(r[7], r[8]) === levelNum &&
-        parseTrialNumber(r[10], r[9]) === trialNum &&
-        String(r[0] || "").trim().toUpperCase() === submittedDate
+        parseDayNumber(r[10], r[9]) === dayNum &&
+        formatShortDateCell(r[0], "") === submittedDate
       ) {
         isDuplicateToday = true;
         break;
@@ -743,7 +814,7 @@ function doPost(e) {
         levelNum,
         levelTag,
         dayLabel,
-        trialNum,
+        dayNum,
         score,
         maxScore,
         elapsedSeconds,
@@ -755,7 +826,8 @@ function doPost(e) {
         stdVal,
         placeVal,
         stateVal,
-        countryVal
+        countryVal,
+        pinCodeVal
       ]);
     }
 
@@ -781,7 +853,7 @@ function doPost(e) {
           studentName,
           gameCode,
           levelNum,
-          trialNum,
+          dayNum,
           "AU",
           savedScreenshot.fileName,
           savedScreenshot.fileId,
@@ -851,8 +923,8 @@ function doPost(e) {
       screenshot: savedScreenshot,
       recordingsCount: savedRecordings.length,
       message: isDuplicateToday
-        ? `L${levelNum}-T${trialNum} (${dayLabel}) for ${gameCode} already logged today; screenshot recorded.`
-        : `Saved ${gameCode} L${levelNum}-T${trialNum} (${score}/${maxScore}) for ${stuId15}.`
+        ? `L${levelNum}-D${dayNum} (${dayLabel}) for ${gameCode} already logged today; screenshot recorded.`
+        : `Saved ${gameCode} L${levelNum}-D${dayNum} (${score}/${maxScore}) for ${stuId15}.`
     });
   } catch (err) {
     return jsonResponse({
