@@ -96,8 +96,8 @@
       height: 22px;
       display: flex;
       align-items: center;
-      width: 118px;
-      max-width: 132px;
+      flex: 1 1 auto;
+      min-width: 140px;
     }
     .instruction-marquee-track {
       display: inline-block;
@@ -210,11 +210,16 @@
     .toggle-pill-btn.active-off {
       background-color: #e2e8f0 !important; color: #334155 !important;
     }
+    /* Collapse disabled language media buttons cleanly */
     .tts-btn:disabled, .audio-cycle-btn:disabled, .stt-cycle-btn:disabled, .toggle-pill-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
+      width: 0 !important;
+      min-width: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      overflow: hidden !important;
       pointer-events: none;
-      filter: grayscale(0.75);
     }
     .stt-cycle-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 1px;
@@ -303,7 +308,7 @@
   </style>
 </head>
 <body class="flex flex-col items-center justify-start p-1.5 sm:p-2">
-  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1 overflow-x-auto text-[10.5px]">
+  <div id="floatingSubmitBar" class="sticky top-0 z-40 w-full max-w-6xl bg-slate-800 text-white px-2 py-1 rounded-t-2xl shadow-lg border-x border-t border-sky-200 flex flex-nowrap items-center justify-between gap-1.5 text-[10.5px]">
     <div class="flex items-center gap-1 shrink-0">
       <a href="index.html" aria-label="Home" data-tip="Home: Return to index page" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-1.5 py-0.5 rounded border border-slate-500 transition inline-flex items-center justify-center text-[10.5px]">🏠</a>
       <div class="inline-flex items-center bg-slate-700 border border-slate-500 rounded px-0.5 py-0.5 text-[10px]">
@@ -312,21 +317,23 @@
         <button type="button" onclick="adjustZoom(0.1)" data-tip="Zoom In" aria-label="Zoom In" class="font-extrabold text-white hover:bg-slate-600 px-1 rounded cursor-pointer">+</button>
       </div>
       <div class="badge-l1 px-1.5 py-0.5 text-[10px] tracking-tight" id="badgeActivityCode" data-tip="Activity 4.1: Fractions in Measurements">4.1</div>
-      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[12px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
+      <span id="mainQuestionTitle" data-tip="Question instruction" class="bg-sky-900 border border-sky-400/60 text-sky-100 font-extrabold px-1.5 py-0.5 rounded text-[11.5px] whitespace-nowrap">Write the length of the ribbon in metres.</span>
       <span id="topBarStuIdentity" data-tip="Stu_ID / Mem_ID (4 Chars) & Name" class="bg-indigo-700 border border-indigo-400 text-white font-mono font-extrabold px-1.5 py-0.5 rounded text-[10px] whitespace-nowrap">5B15 • Student</span>
-      <div class="instruction-marquee-box shrink-0" data-tip="How to play scrolling instructions">
-        <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
-      </div>
-      <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" data-tip="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊</button>
     </div>
+
+    <div class="instruction-marquee-box" data-tip="How to play scrolling instructions">
+      <div class="instruction-marquee-track" id="howToPlayScrollingTrack">How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit.</div>
+    </div>
+
     <div class="flex items-center gap-1 shrink-0">
+      <button type="button" id="howToPlayTtsBtn" onclick="speakHowToPlay()" data-tip="Listen to How to play instructions (TTS)" class="tts-btn shrink-0">🔊</button>
       <div class="inline-flex rounded overflow-hidden border border-slate-500 text-[10px] font-extrabold">
-        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium: Enables left side buttons, disables right side" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
-        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium: Enables right side buttons, disables left side" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
+        <button type="button" id="langEnBtn" onclick="setMedium('EN')" data-tip="English Medium: Enables left side buttons" class="bg-teal-500 text-slate-950 px-1.5 py-0.5 cursor-pointer">EN</button>
+        <button type="button" id="langTaBtn" onclick="setMedium('TA')" data-tip="Tamil Medium: Enables right side buttons" class="bg-slate-700 text-slate-200 px-1.5 py-0.5 cursor-pointer">தமிழ்</button>
       </div>
       <span class="bg-slate-700 px-1.5 py-0.5 rounded text-sky-300 font-mono font-bold text-[10px]" id="timerDisplay" data-tip="Elapsed time across days">00:00:00</span>
       <span class="bg-indigo-700 px-1.5 py-0.5 rounded text-indigo-100 font-bold border border-indigo-500 text-[10px]" id="dayBadge" data-tip="Current day out of 3">D1/3</span>
-      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
+      <button id="checkBtn" onclick="checkAnswers()" aria-label="Submit" data-tip="Submit answers (100% score + Ruler/TTS/STT/Audio on all 8 rows required)" class="px-1.5 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-[10px] cursor-pointer">✔</button>
       <button id="clearBtn" onclick="clearCurrentSlots()" aria-label="Clear" data-tip="Clear placed answer cards and units" class="px-1.5 py-0.5 rounded bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-[10px] cursor-pointer">🧹</button>
       <button type="button" id="screenshotRecallBtn" onclick="openScreenshotGalleryInNewTab()" aria-label="Screenshots" data-tip="View saved screenshots from linked sheet in a new tab" class="px-1.5 py-0.5 rounded bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[10px] cursor-pointer">🖼</button>
       <button id="day2Btn" onclick="startDay(2, true)" aria-label="Day 2" data-tip="Start Day 2 (after 1-day gap from Day 1 100%)" class="px-1.5 py-0.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[10px] cursor-pointer">D2</button>
@@ -398,14 +405,14 @@
   </div>
 
 
+
 <script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
     const LEVEL_TAG = "26-27_T2_S5_M514_L1";
     const SKIP_PASSWORD = "DURAI";
-    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const MAX_CHANCES_PER_ITEM_LANG = 3;
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwZjfx12vnAtwOoSAOkfd412IX4kU1LS1g1Zehb-oOsr3EUKogCge_BWmBgi0iLwuvY/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
     const SCREENSHOT_DRIVE_FOLDER_ID = "1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp";
     const AUDIO_DRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1hr9EXGweLgDhYTyDwP-MyHJcc6-Ua2Fp?usp=drive_link";
     const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -415,12 +422,12 @@
       EN: {
         title: "Write the length of the ribbon in metres.",
         hint: "100 c.m. = 1 m.",
-        howToPlay: "How to play: Tap or drag a fraction card into each answer box, pick m. unit, and score 100% across all 8 rows to submit."
+        howToPlay: "How to play: Use the ruler, listen/speak/record on all 8 rows, place fraction cards + m. unit, and score 100% to submit."
       },
       TA: {
         title: "நாடாவின் நீளத்தை மீட்டரில் எழுதுக.",
         hint: "100 செ.மீ. = 1 மீ.",
-        howToPlay: "விளையாடும் முறை: ஒவ்வொரு விடைப் பெட்டியிலும் பின்ன அட்டையை வைத்து, மீ. அலகைத் தேர்ந்தெடுத்து, 8 கேள்விகளிலும் 100% மதிப்பெண் பெற்று சமர்ப்பிக்கவும்."
+        howToPlay: "விளையாடும் முறை: அளவுகோலைப் பயன்படுத்தி, 8 கேள்விகளிலும் பேசி/பதிவு செய்து, பின்ன அட்டை + மீ. அலகை வைத்து, 100% மதிப்பெண்ணுடன் சமர்ப்பிக்கவும்."
       }
     };
 
@@ -428,7 +435,7 @@
     const rawStuIdParam = (urlParams.get("stuId") || urlParams.get("studentId") || urlParams.get("code") || "5B1501010112345").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     const fullStuId15 = (rawStuIdParam || "5B1501010112345").padEnd(15, "0").slice(0, 15);
     const shortCode4 = (urlParams.get("code") || fullStuId15.slice(0, 4)).trim().toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 4).padEnd(4, "0");
-    const initialTrialParam = Math.min(3, Math.max(1, Number(urlParams.get("trial") || 1) || 1));
+    const initialDayParam = Math.min(3, Math.max(1, Number(urlParams.get("day") || urlParams.get("trial") || 1) || 1));
 
     const lmsContext = {
       gameCode: (urlParams.get("gameCode") || urlParams.get("game") || "M514").trim().toUpperCase(),
@@ -446,11 +453,12 @@
       emis: (urlParams.get("emis") || "").trim(),
       cell: (urlParams.get("cell") || "").trim(),
       whatsapp: (urlParams.get("whatsapp") || "").trim(),
-      institution: (urlParams.get("institution") || urlParams.get("school") || "PUPS Anjalam Melur").trim(),
-      school: (urlParams.get("institution") || urlParams.get("school") || "PUPS Anjalam Melur").trim(),
+      institution: (urlParams.get("institution") || urlParams.get("school") || "Panchayat Union Primary School, Anjalam Melur").trim(),
+      school: (urlParams.get("institution") || urlParams.get("school") || "Panchayat Union Primary School, Anjalam Melur").trim(),
       place: (urlParams.get("place") || "Anjalam Melur").trim(),
       state: (urlParams.get("state") || "Tamil Nadu").trim(),
-      country: (urlParams.get("country") || "India").trim()
+      country: (urlParams.get("country") || "India").trim(),
+      pin: (urlParams.get("pin") || "630561").trim()
     };
 
     const LEVEL1_POOL = [
@@ -465,7 +473,7 @@
       { value: "mm", label: "m.m." }, { value: "cm", label: "c.m." },
       { value: "m", label: "m." }, { value: "km", label: "k.m." }
     ];
-    let currentDay = initialTrialParam, currentRows = [], optionTiles = [],
+    let currentDay = initialDayParam, currentRows = [], optionTiles = [],
       placedAnswers = Array(MAX_Q).fill(null), l1UnitAnswers = Array(MAX_Q).fill(""),
       selectedOptionId = null, draggedOptionId = null, draggedFromSlotIndex = null,
       levelCompleted = false, levelStartTime = Date.now(), timerInterval = null,
@@ -484,6 +492,56 @@
     let sheetGameRecords = [];
     const sttRecallToggle = {};
     const audioRecallToggle = {};
+
+    // Mandatory usage tracking before submission (Ruler + TTS + STT + Audio across all Q1..Q8)
+    let rulerUsed = false;
+    const ttsUsedByQ = {};
+    const sttUsedByQ = {};
+    const audioUsedByQ = {};
+
+    function getQNumberFromTag(tag) {
+      const m = String(tag || "").match(/(\d+)/);
+      return m ? Number(m[1]) : 1;
+    }
+    function markRulerUsed() {
+      rulerUsed = true;
+    }
+    function markTtsUsed(qNum) {
+      const n = Number(qNum);
+      if (n >= 1 && n <= MAX_Q) ttsUsedByQ[n] = true;
+    }
+    function markSttUsed(tag) {
+      const n = getQNumberFromTag(tag);
+      if (n >= 1 && n <= MAX_Q) sttUsedByQ[n] = true;
+    }
+    function markAudioUsed(tag) {
+      const n = getQNumberFromTag(tag);
+      if (n >= 1 && n <= MAX_Q) audioUsedByQ[n] = true;
+    }
+    function resetMandatoryUsageTicks() {
+      rulerUsed = false;
+      for (let i = 1; i <= MAX_Q; i++) {
+        delete ttsUsedByQ[i];
+        delete sttUsedByQ[i];
+        delete audioUsedByQ[i];
+      }
+    }
+    function getMissingUsageRequirements() {
+      const missing = [];
+      if (!rulerUsed) missing.push("Ruler");
+      const missingTts = [];
+      const missingStt = [];
+      const missingAudio = [];
+      for (let q = 1; q <= MAX_Q; q++) {
+        if (!ttsUsedByQ[q]) missingTts.push(`Q${q}`);
+        if (!sttUsedByQ[q]) missingStt.push(`Q${q}`);
+        if (!audioUsedByQ[q]) missingAudio.push(`Q${q}`);
+      }
+      if (missingTts.length) missing.push(`TTS (${missingTts.join(", ")})`);
+      if (missingStt.length) missing.push(`STT (${missingStt.join(", ")})`);
+      if (missingAudio.length) missing.push(`Audio (${missingAudio.join(", ")})`);
+      return missing;
+    }
 
     function handleSttButtonAction(e, contextTag) {
       toggleSpeechToText(contextTag);
@@ -614,6 +672,7 @@
           place: lmsContext.place,
           state: lmsContext.state,
           country: lmsContext.country,
+          pin: lmsContext.pin,
           level: String(LEVEL_NUM),
           levelTag: LEVEL_TAG,
           questionId: String(contextTag || "Q1").toUpperCase(),
@@ -885,6 +944,8 @@
     }
 
     async function handleAudioCycleButton(contextTag = "q1") {
+      markAudioUsed(contextTag);
+
       if (activeAudioSlotKey && activeAudioSlotKey !== contextTag) {
         const prevSlot = getAudioSlot(activeAudioSlotKey);
         if (prevSlot.mode === "stop") {
@@ -1035,7 +1096,7 @@
           viewUrl: ""
         })),
         ...sheetItems.map(s => ({
-          levelTag: `L${s.level || LEVEL_NUM}-T${s.trial || 1}`,
+          levelTag: `L${s.level || LEVEL_NUM}-D${s.trial || 1}`,
           day: s.trial || 1,
           score: "8/8",
           usedTime: s.time || "",
@@ -1097,7 +1158,7 @@
       const sheetItems = await fetchSheetScreenshots();
       const combined = [
         ...sessionScreenshots.map(s => ({ day: s.day, levelTag: s.levelTag, savedAt: s.savedAt, imgSrc: s.dataUrl })),
-        ...sheetItems.map(s => ({ day: s.trial || 1, levelTag: `L${s.level || LEVEL_NUM}-T${s.trial || 1}`, savedAt: `${s.date || ""} ${s.time || ""}`.trim(), imgSrc: s.previewUrl || "" }))
+        ...sheetItems.map(s => ({ day: s.trial || 1, levelTag: `L${s.level || LEVEL_NUM}-D${s.trial || 1}`, savedAt: `${s.date || ""} ${s.time || ""}`.trim(), imgSrc: s.previewUrl || "" }))
       ];
       if (!combined.length) {
         listEl.innerHTML = `<div class="col-span-full text-center text-slate-600 py-4 font-semibold">No submission screenshots found in linked sheet for ${lmsContext.gameCode}.</div>`;
@@ -1118,7 +1179,6 @@
       document.getElementById("screenshotRecallModal")?.classList.add("hidden");
     }
 
-    // Strictly checks live Google Sheet GameData records (no browser storage)
     function checkDayEligibility(targetDay) {
       const todayDDMMMYY = formatDriveDateDDMMMYY(new Date());
       const hasSubmittedToday = sheetGameRecords.some(
@@ -1127,7 +1187,7 @@
       if (hasSubmittedToday) {
         return {
           allowed: false,
-          reason: `100% submission limit reached today (${todayDDMMMYY}) for ${LEVEL_TAG} in linked sheet. Try tomorrow.`
+          reason: `You have already finished today's submission (${todayDDMMMYY}) for ${lmsContext.gameCode}. Please try other pending games or try ${lmsContext.gameCode} tomorrow.`
         };
       }
 
@@ -1171,6 +1231,7 @@
     }
 
     function toggleSpeechToText(contextTag = "q1") {
+      markSttUsed(contextTag);
       if (getUsedChances("STT", contextTag, currentMedium) >= MAX_CHANCES_PER_ITEM_LANG) {
         showCenterAlert(
           "3-Chance Limit Reached",
@@ -1312,8 +1373,9 @@
       return dataUrl;
     }
 
-    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
+    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { markRulerUsed(); activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
     function updateRulerPointer(stepVal) {
+      markRulerUsed();
       const cfg = RULER_MODES[activeRulerMode];
       const maxVal = cfg.maxMain * cfg.subPerMain;
       rulerPointerSteps = Math.max(0, Math.min(maxVal, Number(stepVal) || 0));
@@ -1322,8 +1384,11 @@
       const rEl = document.getElementById("rulerPointerReadout");
       if (pEl) pEl.style.left = `calc(${pct}% - 1px)`;
       if (rEl) rEl.textContent = cfg.formatReadout(rulerPointerSteps);
+      const tickEl = document.getElementById("rulerUsedTick");
+      if (tickEl) tickEl.textContent = "✓";
     }
     function handleRulerStripClick(ev) {
+      markRulerUsed();
       const el = document.getElementById("rulerStripCanvas");
       if (!el) return;
       const cfg = RULER_MODES[activeRulerMode];
@@ -1355,7 +1420,8 @@
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[12px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      const rulerTickBadge = rulerUsed ? `<span id="rulerUsedTick" class="text-emerald-700 font-black ml-1">✓</span>` : `<span id="rulerUsedTick" class="text-rose-600 font-black ml-1"></span>`;
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector (must be used before submit)">Ruler${rulerTickBadge}:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap anywhere on ruler to read pointer value & fraction" class="bg-rose-50 border border-rose-300 text-rose-900 px-2 py-0.5 rounded-md text-[12px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
@@ -1372,21 +1438,27 @@
       const hintEl = document.getElementById("conversionHintBadge");
       if (hintEl) hintEl.textContent = p.hint;
     }
-    function speakText(txt) {
+    function speakText(txt, qNum = 0) {
+      if (qNum >= 1 && qNum <= MAX_Q) {
+        markTtsUsed(qNum);
+        renderBoard();
+      }
       if (!("speechSynthesis" in window)) return;
       try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = currentMedium === "TA" ? "ta-IN" : "en-IN"; u.rate = 0.95; window.speechSynthesis.speak(u); } catch (e) {}
     }
     function speakHowToPlay() {
-      speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].howToPlay}`);
+      speakText(`${MEDIUM_TEXT[currentMedium].title} ${MEDIUM_TEXT[currentMedium].howToPlay}`, 0);
     }
     function speakPlacedAnswer(idx) {
+      markTtsUsed(idx + 1);
+      renderBoard();
       const id = placedAnswers[idx];
       const unit = l1UnitAnswers[idx] || "";
       const item = id ? LEVEL1_POOL.find(x => x.id === id) : null;
-      if (!item) { speakText("No answer card placed yet"); return; }
+      if (!item) { speakText("No answer card placed yet", 0); return; }
       const wholeTxt = item.whole ? `${item.whole} ` : "";
       const fracTxt = item.num && item.den ? `${item.num} by ${item.den} ` : "";
-      speakText(`${wholeTxt}${fracTxt}${unit}`.trim());
+      speakText(`${wholeTxt}${fracTxt}${unit}`.trim(), 0);
     }
 
     function shuffleArray(a) { const arr = [...a]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
@@ -1430,6 +1502,7 @@
     function setupDay(dNum) {
       if (autoAdvanceTimeout) clearTimeout(autoAdvanceTimeout);
       resetAllAudioSlots();
+      resetMandatoryUsageTicks();
       currentDay = dNum; levelCompleted = false;
       placedAnswers = Array(MAX_Q).fill(null);
       l1UnitAnswers = Array(MAX_Q).fill("");
@@ -1466,24 +1539,26 @@
       if (!levelCompleted) { l1UnitAnswers[i] = v; document.getElementById(`slot-${i}`)?.classList.remove("correct", "incorrect"); }
     }
 
-    function renderAudioControlsCell(tag, enabled, rowIdx) {
+    function renderAudioControlsCell(tag, enabled, rowIdx, qNum) {
+      if (!enabled) return "";
       const slot = getAudioSlot(tag);
       const meta = getAudioCycleMeta(slot.mode, tag);
       const recUsed = getUsedChances("REC", tag, currentMedium);
       const sttUsed = getUsedChances("STT", tag, currentMedium);
       const sttLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - sttUsed);
       const recLeft = Math.max(0, MAX_CHANCES_PER_ITEM_LANG - recUsed);
-      const sttDisAttr = (!enabled || sttLeft <= 0) ? "disabled" : "";
-      const recDisAttr = (!enabled || (slot.mode === "record" && recLeft <= 0)) ? "disabled" : "";
-      const disAttr = enabled ? "" : "disabled";
+      const sttDisAttr = sttLeft <= 0 ? "disabled" : "";
+      const recDisAttr = (slot.mode === "record" && recLeft <= 0) ? "disabled" : "";
       const sttRecOn = isSttRecallOn(tag);
       const auRecOn = isAudioRecallOn(tag);
+      const sttTick = sttUsedByQ[qNum] ? "✓" : "";
+      const auTick = audioUsedByQ[qNum] ? "✓" : "";
 
       return `
-        <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left) • Auto-saved to Drive" class="stt-cycle-btn">🎤${sttLeft}</button>
-        <button type="button" ${disAttr} onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View session ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
-        <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}</button>
-        <button type="button" ${disAttr} onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View session ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" ${sttDisAttr} onclick="handleSttButtonAction(event, '${tag}')" data-tip="${currentMedium} STT (${sttLeft}/3 left) • Auto-saved to Drive" class="stt-cycle-btn">🎤${sttLeft}${sttTick}</button>
+        <button type="button" onclick="toggleSttRecallMode('${tag}')" data-tip="STT Recall toggle (${sttRecOn ? 'ON' : 'OFF'}): View session ${tag.toUpperCase()} STT entries" class="toggle-pill-btn ${sttRecOn ? 'active-on' : 'active-off'}">↺</button>
+        <button type="button" ${recDisAttr} onclick="handleAudioCycleButton('${tag}')" data-tip="${meta.tip} (${recLeft}/3 left)" class="audio-cycle-btn ${meta.cls}">${meta.icon}${recLeft}${auTick}</button>
+        <button type="button" onclick="toggleAudioRecallMode('${tag}', ${rowIdx})" data-tip="Audio Recall toggle (${auRecOn ? 'ON' : 'OFF'}): View session ${tag.toUpperCase()} audio recordings" class="toggle-pill-btn ${auRecOn ? 'active-on' : 'active-off'}">↺</button>
       `;
     }
 
@@ -1500,8 +1575,7 @@
         const pItem = placedAnswers[idx] ? LEVEL1_POOL.find(x => x.id === placedAnswers[idx]) : null;
         const qKey = `q${qNum}`;
         const aKey = `a${qNum}`;
-        const leftDisAttr = leftEnabled ? "" : "disabled";
-        const rightDisAttr = rightEnabled ? "" : "disabled";
+        const ttsTick = ttsUsedByQ[qNum] ? "✓" : "";
 
         const activeRecKey = leftEnabled
           ? (isAudioRecallOn(qKey) ? qKey : "")
@@ -1541,6 +1615,14 @@
         }
         const recallHtml = trayParts.length ? `<div class="recall-tray">${trayParts.join("")}</div>` : "";
 
+        const leftMediaHtml = leftEnabled
+          ? `<button type="button" onclick="speakText('${row.cm} centimetres', ${qNum})" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(qKey, true, idx, qNum)}`
+          : "";
+
+        const rightMediaHtml = rightEnabled
+          ? `<button type="button" onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊${ttsTick}</button>${renderAudioControlsCell(aKey, true, idx, qNum)}`
+          : "";
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>
@@ -1551,8 +1633,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button type="button" ${leftDisAttr} onclick="speakText('${row.cm} centimetres')" data-tip="EN TTS: Listen to question ${qNum}" class="tts-btn">🔊</button>
-                ${renderAudioControlsCell(qKey, leftEnabled, idx)}
+                ${leftMediaHtml}
               </div>
             </div>
             ${recallHtml}
@@ -1564,8 +1645,7 @@
                 ${renderUnitDropdownHTML(l1UnitAnswers[idx], `updateL1Unit(${idx},this.value)`, dis)}
               </div>
               <div class="flex items-center gap-1 shrink-0">
-                <button type="button" ${rightDisAttr} onclick="speakPlacedAnswer(${idx})" data-tip="TA TTS: Read placed answer ${qNum}" class="tts-btn">🔊</button>
-                ${renderAudioControlsCell(aKey, rightEnabled, idx)}
+                ${rightMediaHtml}
               </div>
             </div>
           </td>
@@ -1621,6 +1701,16 @@
       if (placedAnswers.includes(null) || l1UnitAnswers.includes("")) {
         playSound("error");
         showCenterAlert("Submission Error", `Please place an answer card and select a unit in all ${MAX_Q} rows before submitting.`, true);
+        return;
+      }
+      const missingTools = getMissingUsageRequirements();
+      if (missingTools.length > 0) {
+        playSound("error");
+        showCenterAlert(
+          "Activity Check Required",
+          `Please use Ruler, TTS, STT, and Audio recording on all ${MAX_Q} questions before submitting. Missing: ${missingTools.join(" • ")}`,
+          true
+        );
         return;
       }
       let c = 0;
@@ -1708,6 +1798,7 @@
           place: lmsContext.place,
           state: lmsContext.state,
           country: lmsContext.country,
+          pin: lmsContext.pin,
           whatsapp: lmsContext.whatsapp,
           activityCode: "4.1",
           level: String(LEVEL_NUM),
@@ -1856,7 +1947,7 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       initUniversalTooltips();
-      setupDay(initialTrialParam);
+      setupDay(initialDayParam);
       fetchSheetGameRecords();
     });
   </script>
