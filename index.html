@@ -241,7 +241,7 @@
       </button>
       <button type="button" onclick="switchMainTab('reports')" id="tabReportsBtn"
         class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
-        2. Game Reports &amp; Leaderboard
+        2. View Reports &amp; LeaderBoard
       </button>
       <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen"
         class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-slate-800 text-sky-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">
@@ -345,7 +345,7 @@
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-black">
+            <span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-black">
               TABLE 2
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
@@ -414,13 +414,13 @@
 
     </section>
 
-    <!-- ==================== TAB 2: REPORTS & LEADERBOARD ==================== -->
+    <!-- ==================== TAB 2: VIEW REPORTS & LEADERBOARD ==================== -->
     <section id="reportsView" class="hidden space-y-3">
       <div class="panel-box p-3 sm:p-4">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-sm sm:text-base font-black text-white">
-              Term-2 Game Reports &amp; Leaderboard (6 Games &times; 8+ Levels/Week)
+              View Reports &amp; LeaderBoard (6 Games &times; 8+ Levels/Week)
             </h2>
             <p class="text-xs text-slate-400">
               Live data from <span class="font-mono text-sky-300">GameData</span> &amp; <span class="font-mono text-emerald-300">UserData</span>
@@ -618,19 +618,19 @@
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Place</label>
             <input type="text" id="stuPlaceInput" required value="Anjalam Melur" data-prefilled="true" autocomplete="off"
               onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="clearDimmedPrefillOnInput(this)"
-              placeholder="Place" class="lms-input dimmed-prefill" />
+              placeholder="Anjalam Melur" class="lms-input dimmed-prefill" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">State</label>
             <input type="text" id="stuStateInput" required value="Tamil Nadu" data-prefilled="true" autocomplete="off"
               onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="clearDimmedPrefillOnInput(this)"
-              placeholder="State" class="lms-input dimmed-prefill" />
+              placeholder="Tamil Nadu" class="lms-input dimmed-prefill" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Country</label>
             <input type="text" id="stuCountryInput" required value="India" data-prefilled="true" autocomplete="off"
               onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="clearDimmedPrefillOnInput(this)"
-              placeholder="Country" class="lms-input dimmed-prefill" />
+              placeholder="India" class="lms-input dimmed-prefill" />
           </div>
         </div>
 
@@ -638,9 +638,9 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">PIN Code (6 digits for India)</label>
-            <input type="text" id="stuPinInput" required maxlength="6" value="621208" data-prefilled="true" autocomplete="off"
+            <input type="text" id="stuPinInput" required maxlength="6" value="630561" data-prefilled="true" autocomplete="off"
               onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6); clearDimmedPrefillOnInput(this);"
-              placeholder="6-digit PIN" class="lms-input font-mono dimmed-prefill" />
+              placeholder="630561" class="lms-input font-mono dimmed-prefill" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (Finished dimmed)</label>
@@ -672,7 +672,7 @@
 
 
   <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby8Ea9PU-v7kWrbHTS5-m7kOk1Uj8VYTAbYg2hT1UFqcdoAgRXX6NfoV600kU5qF7Jq/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzaPMApaed3X-cI8BR9wgK4KIhEIOKuU_0v0QuDhu1gItFnXyA4fajayr8cERDcxp3h/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
     const MIN_LEVELS_PER_GAME = 8;
     const DAYS_PER_LEVEL = 3;
@@ -804,7 +804,6 @@
       };
     }
 
-    // Live sheet data only — zero browser storage fallback
     let state = {
       currentStd: 5,
       selectedGameCode: "M514",
@@ -1492,7 +1491,7 @@
       resetDimmedPrefillField("stuPlaceInput", "Anjalam Melur");
       resetDimmedPrefillField("stuStateInput", "Tamil Nadu");
       resetDimmedPrefillField("stuCountryInput", "India");
-      resetDimmedPrefillField("stuPinInput", "621208");
+      resetDimmedPrefillField("stuPinInput", "630561");
 
       document.getElementById("modalStatusMsg").textContent = "";
 
@@ -1610,12 +1609,13 @@
       const levelNum = Number(document.getElementById("stuLevelSelect").value || 1);
       const prog = getLevelDayProgress(shortCode, gameCode, levelNum);
       const dayNum = prog.nextDay || Number(document.getElementById("stuDaySelect").value || 1);
+      const dayMedium = dayNum === 1 ? "TA" : "EN";
       const stuId15 = updateCombinedStuId();
 
       const fullName = `${firstName} ${lastName}`.trim();
       const statusEl = document.getElementById("modalStatusMsg");
       state.studentNames[shortCode] = firstName;
-      statusEl.textContent = `Registering ${shortCode} & opening Level ${levelNum} Day${dayNum}...`;
+      statusEl.textContent = `Registering ${shortCode} & opening Level ${levelNum} Day${dayNum} (${dayMedium})...`;
 
       const formData = new URLSearchParams();
       formData.append("action", "registerStudent");
@@ -1641,6 +1641,7 @@
       formData.append("country", countryVal);
       formData.append("pinCode", pinVal);
       formData.append("gameCode", gameCode);
+      formData.append("medium", dayMedium);
       formData.append("submittedDate", getTodayDDMMMYY());
 
       try {
@@ -1675,6 +1676,7 @@
         level: String(levelNum),
         day: String(dayNum),
         trial: String(dayNum),
+        medium: dayMedium,
         sheetId: SHEET_ID
       });
 
