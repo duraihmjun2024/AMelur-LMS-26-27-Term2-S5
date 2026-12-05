@@ -148,12 +148,17 @@
       font-size: 0.8rem;
       font-weight: 600;
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, opacity 0.15s;
     }
     .lms-input:focus,
     .lms-select:focus {
       border-color: #38bdf8;
       background: #131f38;
+    }
+    .lms-input.dimmed-prefill {
+      opacity: 0.55;
+      color: #94a3b8;
+      border-style: dashed;
     }
     .lms-input[readonly],
     .lms-select:disabled {
@@ -168,24 +173,24 @@
       background: #0f172a;
     }
 
-    .trial-table {
+    .day-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.72rem;
     }
-    .trial-table th,
-    .trial-table td {
+    .day-table th,
+    .day-table td {
       border: 1px solid #334155;
       padding: 4px 6px;
       text-align: center;
       white-space: nowrap;
     }
-    .trial-table th {
+    .day-table th {
       background: #1e293b;
       color: #cbd5e1;
       font-weight: 800;
     }
-    .trial-status-label-col {
+    .day-status-label-col {
       background: #172033;
       color: #e2e8f0;
       font-weight: 800;
@@ -221,7 +226,7 @@
       </div>
       <div>
         <h1 class="text-sm sm:text-base font-black tracking-tight text-white leading-tight">
-          PUPS, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
+          Panchayat Union Primary School, Anjalam Melur &bull; <span class="text-emerald-400">AMelur-LMS-26-27T2</span>
         </h1>
         <p class="text-[11px] text-slate-400 font-semibold">
           6 Games x 8+ Levels/Week &bull; Active: M514 (8 Levels)
@@ -247,15 +252,15 @@
 
   <main class="flex-1 p-2.5 sm:p-4 max-w-[1600px] w-full mx-auto space-y-3">
 
-    <!-- ==================== TAB 1: STEP 1 & STEP 2 ==================== -->
+    <!-- ==================== TAB 1: TABLE 1, TABLE 2 & TABLE 3 ==================== -->
     <section id="portalView" class="space-y-3">
 
-      <!-- Step 1: 6 Games x 8+ Levels Weekly Plan + Standard Tabs + Term-2 Game Codes -->
+      <!-- Table 1: 6 Games x 8+ Levels Weekly Plan + Standard Tabs + Term-2 Game Codes -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-black">
-              STEP 1
+              TABLE 1
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
               Weekly 6-Game Plan (Min. 8 Levels / Game) &amp; Term-2 Game Code Selector:
@@ -267,12 +272,12 @@
               Selected Game: <span id="selectedGameLabel">M514 (8 Levels &bull; Std-5 Term-2 Maths &amp; Story)</span>
             </div>
 
-            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="step1StdBar">
-              <button type="button" onclick="selectStandardTab(1)" data-s1-std="1" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
-              <button type="button" onclick="selectStandardTab(2)" data-s1-std="2" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
-              <button type="button" onclick="selectStandardTab(3)" data-s1-std="3" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-3</button>
-              <button type="button" onclick="selectStandardTab(4)" data-s1-std="4" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-4</button>
-              <button type="button" onclick="selectStandardTab(5)" data-s1-std="5" class="s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white">Std-5</button>
+            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700" id="table1StdBar">
+              <button type="button" onclick="selectStandardTab(1)" data-t1-std="1" class="t1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-1</button>
+              <button type="button" onclick="selectStandardTab(2)" data-t1-std="2" class="t1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-2</button>
+              <button type="button" onclick="selectStandardTab(3)" data-t1-std="3" class="t1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-3</button>
+              <button type="button" onclick="selectStandardTab(4)" data-t1-std="4" class="t1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer">Std-4</button>
+              <button type="button" onclick="selectStandardTab(5)" data-t1-std="5" class="t1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white">Std-5</button>
             </div>
           </div>
         </div>
@@ -281,7 +286,7 @@
         <div class="mb-3 bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
             <span class="text-xs font-extrabold text-emerald-400">
-              6 Weekly Games &times; Minimum 8 Levels Each (48 Weekly Levels &bull; 3 Trials/Level = 144 Trials)
+              6 Weekly Games &times; Minimum 8 Levels Each (48 Weekly Levels &bull; 3 Days/Level = 144 Days)
             </span>
             <span class="text-[11px] font-mono text-slate-300">
               Available Now: <strong class="text-emerald-300">M514 (L1–L8)</strong>
@@ -294,7 +299,7 @@
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold text-sky-400">Weekly Games (Oct &amp; Nov)</span>
-              <span id="step1LeftStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
+              <span id="table1LeftStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
             </div>
             <div class="overflow-x-auto rounded-lg border border-slate-700">
               <table class="term2-table">
@@ -309,7 +314,7 @@
                     <th>Nov W3</th>
                   </tr>
                 </thead>
-                <tbody id="step1WeeklyBody"></tbody>
+                <tbody id="table1WeeklyBody"></tbody>
               </table>
             </div>
           </div>
@@ -317,7 +322,7 @@
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-extrabold text-emerald-400">Monthly &amp; Dec Codes (Oct, Nov, Dec)</span>
-              <span id="step1RightStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
+              <span id="table1RightStdTag" class="text-[11px] font-mono font-bold text-sky-300">Std-5</span>
             </div>
             <div class="overflow-x-auto rounded-lg border border-slate-700">
               <table class="term2-table">
@@ -329,19 +334,19 @@
                     <th>Dec</th>
                   </tr>
                 </thead>
-                <tbody id="step1MonthlyTerm2Body"></tbody>
+                <tbody id="table1MonthlyTerm2Body"></tbody>
               </table>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Step 2: 4-Character Short Codes + Member Registration Trigger -->
+      <!-- Table 2: 4-Character Short Codes + Member Registration Trigger -->
       <div class="panel-box p-2.5 sm:p-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-500/40 text-sky-300 text-xs font-black">
-              STEP 2
+              TABLE 2
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
               Click your 4-character Short Student Code or Member Login (1 tick/day; 3 ticks = locked):
@@ -382,12 +387,12 @@
         </div>
       </div>
 
-      <!-- Pre-Game Trial Status Matrix (8 Levels x 3 Trials = 24 Trials + upto L8-T3) -->
-      <div class="panel-box p-2.5 sm:p-3.5" id="preGameTrialStatusPanel">
+      <!-- Table 3: Pre-Game Day Status Matrix (8 Levels x 3 Days = 24 Days + upto L8-D3, Status row removed) -->
+      <div class="panel-box p-2.5 sm:p-3.5" id="table3DayStatusPanel">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-black">
-              TRIAL STATUS
+              TABLE 3
             </span>
             <h2 class="text-xs sm:text-sm font-extrabold text-white">
               Submission History Before Game Load — ID: <span id="preStatusShortCode" class="font-mono text-sky-300">5B15</span>
@@ -395,14 +400,14 @@
             </h2>
           </div>
           <span class="text-[11px] text-slate-400 font-semibold">
-            Date(DDMMMYY) &bull; Time(HH:MM:SS) &bull; UsedTime(hh:mm:ss) from L1-T1 to L8-T3 &amp; upto L8-T3
+            Date(DDMMMYY) &bull; Time(HH:MM:SS) &bull; UsedTime(hh:mm:ss) from L1-D1 to L8-D3 &amp; upto L8-D3
           </span>
         </div>
 
         <div class="overflow-x-auto rounded-lg border border-slate-700">
-          <table class="trial-table" id="preGameTrialStatusTable">
-            <thead id="preGameTrialStatusHead"></thead>
-            <tbody id="preGameTrialStatusBody"></tbody>
+          <table class="day-table" id="preGameDayStatusTable">
+            <thead id="preGameDayStatusHead"></thead>
+            <tbody id="preGameDayStatusBody"></tbody>
           </table>
         </div>
       </div>
@@ -462,7 +467,7 @@
                 <th>Name</th>
                 <th>Game</th>
                 <th>Level</th>
-                <th>Trial</th>
+                <th>Day</th>
                 <th>Score</th>
                 <th>Used Time</th>
                 <th>Date</th>
@@ -563,18 +568,18 @@
         <!-- Row 3: Student Name / First Name & Father Name / Last Name -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblFirstName">Student Name</label>
-            <input type="text" id="stuFirstNameInput" required placeholder="Enter Student Name" autocomplete="off"
+            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblFirstName">Student Name (min 4 letters)</label>
+            <input type="text" id="stuFirstNameInput" required placeholder="Min 4 letters (numbers optional)" autocomplete="off"
               oninput="updateCombinedStuId()" class="lms-input" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblLastName">Father Name</label>
-            <input type="text" id="stuLastNameInput" required placeholder="Enter Father Name" autocomplete="off"
+            <label class="block text-[11px] font-bold text-slate-300 mb-1" id="lblLastName">Father Name (min 4 letters)</label>
+            <input type="text" id="stuLastNameInput" required placeholder="Min 4 letters (numbers optional)" autocomplete="off"
               oninput="updateCombinedStuId()" class="lms-input" />
           </div>
         </div>
 
-        <!-- Row 4: Hidden Masked Fields -->
+        <!-- Row 4: Hidden Masked Fields (DOB, EMIS 10 digits, Cell 10 digits, Whatsapp) -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-950/60 border border-slate-800 rounded-xl p-2">
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">DOB (DD/MM/YYYY)</label>
@@ -590,7 +595,7 @@
 
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Cell (10 digits)</label>
-            <input type="password" id="stuCellInput" maxlength="10" placeholder="10-digit Cell" autocomplete="new-password"
+            <input type="password" id="stuCellInput" required maxlength="10" placeholder="10-digit Cell" autocomplete="new-password"
               oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10);" class="lms-input font-mono" />
           </div>
 
@@ -601,43 +606,49 @@
           </div>
         </div>
 
-        <!-- Row 5: Institution, Place, State, Country -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div>
+        <!-- Row 5: Institution, Place, State, Country, PIN Code (Dimmed prefilled, clear on 1st letter) -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div class="col-span-2 sm:col-span-2">
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Institution</label>
-            <input type="text" id="stuInstitutionInput" required value="PUPS Anjalam Melur" data-prefilled="true" autocomplete="off"
-              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
-              placeholder="Institution" class="lms-input" />
+            <input type="text" id="stuInstitutionInput" required value="Panchayat Union Primary School, Anjalam Melur" data-prefilled="true" autocomplete="off"
+              onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="clearDimmedPrefillOnInput(this)"
+              placeholder="Panchayat Union Primary School, Anjalam Melur" class="lms-input dimmed-prefill" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Place</label>
             <input type="text" id="stuPlaceInput" required value="Anjalam Melur" data-prefilled="true" autocomplete="off"
-              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
-              placeholder="Place" class="lms-input" />
+              onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="clearDimmedPrefillOnInput(this)"
+              placeholder="Place" class="lms-input dimmed-prefill" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">State</label>
             <input type="text" id="stuStateInput" required value="Tamil Nadu" data-prefilled="true" autocomplete="off"
-              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
-              placeholder="State" class="lms-input" />
+              onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="clearDimmedPrefillOnInput(this)"
+              placeholder="State" class="lms-input dimmed-prefill" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-slate-300 mb-1">Country</label>
             <input type="text" id="stuCountryInput" required value="India" data-prefilled="true" autocomplete="off"
-              onkeydown="clearPrefilledOnFirstKey(event, this)" oninput="clearPrefilledOnInput(this)"
-              placeholder="Country" class="lms-input" />
+              onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="clearDimmedPrefillOnInput(this)"
+              placeholder="Country" class="lms-input dimmed-prefill" />
           </div>
         </div>
 
-        <!-- Row 6: Finished Levels (dimmed), Choosable Levels, & Fixed Next Trial/Day -->
-        <div class="grid grid-cols-2 gap-2">
+        <!-- Row 6: PIN Code (6 digits for India) + Finished Levels (dimmed) + Fixed Next Day -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (Finished dimmed)</label>
-            <select id="stuLevelSelect" onchange="syncModalTrialOptions()" class="lms-select"></select>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">PIN Code (6 digits for India)</label>
+            <input type="text" id="stuPinInput" required maxlength="6" value="630561" data-prefilled="true" autocomplete="off"
+              onkeydown="clearDimmedPrefillOnKey(event, this)" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6); clearDimmedPrefillOnInput(this);"
+              placeholder="6-digit PIN" class="lms-input font-mono dimmed-prefill" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-300 mb-1">Trial / Day (Fixed next)</label>
-            <select id="stuTrialSelect" disabled class="lms-select"></select>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Level (Finished dimmed)</label>
+            <select id="stuLevelSelect" onchange="syncModalDayOptions()" class="lms-select"></select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-300 mb-1">Day (Fixed next)</label>
+            <select id="stuDaySelect" disabled class="lms-select"></select>
           </div>
         </div>
 
@@ -658,12 +669,15 @@
   </div>
 
 
+
+
 <script>
-    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwZjfx12vnAtwOoSAOkfd412IX4kU1LS1g1Zehb-oOsr3EUKogCge_BWmBgi0iLwuvY/exec";
+    const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzkUz_oxuUq3PZJG8Q6_e7ZDFLptsRTusov7OF-p3gusFBd76n0GTrTjm0DsjBR9iYr/exec";
     const SHEET_ID = "1NS4mHUb_pouzET4ugHOEjC-gI1L8WtcEyh9RwuuZ04g";
     const MIN_LEVELS_PER_GAME = 8;
-    const TRIALS_PER_LEVEL = 3;
+    const DAYS_PER_LEVEL = 3;
     const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    const REQUIRED_STD5_INSTITUTION = "Panchayat Union Primary School, Anjalam Melur";
 
     const ALLOWED_CODES_SET = new Set([
       "T510", "T511", "T512", "TMR4", "T513", "T514", "T515", "TMR5", "TQ52",
@@ -796,12 +810,52 @@
       selectedGameCode: "M514",
       selectedShortCode: "5B15",
       records: [],
-      trialHistoryByStudent: {},
+      dayHistoryByStudent: {},
       studentNames: {}
     };
 
     function formatId4(rawId) {
       return String(rawId || "").trim().toUpperCase().slice(0, 4);
+    }
+
+    function formatShortDateDDMMMYY(val) {
+      if (!val) return "—";
+      const s = String(val).trim();
+      if (/^\d{2}[A-Z]{3}\d{2}$/i.test(s)) return s.toUpperCase();
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime())) {
+        return (
+          String(dt.getDate()).padStart(2, "0") +
+          MONTHS[dt.getMonth()] +
+          String(dt.getFullYear()).slice(-2)
+        );
+      }
+      return s.slice(0, 9);
+    }
+
+    function formatShortTimeHHMMSS(val) {
+      if (!val) return "—";
+      const s = String(val).trim();
+      const m = s.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+      if (m) {
+        return `${String(m[1]).padStart(2, "0")}:${m[2]}:${m[3]}`;
+      }
+      return s.slice(0, 8);
+    }
+
+    function formatShortUsedTime(val) {
+      if (!val) return "—";
+      const s = String(val).trim();
+      const m = s.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+      if (m) {
+        return `${String(m[1]).padStart(2, "0")}:${m[2]}:${m[3]}`;
+      }
+      const num = Number(s);
+      if (!isNaN(num) && num >= 0) {
+        const sec = Math.floor(num);
+        return `${String(Math.floor(sec / 3600)).padStart(2, "0")}:${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      }
+      return s.slice(0, 8);
     }
 
     function showCenterPopup(title, message, isError = true) {
@@ -844,44 +898,64 @@
       return up;
     }
 
-    // Strictly checks live Sheet records / trialHistoryByStudent (no browser storage)
-    function isTrialFinishedForUser(shortCode, gameCode, levelNum, trialNum) {
+    function isDayFinishedForUser(shortCode, gameCode, levelNum, dayNum) {
       const sCode = formatId4(shortCode);
       const gNorm = normalizeGameKey(gameCode);
       const l = Number(levelNum);
-      const t = Number(trialNum);
-      const ltKey = `L${l}-T${t}`;
+      const d = Number(dayNum);
+      const ldKey = `L${l}-D${d}`;
+      const ltKey = `L${l}-T${d}`;
 
-      const stuHist = (state.trialHistoryByStudent[sCode] && state.trialHistoryByStudent[sCode][gNorm]) || {};
-      if (Array.isArray(stuHist[ltKey]) && stuHist[ltKey].length > 0) return true;
+      const stuHist = (state.dayHistoryByStudent[sCode] && state.dayHistoryByStudent[sCode][gNorm]) || {};
+      if ((Array.isArray(stuHist[ldKey]) && stuHist[ldKey].length > 0) ||
+          (Array.isArray(stuHist[ltKey]) && stuHist[ltKey].length > 0)) {
+        return true;
+      }
 
       return (state.records || []).some(
         r => formatId4(r.shortCode) === sCode &&
           normalizeGameKey(r.gameCode) === gNorm &&
           Number(r.level) === l &&
-          Number(r.trial) === t
+          Number(r.trial) === d
       );
     }
 
-    function getLevelTrialProgress(shortCode, gameCode, levelNum) {
-      const doneTrials = [];
-      const pendingTrials = [];
-      for (let t = 1; t <= TRIALS_PER_LEVEL; t++) {
-        if (isTrialFinishedForUser(shortCode, gameCode, levelNum, t)) {
-          doneTrials.push(t);
+    function getLevelDayProgress(shortCode, gameCode, levelNum) {
+      const doneDays = [];
+      const pendingDays = [];
+      for (let d = 1; d <= DAYS_PER_LEVEL; d++) {
+        if (isDayFinishedForUser(shortCode, gameCode, levelNum, d)) {
+          doneDays.push(d);
         } else {
-          pendingTrials.push(t);
+          pendingDays.push(d);
         }
       }
       return {
-        doneTrials,
-        pendingTrials,
-        isLevelFinished: pendingTrials.length === 0,
-        nextTrial: pendingTrials.length > 0 ? pendingTrials[0] : null
+        doneDays,
+        pendingDays,
+        isLevelFinished: pendingDays.length === 0,
+        nextDay: pendingDays.length > 0 ? pendingDays[0] : null
       };
     }
 
-    // Strictly counts distinct dates from live Sheet GameData rows only
+    function hasSubmittedTodayForGame(shortCode, gameCode) {
+      const sCode = formatId4(shortCode);
+      const gNorm = normalizeGameKey(gameCode);
+      const today = getTodayDDMMMYY();
+
+      const fromRecords = (state.records || []).some(
+        r => formatId4(r.shortCode) === sCode &&
+          normalizeGameKey(r.gameCode) === gNorm &&
+          formatShortDateDDMMMYY(r.date) === today
+      );
+      if (fromRecords) return true;
+
+      const stuHist = (state.dayHistoryByStudent[sCode] && state.dayHistoryByStudent[sCode][gNorm]) || {};
+      return Object.values(stuHist).some(arr =>
+        Array.isArray(arr) && arr.some(item => item && formatShortDateDDMMMYY(item.date) === today)
+      );
+    }
+
     function getStudentDailyTickCount(shortCode, gameCode) {
       const sCode = formatId4(shortCode);
       const gNorm = normalizeGameKey(gameCode);
@@ -891,15 +965,15 @@
         if (formatId4(r.shortCode) === sCode &&
             normalizeGameKey(r.gameCode) === gNorm &&
             r.date) {
-          uniqueDates.add(String(r.date).trim().toUpperCase());
+          uniqueDates.add(formatShortDateDDMMMYY(r.date));
         }
       });
 
-      const stuHist = (state.trialHistoryByStudent[sCode] && state.trialHistoryByStudent[sCode][gNorm]) || {};
+      const stuHist = (state.dayHistoryByStudent[sCode] && state.dayHistoryByStudent[sCode][gNorm]) || {};
       Object.values(stuHist).forEach(arr => {
         if (Array.isArray(arr)) {
           arr.forEach(item => {
-            if (item && item.date) uniqueDates.add(String(item.date).trim().toUpperCase());
+            if (item && item.date) uniqueDates.add(formatShortDateDDMMMYY(item.date));
           });
         }
       });
@@ -969,18 +1043,18 @@
       document.getElementById("selectedGameLabel").textContent =
         `${clean} (${meta.levels} Levels • Std-${meta.std} ${meta.title})`;
       renderWeeklySixGamesStrip();
-      renderStep1Tables();
+      renderTable1Tables();
       renderShortCodeGrids();
-      renderPreGameTrialStatusMatrix();
+      renderTable3DayStatusMatrix();
     }
 
     function selectStandardTab(std) {
       state.currentStd = Number(std) || 5;
-      document.querySelectorAll(".s1-std-btn").forEach(btn => {
-        const active = Number(btn.dataset.s1Std) === state.currentStd;
+      document.querySelectorAll(".t1-std-btn").forEach(btn => {
+        const active = Number(btn.dataset.t1Std) === state.currentStd;
         btn.className = active
-          ? "s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white"
-          : "s1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-800";
+          ? "t1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-emerald-600 text-white"
+          : "t1-std-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-800";
       });
       document.querySelectorAll(".std-tab-btn").forEach(btn => {
         const active = Number(btn.dataset.std) === state.currentStd;
@@ -988,19 +1062,19 @@
           ? "std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer bg-sky-600 text-white"
           : "std-tab-btn px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer text-slate-300 hover:bg-slate-800";
       });
-      document.getElementById("step1LeftStdTag").textContent = `Std-${state.currentStd}`;
-      document.getElementById("step1RightStdTag").textContent = `Std-${state.currentStd}`;
+      document.getElementById("table1LeftStdTag").textContent = `Std-${state.currentStd}`;
+      document.getElementById("table1RightStdTag").textContent = `Std-${state.currentStd}`;
       document.getElementById("sampleBoyCode").textContent = `${state.currentStd}B15`;
       document.getElementById("sampleGirlCode").textContent = `${state.currentStd}G15`;
 
-      renderStep1Tables();
+      renderTable1Tables();
       renderShortCodeGrids();
     }
 
-    function renderStep1Tables() {
+    function renderTable1Tables() {
       const plan = TERM2_PLAN[state.currentStd] || buildDefaultStdPlan(state.currentStd);
-      const wBody = document.getElementById("step1WeeklyBody");
-      const mBody = document.getElementById("step1MonthlyTerm2Body");
+      const wBody = document.getElementById("table1WeeklyBody");
+      const mBody = document.getElementById("table1MonthlyTerm2Body");
 
       wBody.innerHTML = plan.weekly.map(row => {
         const tds = row.cells.map(rawCell => {
@@ -1091,13 +1165,21 @@
       const cleanCode = formatId4(code);
       state.selectedShortCode = cleanCode;
       renderShortCodeGrids();
-      renderPreGameTrialStatusMatrix();
+      renderTable3DayStatusMatrix();
+
+      if (hasSubmittedTodayForGame(cleanCode, state.selectedGameCode)) {
+        showCenterPopup(
+          "Current Day Submission Finished",
+          `You have already finished today's submission for ${state.selectedGameCode} (${cleanCode}). Please try other pending games or try ${state.selectedGameCode} tomorrow.`
+        );
+        return;
+      }
 
       const tickCount = getStudentDailyTickCount(cleanCode, state.selectedGameCode);
       if (tickCount >= 3) {
         showCenterPopup(
           "Limit Reached (✓✓✓)",
-          `Student ${cleanCode} already has 3 daily submission ticks (✓✓✓) for ${state.selectedGameCode}. Playing this game is blocked.`
+          `ID ${cleanCode} already has 3 daily submission ticks (✓✓✓) for ${state.selectedGameCode}. Please try other pending games or try again tomorrow.`
         );
         return;
       }
@@ -1108,11 +1190,20 @@
     function openMemberLoginModal() {
       const code = "MB01";
       state.selectedShortCode = code;
-      renderPreGameTrialStatusMatrix();
+      renderTable3DayStatusMatrix();
+
+      if (hasSubmittedTodayForGame(code, state.selectedGameCode)) {
+        showCenterPopup(
+          "Current Day Submission Finished",
+          `You have already finished today's submission for ${state.selectedGameCode} (${code}). Please try other pending games or try ${state.selectedGameCode} tomorrow.`
+        );
+        return;
+      }
+
       openLoginModal(code, "Member");
     }
 
-    function renderPreGameTrialStatusMatrix() {
+    function renderTable3DayStatusMatrix() {
       const shortCode = formatId4(state.selectedShortCode || "5B15");
       const gameCode = state.selectedGameCode || "M514";
       const meta = GAME_META[gameCode] || { levels: MIN_LEVELS_PER_GAME };
@@ -1121,69 +1212,70 @@
       document.getElementById("preStatusShortCode").textContent = shortCode;
       document.getElementById("preStatusGameCode").textContent = gameCode;
 
-      const headEl = document.getElementById("preGameTrialStatusHead");
-      const bodyEl = document.getElementById("preGameTrialStatusBody");
+      const headEl = document.getElementById("preGameDayStatusHead");
+      const bodyEl = document.getElementById("preGameDayStatusBody");
 
       const cols = [];
       for (let l = 1; l <= maxLvl; l++) {
-        for (let t = 1; t <= TRIALS_PER_LEVEL; t++) {
-          cols.push(`L${l}-T${t}`);
+        for (let d = 1; d <= DAYS_PER_LEVEL; d++) {
+          cols.push(`L${l}-D${d}`);
         }
       }
-      cols.push(`upto L${maxLvl}-T${TRIALS_PER_LEVEL}`);
+      cols.push(`upto L${maxLvl}-D${DAYS_PER_LEVEL}`);
 
       headEl.innerHTML = `
         <tr>
-          <th class="trial-status-label-col">Field</th>
+          <th class="day-status-label-col">Field</th>
           ${cols.map(c => `<th>${c}</th>`).join("")}
         </tr>
       `;
 
       const gNorm = normalizeGameKey(gameCode);
-      const stuHist = (state.trialHistoryByStudent[shortCode] && state.trialHistoryByStudent[shortCode][gNorm]) || {};
+      const stuHist = (state.dayHistoryByStudent[shortCode] && state.dayHistoryByStudent[shortCode][gNorm]) || {};
       const matchingRecs = (state.records || []).filter(
         r => formatId4(r.shortCode) === shortCode && normalizeGameKey(r.gameCode) === gNorm
       );
 
-      const getCellInfo = (l, t) => {
-        const key = `L${l}-T${t}`;
-        const histArr = stuHist[key] || [];
-        const rec = matchingRecs.find(r => Number(r.level) === l && Number(r.trial) === t);
+      const getCellInfo = (l, d) => {
+        const keyD = `L${l}-D${d}`;
+        const keyT = `L${l}-T${d}`;
+        const histArr = stuHist[keyD] || stuHist[keyT] || [];
+        const rec = matchingRecs.find(r => Number(r.level) === l && Number(r.trial) === d);
         if (rec || histArr.length > 0) {
+          const rawDate = (rec && rec.date) || (histArr[0] && histArr[0].date) || "";
+          const rawTime = (rec && rec.time) || (histArr[0] && histArr[0].time) || "";
+          const rawUsed = (rec && rec.usedTime) || (histArr[0] && histArr[0].usedTime) || "";
           return {
             done: true,
-            date: (rec && rec.date) || (histArr[0] && histArr[0].date) || "—",
-            time: (rec && rec.time) || (histArr[0] && histArr[0].time) || "—",
-            usedTime: (rec && rec.usedTime) || (histArr[0] && histArr[0].usedTime) || "00:00:00"
+            date: formatShortDateDDMMMYY(rawDate),
+            time: formatShortTimeHHMMSS(rawTime),
+            usedTime: formatShortUsedTime(rawUsed)
           };
         }
         return { done: false, date: "—", time: "—", usedTime: "—" };
       };
 
-      const totalCells = maxLvl * TRIALS_PER_LEVEL;
+      const totalCells = maxLvl * DAYS_PER_LEVEL;
       let doneCount = 0;
-      const statusCells = [];
       const dateCells = [];
       const timeCells = [];
       const usedTimeCells = [];
 
       for (let l = 1; l <= maxLvl; l++) {
-        for (let t = 1; t <= TRIALS_PER_LEVEL; t++) {
-          const info = getCellInfo(l, t);
+        for (let d = 1; d <= DAYS_PER_LEVEL; d++) {
+          const info = getCellInfo(l, d);
           if (info.done) doneCount++;
-          statusCells.push(`<td class="${info.done ? "text-emerald-300 font-bold" : "text-slate-500"}">${info.done ? "Done" : "Pending"}</td>`);
-          dateCells.push(`<td class="font-mono text-[11px]">${info.date}</td>`);
-          timeCells.push(`<td class="font-mono text-[11px]">${info.time}</td>`);
-          usedTimeCells.push(`<td class="font-mono text-[11px]">${info.usedTime}</td>`);
+          dateCells.push(`<td class="font-mono text-[11px] ${info.done ? "text-emerald-300 font-bold" : "text-slate-500"}">${info.date}</td>`);
+          timeCells.push(`<td class="font-mono text-[11px] ${info.done ? "text-sky-300" : "text-slate-500"}">${info.time}</td>`);
+          usedTimeCells.push(`<td class="font-mono text-[11px] ${info.done ? "text-amber-300" : "text-slate-500"}">${info.usedTime}</td>`);
         }
       }
 
       const summaryBadge = `<td class="font-mono font-extrabold text-sky-300">${doneCount}/${totalCells}</td>`;
       bodyEl.innerHTML = `
-        <tr><td class="trial-status-label-col">Status</td>${statusCells.join("")}${summaryBadge}</tr>
-        <tr><td class="trial-status-label-col">Date</td>${dateCells.join("")}<td>—</td></tr>
-        <tr><td class="trial-status-label-col">Time</td>${timeCells.join("")}<td>—</td></tr>
-        <tr><td class="trial-status-label-col">UsedTime</td>${usedTimeCells.join("")}<td>—</td></tr>
+        <tr><td class="day-status-label-col">Date</td>${dateCells.join("")}${summaryBadge}</tr>
+        <tr><td class="day-status-label-col">Time</td>${timeCells.join("")}<td>—</td></tr>
+        <tr><td class="day-status-label-col">UsedTime</td>${usedTimeCells.join("")}<td>—</td></tr>
       `;
     }
 
@@ -1198,14 +1290,14 @@
       const optionsHtml = [];
 
       for (let l = 1; l <= maxLvl; l++) {
-        const prog = getLevelTrialProgress(shortCode, gameCode, l);
+        const prog = getLevelDayProgress(shortCode, gameCode, l);
         if (prog.isLevelFinished) {
           optionsHtml.push(
             `<option value="${l}" disabled style="color:#64748b;">Level ${l} (Finished ✓✓✓)</option>`
           );
         } else {
           if (firstChoosable === null) firstChoosable = l;
-          const doneTag = prog.doneTrials.length > 0 ? ` • Day${prog.doneTrials.join(",Day")} done` : "";
+          const doneTag = prog.doneDays.length > 0 ? ` • Day${prog.doneDays.join(",Day")} done` : "";
           optionsHtml.push(
             `<option value="${l}">Level ${l}${doneTag}</option>`
           );
@@ -1216,28 +1308,28 @@
       if (firstChoosable !== null) {
         lvlSel.value = String(firstChoosable);
       }
-      syncModalTrialOptions();
+      syncModalDayOptions();
     }
 
-    function syncModalTrialOptions() {
+    function syncModalDayOptions() {
       const lvlSel = document.getElementById("stuLevelSelect");
-      const trlSel = document.getElementById("stuTrialSelect");
+      const daySel = document.getElementById("stuDaySelect");
       const lvl = Number(lvlSel.value || 1);
       const shortCode = formatId4(state.selectedShortCode);
       const gameCode = state.selectedGameCode;
-      const prog = getLevelTrialProgress(shortCode, gameCode, lvl);
+      const prog = getLevelDayProgress(shortCode, gameCode, lvl);
 
-      if (prog.pendingTrials.length === 0) {
-        trlSel.innerHTML = `<option value="3" selected>All Days Finished (L${lvl})</option>`;
-        trlSel.disabled = true;
+      if (prog.pendingDays.length === 0) {
+        daySel.innerHTML = `<option value="3" selected>All Days Finished (L${lvl})</option>`;
+        daySel.disabled = true;
         return;
       }
 
-      const nextTrial = prog.nextTrial;
-      const remainingList = prog.pendingTrials.map(t => `Day${t}`).join(", ");
-      const finishedNote = prog.doneTrials.length > 0 ? ` (Day${prog.doneTrials.join(",Day")} finished)` : "";
-      trlSel.innerHTML = `<option value="${nextTrial}" selected>${remainingList}${finishedNote}</option>`;
-      trlSel.disabled = true;
+      const nextDay = prog.nextDay;
+      const remainingList = prog.pendingDays.map(d => `Day${d}`).join(", ");
+      const finishedNote = prog.doneDays.length > 0 ? ` (Day${prog.doneDays.join(",Day")} finished)` : "";
+      daySel.innerHTML = `<option value="${nextDay}" selected>${remainingList}${finishedNote}</option>`;
+      daySel.disabled = true;
     }
 
     function handleDobTyping(inp) {
@@ -1271,21 +1363,31 @@
       inp.value = val.slice(0, 16);
     }
 
-    function clearPrefilledOnFirstKey(ev, inp) {
+    function clearDimmedPrefillOnKey(ev, inp) {
       if (inp.dataset.prefilled === "true") {
         const isPrintable = ev.key && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey;
         const isDeleteKey = ev.key === "Backspace" || ev.key === "Delete";
         if (isPrintable || isDeleteKey) {
           inp.value = "";
           inp.dataset.prefilled = "false";
+          inp.classList.remove("dimmed-prefill");
         }
       }
     }
 
-    function clearPrefilledOnInput(inp) {
+    function clearDimmedPrefillOnInput(inp) {
       if (inp.dataset.prefilled === "true") {
         inp.dataset.prefilled = "false";
+        inp.classList.remove("dimmed-prefill");
       }
+    }
+
+    function resetDimmedPrefillField(id, defaultVal) {
+      const inp = document.getElementById(id);
+      if (!inp) return;
+      inp.value = defaultVal;
+      inp.dataset.prefilled = "true";
+      inp.classList.add("dimmed-prefill");
     }
 
     function getSelectedUserType() {
@@ -1307,19 +1409,19 @@
 
       if (isMember) {
         stdSel.value = "M";
-        firstLbl.textContent = "First Name (Member)";
-        lastLbl.textContent = "Last Name (Member)";
-        firstInp.placeholder = "Enter First Name";
-        lastInp.placeholder = "Enter Last Name";
+        firstLbl.textContent = "First Name (min 4 letters)";
+        lastLbl.textContent = "Last Name (min 4 letters)";
+        firstInp.placeholder = "Min 4 letters (numbers optional)";
+        lastInp.placeholder = "Min 4 letters (numbers optional)";
         emisWrap.classList.add("opacity-50");
         emisInp.required = false;
         waInp.required = true;
       } else {
         if (stdSel.value === "M") stdSel.value = String(state.currentStd || 5);
-        firstLbl.textContent = "Student Name";
-        lastLbl.textContent = "Father Name";
-        firstInp.placeholder = "Enter Student Name";
-        lastInp.placeholder = "Enter Father Name";
+        firstLbl.textContent = "Student Name (min 4 letters)";
+        lastLbl.textContent = "Father Name (min 4 letters)";
+        firstInp.placeholder = "Min 4 letters (numbers optional)";
+        lastInp.placeholder = "Min 4 letters (numbers optional)";
         emisWrap.classList.remove("opacity-50");
         emisInp.required = true;
         waInp.required = false;
@@ -1386,19 +1488,11 @@
       document.getElementById("stuCellInput").value = "";
       document.getElementById("stuWhatsappInput").value = "";
 
-      const instInp = document.getElementById("stuInstitutionInput");
-      const placeInp = document.getElementById("stuPlaceInput");
-      const stateInp = document.getElementById("stuStateInput");
-      const countryInp = document.getElementById("stuCountryInput");
-
-      instInp.value = "PUPS Anjalam Melur";
-      instInp.dataset.prefilled = "true";
-      placeInp.value = "Anjalam Melur";
-      placeInp.dataset.prefilled = "true";
-      stateInp.value = "Tamil Nadu";
-      stateInp.dataset.prefilled = "true";
-      countryInp.value = "India";
-      countryInp.dataset.prefilled = "true";
+      resetDimmedPrefillField("stuInstitutionInput", REQUIRED_STD5_INSTITUTION);
+      resetDimmedPrefillField("stuPlaceInput", "Anjalam Melur");
+      resetDimmedPrefillField("stuStateInput", "Tamil Nadu");
+      resetDimmedPrefillField("stuCountryInput", "India");
+      resetDimmedPrefillField("stuPinInput", "630561");
 
       document.getElementById("modalStatusMsg").textContent = "";
 
@@ -1416,16 +1510,67 @@
       modal.classList.remove("flex");
     }
 
+    function isValidNameMin4(val) {
+      const trimmed = String(val || "").trim();
+      if (!/^[A-Za-z0-9\s.'-]+$/.test(trimmed)) return false;
+      const lettersOnly = trimmed.replace(/[^A-Za-z]/g, "");
+      return lettersOnly.length >= 4;
+    }
+
+    function validateUserFormData(userType, stdVal, firstName, lastName, emisVal, cellVal, institutionVal, placeVal, stateVal, countryVal, pinVal) {
+      if (!isValidNameMin4(firstName)) {
+        return "First / Student Name must have at least 4 letters (numbers optional).";
+      }
+      if (!isValidNameMin4(lastName)) {
+        return "Last / Father Name must have at least 4 letters (numbers optional).";
+      }
+      if (userType === "Student") {
+        if (!/^\d{10}$/.test(emisVal)) {
+          return "EMIS must be exactly 10 digits.";
+        }
+      }
+      if (!/^\d{10}$/.test(cellVal)) {
+        return "Cell number must be exactly 10 digits.";
+      }
+      if (!String(placeVal || "").trim() || !String(stateVal || "").trim() || !String(countryVal || "").trim()) {
+        return "Please enter Place, State, and Country.";
+      }
+      if (String(countryVal || "").trim().toLowerCase() === "india") {
+        if (!/^\d{6}$/.test(pinVal)) {
+          return "PIN code must be exactly 6 digits for India.";
+        }
+      }
+      if (String(stdVal || "").trim() === "5") {
+        const normInst = String(institutionVal || "").trim().toLowerCase().replace(/\s+/g, " ");
+        if (normInst !== REQUIRED_STD5_INSTITUTION.toLowerCase()) {
+          return `For Std 5, Institution must be "${REQUIRED_STD5_INSTITUTION}".`;
+        }
+      } else if (!String(institutionVal || "").trim()) {
+        return "Please enter Institution name.";
+      }
+      return "";
+    }
+
     async function handleStudentLaunchSubmit(ev) {
       ev.preventDefault();
       const shortCode = formatId4(state.selectedShortCode);
       const gameCode = state.selectedGameCode;
+
+      if (hasSubmittedTodayForGame(shortCode, gameCode)) {
+        closeLoginModal();
+        showCenterPopup(
+          "Current Day Submission Finished",
+          `You have already finished today's submission for ${gameCode} (${shortCode}). Please try other pending games or try ${gameCode} tomorrow.`
+        );
+        return;
+      }
+
       const tickCount = getStudentDailyTickCount(shortCode, gameCode);
       if (tickCount >= 3) {
         closeLoginModal();
         showCenterPopup(
           "Limit Reached (✓✓✓)",
-          `Student ${shortCode} already has 3 daily submission ticks (✓✓✓) for ${gameCode}. Playing this game is blocked.`
+          `ID ${shortCode} already has 3 daily submission ticks (✓✓✓) for ${gameCode}. Please try other pending games or try again tomorrow.`
         );
         return;
       }
@@ -1434,25 +1579,37 @@
       const stdVal = document.getElementById("stuStdInput").value.trim();
       const genderVal = document.getElementById("stuGenderInput").value.trim();
       const genderSerialVal = document.getElementById("stuGenderSerialInput").value.trim().padStart(2, "0");
-      const firstName = document.getElementById("stuFirstNameInput").value.trim() || shortCode;
+      const firstName = document.getElementById("stuFirstNameInput").value.trim();
       const lastName = document.getElementById("stuLastNameInput").value.trim();
       const dobVal = document.getElementById("stuDobInput").value.trim();
       const emisVal = document.getElementById("stuEmisInput").value.trim();
       const cellVal = document.getElementById("stuCellInput").value.trim();
       const whatsappVal = document.getElementById("stuWhatsappInput").value.trim();
-      const institutionVal = document.getElementById("stuInstitutionInput").value.trim() || "PUPS Anjalam Melur";
-      const placeVal = document.getElementById("stuPlaceInput").value.trim() || "Anjalam Melur";
-      const stateVal = document.getElementById("stuStateInput").value.trim() || "Tamil Nadu";
-      const countryVal = document.getElementById("stuCountryInput").value.trim() || "India";
+      const institutionVal = document.getElementById("stuInstitutionInput").value.trim();
+      const placeVal = document.getElementById("stuPlaceInput").value.trim();
+      const stateVal = document.getElementById("stuStateInput").value.trim();
+      const countryVal = document.getElementById("stuCountryInput").value.trim();
+      const pinVal = document.getElementById("stuPinInput").value.trim();
+
+      const validationErr = validateUserFormData(
+        userType, stdVal, firstName, lastName, emisVal, cellVal,
+        institutionVal, placeVal, stateVal, countryVal, pinVal
+      );
+      if (validationErr) {
+        document.getElementById("modalStatusMsg").textContent = validationErr;
+        showCenterPopup("Validation Error", validationErr, true);
+        return;
+      }
+
       const levelNum = Number(document.getElementById("stuLevelSelect").value || 1);
-      const prog = getLevelTrialProgress(shortCode, gameCode, levelNum);
-      const trialNum = prog.nextTrial || Number(document.getElementById("stuTrialSelect").value || 1);
+      const prog = getLevelDayProgress(shortCode, gameCode, levelNum);
+      const dayNum = prog.nextDay || Number(document.getElementById("stuDaySelect").value || 1);
       const stuId15 = updateCombinedStuId();
 
       const fullName = `${firstName} ${lastName}`.trim();
       const statusEl = document.getElementById("modalStatusMsg");
       state.studentNames[shortCode] = firstName;
-      statusEl.textContent = `Registering ${shortCode} & opening Level ${levelNum} Day${trialNum}...`;
+      statusEl.textContent = `Registering ${shortCode} & opening Level ${levelNum} Day${dayNum}...`;
 
       const formData = new URLSearchParams();
       formData.append("action", "registerStudent");
@@ -1476,6 +1633,7 @@
       formData.append("place", placeVal);
       formData.append("state", stateVal);
       formData.append("country", countryVal);
+      formData.append("pinCode", pinVal);
       formData.append("gameCode", gameCode);
       formData.append("submittedDate", getTodayDDMMMYY());
 
@@ -1506,10 +1664,11 @@
         place: placeVal,
         state: stateVal,
         country: countryVal,
+        pin: pinVal,
         game: gameCode,
         level: String(levelNum),
-        trial: String(trialNum),
-        day: `Day${trialNum}`,
+        day: String(dayNum),
+        trial: String(dayNum),
         sheetId: SHEET_ID
       });
 
@@ -1523,7 +1682,7 @@
         const data = await res.json();
         if (data && data.ok) {
           state.records = Array.isArray(data.records) ? data.records : [];
-          state.trialHistoryByStudent = data.trialHistoryByStudent || {};
+          state.dayHistoryByStudent = data.trialHistoryByStudent || data.dayHistoryByStudent || {};
           state.studentNames = {};
           state.records.forEach(r => {
             const s4 = formatId4(r.shortCode);
@@ -1532,7 +1691,7 @@
             }
           });
           renderShortCodeGrids();
-          renderPreGameTrialStatusMatrix();
+          renderTable3DayStatusMatrix();
           renderReportsTab();
           if (showToast) {
             const tbody = document.getElementById("leaderboardTableBody");
@@ -1588,8 +1747,8 @@
           <td>L${r.level}</td>
           <td>${r.dayLabel || `Day${r.trial}`}</td>
           <td class="font-mono">${r.score}</td>
-          <td class="font-mono">${r.usedTime || "—"}</td>
-          <td class="font-mono text-slate-400">${r.date || "—"}</td>
+          <td class="font-mono">${formatShortUsedTime(r.usedTime)}</td>
+          <td class="font-mono text-slate-400">${formatShortDateDDMMMYY(r.date)}</td>
         </tr>
       `).join("");
     }
@@ -1597,11 +1756,10 @@
     (function initPortal() {
       renderWeeklySixGamesStrip();
       selectStandardTab(5);
-      renderPreGameTrialStatusMatrix();
+      renderTable3DayStatusMatrix();
       fetchDashboardFromServer(false);
     })();
   </script>
 </body>
 </html>
-
   
