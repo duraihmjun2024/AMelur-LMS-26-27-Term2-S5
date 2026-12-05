@@ -39,6 +39,29 @@
       padding: 5px 8px;
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.06);
     }
+    .ruler-q-chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 1px 4px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ruler-q-chk-label.selected-q {
+      background: #0284c7;
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+    .ruler-q-chk-label.verified-right {
+      background: #065f46;
+      border-color: #34d399;
+      color: #d1fae5;
+    }
     .ruler-scroll-viewport {
       overflow-x: auto;
       background: #fffbeb !important;
@@ -407,6 +430,7 @@
 
 
 
+
   <script>
     const MAX_Q = 8;
     const LEVEL_NUM = 1;
@@ -494,7 +518,8 @@
     const audioRecallToggle = {};
 
     let rulerUsed = false;
-    let rulerQuestionTicksCount = 0;
+    let selectedRulerQuestionIdx = null;
+    const rulerQuestionCheckedRight = {};
     const ttsUsedByQ = {};
     const sttUsedByQ = {};
     const audioUsedByQ = {};
@@ -503,11 +528,8 @@
       const m = String(tag || "").match(/(\d+)/);
       return m ? Number(m[1]) : 1;
     }
-    function markRulerUsed(addQuestionTick = false) {
+    function markRulerUsed() {
       rulerUsed = true;
-      if (addQuestionTick && rulerQuestionTicksCount < MAX_Q) {
-        rulerQuestionTicksCount += 1;
-      }
     }
     function markTtsUsed(qNum) {
       const n = Number(qNum);
@@ -523,8 +545,9 @@
     }
     function resetMandatoryUsageTicks() {
       rulerUsed = false;
-      rulerQuestionTicksCount = 0;
+      selectedRulerQuestionIdx = null;
       for (let i = 1; i <= MAX_Q; i++) {
+        delete rulerQuestionCheckedRight[i];
         delete ttsUsedByQ[i];
         delete sttUsedByQ[i];
         delete audioUsedByQ[i];
@@ -643,6 +666,15 @@
         .trim();
     }
 
+    function textToBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(String(str || ""));
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
     function saveStudentSttToDrive(contextTag, wordsText, rawText, chanceNum) {
       const now = new Date();
       const fileName = buildMediaFileName(contextTag, "txt", now, "ST");
@@ -656,6 +688,9 @@
         savedAt: now.toLocaleTimeString()
       };
       savedSttRecords.push(entry);
+
+      const sttFileContent = `Stu_ID: ${lmsContext.stuId15}\nName: ${lmsContext.name}\nGame: ${lmsContext.gameCode}\nLevel: ${LEVEL_TAG}\nQuestion: ${String(contextTag || "Q1").toUpperCase()}\nMedium: ${currentMedium}\nChance: ${chanceNum}/3\nWords: ${wordsText}\nRaw: ${rawText}\nSavedAt: ${now.toISOString()}\n`;
+      const sttBase64 = textToBase64Utf8(sttFileContent);
 
       fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
@@ -686,7 +721,10 @@
           chance: String(chanceNum),
           sttWords: wordsText,
           sttRaw: rawText,
-          fileName
+          fileName,
+          audioMime: "text/plain",
+          audioBase64: sttBase64,
+          sttBase64
         }).toString()
       }).catch(() => {});
     }
@@ -1377,19 +1415,48 @@
       return dataUrl;
     }
 
-    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { markRulerUsed(false); activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
-    function updateRulerPointer(stepVal, addQuestionTick = false) {
-      markRulerUsed(addQuestionTick);
+    function setVirtualRulerMode(mode) { if (RULER_MODES[mode]) { markRulerUsed(); activeRulerMode = mode; rulerPointerSteps = 0; renderLengthScales(); } }
+    function selectRulerQuestionCheckbox(qNum) {
+      const n = Number(qNum);
+      if (n >= 1 && n <= MAX_Q) {
+        selectedRulerQuestionIdx = n - 1;
+        markRulerUsed();
+        renderLengthScales();
+      }
+    }
+    function getRulerValueInCm(steps, mode) {
+      if (mode === "cm_m") return Number(steps) || 0;
+      if (mode === "mm_cm") return (Number(steps) || 0) / 10;
+      if (mode === "m_km") return (Number(steps) || 0) * 100;
+      return Number(steps) || 0;
+    }
+    function updateRulerPointer(stepVal, verifySelectedQuestion = false) {
+      markRulerUsed();
       const cfg = RULER_MODES[activeRulerMode];
       const maxVal = cfg.maxMain * cfg.subPerMain;
       rulerPointerSteps = Math.max(0, Math.min(maxVal, Number(stepVal) || 0));
       const pct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const pEl = document.getElementById("rulerPointerLine");
       const rEl = document.getElementById("rulerPointerReadout");
-      const tEl = document.getElementById("rulerPointerTicksDisplay");
       if (pEl) pEl.style.left = `calc(${pct}% - 1px)`;
       if (rEl) rEl.textContent = cfg.formatReadout(rulerPointerSteps);
-      if (tEl) tEl.textContent = "✓".repeat(rulerQuestionTicksCount);
+
+      if (verifySelectedQuestion && selectedRulerQuestionIdx !== null) {
+        const qIdx = selectedRulerQuestionIdx;
+        const qNum = qIdx + 1;
+        const targetRow = currentRows[qIdx];
+        const clickedCm = getRulerValueInCm(rulerPointerSteps, activeRulerMode);
+        if (targetRow && Math.abs(clickedCm - Number(targetRow.cm)) < 0.01) {
+          rulerQuestionCheckedRight[qNum] = true;
+          setStatusReadout(`Q${qNum} ruler answer (${targetRow.cm} c.m.) is right ✓`);
+          renderLengthScales();
+        } else {
+          rulerQuestionCheckedRight[qNum] = false;
+          setStatusReadout(`Q${qNum}: Try again`);
+          showCenterAlert("Try again", `Q${qNum} needs ${targetRow ? targetRow.cm : ""} c.m. on the ruler. Try again.`, true);
+          renderLengthScales();
+        }
+      }
     }
     function handleRulerStripClick(ev) {
       const el = document.getElementById("rulerStripCanvas");
@@ -1423,8 +1490,14 @@
       }
       const initPct = maxVal > 0 ? (rulerPointerSteps / maxVal) * 100 : 0;
       const modeButtonsHTML = Object.entries(RULER_MODES).map(([k, m]) => `<button type="button" onclick="setVirtualRulerMode('${k}')" data-tip="Switch ruler scale to ${m.label}" class="px-1.5 py-0.5 rounded-md border text-[11px] font-extrabold transition cursor-pointer ${k === activeRulerMode ? 'bg-sky-600 text-white border-sky-700' : 'bg-white text-slate-700 border-slate-300 hover:bg-sky-50'}">${m.label}</button>`).join("");
-      const pointerTicksStr = "✓".repeat(rulerQuestionTicksCount);
-      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector (must be used before submit)">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div data-tip="Tap ruler to add 1 question tick (up to 8)" class="bg-slate-800 border border-slate-700 text-white px-2.5 py-0.5 rounded-md text-[13px] font-extrabold font-mono">Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span> <span id="rulerPointerTicksDisplay" class="text-emerald-300 ml-1">${pointerTicksStr}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
+      const checkboxesHTML = Array.from({ length: MAX_Q }, (_, idx) => {
+        const qNum = idx + 1;
+        const isSel = selectedRulerQuestionIdx === idx;
+        const isRight = Boolean(rulerQuestionCheckedRight[qNum]);
+        const stateCls = isRight ? "verified-right" : (isSel ? "selected-q" : "");
+        return `<label class="ruler-q-chk-label ${stateCls}" data-tip="Q${qNum} ruler check: click box then click ruler"><input type="checkbox" ${isSel ? "checked" : ""} onchange="selectRulerQuestionCheckbox(${qNum})" class="w-3 h-3 cursor-pointer" /><span>Q${qNum}${isRight ? "✓" : ""}</span></label>`;
+      }).join("");
+      container.innerHTML = `<div class="virtual-ruler-panel"><div class="flex flex-wrap items-center justify-between gap-2 mb-1"><div class="flex items-center gap-1 flex-wrap"><span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wide mr-1" data-tip="Measurement ruler scale selector (must be used before submit)">Ruler:</span>${modeButtonsHTML}</div><div class="flex items-center gap-2 flex-wrap"><span id="conversionHintBadge" data-tip="Unit conversion reference" class="text-[11px] font-extrabold text-sky-900 bg-white px-2 py-0.5 rounded-md border border-sky-300">${hintText}</span><div class="bg-slate-800 border border-slate-700 text-white px-2.5 py-0.5 rounded-md text-[13px] font-extrabold font-mono flex items-center gap-1 flex-wrap"><span>Pointer: <span id="rulerPointerReadout">${cfg.formatReadout(rulerPointerSteps)}</span></span><span class="inline-flex items-center gap-1 ml-1">${checkboxesHTML}</span></div></div></div><div id="rulerScrollViewport" class="ruler-scroll-viewport"><div id="rulerStripCanvas" onclick="handleRulerStripClick(event)" data-tip="Tap ruler to move red pointer" class="ruler-strip cursor-crosshair">${ticksHTML}<div id="rulerPointerLine" class="ruler-pointer-line" style="left:calc(${initPct}% - 1px);"><div class="ruler-pointer-head"></div></div></div></div></div>`;
     }
 
     function setMedium(m) {
